@@ -1,0 +1,46 @@
+== UI-01 自检（offscreen，Qt 5.15.2）==
+
+[1] ui_bridge：跨线程回调 100 次（10 线程 × 10）
+  [PASS] 100 次回调全部执行
+  [PASS] 全部在主线程执行
+  [PASS] pending 归零
+
+[2] ui_bridge：防重入（回调内再 post 不递归）
+  [PASS] 顺序 outer-start→outer-end→inner
+
+[3] ui_bridge：post_delayed 延迟派发
+  [PASS] 延迟回调已执行
+  [PASS] 延迟时长 ≥ 60ms
+
+[4] Lua→Qt：_PC_UI.post 从 Lua 工作线程派发（20 次）
+  [PASS] Lua 回调 20×5=100 全部执行
+  [PASS] Lua 侧统计 API 可用
+
+[5] 通用控件
+  [PASS] 虚拟列表 50000 行（模型惰性）
+  [PASS] 虚拟列表滚到底不崩
+  [PASS] 背包格子 24 个
+  [PASS] 格子点击信号
+  [PASS] 属性条数值文本
+  [PASS] 属性条百分比 62%
+  [PASS] 富文本 50 行
+  [PASS] 富文本 HTML 转义（标签原样显示）
+  [PASS] Toast 立即活跃
+  [PASS] Toast 到期消隐
+  [PASS] 弹窗队列 3 连弹（防重入）
+  [PASS] 弹窗队列弹出顺序
+
+[6] demo 面板：一次 set_attr 后绑定字段刷新（真实属性链）
+  [PASS] 面板初始 atk 与属性链一致
+  [PASS] set_attr(secStr,30) 后 atk 刷新
+  [PASS] 数值确实变化
+  [PASS] effectStr = 45（原版公式）
+
+[7] 关窗可退出且不挂线程
+  [PASS] closeEvent 排空在途回调
+  [PASS] bridge 已关闭
+  [PASS] 关门后 post 被拒
+  [PASS] 关门后计入 dropped
+  [PASS] 无非守护残留线程
+
+RESULT: PASS

@@ -350,10 +350,10 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 打通 headless 启动链：读 apk_official_decrypted/assets/src/main.lua、config.lua、app/MyApp.lua、app/views/layer/MainLayer.lua 与 ControllLayer.lua、app/views/UpdateLayer.lua（看启动闸门接口顺序），以及 E:/PythonProject/fzjh_re/jhserver/boot_templates/ 与 fz_boot_server.py 头部注释的握手记录。写 core/boot.py + 补齐 shim，使：启动 -> 私服 127.0.0.1:7900 握手 -> 下载存档 -> User:loadRole -> Role 就绪 可一条命令完成。把过程中缺的 shim 记到 reports/shim_gaps.md。验收 pc_client/probes/boot/run.py（先起私服）打印角色摘要并退出码 0，连跑 3 次稳。只改 core/boot.py 与 shims/ 下自己的文件。",
       "verify": "D:/software/python/python pc_client/probes/boot/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "claimed",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
+      "claimed_at": "2026-12-19 21:07",
       "submitted_at": null,
       "closed_at": null,
       "notes": []
@@ -451,12 +451,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做武学/技能模块探针：范围 apk_official_decrypted/assets/src/app/models/skill/(11.6k行,51文件)、presenters/Skill/(5.9k,39文件)、models/ActiveSkillPrepare、ActiveSkillPractice、SkillBreakThrough、models/skill 下 Role_Skill 相关逻辑（原版 Role_Skill.lua 1126行）。参考 fzjh_re/reports/武学技能系统.md 的公式。目标 headless 验证：getLv/getExp 曲线、技能上限受角色等级限制、skillPrepare 6 个准备位(quanjiao1 等)的校验与切换、突破消耗。缺的公共 shim 写 pc_client/shims/requests/mod_skill.lua。验收 pc_client/probes/skill/run.py 退出码 0，并输出每组断言 PASS。",
       "verify": "D:/software/python/python pc_client/probes/skill/run.py",
-      "state": "review",
+      "state": "done",
       "owner": "core",
       "blocked": null,
       "claimed_at": "2026-12-19 20:46",
       "submitted_at": "2026-12-19 20:58",
-      "closed_at": null,
+      "closed_at": "2026-12-19 21:07",
       "notes": []
     },
     {
@@ -769,12 +769,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 搭 PyQt5 UI 骨架（PyQt5 5.15 已装）：写 pc_client/ui/（main_window.py、theme.py、widgets/）与 core/ui_bridge.py。要点：(1) 主窗口 + QStackedWidget 面板栈 + 弹窗队列；(2) 通用控件（虚拟滚动列表、背包格子、属性进度条、富文本、Tab、Toast、二次确认）；(3) ui_bridge 把 Lua 层回调转成 Qt 信号并在主线程派发（防重入、支持从 lupa 线程安全 post），退出时停线程；(4) 写一个 demo 面板读取 pc_client/role_host.py 的 RoleHandle 显示属性并响应 set_attr。UI 是纯原生 PyQt，不加载任何 Cocos。验收 pc_client/probes/ui/run.py 或手工启动 demo 窗口截图。只改 pc_client/ui/ 与 core/ui_bridge.py。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py",
-      "state": "claimed",
+      "state": "done",
       "owner": "core",
       "blocked": null,
       "claimed_at": "2026-12-19 20:56",
-      "submitted_at": null,
-      "closed_at": null,
+      "submitted_at": "2026-12-19 21:06",
+      "closed_at": "2026-12-19 21:09",
       "notes": []
     },
     {
@@ -1077,5 +1077,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 20:58"
+  "updated": "2026-12-19 21:09"
 }

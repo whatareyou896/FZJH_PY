@@ -33,8 +33,11 @@
     "pc_client/shims/40_storage.lua": "4617:1797678208172824700",
     "pc_client/shims/50_net.lua": "14852:1797684354259676300",
     "pc_client/shims/60_bus.lua": "11764:1797680914744822300",
-    "pc_client/shims/README.md": "5143:1797681426396677900",
+    "pc_client/shims/README.md": "8943:1797685281457607000",
     "pc_client/shims/requests/mod_role.lua": "1806:1797684554976409100",
     "pc_client/shims/requests/mod_skill.lua": "3124:1797684952777743700"
-  }
+  },
+  "notes": [
+    "2026-12-19 baseline-advance shims/README.md: changed at 21:01 by MOD-02 lane (not by UI-01); resnapshot to current to keep attribution scan honest"
+  ]
 }

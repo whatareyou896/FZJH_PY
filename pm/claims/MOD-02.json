@@ -33,9 +33,10 @@
     "pc_client/shims/40_storage.lua": "4617:1797678208172824700",
     "pc_client/shims/50_net.lua": "14852:1797684354259676300",
     "pc_client/shims/60_bus.lua": "11764:1797680914744822300",
-    "pc_client/shims/README.md": "5143:1797681426396677900"
+    "pc_client/shims/README.md": "8943:1797685281457607000"
   },
   "notes": [
-    "2026-12-19 re-snapshot 2 done-MOD-01 files (probes/role/run.py, shims/requests/mod_role.lua) — MOD-01 已 accept 不在途，其合法产物被差异扫描误判为越界，按 MOD-01 先例 re-snapshot 归因。"
+    "2026-12-19 re-snapshot 2 done-MOD-01 files (probes/role/run.py, shims/requests/mod_role.lua) — MOD-01 已 accept 不在途，其合法产物被差异扫描误判为越界，按 MOD-01 先例 re-snapshot 归因。",
+    "2026-12-19 re-snapshot shims/README.md (mod_skill 收尾记录由 MOD-02 一路写入) for UI-01 submit attribution"
   ]
 }

@@ -153,13 +153,14 @@ class UiBridge(QObject):
         return self.pending() == 0
 
     def shutdown(self, timeout=3.0, app=None):
-        """优雅关闭：关门 → 停定时器 → 排空 → 断开信号。返回是否排空成功。"""
+        """优雅关闭：先排空已入队回调 → 关门 → 停定时器 → 断开信号。
+        关门后新到的 post 计入 dropped()。返回是否排空成功。"""
+        self.drain(timeout, app)
         self._closed = True
         for t in list(self._timers):
             t.stop()
             t.deleteLater()
         self._timers = []
-        self.drain(timeout, app)
         try:
             self._relay.disconnect(self._on_relay)
         except Exception:
