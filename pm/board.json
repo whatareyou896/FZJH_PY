@@ -792,7 +792,8 @@
         "MOD-03"
       ],
       "owned_paths": [
-        "pc_client/ui/panels/**"
+        "pc_client/ui/panels/**",
+        "pc_client/probes/ui/run.py"
       ],
       "deliverables": [
         "6 个面板：登录/选档、MainHUD、AttrPanel、BagPanel、SkillPanel、MeridianPanel"
@@ -810,7 +811,9 @@
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
-      "notes": []
+      "notes": [
+        "2026-12-19 21:50 总头调整所有权：+pc_client/probes/ui/run.py（verify --panels A 需要改自检入口）；与 UI-04 解重叠"
+      ]
     },
     {
       "id": "UI-03",
@@ -855,7 +858,7 @@
       ],
       "owned_paths": [
         "pc_client/ui/fight_view.py",
-        "pc_client/ui/panels/fight_panel.py",
+        "pc_client/ui/fight_panel.py",
         "pc_client/probes/ui/fight_demo.py"
       ],
       "deliverables": [
@@ -874,7 +877,9 @@
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
-      "notes": []
+      "notes": [
+        "2026-12-19 21:50 总头调整所有权：fight_panel.py 从 ui/panels/ 移到 ui/ 根（避免与 UI-02 的 panels/** 重叠）；+probes/ui/fight_demo.py"
+      ]
     },
     {
       "id": "UI-05",
@@ -1079,5 +1084,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 21:44"
+  "updated": "2026-12-19 21:48:15"
 }
