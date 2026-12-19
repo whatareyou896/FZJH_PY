@@ -1,0 +1,35 @@
+========================================================================
+MOD-02 自检：武学 / 技能（headless） · 官方 assets
+========================================================================
+运行时: Lua 5.2 · 角色 lv=50 · 已学武学 9 门
+
+--- 1. 技能经验曲线 Skill:getExp / getLv（3 例） ---
+  [OK] Skill:getExp 等级→经验（lv<8 线性 + lv>=8 立方，8 个关键点）
+  [OK] Skill:getLv 经验→等级（反解，8 个关键点）
+  [OK] Skill:getNeedExp(100,1) 潜能差
+
+--- 2. 准备位 skillPrepare 切换/校验（2 例） ---
+  [OK] 六类准备位可装备（quanjiao1/2 + 内功/轻功/招架/剑法）
+  [OK] 先备 q1=bazhenbaguazhang + q2=biluozhang 均就位
+  [OK] 准备 quanjiao1 会清空 quanjiao2（q2 置空）
+  [OK] 拳脚2 依赖拳脚1（无 q1 时备 q2 失败）
+
+--- 3. 技能等级上限受角色等级联动 ---
+  [OK] 普通武学等级受角色等级截断（haotianzhang → lv=50）
+  [OK] 基本武学不受角色等级截断（jibenquanjiao → lv=99）
+  [OK] 有效等级 getRealSkillLv(quanjiao1)=基本/2+准备（=141.5）
+
+--- 4. 突破 SkillBreakThrough 材料扣减（1 例） ---
+  [OK] 突破前默认阶段 breId=100001 / Blevel=1000 / 道具=5
+  [OK] 突破成功回调 ok=true 且请求参数正确（id=100002/skill=haotianzhang）
+  [OK] 突破后 breId=100002 / Blevel=1010
+  [OK] 突破材料扣减 reitem_list（xiandan 5→3）
+  [OK] currencyVersion 写回（=7）
+
+--- 5. 自创武学入口 SkillHelper id 互转 ---
+  [OK] selfCreatedSkillDataIdToSkillId 拼接（10001_selfCreatedSkill_7）
+  [OK] skillIdToSelfCreatedSkillDataId 反解（=7）
+  [OK] checkIsSelfCreatedSkillId 判自创 id（真/普通假）
+
+汇总: 18 项通过
+RESULT: PASS

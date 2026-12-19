@@ -1,0 +1,16 @@
+默认档无武器 -> quanjiao                             PASS 
+穿剑 -> equips.weapon.itemId                     PASS 
+穿剑 -> getCurrTypeByWeapon == jianfa            PASS 
+穿剑 -> atk 与原版公式一致                              PASS 
+穿剑 -> atk 实际改变（非恒等桩）                           PASS 
+卸剑 -> 回到 quanjiao 且 atk 还原                     PASS 
+物品#1 新增非折叠剑 x1                                 PASS 
+物品#2 再加一把 -> 2 个不同实例                           PASS 
+物品#3 新增可折叠 x5                                  PASS 
+物品#4 再叠 x3 -> 单格 count=8                       PASS 
+物品#5 取走 x3 -> 余 5                              PASS 
+物品#6 按 onlyId 删除指定剑                            PASS 
+物品#7 取走最后一把 -> 0                               PASS 
+物品#8 超背包容量被拒                                   PASS 
+物品增删断言: 8 例
+RESULT: PASS

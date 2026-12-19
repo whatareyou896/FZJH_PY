@@ -1,0 +1,27 @@
+-- shim 请求：mod_role      （由模块 agent 写，core 合并进公共 shim 后标 .done）
+-- 提交任务的 agent:  core    日期: 2026-12-19
+-- 对应任务卡: MOD-01
+--
+-- 规则：
+--   1. 只写"公共 shim 缺什么"，不要在这里重定义已存在的 shim
+--   2. 每个缺口写清：触发点 / 期望行为 / 建议实现位置
+--   3. core 合并后：python pm/pm.py shim-done mod_role
+
+-- [缺口 1] 符号: EMPTY_FUNC
+--   触发点: apk_official_decrypted/assets/src/app/models/role/Role_Item.lua:394
+--           addItemCount() -> recordItemFun() 在 userid 不匹配时 return EMPTY_FUNC，
+--           随后无条件 recordFun()，裸运行时 EMPTY_FUNC==nil 报
+--           "attempt to call local 'recordFun' (a nil value)"。
+--   期望行为: 全局 EMPTY_FUNC 为 no-op function（真机 Loader/Definition 提供）。
+--   建议位置: shims/00_env.lua（基础全局一节）
+--   临时绕过（本模块探针里已用）: pc_client/probes/role/run.py 里 g.EMPTY_FUNC = lambda: None
+
+-- [缺口 2] 符号: ShenBingEffct（全局别名）
+--   触发点: apk_official_decrypted/assets/src/app/models/item/BaseItem.lua:1558
+--           getWeaponDamage() -> ShenBingEffct:getWeaponExtraDamage()；
+--           RoleModule_GetBaseAttr_GetAtk.lua 也用 getWeaponExtraAtk()。
+--           原版 Loader.lua 的 requireTab 里是 cc.exports.ShenBingEffct = require(...)，
+--           本运行时未挂该全局，穿非折叠剑时崩。
+--   期望行为: 全局 ShenBingEffct = require("app.models.ShenBing.ShenBingEffct")（原版模块可直接 require）。
+--   建议位置: shims/20_third.lua 的全局别名表（或 core/boot.py 启动链）
+--   临时绕过（本模块探针里已用）: 探针显式设置 g.ShenBingEffct = require(原版模块)
