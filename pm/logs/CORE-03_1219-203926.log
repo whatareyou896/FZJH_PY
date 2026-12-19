@@ -1,0 +1,6 @@
+json 对拍: 20/20
+rx 直通=2 tick派发=True values=[7, 8, 42]
+cocos class + iskindof       PASS 
+third.inherit                PASS 
+third.NewClass               PASS 
+RESULT: PASS

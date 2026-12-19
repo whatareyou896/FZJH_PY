@@ -3,7 +3,10 @@
 > 目标：把 `fzjh12.12.apk`（Cocos2d-x + Lua 客户端）重构为 **Windows 上可运行的 Python 客户端**（连本机私服 `127.0.0.1:7900`）。
 > 估算基准：1 人日 = 1 名熟悉 Lua / Python 的工程师 1 个完整工作日（含自测）；
 > 1 个 agent 会话日 ≈ 1 人日。**并发不减少人日，只压缩墙钟。**
-> 机器可读任务板：`reports/agent_tasks.json`（可直接按 `id` 派给各 agent）。
+> 机器可读任务板：`reports/agent_tasks.json`（初始 27 卡估算版；**实时状态以 `pm/board.json` 为准**）。
+>
+> **修订记录 · 2026-12-19 20:55**：CORE-03 已验收，基座 CORE-00..05 全部 `done`；补充 §0.1 进度快照、
+> 将运行时口径由 Lua 5.1 更正为 **Lua 5.2**、把 §4/§6 的流程与待办刷新为 `pm/` 框架 + 当前可派任务。
 
 ---
 
@@ -12,17 +15,50 @@
 | 口径 | 基础人日 | 含 30% 缓冲 | 说明 |
 |---|---:|---:|---|
 | **M0 已完成** | 2 | — | lupa 宿主 + require 链 + 常量 + 最小存档 → Role 属性链（9/9 手算校验） |
+| **基座已完成（M0+，12-19）** | 16.0 | — | CORE-00..05 + DOC-01/02：Lua 5.2 无头运行时、存档、cc、third、协程/Helper、网络四接口打通（明细见 §0.1） |
 | **M1 无头核心** | 54.5 | **71** | 能 headless 登录私服，驱动 角色/物品/武学/任务/地图挂机/战斗 全套逻辑，无界面 |
 | **M2 MVP 可玩 GUI** | 87 | **113** | M1 + PyQt5 13 个核心界面 + 战斗演出 + 联调 + 打包 exe（**推荐交付目标**） |
 | **M3 全玩法覆盖** | 145 | **189** | 10 个玩法模型全绿 + 约 30 个界面 |
 | **M4 全界面 1:1** | 175 | **228** | 60+ 界面全部复刻（仍非像素级，纯功能对齐） |
 | **反例：逐行译成 Python** | — | **≈ 35–50 人年** | 1,032,525 行 Lua，且死路一条，**不做** |
 
-**为什么不是 1.03M 行重写：** 打法是 **Python 宿主 + lupa 内嵌原版 Lua 5.1 直接跑原版模块**（已跑通属性链），
+**为什么不是 1.03M 行重写：** 打法是 **Python 宿主 + lupa 内嵌 Lua（已定稿：Lua 5.2 / `lupa.lua52`，见 §0.1 与 ADR-0002）直接跑原版模块**（已跑通属性链与网络四接口），
 Python 只负责：引擎/框架 shim、HTTP 传输与加解密、本地存档、PyQt5 界面。真正要写的 Python 代码估计 **8,000–12,000 行**，
 Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑零翻译**。
 
-**并行编制建议：8 个 agent**（1 主干 core + 5 玩法模块 + 2 UI），M1 墙钟 ≈ 5–6 周，M2 ≈ 8–10 周。
+**并行编制建议：8 个 agent**（1 主干 core + 5 玩法模块 + 2 UI），初版估算 M1 墙钟 ≈ 5–6 周，M2 ≈ 8–10 周
+（实际 12-19 基座 16 人日已当天完成，多会话并行 + 原版直通后节奏快于初版，CORE-06 后可重估墙钟）。
+
+### 0.1 进度快照（2026-12-19 20:55，唯一状态源 `pm/board.json`）
+
+命令：`D:/software/python/python pm/pm.py status`（总览） / `ready`（可领） / `daily`（日报）
+
+| 指标 | 数值 |
+|---|---|
+| 卡片总数 / 估算 | **31 张 / 146.5 人日**（含新增 DOC-01/02 文档卡 0.6、CORE-00H/00I 热修 0.4）|
+| 已完成（done）| **10 张 / 16.0 人日**：CORE-00、CORE-00H、CORE-00I、CORE-01、CORE-02、CORE-03、CORE-04、CORE-05、DOC-01、DOC-02 |
+| 待验收（review）| MOD-01（角色/装备/背包/物品，5g，已 submit；`pm.py accept MOD-01`）|
+| 在途（claimed）| MOD-02（武学/技能，4.5g）|
+| 可立即领取（ready）| **CORE-06**（5g，启动/登录链 headless）、MOD-07（3.5g）、UI-01（6g）、INT-04（2g，可选）|
+| 未开始（todo）| 其余 19 张 / 125 人日（MOD-03..10、UI-02..05、INT-01..03、CORE-07）|
+| 关键路径位置 | CORE-00..05 全 done（A 基座 16.0/21.5 人日）；下一棒 = **CORE-06** → MOD-06 → UI-04 → INT-01 |
+
+**已完成基座的实际产出（每项都有一条退出码 0 的复跑命令）**：
+
+| 卡 | 交付 | 自检命令 |
+|---|---|---|
+| CORE-00/00H/00I | 7 层 `shims/00~60.lua` + `core/loader.py`（`SHIM_ORDER`）；`pairs` 认 `__pairs`；`require` 兼容 `.lua` | `pc_client/core/loader.py`（14/14）|
+| CORE-01 | 真实存档：原版 `app.DataBase` + `md5`/`tableToString` + `JMForLua`(JHHU02) + zip 导入导出 | `pc_client/probes/storage/run.py`（PASS，父子进程往返）|
+| CORE-02 | `10_cc.lua` 无头 cc（调度器/哑对象树/静默开关/未知符号 stub）+ `core/cc_runtime.py` | `pc_client/probes/cc/run.py`（41/41）|
+| CORE-03 | `20_third.lua`：rx/async/coroutine/encryptor/json/http/module/cache/Random/dotween/tableProxy 等直通原版（`third` 注册表 + rx tick 按需挂）| `pc_client/probes/third/run.py`（PASS）|
+| CORE-04 | 运行时切 **Lua 5.2** + `00_env` 5.1 垫片（ADR-0002）；`30_helper.lua` 并入原版 `app.Helper` 2176 行；`60_bus.lua` 原版协程池/阻塞栈/MessageCenter/scheduler/Game 钩子；`core/loop.py` MainLoop | `pc_client/probes/bus/run.py`（67/67）、`core/loop.py`（PASS）|
+| CORE-05 | `core/net.py` + `50_net.lua`：`cc.XMLHttpRequest` 线程池 + 主线程回调 pump、`JMForLua`（JHHU02/FZJH03 会话钥）、响应 `time/nonce/signature` 校验、`exchange_publickey` 握手；`DOMAIN=http://127.0.0.1:7900/api/v5/` | `pc_client/probes/net/run.py`（47/47；自动拉起私服 7900）|
+
+**与初版估算的修订/偏差**：
+- 运行时由 Lua 5.1 改为 **Lua 5.2（lupa.lua52）**：原版 `CoroutineStack`/`AsyncFunction` 在 `xpcall` 包裹体内 `coroutine.yield()`，标准 5.1 报 `attempt to yield across metamethod/C-call boundary`；5.2 支持且保持 double 模型。`PC_LUA_RUNTIME=51` 可回退对照。已在 `pm/decisions/0002-lua52-runtime.md` 记录。
+- 新增 **`pm/` 项目管理框架**（`pm/README.md`）：`pm/board.json` 为唯一状态源、`pm.py`（status/ready/show/claim/submit/verify/accept/reject/block/gate/daily/shims）、每卡 `verify` 命令、`claim` 时快照 + `submit` 越界/只读区指纹扫描、进度卡在 `pm/progress/<ID>.md`（取代下文 §4 原定的 `reports/progress/`）。
+- 卡片口径 27 → 31：新增 DOC-01/DOC-02（文档同步，已完成）、CORE-00H/00I（热修，已完成）；里程碑/人日口径不变。
+- 实测覆盖率：`app.models.*` 抽样 30/30 可 require；全量 `--full`（CORE-04 时）**804/846 = 95.0%**，余下 42 个失败归因 `Game` 钩子桩字段 / Loader 期全局（`Decorator/OperationFactory/Task/AttrName/GameConst`）/ 视图层 require —— 属 CORE-06 与 UI 范围（明细 `pm/progress/CORE-04.md`）。
 
 ---
 
@@ -48,7 +84,7 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 - **网络**：客户端全部 HTTP，统一走 `third/http/Request.lua` → `cc.XMLHttpRequest:new()`；只需在 Python 实现这一个 XHR 类即可驱动 676 个接口。
 - **服务端已就绪**：`jhserver/fz_api` 47 模块 / 58,192 行 / ~688 端点，**不在本项目范围内**，客户端只要说同一套协议。
 - **存档是客户端权威**：`upload_user_file_3/<uType>/<cheatType>` 只上传 `userAttr`（服务端做净化/迁移/钱包投影），本地 `DataBase:setData("RoleData", ...)` 落盘。
-- **环境已确认**（`D:/software/python/python`）：lupa 2.9（Lua 5.1）、PyQt5 5.15、requests 2.32、Pillow 10.4、cryptography 43、aiohttp、yaml。**缺 PyInstaller**（需联网 pip，或改用 embeddable Python 目录分发）。
+- **环境已确认**（`D:/software/python/python`）：lupa 2.9（运行时用内置 **lua52**，见 §0.1/ADR-0002）、PyQt5 5.15、requests 2.32、Pillow 10.4、cryptography 43、aiohttp、yaml。**缺 PyInstaller**（需联网 pip，或改用 embeddable Python 目录分发）。
 
 ---
 
@@ -60,13 +96,13 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 
 | 编号 | 工作包 | 范围/依据 | 交付物 | 验收标准 | 人日 | 依赖 |
 |---|---|---|---|---|---:|---|
-| **CORE-00** | 拆分 `bootstrap.lua` 为 `shims/*.lua` + 注册表 | 现 222 行 bootstrap 已膨胀 | `pc_client/shims/{00_env,10_cc,20_third,30_helper,40_storage,50_net,60_bus}.lua` + `core/loader.py`；旧入口兼容 | `role_host.py` 仍 9/9 通过 | 0.5 | — |
-| **CORE-01** | 存档持久化 / `DataBase` 真实化 | `DataBase.lua`(288) `User.lua`(555) `JMForLua` `cc.UserDefault` `luaTableEncode/Decode` `tableToString` | `shims/40_storage.lua` + `core/storage.py`；JSON 文件落盘（`saves/<userid>.json`）；兼容导入 `fzjh_save_*.zip` | `User:save()`→`User:load()`→`loadRole()` 往返字段全等；能读出 `fzjh12.12.apk` 自带真实存档 | 2 | CORE-00 |
-| **CORE-02** | `cc.*` 无头核心桩 + 调度器 | 1,169 符号中 ~150 个常用；`Director/Scheduler/Node/Layer/Scene/display/FileUtils/audio/KeyCode/枚举`；节点树为哑对象（可注册监听、不渲染） | `shims/10_cc.lua` + `core/cc_runtime.py`（主循环 tick、schedule/unschedule、`performWithDelay`、`cc.exports=_G`） | 任意 `models/*.lua` 可 require 不报错；`schedule` 回调按帧触发；**UI 静默开关**（节点创建/动画全 no-op 且可挂监听） | 4 | CORE-00 |
-| **CORE-03** | `third.*` 库 shim | rx 2,318 / json 388 / TableToString 374 / http 350 / module / async / coroutine / encryptor / cache / Random / inherit / dotween(空桩) / tableProxy(恒等已做) | `shims/20_third.lua` | `rx` 能建流并在 tick 上派发（或整体退化直通）；`json.encode/decode` 与 Python json 对拍 20 例 | 2.5 | CORE-00 |
-| **CORE-04** | 事件/协程底座 | `MessageCenter` `MainCoroutinePool`（真实调度）`Game:addBlockAsyncFunc` `scheduler.lua` `Helper:*` 缺口 | `shims/60_bus.lua` + `core/loop.py`；**支持 `while not done do coroutine.yield() end` 语义**（Http.lua/BaseHttp 全靠它） | 3 层嵌套 yield + 重试协程能跑完；`Helper:tableCover/getOnlyId/getRange` 等补齐有单测 | 2.5 | CORE-02 |
-| **CORE-05** | 网络传输 + 加解密 + 签名 | `third/http/Request.lua`→`cc.XMLHttpRequest`；`BaseHttp.lua`(420) `Http.lua`(274) `HttpManager.lua`(5,425/676 接口)；`fz_crypto.py`（JHHU02 / FZJH03 会话钥） | `shims/50_net.lua` + `core/net.py`：XHR 线程池 + 主线程回调派发；`JMForLua:encrypt/decrypt`；响应头 `time/nonce/signature` 校验；`exchange_publickey` 握手 | 对 `127.0.0.1:7900` 打通 `get_time`、`exchange_publickey`、`getWebConfig`、`create_account` 4 个接口；解密后 JSON 与私服日志一致 | 3.5 | CORE-04 |
-| **CORE-06** | 启动/登录链打通（headless） | `config.lua`→`MyApp:run`→`MainLayer/ControllLayer`→ 启动闸门（checkUpdate/getMd5List/getWebConfig/get_partition_list2/get_token）→`download_user_file_2`→`User:loadRole`→主界面 | `core/boot.py` 一条命令跑完进游戏；输出当前角色摘要 | 从空目录启动 → 拿档 → Role 对象 → `final_attr('atk')` 与 M0 默认存档量级一致；复跑 3 次无随机崩 | 5 | CORE-01,02,03,04,05 |
+| **CORE-00** ✅ | 拆分 `bootstrap.lua` 为 `shims/*.lua` + 注册表 | 现 222 行 bootstrap 已膨胀 | `pc_client/shims/{00_env,10_cc,20_third,30_helper,40_storage,50_net,60_bus}.lua` + `core/loader.py`；旧入口兼容 | `role_host.py` 仍 9/9 通过 | 0.5 | — |
+| **CORE-01** ✅ | 存档持久化 / `DataBase` 真实化 | `DataBase.lua`(288) `User.lua`(555) `JMForLua` `cc.UserDefault` `luaTableEncode/Decode` `tableToString` | `shims/40_storage.lua` + `core/storage.py`；JSON 文件落盘（`saves/<userid>.json`）；兼容导入 `fzjh_save_*.zip` | `User:save()`→`User:load()`→`loadRole()` 往返字段全等；能读出 `fzjh12.12.apk` 自带真实存档 | 2 | CORE-00 |
+| **CORE-02** ✅ | `cc.*` 无头核心桩 + 调度器 | 1,169 符号中 ~150 个常用；`Director/Scheduler/Node/Layer/Scene/display/FileUtils/audio/KeyCode/枚举`；节点树为哑对象（可注册监听、不渲染） | `shims/10_cc.lua` + `core/cc_runtime.py`（主循环 tick、schedule/unschedule、`performWithDelay`、`cc.exports=_G`） | 任意 `models/*.lua` 可 require 不报错；`schedule` 回调按帧触发；**UI 静默开关**（节点创建/动画全 no-op 且可挂监听） | 4 | CORE-00 |
+| **CORE-03** ✅ | `third.*` 库 shim | rx 2,318 / json 388 / TableToString 374 / http 350 / module / async / coroutine / encryptor / cache / Random / inherit / dotween(空桩) / tableProxy(恒等已做) | `shims/20_third.lua` | `rx` 能建流并在 tick 上派发（或整体退化直通）；`json.encode/decode` 与 Python json 对拍 20 例 | 2.5 | CORE-00 |
+| **CORE-04** ✅ | 事件/协程底座 | `MessageCenter` `MainCoroutinePool`（真实调度）`Game:addBlockAsyncFunc` `scheduler.lua` `Helper:*` 缺口 | `shims/60_bus.lua` + `core/loop.py`；**支持 `while not done do coroutine.yield() end` 语义**（Http.lua/BaseHttp 全靠它） | 3 层嵌套 yield + 重试协程能跑完；`Helper:tableCover/getOnlyId/getRange` 等补齐有单测 | 2.5 | CORE-02 |
+| **CORE-05** ✅ | 网络传输 + 加解密 + 签名 | `third/http/Request.lua`→`cc.XMLHttpRequest`；`BaseHttp.lua`(420) `Http.lua`(274) `HttpManager.lua`(5,425/676 接口)；`fz_crypto.py`（JHHU02 / FZJH03 会话钥） | `shims/50_net.lua` + `core/net.py`：XHR 线程池 + 主线程回调派发；`JMForLua:encrypt/decrypt`；响应头 `time/nonce/signature` 校验；`exchange_publickey` 握手 | 对 `127.0.0.1:7900` 打通 `get_time`、`exchange_publickey`、`getWebConfig`、`create_account` 4 个接口；解密后 JSON 与私服日志一致 | 3.5 | CORE-04 |
+| **CORE-06**（下一棒） | 启动/登录链打通（headless） | `config.lua`→`MyApp:run`→`MainLayer/ControllLayer`→ 启动闸门（checkUpdate/getMd5List/getWebConfig/get_partition_list2/get_token）→`download_user_file_2`→`User:loadRole`→主界面 | `core/boot.py` 一条命令跑完进游戏；输出当前角色摘要 | 从空目录启动 → 拿档 → Role 对象 → `final_attr('atk')` 与 M0 默认存档量级一致；复跑 3 次无随机崩 | 5 | CORE-01,02,03,04,05 |
 | **CORE-07** | 日志 / 异常 / 录制回放 | `MainLogSystem` `LogSystem` `WaterMap` 等 | `core/replay.py`：把私服响应录成 fixture，单测可离线跑；未实现 shim 的统一告警清单 | 全程 0 个"未定义全局"崩溃；未覆盖 shim 自动汇总成 `reports/shim_gaps.md` | 1.5 | CORE-06 |
 
 **A 小计：21.5 人日**（区间 18–26）
@@ -79,8 +115,8 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 
 | 编号 | 工作包 | 主要范围（行数） | 交付物 | 验收要点 | 人日 | 依赖 |
 |---|---|---|---|---|---:|---|
-| **MOD-01** | 角色/装备/背包/物品 | `models/role` 26.9k(124) + `models/item` 3.1k + `models/bag` + `role/item` 3.8k | `probes/role/`；装备穿脱→`getCurrTypeByWeapon` 切剑/刀法；背包增删/堆叠/容量 | 默认档+穿一把剑后 `atk` 重算与原版一致；物品字典 8 例；**M0 已有 30% 基础** | 5 | CORE-02,04 |
-| **MOD-02** | 武学/技能 | `models/skill` 11.6k(51) + `presenters/Skill` 5.9k(39) + 突破/准备/练功 `ActiveSkillPrepare` `SkillBreakThrough` | 技能升级/经验/准备/运功/突破/自创入口探针 | 技能经验曲线 3 例、准备位切换 2 例、突破材料扣减 1 例 | 4.5 | CORE-02,04 |
+| **MOD-01**（review）| 角色/装备/背包/物品 | `models/role` 26.9k(124) + `models/item` 3.1k + `models/bag` + `role/item` 3.8k | `probes/role/`；装备穿脱→`getCurrTypeByWeapon` 切剑/刀法；背包增删/堆叠/容量 | 默认档+穿一把剑后 `atk` 重算与原版一致；物品字典 8 例；**M0 已有 30% 基础** | 5 | CORE-02,04 |
+| **MOD-02**（claimed）| 武学/技能 | `models/skill` 11.6k(51) + `presenters/Skill` 5.9k(39) + 突破/准备/练功 `ActiveSkillPrepare` `SkillBreakThrough` | 技能升级/经验/准备/运功/突破/自创入口探针 | 技能经验曲线 3 例、准备位切换 2 例、突破材料扣减 1 例 | 4.5 | CORE-02,04 |
 | **MOD-03** | 经脉/神兵/拳脚/自创武学/领悟 | `models/Meridian` 7.5k(60) `ShenBing` 6.1k(15) `SelfCreatedSkillSystem` 5.1k(24) `FistFootSystem` 2.3k(11) `presenters/Meridian` 3.1k `presenters/selfCreatedSkill` 4.1k `insight` | 经脉加点/冲穴；神兵打造与属性加成；自创武学招式表；拳脚天赋 | 各系统 3 条断言；属性加成反映到 `getFinalAttr`（经脉/神兵是否进 buff 链要探明） | 7 | CORE-02,04 + MOD-01 |
 | **MOD-04** | 任务 | `models/task` 13.9k(31) + `models/Task2` 2.9k(16) + `presenters/Tasks` 1.1k + `TeacherBuildSystem` | 主线/支线/师门/日常任务：接取→条件→奖励→刷新 | 接 1 个主线并推进 1 步、师门任务领/交各 1 例；任务存档字段回写正确 | 4 | CORE-02,04 + MOD-01 |
 | **MOD-05** | 地图/行动/移动/挂机 | `models/map` 33.0k(58) + `models/Action` 13.0k(45) + `presenters/Map/MapRole` 3.2k | 地图节点/移动/条件/结果；挂机计时与产出；`MapRole` 队伍与状态 | 从 A 点走到 B 点（走原版条件表）；挂机 60s 产出结算 1 例；行动力扣减 | 7 | CORE-02,04 + MOD-01 |
@@ -140,6 +176,10 @@ M4 全界面     = M3(145) + UI-05 余下(30)                                   
 
 ## 4. 并行派活规则（避免 agent 互相踩文件）
 
+> **2026-12-19 实际落地**：所有权、进度、验收已由 `pm/` 框架机器化执行（`D:/software/python/python pm/pm.py claim/submit/accept/gate/daily`，见 `pm/README.md`、`pm/HANDOFF.md`）。
+> 唯一状态源 `pm/board.json`；每卡 `owned_paths` + `verify`；`submit` 自动跑 verify + 越界扫描 + 只读区指纹；进度卡在 `pm/progress/<ID>.md`；初始估算快照保留在 `reports/agent_tasks.json`。
+> 下表保留原则性约定（仍然有效）。
+
 **目录所有权（硬约束，写进每个 agent 的 prompt）**
 
 | 路径 | 归属 | 规则 |
@@ -147,12 +187,12 @@ M4 全界面     = M3(145) + UI-05 余下(30)                                   
 | `pc_client/core/**`、`pc_client/shims/*.lua`（公共层） | **仅 core agent** | 其他 agent 只读；发现缺口写到 `pc_client/shims/requests/<module>.lua`（自己的文件） |
 | `pc_client/shims/requests/<module>.lua`、`pc_client/probes/<module>/**` | 对应模块 agent 独占 | 一个模块一个目录，互不重叠 |
 | `pc_client/ui/panels/<screen>.py` | 对应 UI agent 独占 | `ui/` 公共骨架由 UI-01 完成后冻结 |
-| `pc_client/reports/progress/<id>.md` | 每个 agent 自己的进度卡 | 完成即写：做了什么/验收命令/未决 shim 缺口 |
-| `apk_official_decrypted/**`、`jhserver/**`、`reports/*.md`（已有报告） | **只读** | 任何 agent 不得修改原版解密产物与私服 |
+| `pm/progress/<id>.md` | 每个 agent 自己的进度卡 | 完成即写：做了什么/验收命令/未决 shim 缺口 |
+| `apk_official_decrypted/**`、`apk_decrypted/**`、`jhserver/**`、`reports/*.md`（已有报告） | **只读** | 任何 agent 不得修改原版解密产物与私服（`pm.py submit` 校验指纹） |
 
-**每个 agent 的交付物三件套**：① 代码（限定目录内）；② 一条可复跑的自检命令（退出码 0 = 通过）；③ `reports/progress/<id>.md`（≤30 行）。
+**每个 agent 的交付物三件套**：① 代码（限定目录内）；② 一条可复跑的自检命令（退出码 0 = 通过）；③ `pm/progress/<id>.md`（≤30 行）。
 
-**汇合点（core agent 负责）**：每周合并 `shims/requests/*`，跑全量 `pytest`/自检脚本，更新 `reports/pc_client_progress.md`。
+**汇合点（core agent 负责）**：`pm.py shims` 看 pending 请求 → 合并进公共 shim → `pm.py shim-done <mod>`；里程碑前 `pm.py gate --full`（重跑 review 卡 verify + 只读区指纹）。
 
 **派活顺序（波次）**
 
@@ -183,13 +223,20 @@ M4 全界面     = M3(145) + UI-05 余下(30)                                   
 
 ---
 
-## 6. 给"总头"的调度清单（一句话版）
+## 6. 当前调度清单（2026-12-19 20:55 刷新）
 
-1. 先派 **core agent** 做 CORE-00（0.5d）把 `bootstrap.lua` 拆成 `shims/*` 并公布所有权。
-2. 并行派 **CORE-01/02/03/04**（同 owner 串行 11.5d）+ 同时让 **MOD-01、MOD-02** 两个模块 agent 先写 headless 探针（不等网络）。
-3. CORE-05/06 打通私服后，**立即派 MOD-04/05/06**（战斗最重，先排）；MOD-03/07/08/09/10 按 W4/W5 上。
-4. 只要 **CORE-02 的 UI 静默开关** 一落地，**UI-01 立刻开工**（不等 M1）。
-5. 每个 agent 只交三件套，缺口写 `shims/requests/<module>.lua`；**每周 core 合并一次**。
-6. 验收永远一条命令：`D:/software/python/python pc_client/probes/<module>/run.py` → 退出码 0。
+**当前位置**：基座 CORE-00..05 全部 `done`（16.0 人日 / 15.4 CORE + 0.6 DOC），全套回归 + `pm.py gate --full` 全绿；
+`MOD-01` 在 `review`，`MOD-02` 在 `claimed`；`ready = CORE-06、MOD-07、UI-01、INT-04`。
 
-> 机器可读版：`reports/agent_tasks.json`（含每张任务卡的 `owned_paths` / `acceptance` / 可直接粘贴的 `prompt`）。
+1. **收口模块**：总头 `pm.py accept MOD-01`（重跑 `probes/role/run.py`）；MOD-02 继续做，完成后 `submit`。
+2. **立即派 CORE-06（5g，下一棒关键路径）**：`core/boot.py` 启动/登录链 headless 进游戏。
+   开工前先读 `pm/HANDOFF.md` 的 §4/§5 坑清单：
+   - `Storage.attach(L)` 之后再 `NetRuntime(L)`；`Game:getDomain()` 指 `http://127.0.0.1:7900/`；
+   - 先 `Net.handshake` / `net.handshake()` 登记 FZJH03 会话钥，再 `get_token` 回填 `T_TOKEN`；
+   - 第一关实测 `class("XxxLayer", cc.Layer)` 继承哑 cc 类。
+3. **并行 ready**：MOD-07（家园 3.5g）、UI-01（PyQt5 UI 框架 6g，可与 CORE-06 并行）、INT-04（资源解包 2g，可选）。
+4. **CORE-06 解锁后**：MOD-04/05/06（战斗最重先排）→ MOD-03/08/09/10 → UI-02/03/04 → INT-01/02/03；UI-05 长尾按屏切块后置。
+5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。
+   验收永远一条命令：`D:/software/python/python pc_client/probes/<area>/run.py` → 退出码 0。
+
+> 实时看板：`pm/board.json`（`pm.py status/ready`）；初始机器可读版：`reports/agent_tasks.json`（27 卡）；交接文档：`pm/HANDOFF.md`。

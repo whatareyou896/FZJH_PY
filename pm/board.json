@@ -236,12 +236,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 补 third.* 层：原版在 apk_official_decrypted/assets/src/third/（rx 2318 行、json 388、TableToString 374、http 350、module、async、coroutine、encryptor、cache、Random、inherit、tableProxy、encryptedTable、dotween）。写 shims/20_third.lua：能用纯 Lua 实现的直接 require 原文件（json/TableToString/class/inherit/Random/encryptor），依赖宿主能力的（rx/async/coroutine/module 调度、dotween、tableProxy 加密）给可运行的最小实现或明确退化（恒等/直通）并写注释。验收 pc_client/probes/third/run.py：json 对拍 20 例、rx 流派发 1 例、class/inherit 3 例，退出码 0。只改 shims/20_third.lua（可新增 probes/third/）。",
       "verify": "D:/software/python/python pc_client/probes/third/run.py",
-      "state": "review",
+      "state": "done",
       "owner": "core",
       "blocked": null,
       "claimed_at": "2026-12-19 20:35",
       "submitted_at": "2026-12-19 20:39",
-      "closed_at": null,
+      "closed_at": "2026-12-19 20:51",
       "notes": []
     },
     {
@@ -1077,5 +1077,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 20:50"
+  "updated": "2026-12-19 20:51"
 }

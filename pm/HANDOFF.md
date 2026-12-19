@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 21:40）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 20:55，CORE-03 已验收）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：CORE-03（third.*）在 review 等总头 accept；之后解锁 **CORE-06 启动/登录链**（headless 进游戏）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：CORE-03 已验收 done，**CORE-06 启动/登录链（headless 进游戏）已 ready**；MOD-01 在 review 等 accept、MOD-02 在途；另 ready：MOD-07、UI-01、INT-04。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -15,13 +15,14 @@
 | CORE-01 | 2 | 真实存储：原版 `app.DataBase` + `md5` + `tableToString` + `JMForLua`(JHHU02 容器)；`cc.UserDefault/FileUtils` 落盘 `saves/`；zip 导入导出 | `pc_client/probes/storage/run.py` |
 | CORE-00I | 0.2 | `require("script.x.y.lua")` 带 `.lua` 后缀兼容 | `probes/cc/run.py` 抽样 |
 | CORE-02 | 4 | `10_cc.lua`（调度器/`cc.Director`/哑对象树/`ccui`/枚举/静默开关+监听收集/未知符号 stub）+ `core/cc_runtime.py` | `pc_client/probes/cc/run.py`（41/41）|
+| CORE-03 | 2.5 | `20_third.lua` 直通原版 third：rx（CooperativeScheduler 按需挂 `_PC_CC` 每帧任务，空即摘除）/async/coroutine/encryptor/json/http/module/cache/Random/inherit/class/dotween/tableProxy/tableToString；全局别名 `Rx/AsyncFunction/Encryptor/Random/LRU/Http` | `pc_client/probes/third/run.py`（PASS）|
 | DOC-01 | 0.3 | `pc_client/README.md`、`shims/README.md` 同步 | `core/loader.py` |
 | DOC-02 | 0.3 | CORE-04 后再次同步 `pc_client/README.md`、`shims/README.md`（Lua 5.2、Helper 并入、60_bus/loop.py/bus 探针、待办刷新）| `core/loader.py` |
 | **CORE-04** | **2.5** | **运行时切 lua52（00_env 垫片+ADR-0002）；`30_helper.lua` 并入原版 `app.Helper`（2176 行，4 处补丁）；`60_bus.lua` 原版协程池/阻塞栈/MessageCenter/Game 钩子 + `_PC_BUS.step`；`core/loop.py` MainLoop；`probes/bus/run.py`** | **`pc_client/probes/bus/run.py`（67 项）** |
 | **CORE-05** | **3.5** | **`core/net.py`（requests 线程池 + `_PC_NET` 桥 + FZJH03 会话钥登记 + 签名校验）；`50_net.lua`（真实 `cc.XMLHttpRequest` + 主线程 pump + JMForLua JHHU02/FZJH03 + DOMAIN=私服 + 真实 json）；`probes/net/run.py`** | **`pc_client/probes/net/run.py`（47 项，自动拉起私服）** |
 
-累计 **13.5 人日 / 9 张卡**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
-备注：CORE-03（third.* 库 shim）已完成并 `submit` 进入 `review`，等总头 `accept CORE-03` 后解锁 CORE-06/MOD-03..06；`pc_client/README.md` / `shims/README.md` 尚未写入 CORE-05 段（可开新 DOC 卡）。
+累计 **16.0 人日 / 10 张卡**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+备注：CORE-03 已 `accept`（done），CORE-06 已解锁；MOD-01 在 review、MOD-02 在途；`pc_client/README.md` / `shims/README.md` 尚未写入 CORE-03/05 段（可开新 DOC 卡）；项目计划书 `reports/Python客户端重构-工作量估算与Agent分工.md` 已加 §0.1 进度快照并刷新 §4/§6。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
 ## 3. 必跑回归（改任何 shim 后）
@@ -43,13 +44,13 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **总头收口 CORE-03**（review 中）：`D:/software/python/python pm/pm.py accept CORE-03`（会重跑 `pc_client/probes/third/run.py`）；accept 后 CORE-06 / MOD-03..06 等依赖才变 ready。`pc_client/README.md`+`shims/README.md` 的 CORE-05 段可另开 DOC 卡同步。
+1. **总头收口 MOD-01**（review 中）：`D:/software/python/python pm/pm.py accept MOD-01`（会重跑 `pc_client/probes/role/run.py`）；MOD-02 在 claimed 继续做。`pc_client/README.md`+`shims/README.md` 的 CORE-03/05 段可另开 DOC 卡同步；项目计划书已更新（`reports/Python客户端重构-工作量估算与Agent分工.md` §0.1）。
 2. **CORE-06**（5g，依赖 CORE-01..05）：`core/boot.py` 启动/登录链。已知：
    - `DOMAIN` 现在 50_net 直接给 `http://127.0.0.1:7900/api/v5/`；若加载原版 `BaseHttp.lua`，其 `init()` 会用 `Game:getDomain().."api/v5/"` 重算 → 让 `Game:getDomain()` 返回 `http://127.0.0.1:7900/`。
    - **初始化顺序**：`Storage.attach(L)` 会重载 40_storage.lua（json 回空桩、JMForLua 回 ST 版）→ 必须之后 `NetRuntime(L)`（或再调 `net.attach(L)` / `_PC_NET_SHIM.reinstall()`）。
    - 网络初始化：启动时先 `Net.handshake(function(ok, info) ... end)`（异步）或 `net.handshake()`（同步）登记 FZJH03 会话钥；之后 `/api/v5/*` 才能 JMForLua:decrypt。`T_TOKEN` 在 `get_token` 后回填。
    - 已知 Loader 期全局缺口：`Game`(当前是 `60_bus.lua` 钩子桩，加载 `app.models.game.Game` 后整体替换，字段名一致) / `Task` / `Decorator` / `OperationFactory` / `defVars`(已有) / `AttrName` / `GetColorList`(Definition.lua，Helper:getNoColorStr 用) 等；`app/views/layer/DialogLayer/DialogALayer.lua:97 classDefNodeGetInstance`、`app/Resource.lua:397 require("Layer/PartUI/PartUI.lua")`。**第一关先实测 `class("XxxLayer", cc.Layer)` 用原版 `functions.lua:class()` 继承哑 cc 类的行为**。
-3. 可并行 ready：MOD-07（家园）、UI-01（PyQt5 UI 框架）、INT-04（资源解包）；MOD-01/02 已有人在途。
+3. 可并行 ready：CORE-06（start/登录链，见上）、MOD-07（家园）、UI-01（PyQt5 UI 框架）、INT-04（资源解包）；MOD-01 待 accept、MOD-02 在途。
 4. 原版 `HttpManager.lua`（5425 行 / 676 接口）走 `cc.XMLHttpRequest`+`Request.lua` 可直接 require（`third.http.Request` 已实测跑通 get_time）；`BaseHttp:getNouceAndSig` 依赖 `YXHelper:doMd5ForHttpRequest`（CORE-06/Loader 期补）。
 
 ## 5. 坑清单（血泪，别再踩）
