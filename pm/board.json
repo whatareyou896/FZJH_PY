@@ -597,12 +597,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做战斗系统 headless 探针：范围 apk_official_decrypted/assets/src/app/FightSystem/(82.9k行,620文件：FightRunner、Fight/BattleSystem.lua、FightFormula.lua 1485行、FightRole/AttackSystem、FightRole/CharacterBuff、FightBuff/、FightSkill/、BattleActions/、Veiws/、UICtrl/)、models/fight/(16.5k,37)、models/Buff/(2.2k,19)。参考 reports/战斗系统.md（状态机、动作队列、公式、随机种子）。目标：无 UI 下把一场 PvE 战斗从 newRun 跑到结算，事件以回调/sink 输出（不依赖 ccui 节点），随机数用固定种子可复现，结果写回 Role。Veiws/UICtrl 里的 ccui 调用用 CORE-02 的静默哑对象吞掉。缺的公共 shim 写 pc_client/shims/requests/mod_fight.lua。验收 pc_client/probes/fight/run.py：固定种子 3 场输出逐回合日志并退出码 0。",
       "verify": "D:/software/python/python pc_client/probes/fight/run.py",
-      "state": "review",
+      "state": "done",
       "owner": "core",
       "blocked": null,
       "claimed_at": "2026-12-19 21:15",
       "submitted_at": "2026-12-19 21:25",
-      "closed_at": null,
+      "closed_at": "2026-12-19 21:30",
       "notes": [
         "2026-12-19 21:15 claim --force by core"
       ]
@@ -1079,5 +1079,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 21:25"
+  "updated": "2026-12-19 21:30"
 }

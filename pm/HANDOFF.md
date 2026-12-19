@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 21:25，CORE-06 已验收）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 21:35，MOD-06 已验收）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：基座 **CORE-00..06 全部验收 done**（14 卡 / 36.5 人日）；**MOD-06（战斗系统 12.5g，最大单体）已 submit 进入 review（`gate --full` 重跑 PASS，等总头 accept）**；ready = **CORE-07**（1.5g）、MOD-03（7g）、MOD-04（4g）、MOD-05（7g）、MOD-07（3.5g）、MOD-09（6g）、INT-04（2g，可选）；UI-02/03/04 待对应模块依赖（UI-02 仍等 MOD-03）。headless 启动链已通：一条命令从空目录/存档到 Role 就绪（`probes/boot/run.py` 13 项 PASS，3 次复跑一致）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：基座 **CORE-00..06 全部 done + 模块层 MOD-01/02/06 + UI-01 = 15 卡 / 49.0 人日（33.4%）**；无 review/claimed；**ready = CORE-07、MOD-03、MOD-04、MOD-05、MOD-07、MOD-08、MOD-09、MOD-10、UI-04、INT-04（10 张）**。本轮派发：**CORE-07**（1.5g，日志/回放/测试夹具）+ **MOD-03**（7g，经脉/神兵/拳脚/自创/领悟）。headless 启动链 + 一场完整 PvE 战斗（seed=42，1851 帧）已跑通。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -24,9 +24,10 @@
 | MOD-02 | 4.5 | `probes/skill/run.py`：经验曲线 8+8 点、准备位 6 类/清位/依赖、等级上限联动、突破材料扣减与写回、自创武学入口；缺口登记 `shims/requests/mod_skill.lua` | `pc_client/probes/skill/run.py`（18 项 PASS）|
 | UI-01 | 6 | `core/ui_bridge.py`（跨线程 post/post_delayed → Qt.QueuedConnection 主线程派发、防重入、shutdown 排空、Lua `_PC_UI` 表）+ `pc_client/ui/`（暗色武侠 QSS 主窗口/面板栈、虚拟列表/背包格/属性条/富文本/Toast/自绘弹窗队列/BindManager、demo 面板接真实 RoleHandle） | `pc_client/probes/ui/run.py`（offscreen，32 项 PASS）|
 | CORE-06 | 5 | `core/boot.py` `BootRuntime`：按原版 `Loader.lua` 顺序注入 32 个全局（Definition/scheduler/GameChannelContext/Decorator/Collection/HttpManagerEx + Skill/Item/Role/Map/ShenBingEffct…），完整 `User:loadRole`（原版 `Role:init`，不再裁剪）；网络启动链：自动拉起私服 7900 → 握手 → get_token/get_time/getWebConfig/get_partition_list2 → download_user_file_2；落地 3 处 shim（60_bus Game 启动方法 + socket 进 package.loaded、10_cc device、00_env EMPTY_FUNC）；合并 mod_role/mod_skill 6 条缺口并 `shim-done`；`reports/shim_gaps.md` | `pc_client/probes/boot/run.py`（13 项 PASS；atk=533.741948 / lv=50 / name，3 次一致）|
+| MOD-06 | 12.5 | `probes/fight/run.py` + `headless_fight.lua`：FightRunner 同拓扑的无头 PvE（HeadlessUpdater 10FPS 逻辑帧、EventSink 4526 条事件、AnimResManager 无头桩）；公式对拍 7/7、seed=42 1851 帧 LOSE、同种子轨迹哈希一致、seed=123 不同、qi 写回 Role | `pc_client/probes/fight/run.py`（PASS，两轮稳定）|
 
-累计 **36.5 人日 / 14 张卡**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
-备注：CORE-06 已 `accept`（done）；**MOD-06（战斗）已 submit 在 review**（`gate --full` 重跑 PASS，待总头 `pm.py accept MOD-06`；其 `probes/fight/**`/`core/fight_bridge.py` 为在途产物）；`shims/README.md` 缺口表已更新为已合并（CORE-06）+ 新增 `mod_fight.lua` PENDING；剩余未实现缺口仅 2 条不阻塞项（`FubenClient.getIdfv`、`Resource → Layer/PartUI/PartUI.lua`，见 `reports/shim_gaps.md`）；`pc_client/README.md` 还停在 CORE-04 之后（可开 DOC 卡）；项目计划书 §0.1 已更新到 14 卡 / 36.5 人日 + MOD-06 review。
+累计 **49.0 人日 / 15 张卡**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+备注：CORE-06、MOD-06 均已 `accept`（done）；`shims/requests/mod_fight.lua`（`AnimResManager` spine38 无头化桩）仍 PENDING（探针包内 `package.preload` 闭环），建议随 UI-04/后续战斗任务或热修卡合并；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（可开 DOC 卡）；项目计划书 §0.1 已更新到 15 卡 / 49.0 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
 ## 3. 必跑回归（改任何 shim 后）
@@ -53,10 +54,11 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **待总头验收**：**MOD-06（战斗系统 12.5g）已 submit 在 `review`**，执行 `D:/software/python/python pm/pm.py accept MOD-06`（会重跑 `probes/fight/run.py`；`gate --full` 已 PASS）；收卡后解锁 MOD-08/10、UI-04。`shims/requests/mod_fight.lua`（`AnimResManager` 无头化桩）仍 PENDING，建议并入后续战斗/UI 任务或热修卡；CORE-06 已把 mod_role/mod_skill 6 条缺口落地并 `shim-done`，仅剩 2 条不阻塞缺口（`reports/shim_gaps.md`）。`pc_client/README.md` 待补 CORE-03..06 段（可开 DOC 卡）。
-2. **下一个可派（CORE-06 已解锁）**：**CORE-07**（日志/异常/录制回放/测试夹具 1.5g，ready）；模块层 ready：MOD-03（7g）、MOD-04（4g）、MOD-05（7g）、MOD-07（3.5g）、MOD-09（6g）、INT-04（2g，可选）。
-3. **CORE-06 已完成的启动链**：`core/boot.py` `BootRuntime`——`loadBase`+`loadCustom` 注入 32 全局、完整 `User:loadRole`、网络握手+启动闸门+`download_user_file_2`；`Game:getDomain`/`platform` 等已在 `60_bus` 桩（`http://127.0.0.1:7900/`），`socket` 进 `package.loaded`，`device` 在 `10_cc`，`EMPTY_FUNC` 在 `00_env`。新的 boot 探针自带拉起私服，可直接复跑。
-4. **后续波次**：MOD-06 完成后 → MOD-08（依赖 MOD-06）、UI-04（依赖 MOD-06）→ MOD-10（依赖 MOD-06）→ UI-02（等 MOD-03）/ UI-03（等 MOD-04/05/09）→ INT-01/02/03；UI-05 长尾按屏切块后置。
+1. **本轮派发（ready，互不重叠可同时做）**：**CORE-07**（1.5g，日志/异常/录制回放/测试夹具，owner `core-replay`；`pc_client/core/replay.py` + `pc_client/fixtures/**` + `probes/replay/**`）；**MOD-03**（7g，经脉/神兵/拳脚/自创/领悟，owner `mod-03`；`pc_client/probes/meridian/**` + `shims/requests/mod_meridian.lua`）。其余 ready 可并派：MOD-04（任务 4g）、MOD-05（地图/行动/挂机 7g）、MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、UI-04（战斗演出 5g）、INT-04（资源解包 2g，可选）。
+2. **在途/待合并**：`shims/requests/mod_fight.lua`（AnimResManager 无头化桩 PENDING）建议随 UI-04 或 core 热修卡合并后 `shim-done mod_fight`；CORE-06 已合并 mod_role/mod_skill 6 条缺口（`pm.py shims`：1 PENDING = mod_fight）。`pc_client/README.md` 缺 CORE-03..06/MOD/UI 段（可开 DOC 卡）；`reports/shim_gaps.md` 剩 2 条不阻塞 UI 缺口。
+3. **MOD-06 完成后的战斗后续**（用户已知）：NPC 对手构建（NpcAttr/NPCBuilder，当前是玩家克隆）、主动技能操作命令流（`pushCharacterOperationAction`）、战斗事件流给 UI-04 的结构化导出（当前 EventSink 收集 4526 条对象数组）；AnimResManager 无头桩可提升为公共 shim。
+4. **UI 后续**：UI-02（核心界面组 A）等 MOD-03 落地后解锁；UI-03 等 MOD-04/05/09；UI-04（战斗演出，已 ready）依赖 MOD-06 ✓ 可与 MOD-03 并行；UI-05 长尾按屏切块后置。
+5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。**每个新对话务必用不同的 `--agent` 名**（避免看板 owner 都是 `core` 分不清）。
 
 ## 5. 坑清单（血泪，别再踩）
 
@@ -77,6 +79,7 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 - **js/json 与转发覆盖**：`50_net.lua` 把全局 `json` 从 `40_storage.lua` 的空桩换成原版 `third.json.json`，并让 `JMForLua` 优先走 `_PC_NET`；而 `Storage.attach(L)` 会重载 `40_storage.lua` 把它们改回旧版 → **`Storage.attach` 之后必须再 `NetRuntime(L)`**（其 `attach` 会触发 `_PC_NET_SHIM.reinstall()`；反序则重调 `net.attach(L)`）。
 - **启动链（CORE-06）**：`core/boot.py` 的 `BootRuntime` 按原版 `Loader.lua` 顺序注入 32 个全局并走完整 `User:loadRole`（不再用 `role_bootstrap.minimalInit` 裁剪）；`Role:init` 会创建 `_skillBreakThroughSys` 等。补齐：`60_bus.lua` Game 桩 `getDomain()→http://127.0.0.1:7900/` / `getPlatformId/getVersion/getChannelId/getPackageId/isTesting` + `socket` 注册进 `package.loaded`；`10_cc.lua` 全局 `device`；`00_env.lua` `EMPTY_FUNC=function() end`。`probes/boot/run.py` 13 项 PASS（本地档 + 网络闸门 + 3 次复跑一致；自带拉起私服）。
 - **剩余 shim 缺口（不阻塞 headless）**：`FubenClient` 缺 `getIdfv`、`app.Resource` 缺 `Layer/PartUI/PartUI.lua`；汇总在 `reports/shim_gaps.md`。`mod_role/mod_skill` 的 6 条已由 CORE-06 解决并 `pm.py shim-done`（`pm/shim_requests/*.done`）。
+- **战斗系统（MOD-06）**：无头战斗用 `probes/fight/headless_fight.lua`（复刻 `FightRunner:newRun` 拓扑：HeadlessUpdater 10FPS 逻辑帧 + EventSink 事件流 + `runUntilFinish` 帧上限 + `fightEnd()`/`writeBack`）；`AnimResManager` 依赖 spine38，无头时 `initAnimResInfo` 空表全 assert → 用 `package.preload` 桩查 `animRes` 表建索引（伤害/命中只走数据表，可复现）；`LogSystem.enabled=false` 关 FightLog；同存档+`setRandomSeed(42)` 轨迹哈希一致（1851 帧 LOSE，4526 事件）。NPC 对手/主动技能命令流/UI-04 事件导出是后续增量。
 - **只读区**：`apk_decrypted/**`、`apk_official_decrypted/**`、`jhserver/**`（`pm.py submit` 会校验；跑私服只写 `boot_log.txt`/`session_key.txt`/`backups/` 等非 `.py/.sh/.bat`，不触指纹）。
 - **提交被“越界”拦住**：说明你改了别的卡/shims 的文件。正确做法是让总头登记热修卡（参考 `CORE-00H/CORE-00I`）或扩权后重新 `claim`（CORE-04 就扩过 `30_helper.lua/loader.py/00_env.lua`）。
 
@@ -101,7 +104,7 @@ shims/50_net.lua     cc.XMLHttpRequest（主线程 pump）+ JMForLua（_PC_NET�
 shims/60_bus.lua     原版 CoroutinePool/CoroutineStack/AsyncFunction 链 + MessageCenter + Game 钩子桩 +
                      MainControllLayer 桩 + socket.gettime + _PC_BUS（CORE-04）
 probes/storage/run.py  probes/cc/run.py  probes/bus/run.py  probes/net/run.py  probes/third/run.py
-probes/role/run.py     probes/skill/run.py  probes/ui/run.py  probes/boot/run.py  已验收自检脚本
+probes/role/run.py     probes/skill/run.py  probes/ui/run.py  probes/boot/run.py  probes/fight/run.py  已验收自检脚本
 saves/               运行期存档目录（ignored：userdefault.json、luaTablePath/）
 ```
 
