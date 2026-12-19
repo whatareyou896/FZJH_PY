@@ -1,0 +1,169 @@
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 39,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1851,
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 39,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1851,
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 39,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1851,
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 39,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1851,
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 68,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1653,
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 125,
+        ["uid"] = "test_2",
+        ["qiMax"] = 1000,
+    },
+},
+["frame"] = 1653,
+== MOD-06 战斗 headless 自检（demo）==
+
+[1] FightFormula 关键公式对拍（Lua 原版 vs Python 复刻）
+  [PASS] calAutoZhaoQiDamageAttackValue：Lua=239.352897 Python=239.352897
+  [PASS] calDisabilityProbability：Lua=0.044600 Python=0.044600
+  [PASS] calAutoZhaoQiMaxDamageAttackValue：Lua=26.687848 Python=26.687848
+  [PASS] calAutoZhaoDodgeProbability：Lua=753.000000 Python=753.000000
+  [PASS] calAutoZhaoParryProbability：Lua=1826.000000 Python=1826.000000
+  [PASS] calAutoAttackNeiliCost：Lua=25.000000 Python=25.000000
+  [PASS] calAutoAttackTiliCost：Lua=33.000000 Python=33.000000
+
+[2] 一场完整战斗（seed=42，玩家 vs 克隆人，打印里程碑）
+  逻辑帧=1851 结果=LOSE 事件数=4526
+    1
+    2
+    3
+    4
+  [PASS] 战斗在 6000 帧内结束
+  [PASS] 结果 ∈ {WIN,LOSE,RUNAWAY,NO_WINNER}
+  [PASS] 战斗事件流输出 > 0（供 UI-04）
+
+[3] 同存档 + 同种子 3 场：逐帧 qi 轨迹一致（可复现）
+    第1场：frames=1851 result=LOSE events=4526 hash=1851|1=800.0,800.0;2=800...
+    第2场：frames=1851 result=LOSE events=4526 hash=1851|1=800.0,800.0;2=800...
+    第3场：frames=1851 result=LOSE events=4526 hash=1851|1=800.0,800.0;2=800...
+  [PASS] 3 场帧数一致
+  [PASS] 3 场结果一致
+  [PASS] 3 场逐帧 qi 轨迹哈希一致
+
+[4] 不同种子 → 轨迹不同（随机性 sanity）
+  [PASS] seed=123 轨迹 ≠ seed=42 轨迹
+
+[5] PvE 结算写回 Role
+    战斗前 qi=800.0 → 战斗后 qi=0.0（玩家角色战斗末 qi=0.0）
+  [PASS] 写回后 role.qi == 玩家战斗末 qi
+
+RESULT: PASS

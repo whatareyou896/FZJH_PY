@@ -41,14 +41,15 @@ D:/software/python/python pc_client/role_host.py            # 第二步：Role �
 
 | 请求文件 | 来源卡 | 缺口符号 | 触发点（原版） | 期望行为 | 建议落点 | 探针内临时绕过 | 状态 |
 |---|---|---|---|---|---|---|---|
-| `mod_role.lua` | MOD-01 | `EMPTY_FUNC` | `models/role/Role_Item.lua:394` `recordFun()` | 全局 no-op `function() end`（原版 Definition/Loader） | `00_env.lua` 基础全局 | 探针里 `g.EMPTY_FUNC = lambda: None` | **PENDING** |
-| `mod_role.lua` | MOD-01 | `ShenBingEffct`（全局别名） | `models/item/BaseItem.lua:1558`；`RoleModule_GetBaseAttr_GetAtk` | `require("app.models.ShenBing.ShenBingEffct")` 挂全局（原版 Loader `cc.exports.ShenBingEffct`） | `20_third.lua` 别名或 CORE-06 boot | 探针显式 `g.ShenBingEffct = require(...)` | **PENDING** |
-| `mod_skill.lua` | MOD-02 | `HttpManagerEx`（全局） | `skillBreakThrough/SkillBreakThroughSystem.lua:156/199`、`ActiveSkillPracticeModel.lua` 多处 | 原版 `app.extends.Http.HttpManager` 挂全局 `HttpManagerEx`（Loader.lua:272） | CORE-05/06（50_net 或 boot 加载原版 HttpManager） | 探针注入桩捕获请求并同步回调 | **PENDING** |
-| `mod_skill.lua` | MOD-02 | `Item`（全局） | `models/role/Role_Item.lua:1190` `Item:getItemByKey` | `require("app.models.item.Item")` 挂全局 | CORE-06 boot | 探针 `g.Item = require(...)` | **PENDING** |
-| `mod_skill.lua` | MOD-02 | `EMPTY_FUNC`（同 mod_role） | `Definition.lua:39`；`Role_Item:addItemCount` | 同 mod_role | `00_env.lua` 基础全局 | 探针 Lua 侧 `EMPTY_FUNC = function() end` | **PENDING** |
-| `mod_skill.lua` | MOD-02 | `Role._skillBreakThroughSys`（实例字段） | `models/role/Role.lua:1438-1439`（`Role:init` 尾部创建） | 完整 `Role:init` 会创建 `SkillBreakThroughSystem:create(self)`；`role_bootstrap.lua` 的 `minimalInit` 跳过了它，导致 `getSkillLvLimit/getSkillBreId` 空指针 | `role_bootstrap.lua`/CORE-06（决定是否补回创建） | 探针 `__R._skillBreakThroughSys = SkillBreakThroughSystem:create(__R)` | **PENDING** |
+| `mod_role.lua` | MOD-01 | `EMPTY_FUNC` | `models/role/Role_Item.lua:394` `recordFun()` | 全局 no-op `function() end`（原版 Definition/Loader） | `00_env.lua` 基础全局 | 探针里 `g.EMPTY_FUNC = lambda: None` | ✅ 已合并（CORE-06，落 `00_env.lua`） |
+| `mod_role.lua` | MOD-01 | `ShenBingEffct`（全局别名） | `models/item/BaseItem.lua:1558`；`RoleModule_GetBaseAttr_GetAtk` | `require("app.models.ShenBing.ShenBingEffct")` 挂全局（原版 Loader `cc.exports.ShenBingEffct`） | `20_third.lua` 别名或 CORE-06 boot | 探针显式 `g.ShenBingEffct = require(...)` | ✅ 已合并（CORE-06 `boot.py` Loader 全局） |
+| `mod_skill.lua` | MOD-02 | `HttpManagerEx`（全局） | `skillBreakThrough/SkillBreakThroughSystem.lua:156/199`、`ActiveSkillPracticeModel.lua` 多处 | 原版 `app.extends.Http.HttpManager` 挂全局 `HttpManagerEx`（Loader.lua:272） | CORE-05/06（50_net 或 boot 加载原版 HttpManager） | 探针注入桩捕获请求并同步回调 | ✅ 已合并（CORE-06 `boot.py` loadBase） |
+| `mod_skill.lua` | MOD-02 | `Item`（全局） | `models/role/Role_Item.lua:1190` `Item:getItemByKey` | `require("app.models.item.Item")` 挂全局 | CORE-06 boot | 探针 `g.Item = require(...)` | ✅ 已合并（CORE-06 `boot.py` loadCustom） |
+| `mod_skill.lua` | MOD-02 | `EMPTY_FUNC`（同 mod_role） | `Definition.lua:39`；`Role_Item:addItemCount` | 同 mod_role | `00_env.lua` 基础全局 | 探针 Lua 侧 `EMPTY_FUNC = function() end` | ✅ 已合并（CORE-06，落 `00_env.lua`） |
+| `mod_skill.lua` | MOD-02 | `Role._skillBreakThroughSys`（实例字段） | `models/role/Role.lua:1438-1439`（`Role:init` 尾部创建） | 完整 `Role:init` 会创建 `SkillBreakThroughSystem:create(self)`；`role_bootstrap.lua` 的 `minimalInit` 跳过了它，导致 `getSkillLvLimit/getSkillBreId` 空指针 | `role_bootstrap.lua`/CORE-06（决定是否补回创建） | 探针 `__R._skillBreakThroughSys = SkillBreakThroughSystem:create(__R)` | ✅ 已解决（CORE-06 改走完整 `User:loadRole`/`Role:init`） |
 
-> 合并进度可用 `python pm/pm.py shims` 查看；全部合并后本表逐行改为 ✅ 并在对应请求文件旁标 `.done`。
+> 合并进度可用 `python pm/pm.py shims` 查看（当前 `mod_role.lua` / `mod_skill.lua` 已 `.done`）。
+> 新增待合并：`mod_fight.lua`（MOD-06 战斗系统）——缺口 1 `AnimResManager` 无头化（spine38 动画资源表，探针用 `package.preload` 桩闭环，建议随 BattleSystem 落地或 10_cc 合入）；缺口 2 `FightLog` 噪声（`LogSystem.enabled=false` 即可，无需合并）。状态 **PENDING**。
 
 ## 当前状态（2026-12-19 收尾）
 

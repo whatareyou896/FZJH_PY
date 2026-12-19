@@ -37,11 +37,11 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 |---|---|
 | 卡片总数 / 估算 | **31 张 / 146.5 人日**（含新增 DOC-01/02 文档卡 0.6、CORE-00H/00I 热修 0.4）|
 | 已完成（done）| **14 张 / 36.5 人日（24.9%）**：CORE-00、CORE-00H、CORE-00I、CORE-01、CORE-02、CORE-03、CORE-04、CORE-05、**CORE-06（启动/登录链 5g）**、MOD-01（5g）、MOD-02（4.5g）、UI-01（6g）、DOC-01、DOC-02 |
-| 待验收（review）| 无 |
-| 在途（claimed）| **MOD-06**（战斗系统 FightSystem headless，12.5g，最大单体，owner `core`，工作区有 `probes/fight/**`、`core/fight_bridge.py` WIP）|
+| 待验收（review）| **MOD-06**（战斗系统 FightSystem headless，12.5g，最大单体；已 submit，`gate --full` 重跑 PASS，等 `pm.py accept MOD-06`）|
+| 在途（claimed）| 无 |
 | 可立即领取（ready）| **CORE-07**（1.5g，日志/异常/录制回放/测试夹具）、**MOD-03**（7g）、**MOD-04**（4g）、**MOD-05**（7g）、MOD-07（3.5g）、MOD-09（6g）、INT-04（2g，可选）|
 | 未开始（todo）| 其余 16 张 / 97.5 人日（MOD-08/10、UI-02..05、INT-01..03 等；UI-02 等 MOD-03，UI-03 等 MOD-04/05/09，UI-04 等 MOD-06）|
-| 关键路径位置 | **CORE-00..06 全部 done**（基座 + 启动链贯通，M1 关键路径已清空）；当前最大单体 **MOD-06 在途**；其后 = UI-04（等 MOD-06）→ INT-01。CORE-07 已 ready |
+| 关键路径位置 | **CORE-00..06 全部 done**（基座 + 启动链贯通，M1 关键路径已清空）；**MOD-06 已 submit 待 accept**（收卡后解锁 MOD-08/10、UI-04）；随后 = UI-04 → INT-01。CORE-07 已 ready |
 
 **已完成基座与模块首卡的实际产出（每项都有一条退出码 0 的复跑命令）**：
 
@@ -230,11 +230,11 @@ M4 全界面     = M3(145) + UI-05 余下(30)                                   
 ## 6. 当前调度清单（2026-12-19 21:25 刷新）
 
 **当前位置**：基座 **CORE-00..06 全部 `done`** + MOD-01/02 + UI-01 + DOC-01/02 = **14 张 / 36.5 人日（24.9%）**；全套回归 + `pm.py gate --full` 全绿；
-**MOD-06（战斗 12.5g，最大单体）在途 `claimed`**；无 review、无阻塞；
+**MOD-06（战斗 12.5g，最大单体）已 submit 进入 `review`（gate 重跑 PASS，等总头 `accept MOD-06`）**；无 claimed、无阻塞；
 `ready = CORE-07、MOD-03、MOD-04、MOD-05、MOD-07、MOD-09、INT-04（7 张）`。
-`mod_role/mod_skill` 6 条 shim 缺口已由 CORE-06 全部落地并 `pm.py shim-done`（`pm/shim_requests/*.done`）；仅剩 2 条不阻塞缺口见 `reports/shim_gaps.md`。
+`mod_role/mod_skill` 6 条 shim 缺口已由 CORE-06 全部落地并 `pm.py shim-done`（`pm/shim_requests/*.done`）；仅剩 2 条不阻塞缺口见 `reports/shim_gaps.md`；新增 `mod_fight.lua`（AnimResManager 无头化）PENDING。
 
-1. **在途**：MOD-06（claimed，owner core；`pc_client/probes/fight/**`、`core/fight_bridge.py`、`shims/requests/mod_fight.lua` 为其所有权）——完成 `submit/accept MOD-06` 后将解锁 MOD-08/10、UI-04。**期间避免改 `pc_client/**`**（避免污染其越界扫描）。
+1. **待总头验收**：`pm.py accept MOD-06`（重跑 `probes/fight/run.py`）；收卡后解锁 MOD-08/10、UI-04。验收前避免改 `pc_client/**`；`mod_fight.lua` 的 AnimResManager 桩归后续战斗/UI 任务或热修卡合并。
 2. **立即并行派发（7 张 ready）**：**CORE-07**（日志/异常/录制回放/测试夹具 1.5g）、MOD-03（经脉/神兵/拳脚/自创/领悟 7g）、MOD-04（任务 4g）、MOD-05（地图/行动/挂机 7g）、MOD-07（家园 3.5g）、MOD-09（活动/商城/钱包/邮件 6g）、INT-04（资源解包 2g，可选）。
 3. **UI 后续**：UI-02（核心界面组 A）等 MOD-03 落地（已有 UI-01 + MOD-01/02 ✓）解锁；UI-03（核心界面组 B）等 MOD-04/05/09；UI-04（战斗演出）等 MOD-06；UI-05 长尾按屏切块后置。
 4. **后续波次**：MOD-06 完成后 → MOD-08/10 → UI-02/03/04 → INT-01/02/03（联调/回归套件/打包）。
