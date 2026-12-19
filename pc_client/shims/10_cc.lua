@@ -876,4 +876,7 @@ ccui.KEYBOARD_INPUT_MODE_SINGLE_LINE = 1
 -- 控制面挂到 cc._rt
 cc._rt = M
 
+-- device 全局（cocos2d-x 平台对象；原版 Definition.lua:695 等读 device.platform）
+_G.device = _G.device or { platform = "windows", language = "zh" }
+
 return true

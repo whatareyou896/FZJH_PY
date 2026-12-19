@@ -1,0 +1,21 @@
+-- pc_client/shims/requests/mod_fight.lua —— MOD-06 战斗系统无头运行缺口请求
+-- 提交后同步一份到 pm/shim_requests/；core 合并后执行 pm.py shim-done mod_fight
+
+-- [缺口 1] AnimResManager 无头化（spine38 依赖）
+-- 触发点：app/FightSystem/ResourceManager/AnimResManager.lua:80
+--   initAnimResInfo() 在 spine38 == nil（无头）时直接 return，
+--   AnimResInfo.attack_anim/other_anim/anim_time/anim_event_info/atk_offset 全空，
+--   后续 getOtherAnimName/getAttackAnimName/getAnimTime/getAnimHurtEvents 全部 assert 失败
+--   （如 FightEnterState.lua:71 getJoinAnimId=90000001 查 other_anim）。
+-- 期望行为：数据表 script.newbattle.demo.animRes["动画资源"] 直查建三张索引；
+--   时长/事件/位移（表现数据）用固定值合成（时长 0.5s、单条 Hurt 事件 stringValue=HIT_POS.CHEST、
+--   位移 100）。伤害与命中走数据表不受影响。
+-- 建议落点：CORE-02 10_cc.lua 或独立 anim_res 桩（原版自身有 UNIT_TEST 短路，语义上就是单元测试模式）。
+-- 探针内临时绕过：probes/fight/headless_fight.lua 的 installAnimResStub()
+--   在任何 FightSystem 模块 require 之前注入 package.preload 桩。
+-- 状态：PENDING（demo 阶段探针内闭环）
+
+-- [缺口 2] FightLog 噪声（非阻塞）
+-- 触发点：FightUtil:printLog → app.models.LogSystem.LogSystem:log，战斗每帧海量输出。
+-- 期望行为：LogSystem.enabled = false 可关（原版已支持，无需 shim）。
+-- 探针处理：run.py 里 require 后直接置 false。仅记录，无需合并。

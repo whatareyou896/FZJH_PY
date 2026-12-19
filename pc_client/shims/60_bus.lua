@@ -64,6 +64,8 @@ end
 if socket.sleep == nil then
     function socket.sleep(n) end
 end
+-- 原版 app/Definition.lua:1 有 `require("socket")`，把全局 socket 表注册进 package.loaded 供其 require
+package.loaded["socket"] = socket
 
 -- ===== 2. 原版协程设施 =====
 MainCoroutinePool = MainCoroutinePool or require("third.coroutine.CoroutinePool"):create()
@@ -129,6 +131,32 @@ do
         function G:getTime() return self.__time or WEB_TIME end
     end
     if rawget(G, "_currFrame") == nil then G._currFrame = 0 end
+    -- ===== 启动链缺口（CORE-06）：原版 BaseHttp.init()/HttpManager 在模块加载期就调用 =====
+    --   原版 Game.lua:getDomain() 在 windows 平台读 WConfig.url/port，否则 UpdateManager:getDomain()；
+    --   headless 下直接回私服地址（可被 boot.py 用 g.Game.domain / WConfig 覆盖）。
+    if G.getDomain == nil then
+        local _domain = rawget(_G, "PC_NET_ROOT") or "http://127.0.0.1:7900/"
+        function G:getDomain() return self.domain or _domain end
+        function G:setDomain(d) self.domain = d end
+    end
+    if G.getPlatformId == nil then
+        function G:getPlatformId() return "windows" end
+    end
+    if G.getVersion == nil then
+        function G:getVersion() return "1.0.0" end
+    end
+    if G.getChannelId == nil then
+        function G:getChannelId() return "" end
+    end
+    if G.getPackageId == nil then
+        function G:getPackageId() return "" end
+    end
+    if G.isTesting == nil then
+        function G:isTesting()
+            local d = self:getDomain() or ""
+            return string.find(d, "fzjh.test.") ~= nil
+        end
+    end
 end
 
 -- ===== 5. MainControllLayer 最小钩子（UI 实例由 CORE-06/ControllLayer 创建后替换）=====

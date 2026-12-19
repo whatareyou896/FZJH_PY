@@ -7,7 +7,8 @@
 --   2. 每个缺口写清：触发点 / 期望行为 / 建议实现位置
 --   3. core 合并后：python pm/pm.py shim-done mod_role
 
--- [缺口 1] 符号: EMPTY_FUNC
+-- [缺口 1] 符号: EMPTY_FUNC  ✅ 已解决（CORE-06）
+--   落点: shims/00_env.lua 基础常量段新增 `EMPTY_FUNC = function() end`
 --   触发点: apk_official_decrypted/assets/src/app/models/role/Role_Item.lua:394
 --           addItemCount() -> recordItemFun() 在 userid 不匹配时 return EMPTY_FUNC，
 --           随后无条件 recordFun()，裸运行时 EMPTY_FUNC==nil 报
@@ -16,7 +17,8 @@
 --   建议位置: shims/00_env.lua（基础全局一节）
 --   临时绕过（本模块探针里已用）: pc_client/probes/role/run.py 里 g.EMPTY_FUNC = lambda: None
 
--- [缺口 2] 符号: ShenBingEffct（全局别名）
+-- [缺口 2] 符号: ShenBingEffct（全局别名）  ✅ 已解决（CORE-06 boot.py load_loader_globals）
+--   落点: core/boot.py 按 Loader:loadCustom 注入 `ShenBingEffct = require("app.models.ShenBing.ShenBingEffct")`
 --   触发点: apk_official_decrypted/assets/src/app/models/item/BaseItem.lua:1558
 --           getWeaponDamage() -> ShenBingEffct:getWeaponExtraDamage()；
 --           RoleModule_GetBaseAttr_GetAtk.lua 也用 getWeaponExtraAtk()。

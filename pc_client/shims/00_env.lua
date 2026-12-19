@@ -203,6 +203,7 @@ end
 PRINT_MODE = 0
 ROLE_AGE_LIMIT = 424
 DEBUG_MODE = 2
+EMPTY_FUNC = function() end
 
 -- ===== 5. 时间全局（Definition.lua: GetTime 返回服务器同步时间 WEB_TIME）=====
 WEB_TIME = os.time()

@@ -350,12 +350,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 打通 headless 启动链：读 apk_official_decrypted/assets/src/main.lua、config.lua、app/MyApp.lua、app/views/layer/MainLayer.lua 与 ControllLayer.lua、app/views/UpdateLayer.lua（看启动闸门接口顺序），以及 E:/PythonProject/fzjh_re/jhserver/boot_templates/ 与 fz_boot_server.py 头部注释的握手记录。写 core/boot.py + 补齐 shim，使：启动 -> 私服 127.0.0.1:7900 握手 -> 下载存档 -> User:loadRole -> Role 就绪 可一条命令完成。把过程中缺的 shim 记到 reports/shim_gaps.md。验收 pc_client/probes/boot/run.py（先起私服）打印角色摘要并退出码 0，连跑 3 次稳。只改 core/boot.py 与 shims/ 下自己的文件。",
       "verify": "D:/software/python/python pc_client/probes/boot/run.py",
-      "state": "claimed",
+      "state": "done",
       "owner": "core",
       "blocked": null,
       "claimed_at": "2026-12-19 21:07",
-      "submitted_at": null,
-      "closed_at": null,
+      "submitted_at": "2026-12-19 21:20",
+      "closed_at": "2026-12-19 21:24",
       "notes": []
     },
     {
@@ -597,13 +597,15 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做战斗系统 headless 探针：范围 apk_official_decrypted/assets/src/app/FightSystem/(82.9k行,620文件：FightRunner、Fight/BattleSystem.lua、FightFormula.lua 1485行、FightRole/AttackSystem、FightRole/CharacterBuff、FightBuff/、FightSkill/、BattleActions/、Veiws/、UICtrl/)、models/fight/(16.5k,37)、models/Buff/(2.2k,19)。参考 reports/战斗系统.md（状态机、动作队列、公式、随机种子）。目标：无 UI 下把一场 PvE 战斗从 newRun 跑到结算，事件以回调/sink 输出（不依赖 ccui 节点），随机数用固定种子可复现，结果写回 Role。Veiws/UICtrl 里的 ccui 调用用 CORE-02 的静默哑对象吞掉。缺的公共 shim 写 pc_client/shims/requests/mod_fight.lua。验收 pc_client/probes/fight/run.py：固定种子 3 场输出逐回合日志并退出码 0。",
       "verify": "D:/software/python/python pc_client/probes/fight/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "review",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
+      "claimed_at": "2026-12-19 21:15",
+      "submitted_at": "2026-12-19 21:25",
       "closed_at": null,
-      "notes": []
+      "notes": [
+        "2026-12-19 21:15 claim --force by core"
+      ]
     },
     {
       "id": "MOD-07",
@@ -1077,5 +1079,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 21:09"
+  "updated": "2026-12-19 21:25"
 }

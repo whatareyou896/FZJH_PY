@@ -1,0 +1,36 @@
+repairUserData repairUserData repairUserData
+repairUserData repairUserData repairUserData
+repairUserData repairUserData repairUserData
+repairUserData repairUserData repairUserData
+========================================================================
+CORE-06 自检：启动/登录链（headless 进游戏）
+========================================================================
+
+--- 1. Loader 全局注入（loadBase + loadCustom） ---
+  [OK] 全部 32 个全局注入成功（0 缺口）
+
+--- 2. 本地启动链 → User:loadRole → Role 就绪 ---
+  [OK] Role 非空
+  [OK] name 正确
+  [OK] lv 正确
+  [OK] atk 为有限正数（533.741948）
+  [OK] getFinalAttr 走完整属性链（atk>100）
+  角色摘要: name=测试侠客 lv=50 exp=15748 atk=533.741948
+
+--- 3. 网络启动链（握手 → 启动闸门 → 下载） ---
+  [server] started jhserver 127.0.0.1:7900 (0.5s)
+  [OK] exchange_publickey 握手（会话钥登记 3）
+  [OK] 启动闸门 get_token
+  [OK] 启动闸门 get_time
+  [OK] 启动闸门 getWebConfig
+  [OK] 启动闸门 get_partition_list2
+  [OK] download_user_file_2 无档→errcode=1（正确触发建号）
+
+--- 4. 连续跑 3 次无随机崩溃（本地启动链） ---
+  第 1 次: atk=533.741948 lv=50 OK
+  第 2 次: atk=533.741948 lv=50 OK
+  第 3 次: atk=533.741948 lv=50 OK
+  [OK] 3 次全通过（无随机崩溃）
+
+汇总: 13 项通过
+RESULT: PASS
