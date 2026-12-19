@@ -236,11 +236,11 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 补 third.* 层：原版在 apk_official_decrypted/assets/src/third/（rx 2318 行、json 388、TableToString 374、http 350、module、async、coroutine、encryptor、cache、Random、inherit、tableProxy、encryptedTable、dotween）。写 shims/20_third.lua：能用纯 Lua 实现的直接 require 原文件（json/TableToString/class/inherit/Random/encryptor），依赖宿主能力的（rx/async/coroutine/module 调度、dotween、tableProxy 加密）给可运行的最小实现或明确退化（恒等/直通）并写注释。验收 pc_client/probes/third/run.py：json 对拍 20 例、rx 流派发 1 例、class/inherit 3 例，退出码 0。只改 shims/20_third.lua（可新增 probes/third/）。",
       "verify": "D:/software/python/python pc_client/probes/third/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "review",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
+      "claimed_at": "2026-12-19 20:35",
+      "submitted_at": "2026-12-19 20:39",
       "closed_at": null,
       "notes": []
     },
@@ -313,12 +313,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 实现传输层：原版 apk_official_decrypted/assets/src/third/http/Request.lua 完全基于 cc.XMLHttpRequest:new()，src/app/extends/Http/BaseHttp.lua(420行) 负责加密与签名校验(getNouceAndSig)，src/app/extends/Http/Http.lua 负责重试与协程等待。写 shims/50_net.lua + core/net.py：(1) Python 实现 cc.XMLHttpRequest（requests，后台线程执行，结果回主线程触发 onreadystatechange，支持 timeout/responseType/status/responseText）；(2) JMForLua:encrypt/decrypt 复用 E:/PythonProject/fzjh_re/jhserver/fz_crypto.py 的容器（JHHU02 与每会话 FZJH03）；(3) 让 DOMAIN 指向 http://127.0.0.1:7900/；(4) 握手 exchange_publickey 拿到会话钥。验收 pc_client/probes/net/run.py（需先拉起私服：E:/PythonProject/fzjh_re/jhserver 的 start_local.sh 或 fz_boot_server.py --port 7900 --no-relay）打印 4 个接口的解密结果并退出码 0。只改 shims/50_net.lua 与 core/net.py。",
       "verify": "D:/software/python/python pc_client/probes/net/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-19 20:35",
+      "submitted_at": "2026-12-19 20:48",
+      "closed_at": "2026-12-19 20:48",
       "notes": []
     },
     {
@@ -417,11 +417,11 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做角色/物品模块探针：范围 apk_official_decrypted/assets/src/app/models/role/(26.9k行,124文件，重点 Role_Item.lua 1670行、Role_Weapon、Role_Attr.lua 1176行、module/RoleModule_*)、models/item、models/bag、role/item。目标：在 headless（lupa lua51 + pc_client 现有宿主）下构造角色，验证 装备穿戴/卸下、武器类型推断（getCurrTypeByWeapon -> 剑法/刀法）、背包装入/取出/堆叠/容量、物品属性汇总，并断言 getFinalAttr。起点参考 pc_client/role_host.py 的 RoleHost/RoleHandle 用法（User:setRole 先于 init、每次访问前切 User）。缺的公共 shim 写 pc_client/shims/requests/mod_role.lua 并登记，不要改公共 shim。验收脚本 pc_client/probes/role/run.py 退出码 0。",
       "verify": "D:/software/python/python pc_client/probes/role/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "review",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
+      "claimed_at": "2026-12-19 20:44",
+      "submitted_at": "2026-12-19 20:50",
       "closed_at": null,
       "notes": []
     },
@@ -451,10 +451,10 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做武学/技能模块探针：范围 apk_official_decrypted/assets/src/app/models/skill/(11.6k行,51文件)、presenters/Skill/(5.9k,39文件)、models/ActiveSkillPrepare、ActiveSkillPractice、SkillBreakThrough、models/skill 下 Role_Skill 相关逻辑（原版 Role_Skill.lua 1126行）。参考 fzjh_re/reports/武学技能系统.md 的公式。目标 headless 验证：getLv/getExp 曲线、技能上限受角色等级限制、skillPrepare 6 个准备位(quanjiao1 等)的校验与切换、突破消耗。缺的公共 shim 写 pc_client/shims/requests/mod_skill.lua。验收 pc_client/probes/skill/run.py 退出码 0，并输出每组断言 PASS。",
       "verify": "D:/software/python/python pc_client/probes/skill/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "claimed",
+      "owner": "core",
       "blocked": null,
-      "claimed_at": null,
+      "claimed_at": "2026-12-19 20:46",
       "submitted_at": null,
       "closed_at": null,
       "notes": []
@@ -1077,5 +1077,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 19:57"
+  "updated": "2026-12-19 20:50"
 }

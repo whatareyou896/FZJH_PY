@@ -1,0 +1,72 @@
+CORE-05 网络传输 + 加解密 + 签名 + 握手 自检
+  [server] started jhserver 127.0.0.1:7900（0.4s）
+
+--- 1. 装配与常量 ---
+  [OK] DOMAIN == http://127.0.0.1:7900/api/v5/
+  [OK] PC_NET_ROOT == http://127.0.0.1:7900/
+  [OK] cc.XMLHttpRequest 已真实化（new 存在）
+  [OK] 响应类型常量 0..4 齐备
+  [OK] _PC_NET 桥齐备（9 项）
+  [OK] JMForLua:encrypt/decrypt 存在
+  [OK] 全局 json 为原版真实现（third.json.json）
+  [OK] Net 辅助表（parse_headers/verify_signature/handshake/request）
+  [OK] XHR 实例字段与方法齐备（readyState/status/response/responseText/timeout…）
+
+--- 2. JMForLua 容器（JHHU02 固定钥 / FZJH02 / FZJH03 会话钥） ---
+  [OK] 默认 encrypt → JHHU02 容器（魔数前缀 4a4848553032）
+  [OK] JHHU02 往返 "save-test"
+  [OK] FZJH02 魔数前缀 465a4a483032 且往返
+  [OK] FZJH03 魔数前缀 465a4a483033 且 UTF-8 往返
+  [OK] 空串 encrypt→""、明文 decrypt 原样、nil 透传
+  [OK] 密钥表初始含 JHHU02/FZJH02/FZJH03/FXXF03
+
+--- 3. exchange_publickey 握手（异步 cc.XMLHttpRequest） ---
+  [OK] 握手回调已到达（XHR 异步 + 主线程 pump）
+  [OK] 握手 ok=true / errcode=0 / 登记 3 把密钥
+  [OK] FZJH03 会话钥 = 私服 session_key.txt（32 位 ASCII）
+  [OK] 握手后 FZJH03 会话钥加解密往返
+  [OK] net.handshake() 同步辅助：errcode=0 / 3 把 key / 同会话钥
+
+--- 4. 四个接口（127.0.0.1:7900） ---
+  [OK] get_time 回调到达
+  [OK] get_time HTTP 200 + errcode==0 + data.time 为数字
+  get_time     -> status=200 errcode=0 data.time=1797684502 | plain={"errcode":0,"data":{"time":1797684502},"rand_t":1797684502.8108196}
+  [OK] get_time 响应头为明文头（Content-Type）且签名豁免
+  [OK] get_token HTTP 200 + errcode==0 + 返回 32 位 token
+  [OK] T_TOKEN 已回填到全局
+  get_token    -> status=200 errcode=0 token=8e24d636…
+  [OK] getWebConfig 回调到达
+  [OK] getWebConfig HTTP 200 + errcode==0 + data.PackageChecklist 存在
+  [OK] getWebConfig 属签名豁免（无 time/nonce/signature 头）
+  getWebConfig -> status=200 errcode=0 packageChecklist=True | plain={"errcode":0,"data":{"PackageChecklist":{"oppo":{"1.12.0":false,"1.13.0":false,"1.13.1":false,"1.14.0":false,"
+  [OK] create_account 回调到达
+  [OK] create_account HTTP 200 + errcode==0 + data.userid 为正数
+  [OK] create_account 响应带 time/nonce/signature 头
+  [OK] Lua Net.verify_signature(headers, body, T_TOKEN) == true
+  [OK] 错误 token 时 Net.verify_signature == false
+  [OK] Python verify_signature 交叉校验 OK
+  [OK] create_account 不属签名豁免
+  create_account -> status=200 errcode=0 data.userid=783783 | plain={"errcode":0,"data":{"userid":783783},"rand_t":1797684502.8899915}
+  signature    -> time=1797684502.8900 nonce=83a3618a0b98 sig=a1f5db8e0f4a… verify=True
+  [OK] create_account(userid=-3, FZJH03 加密请求体) HTTP 200 + errcode==0 + 签名校验通过
+  [OK] JMForLua:encrypt(JSON, "FZJH03") 输出为 JHHU 容器 hex（6+16n 字节 → hex 长 12+32n）
+
+--- 5. 并发 10 个 XHR：回调不串 / 后台线程 / 主线程回调 ---
+  [OK] 10 个并发请求全部回调（done==10）
+  [OK] 10/10 响应均为 HTTP 200 + errcode==0 + data.time 数字
+  [OK] 10/10 回调与自己的请求一一对应（tag 与 URL ?probe=i 匹配）
+  [OK] 网络执行在后台线程池（线程名 pc-http-*，非主线程 MainThread）
+  [OK] 完成后无在途/待取结果（inflight=0, pending=0）
+
+--- 6. 原版 third.http.Request 经 cc.XMLHttpRequest 跑通 ---
+  [OK] third.http.Request:create() → setMethod/setUrl/setResponseCallback/send 经 XHR 完成
+
+--- 7. 无桥降级与调度器无残留 ---
+  [OK] 无 _PC_NET 时下一帧以 status=0 失败回调（不挂死）
+  [OK] 裸运行时无残留 pump 调度
+  [OK] 主运行时 _PC_CC.pending()==0（pump 空闲自动摘除）
+  [OK] MainLoop 无错误记录
+
+== CORE-05 自检汇总 ==
+通过 47 项，失败 0 项
+RESULT: PASS

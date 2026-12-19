@@ -7,3 +7,8 @@ __pycache__/
 
 # Runtime save data (produced by pc_client probes)
 pc_client/saves/
+
+# jhserver runtime artifacts (created when running local boot server)
+jhserver/boot_log.txt
+jhserver/session_token.txt
+jhserver/boot_capture/
