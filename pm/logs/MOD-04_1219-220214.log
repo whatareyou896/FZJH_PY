@@ -1,0 +1,265 @@
+repairUserData repairUserData repairUserData
+baseTask updateCount	task16	nil	50	nil
+--------------------------------------------------------------
+[1] = {
+    ["name"] = "exp",
+    ["value"] = function: 000001F170D907C0,
+    ["type"] = "属性",
+},
+[2] = {
+    ["name"] = "pot",
+    ["value"] = function: 000001F170D906A0,
+    ["type"] = "属性",
+},
+[3] = {
+    ["name"] = "yueli",
+    ["value"] = 5,
+    ["type"] = "属性",
+},
+[4] = {
+    ["dayFlagValue"] = 1,
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["name"] = "tie115",
+    ["value"] = 1,
+    ["type"] = "物品",
+},
+--------------------------------------------------------------
+[1] = {
+    ["name"] = "exp",
+    ["value"] = function: 000001F170D907C0,
+    ["type"] = "属性",
+},
+[2] = {
+    ["name"] = "pot",
+    ["value"] = function: 000001F170D906A0,
+    ["type"] = "属性",
+},
+[3] = {
+    ["name"] = "yueli",
+    ["value"] = 5,
+    ["type"] = "属性",
+},
+[4] = {
+    ["dayFlagValue"] = 1,
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["name"] = "tie115",
+    ["value"] = 1,
+    ["type"] = "物品",
+},
+role:getBuffAttr(buffName) = 	0
+buffName = 	addFeizeiExp	rewardBuff = 	2	finalBuff = 	2
+baseTask updateCount	task16	nil	50	50
+150
+每日最大接取任务个数	7
+请将金丝袈裟护送到YEL$DNOR,交给GRN$NNOR，小心路上有人拦截，务比谨慎行事。	2	findnpc002	shaolinwupin1	张玉田
+tYpe==================6666666666666666666666=====================2
+MapFactory:	createMap	nil
+task.taskType:	2	roomId:	nil	nil	randomRoom:	fb04_11
+请将玛瑙佛珠护送到YEL$DNOR,交给GRN$NNOR，小心路上有人拦截，务比谨慎行事。	2	findnpc002	shaolinwupin2	张玉田
+tYpe==================6666666666666666666666=====================2
+MapFactory:	createMap	nil
+task.taskType:	2	roomId:	nil	nil	randomRoom:	fb03_04
+GRN$NNOR是我派的俗家弟子，一直隐匿身份在江湖中打探消息，每月一报，今日正是碰头时间，你快去GRN$DNOR附近与其会和。	1	findnpc002	0	张玉田
+tYpe=======================================1
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb04_14
+GRN$NNOR前些年借了本派银子，但一直未曾归还，最近听说他在YEL$DNOR附近，你去将银子讨回吧。	1	findnpc003	0	一眉道长
+tYpe=======================================1
+MapFactory:	createMap	nil
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb02_18
+我少林弟子众多，最近练武所用YEL木棍NOR有些不足，你可否去YEL$D元三处NOR采购HIY十根NOR？	0	shimenwupin1,10	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+最近不少施主想结缘一些YEL佛龛NOR，寺内YEL佛龛NOR已是不足，你可否去YEL$D元三处NOR置办HIY五个NOR？	0	shimenwupin5,5	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+GRN$NNOR与我派有旧，如今他在YEL$DNOR附近，你可去拜访一番，切莫失了礼数。	1	findnpc001	0	铁面鹰王
+tYpe=======================================1
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb04_17
+最近寺内YEL香烛NOR耗费颇多，你可愿意去YEL$D元三处NOR购置HIY十根NOR？	0	shimenwupin2,10	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+近日寺内的YEL香炉NOR坏了一些，需得及时补足才行，你可否去YEL$D元三处NOR购买HIY五个NOR？	0	shimenwupin4,5	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+我少林弟子不仅需练武防身，亦需体验人生百态才是，你去YEL$DNOR化缘，化缘成功3人便算你过关了。	4	0	0	0
+tYpe==================6666666666666666666666=====================4
+["NPCId"] = "shaolinshimenrenwu1;shaolinshimenrenwu2",
+["familyId"] = "shaolin",
+["mapId"] = "fb01;fb02;fb03",
+["npcName"] = "施主;女施主",
+2
+task.taskType:	4	roomId:	nil	nil	randomRoom:	fb02_12
+武当与我派交好，听闻YEL武当新秀NOR在YEL$DNOR附近出现，你去与他拜会切磋一番，以武会友，以示我两家之好。	3	wudangfresh	0	0
+tYpe=======================================1
+task.taskType:	3	roomId:	nil	nil	randomRoom:	fb04_17
+请将金丝袈裟护送到YEL$DNOR,交给GRN$NNOR，小心路上有人拦截，务比谨慎行事。	2	findnpc002	shaolinwupin1	张玉田
+tYpe==================6666666666666666666666=====================2
+task.taskType:	2	roomId:	nil	nil	randomRoom:	fb04_18
+请将玛瑙佛珠护送到YEL$DNOR,交给GRN$NNOR，小心路上有人拦截，务比谨慎行事。	2	findnpc002	shaolinwupin2	张玉田
+tYpe==================6666666666666666666666=====================2
+task.taskType:	2	roomId:	nil	nil	randomRoom:	fb03_14
+GRN$NNOR是我派的俗家弟子，一直隐匿身份在江湖中打探消息，每月一报，今日正是碰头时间，你快去GRN$DNOR附近与其会和。	1	findnpc002	0	张玉田
+tYpe=======================================1
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb04_20
+GRN$NNOR前些年借了本派银子，但一直未曾归还，最近听说他在YEL$DNOR附近，你去将银子讨回吧。	1	findnpc003	0	一眉道长
+tYpe=======================================1
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb03_13
+我少林弟子众多，最近练武所用YEL木棍NOR有些不足，你可否去YEL$D元三处NOR采购HIY十根NOR？	0	shimenwupin1,10	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+最近不少施主想结缘一些YEL佛龛NOR，寺内YEL佛龛NOR已是不足，你可否去YEL$D元三处NOR置办HIY五个NOR？	0	shimenwupin5,5	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+GRN$NNOR与我派有旧，如今他在YEL$DNOR附近，你可去拜访一番，切莫失了礼数。	1	findnpc001	0	铁面鹰王
+tYpe=======================================1
+task.taskType:	1	roomId:	nil	nil	randomRoom:	fb02_06
+最近寺内YEL香烛NOR耗费颇多，你可愿意去YEL$D元三处NOR购置HIY十根NOR？	0	shimenwupin2,10	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+近日寺内的YEL香炉NOR坏了一些，需得及时补足才行，你可否去YEL$D元三处NOR购买HIY五个NOR？	0	shimenwupin4,5	0	0
+task.taskType:	0	roomId:	nil	nil	randomRoom:	fb02_04
+我少林弟子不仅需练武防身，亦需体验人生百态才是，你去YEL$DNOR化缘，化缘成功3人便算你过关了。	4	0	0	0
+tYpe==================6666666666666666666666=====================4
+["NPCId"] = "shaolinshimenrenwu1;shaolinshimenrenwu2",
+["familyId"] = "shaolin",
+["mapId"] = "fb01;fb02;fb03",
+["npcName"] = "施主;女施主",
+2
+task.taskType:	4	roomId:	nil	nil	randomRoom:	fb04_16
+武当与我派交好，听闻YEL武当新秀NOR在YEL$DNOR附近出现，你去与他拜会切磋一番，以武会友，以示我两家之好。	3	wudangfresh	0	0
+tYpe=======================================1
+task.taskType:	3	roomId:	nil	nil	randomRoom:	fb03_12
+150
+每日最大接取任务个数	7
+3333333333333333333333333333333333333333333333333333333333
+[1] = {
+    ["target"] = "findnpc002",
+    ["NPCName"] = "张玉田",
+    ["randomRoom"] = "fb04_20",
+    ["reward"] = {
+    },
+    ["itemId"] = 0,
+    ["taskId"] = 6,
+    ["taskName"] = "俗家弟子",
+    ["taskDsc"] = "GRN张玉田NOR是我派的俗家弟子，一直隐匿身份在江湖中打探消息，每月一报，今日正是碰头时间，你快去GRN荆州城南乱石滩NOR附近与其会和。",
+    ["taskQuality"] = 2,
+    ["npcId"] = "findnpc0021574",
+    ["canAppoint"] = 0,
+    ["taskType"] = 1,
+    ["npcBaseId"] = "findnpc002",
+    ["mapId"] = "fb04",
+    ["roomId"] = "fb04_20",
+},
+[2] = {
+    ["target"] = 0,
+    ["NPCName"] = 0,
+    ["randomRoom"] = "fb04_16",
+    ["reward"] = {
+    },
+    ["itemId"] = 0,
+    ["taskId"] = 11,
+    ["success"] = {
+        [1] = 1,
+        [2] = 2,
+        [3] = 1,
+        [4] = 1,
+        [5] = 2,
+    },
+    ["taskName"] = "人生百态",
+    ["taskDsc"] = "我少林弟子不仅需练武防身，亦需体验人生百态才是，你去YEL荆州城南长江南岸NOR化缘，化缘成功3人便算你过关了。",
+    ["taskQuality"] = 1,
+    ["npcId"] = {
+        [1] = "shaolinshimenrenwu11577",
+        [2] = "shaolinshimenrenwu21578",
+        [3] = "shaolinshimenrenwu11579",
+        [4] = "shaolinshimenrenwu11580",
+        [5] = "shaolinshimenrenwu21581",
+    },
+    ["canAppoint"] = 1,
+    ["taskType"] = 4,
+    ["sex"] = {
+        [1] = 1,
+        [2] = 2,
+        [3] = 1,
+        [4] = 1,
+        [5] = 2,
+    },
+    ["npcBaseId"] = {
+        [1] = "shaolinshimenrenwu1",
+        [2] = "shaolinshimenrenwu2",
+    },
+    ["mapId"] = "fb04",
+    ["roomId"] = {
+        [1] = "fb04_16",
+        [2] = "fb04_18",
+        [3] = "fb04_17",
+        [4] = "fb04_19",
+        [5] = "fb04_18",
+    },
+},
+[3] = {
+    ["target"] = "findnpc002",
+    ["NPCName"] = "张玉田",
+    ["randomRoom"] = "fb03_14",
+    ["reward"] = {
+        ["shaolin1"] = 1,
+    },
+    ["itemId"] = "shaolinwupin2",
+    ["taskId"] = 9,
+    ["taskName"] = "护送重宝",
+    ["taskDsc"] = "请将玛瑙佛珠护送到YEL牛家村村口NOR,交给GRN张玉田NOR，小心路上有人拦截，务比谨慎行事。",
+    ["taskQuality"] = 3,
+    ["npcId"] = "findnpc0021573",
+    ["canAppoint"] = 0,
+    ["taskType"] = 2,
+    ["npcBaseId"] = "findnpc002",
+    ["mapId"] = "fb03",
+    ["roomId"] = "fb03_11",
+},
+444444444444444444444444444444444444444444444444444444444444444444
+55555555555555555555555555555555555555	9	6
+55555555555555555555555555555555555555	9	11
+55555555555555555555555555555555555555	9	9
+========================================================================
+MOD-04 自检：任务系统（主线 / 师门 / 师门建设 / Task2 日常 / 存档回写）
+========================================================================
+运行时: Lua 5.2 · 角色 lv=150 · 门派=少林派
+
+--- 1. 主线任务 task16「飞贼横行」接取 → 推进 1 步 → 提交 ---
+  [OK] 主线流程脚本执行无错
+  [OK] Task:init 载入任务表（19 个，含 task16「飞贼横行」/ 主线任务）
+  [OK] 接取：state=6(ACCEPT) / currTaskId=task16 / startTime=1797687600 / cCount=50
+  [OK] 推进 1 步：归云庄·feizei 计数 0→1，state 仍 ACCEPT(6)
+  [OK] 推进至完成：计数=3 → state=7(TO_SUBMIT) + 提示"飞贼讨伐完成"
+  [OK] 提交成功：state=5(COOLDOWN) / dCount=1 / zCount=1 / currTaskId 清空
+  [OK] 奖励入货币：exp +530（期望 530）
+  [OK] 奖励入货币：pot +292（期望 292）
+  [OK] 奖励 yueli +5（期望 5）
+  [OK] 奖励入包：tie115 失窃的包裹 +1（pop 提示"失窃的包裹"）
+
+--- 2. 师门任务 TeacherTask（少林派）接 / 交 ---
+  [OK] 师门流程脚本执行无错
+  [OK] 角色为少林派（少林派）且 150 级 → 每日师门任务上限 7
+  [OK] initTeacherTask 生成 3 个候选任务（首个 taskId=9 护送重宝 type=2 q=3 reward=shaolin1=1）
+  [OK] 接取：receiveTask 写入（taskId=9 overTime=26400 taskOId）且从候选表移除 + 提示
+  [OK] 完成标记 isComplete=Y（Y）
+  [OK] 交任务：addDevotePoint 请求 type=5 / point=971 / task_lv=3
+  [OK] 交任务：贡献点入账 +971 / dCount +1 / receiveTask=0 / isComplete=N
+  [OK] 交任务：奖励物品入包（shaolin1+1）
+
+--- 3. 师门建设日常任务 TeacherBuildSystem：取数据 → 接取 → 提交 ---
+  [OK] 师门建设脚本执行无错
+  [OK] getTeacherBuildInFo 写回（family=shaolin reputation=10 taskNumLimit=5 renownLimit=70 gbpoint=30）
+  [OK] 接取 startTeacherBuildTask：isGuaJi=true / taskId=1 / startTime=1797687600
+  [OK] 提交 finishTeacherBuildTask：guajiInfo 清空 / taskNumDay=1 / reputation=15 / sgbpoint=25 / renown=65
+  [OK] 请求序列正确（info:shaolin|start:1:shaolin|finish:1:shaolin）
+
+--- 4. 日常任务 Task2（HangUpTaskSystem）：点击任务 workForTask ---
+  [OK] Task2 脚本执行无错
+  [OK] 挂机任务列表（12 个，可点击 Work 任务 id=10001,10010）
+  [OK] 点击任务 10001「池边打鱼」类型=0 currType=3(Work) 初始 status=0 dailyWork=0
+  [OK] workForTask 调 recordClickTask(taskId=10001) → status=1(Cooldown) / dailyWork=1 / startTime=1797687600
+  [OK] 点击奖励入货币：exp +200（期望 200）
+  [OK] 存档数据写入 role.hangUpTasks.__tasks["10001"]（dCount=1 status=1 startTime=1797687600）
+
+--- 5. 任务存档字段回写（User:saveRole → DataBase:getRoleData） ---
+  [OK] saveRole 后 DataBase:getRoleData 可读回
+  [OK] 回写 tasks.task16：state=5 dCount=1 zCount=1 currTaskId=nil
+  [OK] 回写 teacherTask：ContributionPoint=971 dCount=1 receiveTask=0 isComplete=N
+  [OK] 回写 hangUpTasks.__tasks["10001"]：dCount=1 status=1 startTime=1797687600
+
+汇总: 33 项通过
+RESULT: PASS

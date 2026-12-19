@@ -1,0 +1,204 @@
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+MapFactory:	createMap	nil
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+计算实际收益有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0.15
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0.15
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :30
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+计算实际收益有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0.15
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0.15
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :30
+MapFactory:	createMap	1
+== MOD-05 地图/行动/移动/挂机 自检 ==
+
+--- 1. 地图图与房间拓扑（Map / BaseMap 真实 require） ---
+  [OK] Map:init 地图数 >= 100
+  [OK] fb01 地图加载
+  [OK] fb01 房间数 = 45
+  [OK] 起点房间 fb01_01b 存在
+  [OK] 房间 link 由 initRoomLink 构建
+  [OK] 起点→相邻节点 getStep=1
+  [OK] 相邻房间列表含 fb01_01c
+  [OK] 相邻房间列表含自身
+  [OK] 远节点 getStep > 1
+  [OK] 条件不足：getCanCompleteConditionIndex 返回 0
+  [OK] 条件满足：索引生效
+
+--- 2. 行动力/精力扣减（原版 role:addAttr 属性链） ---
+  [OK] jing 扣减 30
+  [OK] jing 恢复 30
+  [OK] tili 行动力扣减 10
+
+--- 3. 挂机 60s 产出（CalHangUpTaskRewards） ---
+  [OK] 60s 产出 2 条奖励（pot/exp）
+  [OK] 潜能产出 > 0
+  [OK] 经验产出 > 0
+  [OK] 60s < 120s 产出（时间线性）
+  [OK] 雅士加成时间分段可执行
+
+--- 4. MapRole 队伍/状态（BaseMap room roles） ---
+  [OK] 玩家已加入房间角色列表
+  [OK] checkRoleIsInRoom 命中
+  [OK] getDefaultRoomId 可读
+  [OK] 地图状态标签服务已挂载（非法 tagId 按原版报错）
+
+RESULT: PASS（23 项通过 / 0 项失败）

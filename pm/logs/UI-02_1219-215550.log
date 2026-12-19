@@ -1,0 +1,46 @@
+== UI-02 核心界面组 A 自检（offscreen，--panels A）==
+
+[A1] 登录/选档面板
+  [PASS] 存档列表 1 项
+  [PASS] 选中 code=wanjia
+  [PASS] 进入游戏信号
+
+[A2] 主 HUD
+  [PASS] HUD 货币与 role 一致
+  [PASS] HUD 气血条有数值
+
+[A3] 角色属性面板（final_attr 对齐 role_host）
+  [PASS] AttrPanel atk 与 role_host 一致
+  [PASS] AttrPanel def 与 role_host 一致
+  [PASS] AttrPanel 17 字段全部渲染
+
+[A4] 背包装备面板
+  [PASS] 背包格子 = 原版物品数
+  [PASS] 背包含剑与折叠药
+  [PASS] 装备槽 reflect 原版 equips
+  [PASS] 装备请求信号（item_id, slot）
+
+[A5] 武学面板
+  [PASS] 武学列表 = 原版技能数
+  [PASS] 准备位来自原版 getPrepareSkill
+  [PASS] 准备请求信号（skill_id, type）
+
+[A6] 经脉面板
+  [PASS] 经脉状态来自原版
+  [PASS] 经脉 attrTotal 字段渲染
+  [PASS] 冲穴请求信号（下一穴）
+
+[A7] 面板切换 + 写回可持久化
+  [PASS] 6 面板注册
+  [PASS] 切换到 login 不崩
+  [PASS] 切换到 hud 不崩
+  [PASS] 切换到 attr 不崩
+  [PASS] 切换到 bag 不崩
+  [PASS] 切换到 skill 不崩
+  [PASS] 切换到 meridian 不崩
+  [PASS] 加点写回原版属性链
+  [PASS] 存档落盘（role data 存在）
+  [PASS] 读档返回 RoleData
+  [PASS] 读档 secStr=30（Lua 侧核对）
+
+RESULT: PASS

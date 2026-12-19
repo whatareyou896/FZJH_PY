@@ -1,0 +1,101 @@
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["frame"] = 1851,
+["winner"] = "team_2",
+["playersStatus"] = {
+    [1] = {
+        ["uid"] = "10001",
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["qiMax"] = 1000,
+    },
+    [2] = {
+        ["uid"] = "test_2",
+        ["neili"] = 500,
+        ["qi"] = 39,
+        ["qiMax"] = 1000,
+    },
+},
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["playersStatus"] = {
+    [1] = {
+        ["qiMax"] = 1000,
+        ["uid"] = "10001",
+        ["qi"] = 70,
+        ["neili"] = 500,
+    },
+    [2] = {
+        ["qiMax"] = 1000,
+        ["uid"] = "test_2",
+        ["qi"] = 0,
+        ["neili"] = 500,
+    },
+},
+["frame"] = 1470,
+["winner"] = "team_1",
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+[FightBuilder] 武学在新版战斗不可用，跳过该槽位：	haotianzhang	 secondType=	101
+未准备武器
+{}
+{}
+["frame"] = 1470,
+["winner"] = "team_1",
+["playersStatus"] = {
+    [1] = {
+        ["neili"] = 500,
+        ["qi"] = 3,
+        ["qiMax"] = 1000,
+        ["uid"] = "10001",
+    },
+    [2] = {
+        ["neili"] = 500,
+        ["qi"] = 0,
+        ["qiMax"] = 1000,
+        ["uid"] = "test_2",
+    },
+},
+== UI-04 战斗演出自检（offscreen）==
+
+[1] FightView 控件与节奏
+  [PASS] 两张角色卡
+  [PASS] 血条百分比 60%
+  [PASS] 角色名显示
+  [PASS] QTimer 消费快照
+
+[2] 速度/自动切换
+  [PASS] 2x 生效
+  [PASS] 1x 生效
+  [PASS] 自动开
+  [PASS] 自动关
+
+[3] 跳过路径直接出结算
+  [PASS] 跳过触发结算信号
+  [PASS] 结算弹窗出现（自绘 QDialog）
+  [PASS] 结算为 WIN
+
+[4] 3 场战斗（后台线程 + UiBridge 派发）
+  [PASS] 第1场后台战斗完成
+  [PASS] 第1场快照经 ui_bridge 主线程派发
+  [PASS] 第1场有结算帧
+  [PASS] 第1场跳过出结算
+  [PASS] 第2场后台战斗完成
+  [PASS] 第2场快照经 ui_bridge 主线程派发
+  [PASS] 第2场有结算帧
+  [PASS] 第2场跳过出结算
+  [PASS] 第3场后台战斗完成
+  [PASS] 第3场快照经 ui_bridge 主线程派发
+  [PASS] 第3场有结算帧
+  [PASS] 第3场跳过出结算
+  [PASS] 无非守护残留线程
+
+RESULT: PASS

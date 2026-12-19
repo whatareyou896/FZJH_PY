@@ -132,6 +132,7 @@ class BootRuntime:
         # loadBase 里 shim 未覆盖的核心全局
         _try('Definition', 'app.Definition', None)  # EMPTY_FUNC / 常量 / 时间函数
         _try('scheduler', 'app.controllers.scheduler', None)
+        _try('Observable', 'app.extends.observable.Observable', None)  # Loader.lua:256（BaseMap:ctor 等）
         _try('GameChannelContext', 'app.models.GameChannels.GameChannelContext', None)
         _try('Decorator', 'app.Decorator', None)
         _try('Collection', 'app.models.collection.Collection', None)

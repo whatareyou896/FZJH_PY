@@ -359,6 +359,40 @@
       "notes": []
     },
     {
+      "id": "CORE-06H",
+      "wave": "W2",
+      "title": "boot 热修：load_loader_globals 补 Observable 全局",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/core/boot.py",
+        "pc_client/probes/task/run.py",
+        "pc_client/shims/requests/mod_task.lua"
+      ],
+      "deliverables": [
+        "core/boot.py load_loader_globals（loadBase 段）注入全局 Observable = require('app.extends.observable.Observable')",
+        "probes/task/run.py 去掉本地 Observable 兜底并新增「由 boot 注入」断言（33 → 34 项）",
+        "shims/requests/mod_task.lua 缺口 1 标已落地（同步 pm/shim_requests/）"
+      ],
+      "acceptance": [
+        "boot.assemble() 后全局 Observable 存在且 boot.gaps 无 Observable",
+        "probes/task/run.py 34 项 PASS，退出码 0（含师门任务接/交全链）",
+        "probes/boot/run.py 13 项 PASS，退出码 0（回归，3 次 atk=533.741948 稳定）"
+      ],
+      "prompt": "MOD-04 暴露任务→地图链缺全局 Observable（BaseMap:ctor；原版 Loader.lua:256 loadBase 应挂）。在 core/boot.py load_loader_globals 补 _try('Observable', 'app.extends.observable.Observable')，去掉 probes/task/run.py 的本地兜底并加断言，mod_task.lua 缺口 1 标已落地。验收 probes/task/run.py 34 项 PASS + probes/boot/run.py 13 项 PASS。",
+      "verify": "D:/software/python/python pc_client/probes/task/run.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 22:07",
+      "submitted_at": "2026-12-19 22:07",
+      "closed_at": "2026-12-19 22:07",
+      "notes": [
+        "2026-12-19 22:07 总头登记：MOD-04 暴露「全局 Observable 缺失」，按总头指示由 mod-04 在 MOD-04 收尾阶段落地（boot.py + probes/task/run.py + mod_task.lua），补热修卡留痕消化该越界改动；MOD-04 已 review"
+      ]
+    },
+    {
       "id": "CORE-07",
       "wave": "W2",
       "title": "日志 / 异常 / 录制回放 / 测试夹具",
@@ -523,12 +557,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做任务系统探针：范围 apk_official_decrypted/assets/src/app/models/task/(13.9k行,31文件)、models/Task2/(2.9k,16)、presenters/Tasks/(1.1k)、models/TeacherBuildSystem、presenters/TeacherBuild。参考 fzjh_re/reports/任务地图挂机系统.md。目标 headless 验证：接任务->条件满足->领奖->任务状态回写；师门任务与日常任务各 1 条链路。缺的公共 shim 写 pc_client/shims/requests/mod_task.lua。验收 pc_client/probes/task/run.py 退出码 0。",
       "verify": "D:/software/python/python pc_client/probes/task/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "mod-04",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-19 21:51",
+      "submitted_at": "2026-12-19 22:02",
+      "closed_at": "2026-12-19 22:22",
       "notes": []
     },
     {
@@ -558,12 +592,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做地图/挂机探针：范围 apk_official_decrypted/assets/src/app/models/map/(33.0k行,58文件：MapHandle、MapRole、UserMap 等)、models/Action/(13.0k,45)、presenters/Map、presenters/MapRole，数据表 res/script/map/、res/script/newmap/、res/script/map/mapConditionAndResult。参考 reports/任务地图挂机系统.md。目标 headless 验证：地图移动（含 condition/result 判定）、行动力扣减、挂机 setTime 推进 60s 后的产出结算。缺的公共 shim 写 pc_client/shims/requests/mod_map.lua。验收 pc_client/probes/map/run.py 退出码 0。",
       "verify": "D:/software/python/python pc_client/probes/map/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "mod-05",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-19 22:01",
+      "submitted_at": "2026-12-19 22:18",
+      "closed_at": "2026-12-19 22:22",
       "notes": []
     },
     {
@@ -805,12 +839,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 骨架写 6 个核心面板（pc_client/ui/panels/）：登录/选档、主界面 HUD（货币/时间/入口按钮）、角色属性（final_attr 全字段+加点）、背包装备（格子/穿脱/详情）、武学（列表/准备/升级）、经脉。数据源用原版 Lua 模型（经 ui_bridge），不重写业务逻辑；布局参考 apk_official_decrypted/assets/res/Layer/AttrUI、BagLayer、SkillUI、MeridianUI 的功能点但用 Qt 重排。验收 pc_client/probes/ui/run.py 逐面板开合 + 数值断言。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels A",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-02",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-19 21:52",
+      "submitted_at": "2026-12-19 21:55",
+      "closed_at": "2026-12-19 22:22",
       "notes": [
         "2026-12-19 21:50 总头调整所有权：+pc_client/probes/ui/run.py（verify --panels A 需要改自检入口）；与 UI-04 解重叠"
       ]
@@ -828,7 +862,8 @@
         "MOD-09"
       ],
       "owned_paths": [
-        "pc_client/ui/panels/**"
+        "pc_client/ui/panels/**",
+        "pc_client/probes/ui/run.py"
       ],
       "deliverables": [
         "7 个面板：TaskPanel、MapPanel(含挂机计时/行动)、StorePanel、ActivityPanel(签到/月卡)、SettingsPanel(存档导入导出 zip)、MailPanel、通用弹窗"
@@ -844,7 +879,9 @@
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
-      "notes": []
+      "notes": [
+        "2026-12-19 22:25 总头补所有权 +pc_client/probes/ui/run.py（verify --panels B 需扩展自检入口，同 UI-02 先例）"
+      ]
     },
     {
       "id": "UI-04",
@@ -871,12 +908,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 写战斗演出层：pc_client/ui/fight_view.py + ui/panels/fight_panel.py。输入是 MOD-06 探针产出的战斗事件流（攻击/受伤/闪避/招架/Buff/回合切换/胜负），用 QTimer 按节奏回放控件动画（进度条、飘字、招式名），提供 1x/2x/跳过/自动 按钮。不得在 UI 线程里跑逻辑，逻辑由 MOD-06 的 runner 在后台推进、事件经 ui_bridge 派发。布局参考 res/Layer/FightUI(3.2k) 的功能点。验收 pc_client/probes/ui/fight_demo.py 跑 3 场不崩、跳过路径直接出结算。",
       "verify": "D:/software/python/python pc_client/probes/ui/fight_demo.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-04",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-19 21:57",
+      "submitted_at": "2026-12-19 22:00",
+      "closed_at": "2026-12-19 22:22",
       "notes": [
         "2026-12-19 21:50 总头调整所有权：fight_panel.py 从 ui/panels/ 移到 ui/ 根（避免与 UI-02 的 panels/** 重叠）；+probes/ui/fight_demo.py"
       ]
@@ -1084,5 +1121,5 @@
       "notes": []
     }
   ],
-  "updated": "2026-12-19 21:48:15"
+  "updated": "2026-12-19 22:24:27"
 }

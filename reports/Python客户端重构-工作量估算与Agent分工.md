@@ -5,7 +5,7 @@
 > 1 个 agent 会话日 ≈ 1 人日。**并发不减少人日，只压缩墙钟。**
 > 机器可读任务板：`reports/agent_tasks.json`（初始 27 卡估算版；**实时状态以 `pm/board.json` 为准**）。
 >
-> **修订记录 · 2026-12-19 21:45**：CORE-07、MOD-03 已验收；**done 17 卡 / 57.5 人日（39.3%）**：CORE-00..07 + MOD-01/02/03/06 + UI-01 + DOC-01/02；无 review/claimed；**ready 9 张**（MOD-04、MOD-05、MOD-07、MOD-08、MOD-09、MOD-10、UI-02、UI-04、INT-04）；M1 无头核心只剩 MOD-04/05；
+> **修订记录 · 2026-12-19 22:25**：MOD-04/05、UI-02/04 已验收，CORE-06H（boot 补 Observable）已 done；**done 22 卡 / 81.7 人日（55.7%，盘面 32 卡 / 146.7 人日）**：CORE-00..07 + CORE-06H + MOD-01/02/03/04/05/06 + UI-01/02/04 + DOC-01/02；无 review/claimed；**ready 6 张**（MOD-07、MOD-08、MOD-09、MOD-10、INT-02、INT-04）；M1 无头核心已齐（CORE-00..07 + MOD-01/02/04/05/06）；
 > 补充 §0.1 进度快照、将运行时口径由 Lua 5.1 更正为 **Lua 5.2**、把 §4/§6 的流程与待办刷新为 `pm/` 框架 + 当前可派任务。
 
 ---
@@ -15,7 +15,7 @@
 | 口径 | 基础人日 | 含 30% 缓冲 | 说明 |
 |---|---:|---:|---|
 | **M0 已完成** | 2 | — | lupa 宿主 + require 链 + 常量 + 最小存档 → Role 属性链（9/9 手算校验） |
-| **基座已完成（M0+，12-19）** | 57.5 | — | CORE-00..07 + **MOD-01/02/03/06 + UI-01** + DOC-01/02：Lua 5.2 无头运行时、存档、cc、third、协程/Helper、网络四接口、启动/登录链、**录制回放/夹具/日志**、角色/装备/背包、武学/技能、**经脉/神兵/拳脚/自创/领悟**、**无头 PvE 战斗**、PyQt5 UI 框架（明细见 §0.1） |
+| **基座已完成（M0+，12-19）** | 81.7 | — | CORE-00..07 + CORE-06H + **MOD-01/02/03/04/05/06 + UI-01/02/04** + DOC-01/02：Lua 5.2 无头运行时、存档、cc、third、协程/Helper、网络四接口、启动/登录链、录制回放/夹具/日志、角色/装备/背包、武学/技能、经脉/神兵/拳脚/自创/领悟、任务、地图/挂机、无头 PvE 战斗、PyQt5 UI 框架 + 6 核心面板 + 战斗演出（明细见 §0.1） |
 | **M1 无头核心** | 54.5 | **71** | 能 headless 登录私服，驱动 角色/物品/武学/任务/地图挂机/战斗 全套逻辑，无界面 |
 | **M2 MVP 可玩 GUI** | 87 | **113** | M1 + PyQt5 13 个核心界面 + 战斗演出 + 联调 + 打包 exe（**推荐交付目标**） |
 | **M3 全玩法覆盖** | 145 | **189** | 10 个玩法模型全绿 + 约 30 个界面 |
@@ -29,44 +29,42 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 **并行编制建议：8 个 agent**（1 主干 core + 5 玩法模块 + 2 UI），初版估算 M1 墙钟 ≈ 5–6 周，M2 ≈ 8–10 周
 （实际 12-19 基座 16 人日已当天完成，多会话并行 + 原版直通后节奏快于初版，CORE-06 后可重估墙钟）。
 
-### 0.1 进度快照（2026-12-19 21:45，唯一状态源 `pm/board.json`）
+### 0.1 进度快照（2026-12-19 22:25，唯一状态源 `pm/board.json`）
 
 命令：`D:/software/python/python pm/pm.py status`（总览） / `ready`（可领） / `daily`（日报）
 
 | 指标 | 数值 |
 |---|---|
-| 卡片总数 / 估算 | **31 张 / 146.5 人日**（含新增 DOC-01/02 文档卡 0.6、CORE-00H/00I 热修 0.4）|
-| 已完成（done）| **17 张 / 57.5 人日（39.3%）**：CORE-00、CORE-00H、CORE-00I、CORE-01、CORE-02、CORE-03、CORE-04、CORE-05、CORE-06、**CORE-07（日志/回放/夹具 1.5g）**、MOD-01、MOD-02、**MOD-03（经脉/神兵/拳脚/自创/领悟 7g）**、MOD-06、UI-01、DOC-01、DOC-02 |
+| 卡片总数 / 估算 | **32 张 / 146.7 人日**（新增 CORE-06H 热修 0.2、DOC-01/02 文档卡 0.6、CORE-00H/00I 热修 0.4）|
+| 已完成（done）| **22 张 / 81.7 人日（55.7%）**：CORE-00、CORE-00H、CORE-00I、CORE-01..07、**CORE-06H**、MOD-01、MOD-02、MOD-03、**MOD-04（任务 4g）**、**MOD-05（地图/行动/挂机 7g）**、MOD-06、UI-01、**UI-02（核心界面组 A 8g）**、**UI-04（战斗演出 5g）**、DOC-01、DOC-02 |
 | 待验收（review）| 无 |
 | 在途（claimed）| 无 |
-| 可立即领取（ready）| **9 张**：**MOD-04**（任务 4g）、**MOD-05**（地图/行动/挂机 7g）、MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、**UI-02**（核心界面组 A 8g，已解锁）、UI-04（战斗演出 5g）、INT-04（2g，可选）|
-| 未开始（todo）| 其余 14 张 / 89.0 人日（9 张 ready + UI-03、UI-05、INT-01/02/03 待依赖）|
-| 关键路径位置 | **CORE-00..07 全部 done**；模块层 MOD-01/02/03/06 done；M1 无头核心只剩 **MOD-04 + MOD-05**；随后 UI-02/UI-04 并行 → UI-03 → INT-01/02/03 |
+| 可立即领取（ready）| **6 张**：**MOD-07**（家园 3.5g）、**MOD-08**（比武/PVP 5g）、**MOD-09**（活动/商城/钱包/邮件 6g）、**MOD-10**（挑战/梦境/传承/师门 5g）、**INT-02**（回归测试套件 2g）、INT-04（资源解包 2g，可选）|
+| 未开始（todo）| 其余 10 张 / 65.0 人日（6 张 ready + UI-03 等 MOD-09、UI-05 等 M3、INT-01 等 UI-03、INT-03 等 M2）|
+| 关键路径位置 | **M1 无头核心已齐**（CORE-00..07 + CORE-06H + MOD-01/02/04/05/06）；UI-01/02/04 已落地；下一步 = **MOD-09 → UI-03 → INT-01**（M2 闭环），并行 MOD-07/08/10 + INT-02/INT-04 |
 
-**已完成基座与模块首卡的实际产出（每项都有一条退出码 0 的复跑命令）**：
+**已完成基座/模块/UI 的实际产出（每项都有一条退出码 0 的复跑命令）**：
 
 | 卡 | 交付 | 自检命令 |
 |---|---|---|
 | CORE-00/00H/00I | 7 层 `shims/00~60.lua` + `core/loader.py`（`SHIM_ORDER`）；`pairs` 认 `__pairs`；`require` 兼容 `.lua` | `pc_client/core/loader.py`（14/14）|
 | CORE-01 | 真实存档：原版 `app.DataBase` + `md5`/`tableToString` + `JMForLua`(JHHU02) + zip 导入导出 | `pc_client/probes/storage/run.py`（PASS，父子进程往返）|
 | CORE-02 | `10_cc.lua` 无头 cc（调度器/哑对象树/静默开关/未知符号 stub）+ `core/cc_runtime.py` | `pc_client/probes/cc/run.py`（41/41）|
-| CORE-03 | `20_third.lua`：rx/async/coroutine/encryptor/json/http/module/cache/Random/dotween/tableProxy 等直通原版（`third` 注册表 + rx tick 按需挂）| `pc_client/probes/third/run.py`（PASS）|
+| CORE-03 | `20_third.lua`：rx/async/coroutine/encryptor/json/http/module/cache/Random/dotween/tableProxy 等直通原版 | `pc_client/probes/third/run.py`（PASS）|
 | CORE-04 | 运行时切 **Lua 5.2** + `00_env` 5.1 垫片（ADR-0002）；`30_helper.lua` 并入原版 `app.Helper` 2176 行；`60_bus.lua` 原版协程池/阻塞栈/MessageCenter/scheduler/Game 钩子；`core/loop.py` MainLoop | `pc_client/probes/bus/run.py`（67/67）、`core/loop.py`（PASS）|
 | CORE-05 | `core/net.py` + `50_net.lua`：`cc.XMLHttpRequest` 线程池 + 主线程回调 pump、`JMForLua`（JHHU02/FZJH03 会话钥）、响应 `time/nonce/signature` 校验、`exchange_publickey` 握手；`DOMAIN=http://127.0.0.1:7900/api/v5/` | `pc_client/probes/net/run.py`（47/47；自动拉起私服 7900）|
-| **CORE-06** | `core/boot.py` `BootRuntime`：原版 Loader 顺序注入 32 全局 + 完整 `User:loadRole`（原版 `Role:init`）；网络启动链（自动拉起私服 7900 → 握手 → get_token/get_time/getWebConfig/get_partition_list2 → download_user_file_2）；3 处 shim 落地 + 6 条缺口合并；`reports/shim_gaps.md`（仅剩 2 条 UI 层不阻塞缺口）| `pc_client/probes/boot/run.py`（13 项 PASS；atk=533.741948/lv=50，3 次一致）|
-| **MOD-01** | `pc_client/probes/role/run.py`：默认档真实库存穿/卸剑 → `getCurrTypeByWeapon` 剑法/拳脚切换 + `final_attr("atk")` 与原版公式对拍；物品增删/堆叠/容量 8 例；缺口登记 `shims/requests/mod_role.lua` | `pc_client/probes/role/run.py`（PASS：装备/属性 6 项 + 物品 8 例）|
-| **MOD-02** | `pc_client/probes/skill/run.py`：经验曲线 8+8、准备位 6 类/清位/依赖、等级上限联动、突破材料扣减与写回、自创武学入口；缺口登记 `shims/requests/mod_skill.lua` | `pc_client/probes/skill/run.py`（18 项 PASS）|
-| **UI-01** | `core/ui_bridge.py`（任意线程 post/post_delayed → Qt.QueuedConnection 主线程派发、防重入、shutdown 排空、`_PC_UI`）+ `pc_client/ui/`（暗色武侠 QSS、主窗口/面板栈、虚拟列表/背包格/属性条/富文本/Toast/自绘弹窗队列/BindManager、demo 面板接真实 RoleHandle） | `pc_client/probes/ui/run.py`（offscreen，32 项 PASS）|
-| **MOD-06** | `probes/fight/run.py` + `headless_fight.lua`：无头 PvE（HeadlessUpdater 10FPS、EventSink 4526 事件、AnimResManager 无头桩）；公式对拍 7/7、seed=42 1851 帧 LOSE、同种子轨迹哈希一致、seed=123 不同、qi 写回 Role | `pc_client/probes/fight/run.py`（PASS，两轮稳定）|
-| **CORE-07** | `core/replay.py`：`FixtureStore`/`RecordingNet`/`ReplayNet`/`StartupChainRunner`（同一段 Lua 录制/回放启动链）、`UndefinedGlobalGuard`、`ReplayLogger`；fixtures 6 条；回放零网络调用 | `pc_client/probes/replay/run.py`（25 项 PASS：自动录制→停服断网回放同 Role→告警/日志落盘）|
-| **MOD-03** | `probes/meridian/run.py`：经脉冲穴 + `dukangyin` 进 `final_attr('atk')`；神兵 84 特效/ATK 公式/`_shenbingCache` 进 `final_attr`；拳脚天赋；自创 ZhaoCreator/SkillCreator；领悟境界表/残页/私服 6 端点契约；缺口 `mod_meridian.lua` | `pc_client/probes/meridian/run.py`（34 项 PASS，两轮稳定）|
-
-**与初版估算的修订/偏差**：
-- 运行时由 Lua 5.1 改为 **Lua 5.2（lupa.lua52）**：原版 `CoroutineStack`/`AsyncFunction` 在 `xpcall` 包裹体内 `coroutine.yield()`，标准 5.1 报 `attempt to yield across metamethod/C-call boundary`；5.2 支持且保持 double 模型。`PC_LUA_RUNTIME=51` 可回退对照。已在 `pm/decisions/0002-lua52-runtime.md` 记录。
-- 新增 **`pm/` 项目管理框架**（`pm/README.md`）：`pm/board.json` 为唯一状态源、`pm.py`（status/ready/show/claim/submit/verify/accept/reject/block/gate/daily/shims）、每卡 `verify` 命令、`claim` 时快照 + `submit` 越界/只读区指纹扫描、进度卡在 `pm/progress/<ID>.md`（取代下文 §4 原定的 `reports/progress/`）。
-- 卡片口径 27 → 31：新增 DOC-01/DOC-02（文档同步，已完成）、CORE-00H/00I（热修，已完成）；里程碑/人日口径不变。
-- 实测覆盖率：`app.models.*` 抽样 30/30 可 require；全量 `--full`（CORE-04 时）**804/846 = 95.0%**，余下 42 个失败归因 `Game` 钩子桩字段 / Loader 期全局（`Decorator/OperationFactory/Task/AttrName/GameConst`）/ 视图层 require —— 属 CORE-06 与 UI 范围（明细 `pm/progress/CORE-04.md`）。
-
+| CORE-06 | `core/boot.py` `BootRuntime`：原版 Loader 顺序注入 32 全局 + 完整 `User:loadRole`；网络启动链（自动拉起私服 7900 → 握手 → get_token/get_time/getWebConfig/get_partition_list2 → download_user_file_2）；3 处 shim 落地 + 6 条缺口合并；`reports/shim_gaps.md` | `pc_client/probes/boot/run.py`（13 项 PASS；atk=533.741948/lv=50，3 次一致）|
+| CORE-06H | `core/boot.py` `load_loader_globals` 补 `Observable`（Loader.lua:256）；`probes/task/run.py` 去掉本地兜底并加 boot 注入断言 | `pc_client/probes/boot/run.py`（13）、`probes/task/run.py`（34）|
+| CORE-07 | `core/replay.py`：`FixtureStore`/`RecordingNet`/`ReplayNet`/`StartupChainRunner`（同一段 Lua 录制/回放启动链）、`UndefinedGlobalGuard`、`ReplayLogger`；fixtures 6 条；回放零网络调用 | `pc_client/probes/replay/run.py`（25 项 PASS）|
+| MOD-01 | `probes/role/run.py`：装备穿/卸剑 → `getCurrTypeByWeapon` 剑/拳切换 + `final_attr("atk")` 对拍；物品增删/堆叠/容量 8 例 | `pc_client/probes/role/run.py`（PASS）|
+| MOD-02 | `probes/skill/run.py`：经验曲线 8+8、准备位 6 类/清位/依赖、等级上限联动、突破材料扣减与写回、自创入口 | `pc_client/probes/skill/run.py`（18 项 PASS）|
+| MOD-03 | `probes/meridian/run.py`：经脉冲穴 + `dukangyin` 进 `final_attr('atk')`；神兵 84 特效/ATK 公式/`_shenbingCache` 进 `final_attr`；拳脚天赋；自创 ZhaoCreator/SkillCreator；领悟境界表/残页/私服 6 端点契约 | `pc_client/probes/meridian/run.py`（34 项 PASS）|
+| MOD-04 | `probes/task/run.py`：主线 task16 接取→refreshTasks→submitTask（奖励入货币/入包）；师门 TeacherTask 接/交；TeacherBuildSystem info/start/finish；日常 Task2 挂机；存档回写一致 | `pc_client/probes/task/run.py`（34 项 PASS）|
+| MOD-05 | `probes/map/run.py`：`fb01` 45 房间；getStep 1/2、条件索引 0→1；行动力扣减；挂机 60s/120s 产出结算；MapRole 房间状态 | `pc_client/probes/map/run.py`（23 项 PASS）|
+| MOD-06 | `probes/fight/run.py` + `headless_fight.lua`：无头 PvE（HeadlessUpdater 10FPS、EventSink 4526 事件、AnimResManager 无头桩）；公式对拍 7/7、seed=42 1851 帧 LOSE、同种子轨迹哈希一致、qi 写回 | `pc_client/probes/fight/run.py`（PASS）|
+| UI-01 | `core/ui_bridge.py` + `pc_client/ui/`（主题/主窗口/面板栈/控件/demo） | `pc_client/probes/ui/run.py`（32 项 PASS）|
+| UI-02 | `ui/panels/` 6 面板（Login/MainHUD/Attr/Bag/Skill/Meridian），数据经 RoleHandle/原版 API，加点落盘持久化 | `pc_client/probes/ui/run.py --panels A`（26 项 PASS）|
+| UI-04 | `ui/fight_view.py` + `ui/fight_panel.py` + `probes/ui/fight_demo.py`；消费 MOD-06 逐帧 snapshot（弃事件对象），后台线程 + UiBridge 主线程、1x/2x/跳过/自动，3 场不崩 | `pc_client/probes/ui/fight_demo.py`（24 项 PASS）|
 ---
 
 ## 1. 体量盘点（口径：`apk_official_decrypted/assets`，4292 Lua / 1,032,525 行）
@@ -125,8 +123,8 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 | **MOD-01** ✅ | 角色/装备/背包/物品 | `models/role` 26.9k(124) + `models/item` 3.1k + `models/bag` + `role/item` 3.8k | `probes/role/`；装备穿脱→`getCurrTypeByWeapon` 切剑/刀法；背包增删/堆叠/容量 | 默认档+穿一把剑后 `atk` 重算与原版一致；物品字典 8 例；**M0 已有 30% 基础** | 5 | CORE-02,04 |
 | **MOD-02** ✅ | 武学/技能 | `models/skill` 11.6k(51) + `presenters/Skill` 5.9k(39) + 突破/准备/练功 `ActiveSkillPrepare` `SkillBreakThrough` | 技能升级/经验/准备/运功/突破/自创入口探针 | 技能经验曲线 3 例、准备位切换 2 例、突破材料扣减 1 例 | 4.5 | CORE-02,04 |
 | **MOD-03** ✅ | 经脉/神兵/拳脚/自创武学/领悟 | `models/Meridian` 7.5k(60) `ShenBing` 6.1k(15) `SelfCreatedSkillSystem` 5.1k(24) `FistFootSystem` 2.3k(11) `presenters/Meridian` 3.1k `presenters/selfCreatedSkill` 4.1k `insight` | 经脉加点/冲穴；神兵打造与属性加成；自创武学招式表；拳脚天赋 | 各系统 3 条断言；属性加成反映到 `getFinalAttr`（经脉/神兵是否进 buff 链要探明） | 7 | CORE-02,04 + MOD-01 |
-| **MOD-04** | 任务 | `models/task` 13.9k(31) + `models/Task2` 2.9k(16) + `presenters/Tasks` 1.1k + `TeacherBuildSystem` | 主线/支线/师门/日常任务：接取→条件→奖励→刷新 | 接 1 个主线并推进 1 步、师门任务领/交各 1 例；任务存档字段回写正确 | 4 | CORE-02,04 + MOD-01 |
-| **MOD-05** | 地图/行动/移动/挂机 | `models/map` 33.0k(58) + `models/Action` 13.0k(45) + `presenters/Map/MapRole` 3.2k | 地图节点/移动/条件/结果；挂机计时与产出；`MapRole` 队伍与状态 | 从 A 点走到 B 点（走原版条件表）；挂机 60s 产出结算 1 例；行动力扣减 | 7 | CORE-02,04 + MOD-01 |
+| **MOD-04** ✅ | 任务 | `models/task` 13.9k(31) + `models/Task2` 2.9k(16) + `presenters/Tasks` 1.1k + `TeacherBuildSystem` | 主线/支线/师门/日常任务：接取→条件→奖励→刷新 | 接 1 个主线并推进 1 步、师门任务领/交各 1 例；任务存档字段回写正确 | 4 | CORE-02,04 + MOD-01 |
+| **MOD-05** ✅ | 地图/行动/移动/挂机 | `models/map` 33.0k(58) + `models/Action` 13.0k(45) + `presenters/Map/MapRole` 3.2k | 地图节点/移动/条件/结果；挂机计时与产出；`MapRole` 队伍与状态 | 从 A 点走到 B 点（走原版条件表）；挂机 60s 产出结算 1 例；行动力扣减 | 7 | CORE-02,04 + MOD-01 |
 | **MOD-06** ✅ | **战斗系统**（最大单体） | `FightSystem` 82.9k(620) + `models/fight` 16.5k(37) + `Buff` 2.2k(19) + `FightFormula.lua` 1,485 行 | `probes/fight/`：`FightRunner:newRun()` → `BattleSystem` → 回合驱动 → 结算；`setRandomSeed` 固定种子复现；`FightRole.Veiws/UICtrl` 用哑对象绕过 | 同一存档+同种子打 3 场，逐回合伤害/血量与手算或录制的原版结果一致；不依赖任何真实 UI 事件；PvE 结算写回 `Role` | 12.5 | CORE-02,04 + MOD-01,02 |
 | **MOD-07** | 家园 | `HomelandModel` 17.1k(36) + `homeland_*` 协议 | 地皮/家具/仆人/门客/管家/生活产出 | 买地、摆一件家具、派一个仆人各 1 例 | 3.5 | CORE-02,04,05 |
 | **MOD-08** | 比武/PVP/论剑 | `models/pvp1` 21.3k(12) + `models/BiWu` 2k + `biwu.py` 服务端契约 | 离线模式（`_force_offline_pvp`）下的比武流程；`report_fight_result2` 上报；回放 `ReplayBattle` | 离线跑一轮挑战→上报→领奖；不拨官方 119.23.215.99:9529 | 5 | CORE-05 + MOD-06 |
@@ -140,9 +138,9 @@ Lua 侧只写 shim 与探针（估计 **6,000–9,000 行**），**业务逻辑�
 | 编号 | 工作包 | 内容 | 交付物 | 验收要点 | 人日 | 依赖 |
 |---|---|---|---|---|---:|---|
 | **UI-01** ✅ | UI 框架/主题/控件/桥 | 主窗口+面板栈；通用控件：列表/背包格子/属性条/富文本/滚动/Tab/弹窗队列/提示/二次确认；`LuaPresenter` 桥（Lua 回调 → Qt 信号，主线程派发，防重入） | `pc_client/ui/` 骨架 + `core/ui_bridge.py` | 跨线程回调 100 次不崩不卡；关窗口能优雅退出；一次 `set_attr` 后界面字段刷新 | 6 | CORE-04 |
-| **UI-02** | 核心界面组 A（6 个） | 登录/建角/选档、主界面 HUD（资源/时间/入口）、角色属性（`final_attr` 全字段+加点）、背包装备（格子+穿脱+详情）、武学（技能树/准备/升级）、经脉 | `pc_client/ui/panels/*.py` | 每个面板数据来自原版模型、操作写回能持久化；属性面板与 `role_host` 输出一致 | 8 | UI-01 + MOD-01,02,03 |
+| **UI-02** ✅ | 核心界面组 A（6 个） | 登录/建角/选档、主界面 HUD（资源/时间/入口）、角色属性（`final_attr` 全字段+加点）、背包装备（格子+穿脱+详情）、武学（技能树/准备/升级）、经脉 | `pc_client/ui/panels/*.py` | 每个面板数据来自原版模型、操作写回能持久化；属性面板与 `role_host` 输出一致 | 8 | UI-01 + MOD-01,02,03 |
 | **UI-03** | 核心界面组 B（7 个） | 任务列表/追踪、地图/挂机（节点图+行动+挂机计时）、商店、活动/签到、设置/存档（导入导出 zip）、邮件、通用弹窗 | 同上 | 任务可接可交、挂机按钮能真实推进计时、存档 zip 能导出再导入 | 8 | UI-01 + MOD-04,05,09 |
-| **UI-04** | 战斗演出 | 读 `FightSystem` 回合事件 → 血条/内力条/招式名/飘字/回合节奏；加速/跳过/自动；与 `FightRunner` 解耦（事件总线） | `pc_client/ui/fight_view.py` | 同一场战斗：演出层不阻塞逻辑线程；"跳过"直接出结果；3 场演出不崩 | 5 | MOD-06 + UI-01 |
+| **UI-04** ✅ | 战斗演出 | 读 `FightSystem` 回合事件 → 血条/内力条/招式名/飘字/回合节奏；加速/跳过/自动；与 `FightRunner` 解耦（事件总线） | `pc_client/ui/fight_view.py` | 同一场战斗：演出层不阻塞逻辑线程；"跳过"直接出结果；3 场演出不崩 | 5 | MOD-06 + UI-01 |
 | **UI-05** | 长尾界面（可选，M3/M4） | 剩余 ~40–50 个界面：神兵/自创/家园/梦境/比武/师门/图鉴/挑战/科举/赌坊/象棋/论剑…按 `res/Layer` 分组，每屏 0.5–1.5 人日 | 每屏一个 panel 文件 | 能打开、能读数据、核心按钮生效 | 30–60 | M3 起排，按优先级切块 |
 
 **C 小计（M2 范围 = UI-01..04）：27 人日**（区间 22–32）；**UI-05 另计 30–60**。
@@ -230,17 +228,16 @@ M4 全界面     = M3(145) + UI-05 余下(30)                                   
 
 ---
 
-## 6. 当前调度清单（2026-12-19 21:45 刷新）
+## 6. 当前调度清单（2026-12-19 22:25 刷新）
 
-**当前位置**：**done 17 张 / 57.5 人日（39.3%）**：CORE-00..07 全部完成 + MOD-01/02/03/06 + UI-01 + DOC-01/02；全套回归 + `pm.py gate --full` 全绿；
-无 review、无 claimed；**ready 9 张 = MOD-04、MOD-05、MOD-07、MOD-08、MOD-09、MOD-10、UI-02、UI-04、INT-04**。
-**M1 无头核心只剩 MOD-04（任务）+ MOD-05（地图/行动/挂机）**；UI-02 已解锁可并行。
+**当前位置**：**done 22 张 / 81.7 人日（55.7%，盘面 32 卡 / 146.7 人日）**；无 review、无 claimed；
+**ready 6 张 = MOD-07（3.5g）、MOD-08（5g）、MOD-09（6g）、MOD-10（5g）、INT-02（2g）、INT-04（2g，可选）**；
+todo 还剩 10 张 / 65.0 人日（UI-03 等 MOD-09；UI-05/INT-01/INT-03 等后续）。**M1 无头核心已齐**（CORE-00..07 + MOD-01/02/04/05/06）。
 
-1. **立即派发（建议 2-4 路并行，均 ready）**：**MOD-04**（owner `mod-04`，`probes/task/**` + `shims/requests/mod_task.lua`，4g）、**MOD-05**（owner `mod-05`，`probes/map/**` + `shims/requests/mod_map.lua`，7g）——收完即 M1 无头核心齐；**UI-02**（owner `ui-02`，`pc_client/ui/panels/**`，8g，依赖 UI-01 + MOD-01/02/03 ✓）；**UI-04**（owner `ui-04`，战斗演出 5g，依赖 MOD-06 ✓）。
-2. **其余 ready**：MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、INT-04（资源解包 2g，可选）。
-3. **待合并 shim 请求（`pm.py shims` 2 条 PENDING）**：`mod_fight.lua`（AnimResManager spine38 无头化桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 冲穴全局→10_cc 静默层；`Record` 写档链 `DataBase/HttpManagerEx`；`ShenBingEffct` 已由 CORE-06 boot 覆盖）；合并后 `pm.py shim-done <name>`。
-4. **UI 后续**：UI-03（核心界面组 B）等 MOD-04/05/09；UI-05 长尾按屏切块后置；INT-01/02/03 等 M1/M2 收口（PyInstaller 未装，需 pip 或 embeddable Python）。
-5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。
-   验收永远一条命令：`D:/software/python/python pc_client/probes/<area>/run.py` → 退出码 0。**新对话用不同 `--agent` 名**（mod-04 / mod-05 / ui-02 / ui-04）。
+1. **立即派发（建议并行）**：**MOD-09**（活动/商城/钱包/邮件 6g，owner `mod-09`；**优先**——它解锁 UI-03 最后依赖）、**MOD-07**（家园 3.5g，owner `mod-07`）、**MOD-08**（比武/PVP 5g，owner `mod-08`）、**MOD-10**（挑战/梦境/传承/师门 5g，owner `mod-10`）、**INT-02**（回归测试套件 2g，owner `int-02`：把现有 10+ 探针合成一条 `run_tests` 命令）、INT-04（资源解包 2g，可选）。
+2. **未决 shim（`pm.py shims` 3 PENDING）**：`mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record` 写档链 `DataBase:getLuaTable/setLuaTable`+`HttpManagerEx`；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（仅剩 **`PopText` 被 `Definition.lua:666` 覆盖成 UI 版**→`Resource` 缺 `Layer/PartUI/PartUI.lua`；建议 10_cc 静默层/boot 重设）。`mod_map.lua` 已 closed；`mod_role`/`mod_skill` done。非 shim 记录：`getStep` 死循环 / `getRewards` 首次 nil / `WEB_TIME=0` 需 SetTime / 领悟状态机只在 `client_fz` / EventSink `doViewEvent` 需真实 uiNode（UI-04 改用 snapshot）。
+3. **UI 后续**：UI-03（核心界面组 B 7 面板，owner `ui-03`，已补 `probes/ui/run.py` 写权限）等 MOD-09 落地后 ready；UI-05 长尾按屏切块后置（M3）；INT-01 等 UI-03；INT-03 打包（PyInstaller 未装）。
+4. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。
+   验收永远一条命令：`D:/software/python/python pc_client/probes/<area>/run.py` → 退出码 0。**新对话用不同 `--agent` 名**（mod-07 / mod-08 / mod-09 / mod-10 / int-02）。
 
 > 实时看板：`pm/board.json`（`pm.py status/ready`）；初始机器可读版：`reports/agent_tasks.json`（27 卡）；交接文档：`pm/HANDOFF.md`。

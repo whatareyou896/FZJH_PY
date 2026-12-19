@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 21:45，CORE-07 与 MOD-03 已验收）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-19 22:25，MOD-04/05 与 UI-02/04 已验收）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 17 卡 / 57.5 人日（39.3%）** —— CORE-00..07 全部完成，模块层 MOD-01/02/03/06，UI-01，DOC-01/02；无 review/claimed；**ready 9 张** = MOD-04（任务 4g）、MOD-05（地图/行动/挂机 7g）、MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、**UI-02（核心界面组 A 8g，已解锁）**、UI-04（战斗演出 5g）、INT-04（2g，可选）。M1 无头核心只剩 MOD-04 + MOD-05；UI-03 等 MOD-04/05/09，INT-01..03 等 M1/M2 收口。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 22 卡 / 81.7 人日（55.7%）** —— CORE-00..07 + CORE-06H 全部完成；模块层 MOD-01/02/03/04/05/06；UI-01/02/04；DOC-01/02；**无 review/claimed**；**ready 6 张** = MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、INT-02（回归测试套件 2g）、INT-04（资源解包 2g，可选）。M1 无头核心（CORE-00..07 + MOD-01/02/04/05/06）已齐；剩余 todo 10 卡 / 65.0 人日：6 张 ready + UI-03（等 MOD-09）、UI-05（M3 后）、INT-01（等 M1/UI-03）、INT-03（等 M2）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -27,9 +27,14 @@
 | MOD-06 | 12.5 | `probes/fight/run.py` + `headless_fight.lua`：FightRunner 同拓扑的无头 PvE（HeadlessUpdater 10FPS 逻辑帧、EventSink 4526 条事件、AnimResManager 无头桩）；公式对拍 7/7、seed=42 1851 帧 LOSE、同种子轨迹哈希一致、seed=123 不同、qi 写回 Role | `pc_client/probes/fight/run.py`（PASS，两轮稳定）|
 | CORE-07 | 1.5 | `core/replay.py`：`FixtureStore`（`pc_client/fixtures/<seq>_<endpoint>.json`）、`RecordingNet`/`ReplayNet`（离线回放桥）、`StartupChainRunner`（同一段 Lua 录制/回放启动链）、`UndefinedGlobalGuard`（`__index` 告警汇总）、`ReplayLogger`（LogSystem 落 `pc_client/logs/`）；fixtures 6 条 | `pc_client/probes/replay/run.py`（25 项 PASS：录制 6 接口→停服断网回放同 Role→告警/日志落盘）|
 | MOD-03 | 7 | `probes/meridian/run.py`：经脉 8 脉冲穴/`dukangyin` 进 `final_attr('atk')`；神兵 84 特效/ATK 公式对拍/`_shenbingCache` 进 `final_attr`；拳脚天赋；自创武学 Zhou/SkillCreator；领悟境界表 1..9/残页 657/私服 6 端点契约；缺口登记 `shims/requests/mod_meridian.lua` | `pc_client/probes/meridian/run.py`（34 项 PASS，两轮稳定）|
+| CORE-06H | 0.2 | boot 热修：`load_loader_globals` loadBase 段补 `Observable = require("app.extends.observable.Observable")`（解决了 mod_task/mod_map 共同缺口）；`probes/task/run.py` 去掉本地兜底并加「boot 注入」断言 | `pc_client/probes/boot/run.py`（13 PASS）、`probes/task/run.py`（34 PASS）|
+| MOD-04 | 4 | `probes/task/run.py`：主线 task16 经接取→refreshTasks 计数→完成 submitTask（奖励入货币/入包）；师门 TeacherTask 接/交（贡献点/次数/奖励）；TeacherBuildSystem info/start/finish 写回；日常 Task2 挂机任务落字段；存档字段回写一致；缺口 `mod_task.lua` | `pc_client/probes/task/run.py`（34 项 PASS）|
+| MOD-05 | 7 | `probes/map/run.py`：以 BootRuntime 建 `fb01`（45 房间）；getStep 相邻 1/隔一 2、条件索引 0→1；行动力扣减（jing/tili）；挂机 60s/120s 产出结算；MapRole 房间状态；缺口 `mod_map.lua`（已 closed） | `pc_client/probes/map/run.py`（23 项 PASS，两轮稳定）|
+| UI-02 | 8 | `ui/panels/` 6 面板（Login/MainHUD/Attr/Bag/Skill/Meridian）自包含 QWidget、复用 UI-01 widgets；数据走 RoleHandle + 原版 API；`probes/ui/run.py --panels A` 分支（默认无参 UI-01 不动）；加点后 saveRole 重载持久化 | `pc_client/probes/ui/run.py --panels A`（26 项 PASS；默认 UI-01 PASS）|
+| UI-04 | 5 | `ui/fight_view.py`（FightView/FighterCard 血内条+飘字+QTimer 1x/2x/跳过/自动）+ `ui/fight_panel.py`（FightPanel/自绘 ResultDialog）+ `probes/ui/fight_demo.py`；消费 MOD-06 逐帧 snapshot（放弃 doViewEvent 事件对象：需真实 uiNode），3 场 seed=42/43/44 后台线程+UiBridge 派发 | `pc_client/probes/ui/fight_demo.py`（24 项 PASS，两轮稳定）|
 
-累计 **57.5 人日 / 17 张卡**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
-备注：CORE-07 不新增 shim 缺口（`pc_client/logs/` 已加入 `.gitignore`）；`shims/README.md` 缺口表新增 `mod_meridian.lua` PENDING（冲动全局 `Audio/PopText/XingZhenEffects`→10_cc 静默层、`Record` 写档链→CORE-01/06、`ShenBingEffct` 已被 CORE-06 覆盖；神兵缓存语义与领悟只在 client_fz 两条仅记录）；`mod_fight.lua` 仍 PENDING；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（可开 DOC 卡）；项目计划书 §0.1 已更新到 17 卡 / 57.5 人日。
+累计 **81.7 人日 / 22 张卡（32 卡盘 / 146.7 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+备注（**未决 shim 关注**）：`pm.py shims` 3 条 PENDING —— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（可开 DOC 卡）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
 ## 3. 必跑回归（改任何 shim 后）
@@ -51,6 +56,10 @@ $P pc_client/probes/boot/run.py      # CORE-06：13 项 PASS（启动链 + 网�
 $P pc_client/probes/fight/run.py     # MOD-06：PASS（公式 7/7 + 战斗 1851 帧 + 复现性 + 写回）
 $P pc_client/probes/replay/run.py    # CORE-07：25 项 PASS（自动录制→停服断网回放同 Role）
 $P pc_client/probes/meridian/run.py  # MOD-03：34 项 PASS（经脉/神兵/拳脚/自创/领悟）
+$P pc_client/probes/task/run.py      # MOD-04：34 项 PASS（主线/师门/师门建设/日常/存档回写）
+$P pc_client/probes/map/run.py       # MOD-05：23 项 PASS（地图移动/行动力/挂机 60s/MapRole）
+$P pc_client/probes/ui/run.py --panels A        # UI-02：26 项 PASS（默认无参 → UI-01 32 项 PASS）
+$P pc_client/probes/ui/fight_demo.py            # UI-04：24 项 PASS（3 场后台线程+快照演出/跳过）
 $P pc_client/core/boot.py            # 单条启动到 Role 摘要（atk / lv / name）
 $P pc_client/core/loop.py            # 主循环冒烟 RESULT: PASS
 $P pm/pm.py gate --full              # 只读区 + 回归
@@ -59,11 +68,15 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **下一步派发（ready 9 张，互不重叠）**：**MOD-04**（任务系统 4g，owner `mod-04`，own: `probes/task/**` + `shims/requests/mod_task.lua`）、**MOD-05**（地图/行动/移动/挂机 7g，owner `mod-05`，own: `probes/map/**` + `shims/requests/mod_map.lua`）——这两张收完 **M1 无头核心齐**；**UI-02**（核心界面组 A 8g，owner `ui-02`，own: `pc_client/ui/panels/**` + `pc_client/probes/ui/run.py`，已解锁）可与 MOD-04/05 并行；**UI-04**（战斗演出 5g，owner `ui-04`，own: `pc_client/ui/fight_view.py` + `pc_client/ui/fight_panel.py`（ui/ 根，不占 panels/**）+ `pc_client/probes/ui/fight_demo.py`；依赖 MOD-06 ✓）；其余 ready：MOD-07（3.5g）、MOD-08（5g）、MOD-09（6g）、MOD-10（5g）、INT-04（2g，可选）。**21:50 总头已调整 UI-02/UI-04 所有权（原本 UI-04 的 `ui/panels/fight_panel.py` 与 UI-02 的 `ui/panels/**` 重叠且两者缺自检脚本写权限，现四张两两无重叠，可同时 claim）。**
-2. **在途 shim 请求（`pm.py shims` 2 条 PENDING）**：`mod_fight.lua`（AnimResManager 无头化桩 → 建议随 UI-04 或 core 热修卡合并）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects`→10_cc 静默层；`Record`→DataBase/HttpManagerEx；`ShenBingEffct` 已由 CORE-06 boot 覆盖）；合并后 `shim-done <name>`。`shims/README.md` 表已同步。
-3. **CORE-07 提示**：`pc_client/fixtures/` 6 条启动链 fixture + `core/replay.py`；后续探针可用 `ReplayNet` 离线回放（无需私服进程）；`UndefinedGlobalGuard` 可挂进 boot/probes 抓未定义全局；`pc_client/logs/` 已被 `.gitignore`。
-4. **UI 后续**：UI-03（核心界面组 B）等 MOD-04/05/09；UI-05 长尾按屏切块后置；INT-01/02/03 等 M1/M2 收口（打包 PyInstaller 未装，需 pip 或 embeddable Python）。
-5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。**新对话务必用不同 `--agent` 名**（如 `mod-04`/`mod-05`/`ui-02`）。
+1. **下一步派发（ready 6 张，互不重叠）**：**MOD-09**（活动/商城/钱包/邮件 6g，owner `mod-09`，收完后解锁 UI-03 最后一块依赖）、**MOD-07**（家园 3.5g，owner `mod-07`）、**MOD-08**（比武/PVP 5g，owner `mod-08`）、**MOD-10**（挑战/梦境/传承/师门 5g，owner `mod-10`）、**INT-02**（回归测试套件 2g，owner `int-02`，把现有探针合成一条命令）、INT-04（资源解包 2g，可选）。UI-03 的 `owned_paths` 已由总头补上 `pc_client/probes/ui/run.py`（verify `--panels B` 需要扩展该自检入口）；各新对话请用不同 `--agent` 名。
+2. **未决 shim 关注（`pm.py shims`：3 条 PENDING）**：
+   - `mod_fight.lua`：`AnimResManager` spine38 无头桩（探针 `package.preload` 闭环）→ 可随后续战斗任务或 `10_cc` 静默层合入，合后 `shim-done mod_fight`；
+   - `mod_meridian.lua`：`Audio/PopText/XingZhenEffects` 静默哑对象（建议 `10_cc.lua` 静默层）；`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 桩（建议 boot/CORE-01）；`ShenBingEffct` 已由 boot 覆盖；
+   - `mod_task.lua`：**仅剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版**（→ `Resource` 缺 `Layer/PartUI/PartUI.lua`）导致任务链崩 → 建议 `10_cc.lua` 静默层或 boot 加载 Definition 后按 headless 重设 `PopText/RichPrint`；`Observable` 已由 CORE-06H 解决；
+   - `mod_map.lua` 已 closed（`Observable` 已解决；`getStep` 死循环 / `getRewards` 首次 nil 属原版 bug，供下游调用方注意）；`mod_role`/`mod_skill` 已 done。合并后 `pm.py shim-done <name>` 并更新 `shims/README.md`。
+3. **CORE-07 回放/日志**：`core/replay.py` 的 `ReplayNet` 可离线回放启动链（无需私服进程）；新探针可复用 `ReplayNet`/`UndefinedGlobalGuard`；`pc_client/logs/` 已 gitignore、`fixtures/` 已入库。
+4. **UI 后续**：UI-03（核心界面组 B 7 面板）等 **MOD-09** 落地（已有 UI-01、MOD-04/05 ✓）；UI-05 长尾按屏切块后置（M3）；INT-03 打包（PyInstaller 未装，需 pip 或 embeddable Python）；INT-01 等 UI-03。
+5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。**新对话务必用不同 `--agent` 名**（mod-07 / mod-08 / mod-09 / mod-10 / int-02）。
 
 ## 5. 坑清单（血泪，别再踩）
 
@@ -87,6 +100,7 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 - **战斗系统（MOD-06）**：无头战斗用 `probes/fight/headless_fight.lua`（复刻 `FightRunner:newRun` 拓扑：HeadlessUpdater 10FPS 逻辑帧 + EventSink 事件流 + `runUntilFinish` 帧上限 + `fightEnd()`/`writeBack`）；`AnimResManager` 依赖 spine38，无头时 `initAnimResInfo` 空表全 assert → 用 `package.preload` 桩查 `animRes` 表建索引（伤害/命中只走数据表，可复现）；`LogSystem.enabled=false` 关 FightLog；同存档+`setRandomSeed(42)` 轨迹哈希一致（1851 帧 LOSE，4526 事件）。NPC 对手/主动技能命令流/UI-04 事件导出是后续增量。
 - **回放/日志（CORE-07）**：`core/replay.py` 的 `RecordingNet`/`ReplayNet` 继承 `NetRuntime`，fixtures 在 `pc_client/fixtures/<seq>_<endpoint>.json`（6 条启动链）；`StartupChainRunner` 同一段 Lua 跑录制/回放（回放时 `request_sync/handshake/_do_request` 抛错，确保零网络调用）；`UndefinedGlobalGuard` 用 `_G.__index` 收集未定义全局；`pc_client/logs/` 运行期生成、已 gitignore。`probes/replay/run.py` 会自动拉起私服录制再停服断网回放。
 - **经脉/神兵/拳脚/自创/领悟（MOD-03）**：经脉印记 `dukangyin` 与神兵特效都能在 `final_attr('atk')` 观测（神兵本体走 `_shenbingCache`→`RoleModule.getBuffAttr`，非普通背包实例）；神兵 84 条特效表、冲穴成功 state 1→2；拳脚 `FistFootSystem` 天赋字段/分支 id；自创 ZhaoCreator/SkillCreator 模板；领悟状态机 `ActiveZhaoMeditateSystem` 只在私服 `client_fz`（官方 APK 无），探针按配置表（境界 1..9/残页 657）+ 私服 6 端点契约核对；缺口见 `mod_meridian.lua`。
+- **headless 全局/原版坑（MOD-04/05/UI-04 新增）**：`Definition.lua:666` 会把 `00_env` 的 no-op `PopText` 覆盖成 UI 实现（→ `Resource` 缺 `Layer/PartUI/PartUI.lua`）导致任务链崩；`Definition.lua:260` 把 `WEB_TIME` 重置 0，无网络时需显式 `SetTime(ts)`；`BaseMap:ctor` 需全局 `Observable`（CORE-06H 已由 boot 注入）；`BaseMap.lua:3071 getStep` 目标不可达会死循环（只测可达节点/UI 寻路加循环上限）；`CalHangUpTaskRewards:getRewards` 首次返回 nil（连调两次）；UI-04 证明 MOD-06 的 EventSink `doViewEvent` 1939 次需真实 uiNode（不能用事件对象做稳定数据源）→ 演出改用逐帧 `snapshot`（qi/neili/eventCount），事件流细化留后续。
 - **只读区**：`apk_decrypted/**`、`apk_official_decrypted/**`、`jhserver/**`（`pm.py submit` 会校验；跑私服只写 `boot_log.txt`/`session_key.txt`/`backups/` 等非 `.py/.sh/.bat`，不触指纹）。
 - **提交被“越界”拦住**：说明你改了别的卡/shims 的文件。正确做法是让总头登记热修卡（参考 `CORE-00H/CORE-00I`）或扩权后重新 `claim`（CORE-04 就扩过 `30_helper.lua/loader.py/00_env.lua`）。
 
@@ -100,10 +114,13 @@ core/loop.py         MainLoop(L)：tick/step/run_for/run_until/drain、add_block
                      set_logic_loop/set_render_loop、count/pool_count/pending/stats/errors/reset、cc
 core/net.py          NetRuntime(L)：_PC_NET 桥（submit/pop/cancel）、JMForLua 容器（JHHU02/FZJH02/FZJH03）、
                      register_keys/handshake/verify_signature/stats + 同步 request_sync（CORE-05）
-core/boot.py         BootRuntime：Loader 32 全局注入 + 完整 User:loadRole + 网络握手/启动闸门/download_user_file_2（CORE-06）
+core/boot.py         BootRuntime：Loader 32 全局注入（含 Observable）+ 完整 User:loadRole + 网络握手/启动闸门/download_user_file_2（CORE-06/06H）
 core/replay.py       FixtureStore/RecordingNet/ReplayNet/StartupChainRunner/UndefinedGlobalGuard/ReplayLogger（CORE-07）
-fixtures/            启动链录制 fixture（6 条 JSON + README；离线回放用）
 core/fight_bridge.py 战斗系统桥（MOD-06 产物，可选）
+ui/panels/           UI-02 六个核心面板（Login/MainHUD/Attr/Bag/Skill/Meridian）+ UI-03 待加 7 面板
+ui/fight_view.py     战斗演出视图（FightView/FighterCard，1x/2x/跳过/自动；UI-04）
+ui/fight_panel.py    FightPanel + 自绘 ResultDialog（UI-04；在 ui/ 根，不占 panels/）
+fixtures/            启动链录制 fixture（6 条 JSON + README；离线回放用）
 shims/00_env.lua     环境基础（Lua5.2 垫片 / 常量 / extends / cocos functions / pairs __pairs / require .lua）
 shims/10_cc.lua      cocos 无头运行时（CORE-02）
 shims/20_third.lua   third 核心全局（CORE-03：rx/async/coroutine/encryptor/json/http/module/cache/Random/dotween…）
@@ -114,7 +131,8 @@ shims/60_bus.lua     原版 CoroutinePool/CoroutineStack/AsyncFunction 链 + Mes
                      MainControllLayer 桩 + socket.gettime + _PC_BUS（CORE-04）
 probes/storage/run.py  probes/cc/run.py  probes/bus/run.py  probes/net/run.py  probes/third/run.py
 probes/role/run.py     probes/skill/run.py  probes/ui/run.py  probes/boot/run.py  probes/fight/run.py
-probes/replay/run.py   probes/meridian/run.py  已验收自检脚本
+probes/replay/run.py   probes/meridian/run.py  probes/task/run.py  probes/map/run.py
+probes/ui/fight_demo.py（UI-04）  已验收自检脚本
 logs/                 运行期日志目录（CORE-07 ReplayLogger 写入；gitignore）
 saves/               运行期存档目录（ignored：userdefault.json、luaTablePath/）
 ```
