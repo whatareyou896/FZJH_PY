@@ -9,10 +9,10 @@
 |---|------|----------|----------|-------|
 | 1 | `00_env.lua` | 第 0 节 **Lua 5.1 专有 API 垫片**（`unpack/loadstring/math.mod/table.maxn/table.getn/setfenv/getfenv/module/debug.traceback` 参数转置）；目录全局（`PC_ROOT/PC_CLIENT_DIR/PC_SHIMS_DIR/PC_ASSETS`）、`constants.lua`、`MapIsEmpty/clone/tableCover/switch/string.split/table.keys/table.length`、**`pairs` 认 `__pairs`**（CORE-00H）、**`require` 兼容 `.lua` 后缀**（CORE-00I）、`PRINT_MODE/ROLE_AGE_LIMIT/DEBUG_MODE`、时间函数、`printTable`、dofile 原版 `extends/{tableEx,StringEx,MathEx}.lua` + `cocos/cocos2d/functions.lua` | 定稿（改动须走热修卡） | core |
 | 2 | `10_cc.lua` | **已完成 CORE-02**：`_PC_CC` 调度器、`cc.Director`/Scheduler、`cc.Node`+30 余子类、`ccui.*`/`ccexp`/`display`、常量枚举、哑对象树、静默开关+监听收集、未知符号自动 stub、默认 `cc.UserDefault`/`cc.FileUtils` | 冻结（扩展走新卡） | core |
-| 3 | `20_third.lua` | `inherit/assertIsInstance/NewClass/class/abstract`、`requireWithEncrypt` | CORE-03 扩展（rx/async/coroutine/encryptor/json/http/module/cache/Random/dotween…） | core |
+| 3 | `20_third.lua` | **已完成 CORE-03**：原版 third 直通（`third` 注册表：rx / async / coroutine / encryptor / json / http / module / cache / Random / inherit / class / dotween / tableProxy / TableToString）；全局别名 `Rx/AsyncFunction/AsyncFunctions/Encryptor/Random/LRU/Http`；rx `CooperativeScheduler` 按需挂 `_PC_CC` 每帧任务（队列空即摘除） | 定稿（改动须走热修卡） | core |
 | 4 | `30_helper.lua` | **已完成 CORE-04**：`Helper = require("app.Helper")`（原版 2176 行 / 84 方法原样并入；附带原版 TableProxy 全局覆写）+ 4 处无头补丁（`isNan` 数值语义、`mathCeil/mathRound`、全局别名 `mathFloor/mathCeil/mathRound/getRange`、`getValueFromScript` 别名） | 定稿（改动须走热修卡） | core |
 | 5 | `40_storage.lua` | **已完成 CORE-01**：双模式 —— 无 `_PC.storage` 为内存桩；有则走原版 `require("app.DataBase")` + 原版 `md5`/`tableToString`，把 `cc.UserDefault`/`cc.FileUtils`/`JMForLua` 接 `core/storage.py`（落盘 `pc_client/saves/`，JHHU02 容器） | 冻结 | core |
-| 6 | `50_net.lua` | `HttpManager` 空桩 | CORE-05 真实化（cc.XMLHttpRequest 线程池 + 加解密 + 签名 + 握手） | core |
+| 6 | `50_net.lua` | **已完成 CORE-05**：`PC_NET_ROOT=http://127.0.0.1:7900/`、`DOMAIN=.../api/v5/`；真实 `cc.XMLHttpRequest`（Python 线程池 + 主线程 pump，空闲自动摘除调度）；`JMForLua` 走 `_PC_NET`（JHHU02 固定 / FZJH03 会话钥）；全局 `json` 换原版 `third.json.json`；`Net` 校验/请求/握手辅助；`HttpManager.recordClickTask` 最低桩 | 定稿（扩展走新卡；完整 `HttpManager` 归 CORE-06） | core |
 | 7 | `60_bus.lua` | **已完成 CORE-04**：`socket.gettime/sleep` 兼容、原版 `MainCoroutinePool`/`BlockCoroutinPool`（`CoroutinePool:create()`）/`CoroutineStack`/`MessageCenter`、`Game` 钩子桩（`addBlockAsyncFunc/schedule/unschedule/setLogicLoop/setRenderLoop/setTime/getTime`）、`MainControllLayer` 桩、`_PC_BUS.step(dt)` 帧推进（控制面 `core/loop.py`） | 定稿（扩展走新卡） | core |
 
 ## 关键约定
@@ -33,9 +33,27 @@ D:/software/python/python pc_client/lua_host.py             # 第一步：公式
 D:/software/python/python pc_client/role_host.py            # 第二步：Role 属性链 9/9
 ```
 
+## 待合并 shim 缺口请求（来自模块探针）
+
+> 请求原文在 `pc_client/shims/requests/<module>.lua`。`pm.py shims` 读的是 `pm/shim_requests/`，
+> 提交后请同时复制一份到 `pm/shim_requests/`；core 合并进公共 shim 后执行 `python pm/pm.py shim-done <module>`。
+> 当前两个请求的缺口都只是**运行时全局缺失**，探针里已用本地兜底绕过（不阻塞模块验收）；建议随 **CORE-06 boot** 统一注入。
+
+| 请求文件 | 来源卡 | 缺口符号 | 触发点（原版） | 期望行为 | 建议落点 | 探针内临时绕过 | 状态 |
+|---|---|---|---|---|---|---|---|
+| `mod_role.lua` | MOD-01 | `EMPTY_FUNC` | `models/role/Role_Item.lua:394` `recordFun()` | 全局 no-op `function() end`（原版 Definition/Loader） | `00_env.lua` 基础全局 | 探针里 `g.EMPTY_FUNC = lambda: None` | **PENDING** |
+| `mod_role.lua` | MOD-01 | `ShenBingEffct`（全局别名） | `models/item/BaseItem.lua:1558`；`RoleModule_GetBaseAttr_GetAtk` | `require("app.models.ShenBing.ShenBingEffct")` 挂全局（原版 Loader `cc.exports.ShenBingEffct`） | `20_third.lua` 别名或 CORE-06 boot | 探针显式 `g.ShenBingEffct = require(...)` | **PENDING** |
+| `mod_skill.lua` | MOD-02 | `HttpManagerEx`（全局） | `skillBreakThrough/SkillBreakThroughSystem.lua:156/199`、`ActiveSkillPracticeModel.lua` 多处 | 原版 `app.extends.Http.HttpManager` 挂全局 `HttpManagerEx`（Loader.lua:272） | CORE-05/06（50_net 或 boot 加载原版 HttpManager） | 探针注入桩捕获请求并同步回调 | **PENDING** |
+| `mod_skill.lua` | MOD-02 | `Item`（全局） | `models/role/Role_Item.lua:1190` `Item:getItemByKey` | `require("app.models.item.Item")` 挂全局 | CORE-06 boot | 探针 `g.Item = require(...)` | **PENDING** |
+| `mod_skill.lua` | MOD-02 | `EMPTY_FUNC`（同 mod_role） | `Definition.lua:39`；`Role_Item:addItemCount` | 同 mod_role | `00_env.lua` 基础全局 | 探针 Lua 侧 `EMPTY_FUNC = function() end` | **PENDING** |
+| `mod_skill.lua` | MOD-02 | `Role._skillBreakThroughSys`（实例字段） | `models/role/Role.lua:1438-1439`（`Role:init` 尾部创建） | 完整 `Role:init` 会创建 `SkillBreakThroughSystem:create(self)`；`role_bootstrap.lua` 的 `minimalInit` 跳过了它，导致 `getSkillLvLimit/getSkillBreId` 空指针 | `role_bootstrap.lua`/CORE-06（决定是否补回创建） | 探针 `__R._skillBreakThroughSys = SkillBreakThroughSystem:create(__R)` | **PENDING** |
+
+> 合并进度可用 `python pm/pm.py shims` 查看；全部合并后本表逐行改为 ✅ 并在对应请求文件旁标 `.done`。
+
 ## 当前状态（2026-12-19 收尾）
 
-- 已完成并通过 `--full` 回归：CORE-00（拆分）、CORE-00H（pairs `__pairs`）、CORE-00I（require `.lua` 后缀）、CORE-01（40_storage 真实化）、CORE-02（10_cc 无头运行时）、CORE-04（lua52 运行时 + 00_env 垫片 + 30_helper 原版并入 + 60_bus 真实化 + core/loop.py）。
+- 已完成并通过 `--full` 回归：CORE-00（拆分）、CORE-00H（pairs `__pairs`）、CORE-00I（require `.lua` 后缀）、CORE-01（40_storage 真实化）、CORE-02（10_cc 无头运行时）、CORE-03（20_third 原版直通 + rx tick）、CORE-04（lua52 运行时 + 00_env 垫片 + 30_helper 原版并入 + 60_bus 真实化 + core/loop.py）、CORE-05（50_net 真实化 + core/net.py：XHR 线程池/主线程 pump、JMForLua JHHU02/FZJH03、响应签名校验、exchange_publickey 握手，四接口对私服 7900 跑通）。
 - 运行时：**Lua 5.2**（lupa `lua52`，`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
-- 回归命令：`core/loader.py`（14/14，lua runtime: Lua 5.2）、`lua_host.py`（与基线逐字节一致）、`role_host.py`（9/9 与基线逐字节一致）、`probes/storage/run.py`（PASS）、`probes/cc/run.py`（41/41 PASS）、`probes/bus/run.py`（67/67 PASS）、`core/loop.py`（PASS）。
-- 待做：CORE-03（20_third 其余库）、CORE-05（50_net）、CORE-06（boot），以及 MOD-01..10 / UI-01..05 / INT-01..04。
+- 回归命令：`core/loader.py`（14/14，lua runtime: Lua 5.2）、`lua_host.py`（与基线逐字节一致）、`role_host.py`（9/9 与基线逐字节一致）、`probes/storage/run.py`（PASS）、`probes/cc/run.py`（41/41 PASS）、`probes/third/run.py`（PASS）、`probes/bus/run.py`（67/67 PASS）、`probes/net/run.py`（47/47 PASS，自动拉起私服）、`probes/role/run.py`（MOD-01，PASS）、`probes/skill/run.py`（MOD-02，18 项 PASS）、`core/loop.py`（PASS）。
+- 待做：**CORE-06（boot，ready，下一棒）**、CORE-07；模块层 MOD-01 done、MOD-02 review；UI-01 claimed；其余 MOD-03..10 / UI-02..05 / INT-01..04 见 `pm/board.json`。
+- 待合并 shim 请求：见上表（`mod_role.lua`、`mod_skill.lua`，均已同步到 `pm/shim_requests/`，`pm.py shims` 显示 2 条 PENDING）。
