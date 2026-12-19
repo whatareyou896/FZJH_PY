@@ -1,0 +1,14 @@
+{
+  "seq": 3,
+  "endpoint": "get_time",
+  "method": "GET",
+  "url": "http://127.0.0.1:7900/api/v5/get_time",
+  "status": 200,
+  "headers": "Server: FzBootServer/2.0 Python/3.12.7\nDate: Sat, 19 Dec 2026 13:44:02 GMT\nContent-Type: application/json;charset=utf-8\nContent-Length: 172\nConnection: close\n",
+  "body": "465a4a48303304c260f553f9e578cc2f925c6f9ba8231ab0436da59b84868d3d11111848cd1fe7cabc93a3a06bf98cc2fbfb111cd0c38be8ae04f9f53a8772fff0982bb0d1d9ed64318fc8afafd500d0f571b53064b9",
+  "request_headers": {},
+  "request_body": "",
+  "recorded_at": "2026-12-19 21:44:02",
+  "seeded": false,
+  "file": "03_get_time.json"
+}

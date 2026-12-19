@@ -49,12 +49,14 @@ D:/software/python/python pc_client/role_host.py            # 第二步：Role �
 | `mod_skill.lua` | MOD-02 | `Role._skillBreakThroughSys`（实例字段） | `models/role/Role.lua:1438-1439`（`Role:init` 尾部创建） | 完整 `Role:init` 会创建 `SkillBreakThroughSystem:create(self)`；`role_bootstrap.lua` 的 `minimalInit` 跳过了它，导致 `getSkillLvLimit/getSkillBreId` 空指针 | `role_bootstrap.lua`/CORE-06（决定是否补回创建） | 探针 `__R._skillBreakThroughSys = SkillBreakThroughSystem:create(__R)` | ✅ 已解决（CORE-06 改走完整 `User:loadRole`/`Role:init`） |
 
 > 合并进度可用 `python pm/pm.py shims` 查看（当前 `mod_role.lua` / `mod_skill.lua` 已 `.done`）。
-> 新增待合并：`mod_fight.lua`（MOD-06 战斗系统）——缺口 1 `AnimResManager` 无头化（spine38 动画资源表，探针用 `package.preload` 桩闭环，建议随 BattleSystem 落地或 10_cc 合入）；缺口 2 `FightLog` 噪声（`LogSystem.enabled=false` 即可，无需合并）。状态 **PENDING**。
+> 新增待合并：
+> - `mod_fight.lua`（MOD-06 战斗系统）——缺口 1 `AnimResManager` 无头化（spine38 动画资源表，探针用 `package.preload` 桩闭环，建议随 BattleSystem 落地或 10_cc 合入）；缺口 2 `FightLog` 噪声（`LogSystem.enabled=false` 即可，无需合并）。状态 **PENDING**。
+> - `mod_meridian.lua`（MOD-03 经脉/神兵/拳脚/自创/领悟）——缺口 1 冲穴运行时全局 `Audio` / `PopText` / `XingZhenEffects`（建议 `10_cc.lua` 静默哑对象）；缺口 2 `Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 上报桩（CORE-01/06）；缺口 3 `ShenBingEffct` 全局（与 mod_role 同类，CORE-06 boot 已覆盖）；缺口 4/5 仅记录（神兵本体只走 `_shenbingCache`；领悟状态机 `ActiveZhaoMeditateSystem` 只在私服 `client_fz`，官方 APK 无）。状态 **PENDING**（探针内兜底，不阻塞）。
 
 ## 当前状态（2026-12-19 收尾）
 
-- 已完成并通过 `--full` 回归：CORE-00（拆分）、CORE-00H（pairs `__pairs`）、CORE-00I（require `.lua` 后缀）、CORE-01（40_storage 真实化）、CORE-02（10_cc 无头运行时）、CORE-03（20_third 原版直通 + rx tick）、CORE-04（lua52 运行时 + 00_env 垫片 + 30_helper 原版并入 + 60_bus 真实化 + core/loop.py）、CORE-05（50_net 真实化 + core/net.py：XHR 线程池/主线程 pump、JMForLua JHHU02/FZJH03、响应签名校验、exchange_publickey 握手，四接口对私服 7900 跑通）。
+- 已完成并通过 `--full` 回归：CORE-00（拆分）、CORE-00H（pairs `__pairs`）、CORE-00I（require `.lua` 后缀）、CORE-01（40_storage 真实化）、CORE-02（10_cc 无头运行时）、CORE-03（20_third 原版直通 + rx tick）、CORE-04（lua52 运行时 + 00_env 垫片 + 30_helper 原版并入 + 60_bus 真实化 + core/loop.py）、CORE-05（50_net 真实化 + core/net.py）、CORE-06（core/boot.py 启动链 + 3 处 shim 落地）、CORE-07（core/replay.py 录制回放 + UndefinedGlobalGuard + LogSystem 落盘；`fixtures/` 6 条）。
 - 运行时：**Lua 5.2**（lupa `lua52`，`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
-- 回归命令：`core/loader.py`（14/14，lua runtime: Lua 5.2）、`lua_host.py`（与基线逐字节一致）、`role_host.py`（9/9 与基线逐字节一致）、`probes/storage/run.py`（PASS）、`probes/cc/run.py`（41/41 PASS）、`probes/third/run.py`（PASS）、`probes/bus/run.py`（67/67 PASS）、`probes/net/run.py`（47/47 PASS，自动拉起私服）、`probes/role/run.py`（MOD-01，PASS）、`probes/skill/run.py`（MOD-02，18 项 PASS）、`core/loop.py`（PASS）。
-- 待做：**CORE-06（boot，ready，下一棒）**、CORE-07；模块层 MOD-01 done、MOD-02 review；UI-01 claimed；其余 MOD-03..10 / UI-02..05 / INT-01..04 见 `pm/board.json`。
-- 待合并 shim 请求：见上表（`mod_role.lua`、`mod_skill.lua`，均已同步到 `pm/shim_requests/`，`pm.py shims` 显示 2 条 PENDING）。
+- 回归命令：`core/loader.py`（14/14）、`lua_host.py`（与基线逐字节一致）、`role_host.py`（9/9）、`probes/storage/run.py`（PASS）、`probes/cc/run.py`（41/41）、`probes/third/run.py`（PASS）、`probes/bus/run.py`（67/67）、`probes/net/run.py`（47/47，自动拉起私服）、`probes/role/run.py`（MOD-01 PASS）、`probes/skill/run.py`（MOD-02 18 项 PASS）、`probes/ui/run.py`（UI-01 32 项 PASS）、`probes/boot/run.py`（CORE-06 13 项 PASS）、`probes/fight/run.py`（MOD-06 PASS）、`probes/replay/run.py`（CORE-07 25 项 PASS，自动录制+断网回放）、`probes/meridian/run.py`（MOD-03 34 项 PASS）、`core/loop.py`（PASS）。
+- 待做：**ready 9 张** = MOD-04（任务 4g）、MOD-05（地图/行动/挂机 7g）、MOD-07（家园 3.5g）、MOD-08（比武/PVP 5g）、MOD-09（活动/商城/钱包/邮件 6g）、MOD-10（挑战/梦境/传承/师门 5g）、UI-02（核心界面组 A 8g）、UI-04（战斗演出 5g）、INT-04（资源解包 2g 可选）；UI-03/UI-05/INT-01..03 待依赖。看板：`pm/board.json`（done 17 / 57.5 人日）。
+- 待合并 shim 请求：`mod_fight.lua`、`mod_meridian.lua` 为 PENDING；`mod_role.lua`、`mod_skill.lua` 已 done。

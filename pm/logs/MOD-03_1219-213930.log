@@ -1,0 +1,48 @@
+冲穴成功
+== MOD-03 经脉/神兵/拳脚/自创/领悟 自检 ==
+
+--- 1. 经脉（Meridian） ---
+  [OK] init() 建 8 条经脉
+  [OK] 穴道表非空（第1条经脉含穴道）
+  [OK] 等级曲线 getMeridianLv 单调递增
+  [OK] 穴道编号可查
+  [OK] 初始 acupointState=1
+  [OK] acupointBreak 冲穴成功 state 1→2
+  [OK] 经脉印记加成进 final_attr(atk)
+  [OK] getMeridianAttrValue 可读经脉属性
+
+--- 2. 神兵（ShenBingEffct + RoleModule atk 钩子） ---
+  [OK] SHENBINGSYS 开关为 true
+  [OK] 特效配置表非空（84 条）
+  [OK] 找到 ATK 类特效 id
+  [OK] ATK 特效直算对拍（floor(currStr*9+7*CN+100)）
+  [OK] 空效武器加成=0
+  [OK] ATK 特效 id 可被 getEffectAttr 反查
+  [OK] 神兵加成进 final_attr(atk)（shenBingItems 本体路径）
+
+--- 3. 拳脚（FistFootSystem + 天赋页） ---
+  [OK] FistFootSystem:create 成功
+  [OK] initData 装入天赋字段
+  [OK] 空 guajiInfo 表示未在修行
+  [OK] 分支资源表 5 类合法 id
+  [OK] getBranchMap(10010) 非空
+  [OK] 天赋技巧资源可查
+  [OK] 角色特性资源可查
+
+--- 4. 自创武学（SkillCreator / ZhaoCreator） ---
+  [OK] 两类自创武学（拳脚/兵器）
+  [OK] ZhaoCreator:create 成功
+  [OK] 招式表 setter 链可用
+  [OK] SkillCreator 模板 id 可设/可读
+  [OK] 自创招式序列化入口存在
+
+--- 5. 领悟（ActiveZhaoMeditate 配置表 + 私服契约） ---
+  [OK] 境界表 1..9 存在
+  [OK] 残页表非空（657 种）
+  [OK] 残页含 toEnergyBase/toProficiencyBase/costTimeBase
+  [OK] 领悟常量表可读（powerToProficiencyBase）
+  [OK] 私服 6 个领悟端点契约齐备
+  [OK] 客户端方法映射齐全（start/cancel/complete/fuse/advance）
+  [OK] 私服客户端领悟系统源码存在（只读核对）
+
+RESULT: PASS（34 项通过 / 0 项失败）

@@ -1,0 +1,14 @@
+{
+  "seq": 2,
+  "endpoint": "get_token",
+  "method": "GET",
+  "url": "http://127.0.0.1:7900/api/v5/get_token",
+  "status": 200,
+  "headers": "Server: FzBootServer/2.0 Python/3.12.7\nDate: Sat, 19 Dec 2026 13:44:02 GMT\nContent-Type: application/json;charset=utf-8\nContent-Length: 204\nConnection: close\n",
+  "body": "465a4a48303304c260f553f9e578cc2f925c6f9ba823f7e975656298ab738830d4f686d9ccde9e209abbd7000732882bceba8fdcd3df1b0639ffb749103a03cb4ed32f521d6381f76cbc70de1c6e381e2648749c1ba1dc0eb27f3fe37e39422ec1ac0551c205",
+  "request_headers": {},
+  "request_body": "",
+  "recorded_at": "2026-12-19 21:44:02",
+  "seeded": false,
+  "file": "02_get_token.json"
+}

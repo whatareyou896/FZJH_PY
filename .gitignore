@@ -12,3 +12,6 @@ pc_client/saves/
 jhserver/boot_log.txt
 jhserver/session_token.txt
 jhserver/boot_capture/
+
+# runtime logs produced by CORE-07 replay logger
+pc_client/logs/

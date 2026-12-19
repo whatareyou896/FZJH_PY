@@ -1,0 +1,61 @@
+repairUserData repairUserData repairUserData
+[undef-global] PC_WALLTIME
+repairUserData repairUserData repairUserData
+[undef-global] ft
+[undef-global] __probe_missing_global_xyz
+========================================================================
+CORE-07 自检：接口录制/回放 + 未定义全局告警 + LogSystem 落文件
+========================================================================
+
+--- 1. 录制阶段（真实私服 + cc.XMLHttpRequest 启动链 → fixtures） ---
+  [server] started jhserver 127.0.0.1:7900 (0.6s)
+  录制结果: ok=True err=None frames=37
+    exchange_publickey       OK keys=3
+    get_token                OK errcode=0
+    get_time                 OK errcode=0
+    getWebConfig             OK errcode=0
+    get_partition_list2      OK errcode=0
+    download_user_file_2     OK userid=10001 lv=50
+  [OK] 录制启动链跑到 Role 就绪
+  [OK] 启动链覆盖 6 个接口（握手 + 4 闸门 + 下载）
+  [OK] 6 步全 OK
+  [OK] 录制到 6 个响应（>= 启动链接口数 6）
+  [OK] fixture 文件命名 <seq>_<endpoint>.json（6 个）
+  [OK] fixture 文件可解析且 seq 1..6 有序
+  [OK] download_user_file_2 fixture 为有效角色响应（seeded=True，body 加密）
+
+--- 2. 回放阶段（断网 + 无服务端进程，同一段 Lua 启动链） ---
+  [OK] 回放前 127.0.0.1:7900 无监听
+  回放结果: ok=True err=None frames=1
+    exchange_publickey       OK keys=3
+    get_token                OK errcode=0
+    get_time                 OK errcode=0
+    getWebConfig             OK errcode=0
+    get_partition_list2      OK errcode=0
+    download_user_file_2     OK userid=10001 lv=50
+  [OK] 断网下回放完成启动链并拿到 Role
+  [OK] 回放 6 步全 OK、顺序同录制
+  [OK] 6 个响应全部来自 fixture（served=6, misses=0）
+  [OK] 回放期间零网络调用（blocked_attempts=0, chain 后 net.network_calls=0）
+  [OK] ReplayNet.request_sync 在回放模式禁用
+  [OK] 回放结束 pump 无残留（_PC_CC.pending()==0）
+  [OK] 回放与录制角色一致（name/lv/exp 相同，atk 误差<1e-9）
+  [OK] 回放启动链未出现未登记的未定义全局（良性探针键除外）
+
+--- 3. 统一未定义全局告警 + 汇总 ---
+  [OK] 读到未定义全局被记录（__probe_missing_global_xyz x2）
+  [OK] 首次读取带 traceback 定位
+  [OK] 汇总字典 / 文本报告包含该符号
+  [OK] 汇总落盘 pc_client/logs/undefined_globals.log
+
+--- 4. LogSystem / MainLogSystem 落文件 ---
+  [OK] LogSystem:log 写入 pc_client/logs/logsystem.log
+  [OK] MainLogSystem:log 写入同一文件
+  [OK] ReplayLogger 记录内存缓冲
+
+--- 5. 录制/回放阶段日志 ---
+  [OK] replay.log 存在且含 record 与 replay 记录
+  [OK] replay.log 含 chain 完成记录
+
+汇总: 25 项通过, 0 项失败
+RESULT: PASS
