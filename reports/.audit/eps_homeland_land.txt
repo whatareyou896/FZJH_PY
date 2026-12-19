@@ -1,0 +1,14 @@
+get_land_store_list
+bidding_land
+get_bidding_land
+query_bidding_info
+get_bidding_return_point
+recycle_land
+get_manage_payment
+get_homeland_cost
+move_home_land
+get_land_info_by_dp
+get_location_max
+get_location_map
+get_shenshi_reward
+settle_overdue_dream

@@ -1,0 +1,4640 @@
+{
+ "source": "ARCHIVE/game-data/sql/tbl_fuben_data.sql + client_fz/res/script/map/map.lua",
+ "official_sql_rows": 57,
+ "client_map_rows": 70,
+ "count": 78,
+ "dungeons": {
+  "fb01": {
+   "fbId": "fb01",
+   "name": "金牛武馆",
+   "title": "第一章",
+   "summary": "金牛武馆名声远扬\n无名小辈无人能挡",
+   "detailDsc": "地图:金牛武馆\n目标:打败张风\n奖励:3000经验3000潜能20点江湖阅历",
+   "entryRoom1": "fb01_01a",
+   "entryRoom2": "fb01_01a",
+   "BGM": "chengzhenyewan",
+   "conditions": [
+    {
+     "name": "打败张风",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 20
+     },
+     {
+      "type": "属性",
+      "name": "money",
+      "value": 1000
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "金牛武馆",
+   "official_entryRoom1": "fb01_01a",
+   "id": 1
+  },
+  "fb02": {
+   "fbId": "fb02",
+   "name": "衡阳刘府",
+   "title": "第二章",
+   "summary": "衡阳少女遭贼戏\n出手相助侠义心",
+   "detailDsc": "地图:衡阳刘府\n目标:将刘秀娘送回刘府\n奖励:4000经验4000潜能30点江湖阅历",
+   "entryRoom1": "fb02_19",
+   "entryRoom2": "fb02_19",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "教训星宿派弟子",
+     "value": 2
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 4000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 4000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 30
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "衡阳刘府",
+   "official_entryRoom1": "fb02_19",
+   "id": 2
+  },
+  "fb03": {
+   "fbId": "fb03",
+   "name": "牛家村",
+   "title": "第三章",
+   "summary": "牛家村内黑衣现\n无名剑客夺神功",
+   "detailDsc": "地图:牛家村\n目标:打败黑衣人和无名剑客\n奖励:5000经验5000潜能40点江湖阅历",
+   "entryRoom1": "fb03_20",
+   "entryRoom2": "fb03_20",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "逃走",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 40
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "牛家村",
+   "official_entryRoom1": "fb03_20",
+   "id": 3
+  },
+  "fb04": {
+   "fbId": "fb04",
+   "name": "荆州城南",
+   "title": "第四章",
+   "summary": "路见不平拔刀助\n绿林贼匪俱胆寒",
+   "detailDsc": "地图:荆州城南\n目标:找回财物和商人女儿\n奖励:6000经验5000潜能50点江湖阅历",
+   "entryRoom1": "fb04_01",
+   "entryRoom2": "fb04_01",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "通关",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 6000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 50
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "荆州城南",
+   "official_entryRoom1": "fb04_01",
+   "id": 4
+  },
+  "fb05": {
+   "fbId": "fb05",
+   "name": "华山村",
+   "title": "第五章",
+   "summary": "村内恶霸欺善小\n善恶有报终须还",
+   "detailDsc": "地图:华山村\n目标:惩戒村里的流氓\n奖励:6000经验5000潜能50点江湖阅历",
+   "entryRoom1": "fb05_01",
+   "entryRoom2": "fb05_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "王铁手",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 6000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 50
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "华山村",
+   "official_entryRoom1": "fb05_01",
+   "id": 5
+  },
+  "fb06": {
+   "fbId": "fb06",
+   "name": "逍遥林",
+   "title": "第六章",
+   "summary": "逍遥宝典失\n江湖风波起",
+   "detailDsc": "地图:逍遥林\n目标:寻找秘籍\n奖励:6000经验5000潜能50点江湖阅历",
+   "entryRoom1": "fb06_07",
+   "entryRoom2": "fb06_07",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "心斋御虚功",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 6000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 50
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "逍遥林",
+   "official_entryRoom1": "fb06_07",
+   "id": 6
+  },
+  "fb07": {
+   "fbId": "fb07",
+   "name": "黄沙寨",
+   "title": "第七章",
+   "summary": "佛家难解世间事\n黄沙寨内血汪洋。",
+   "detailDsc": "地图:黄河流域\n目标:惩戒黄沙寨\n奖励:7000经验5000潜能60点江湖阅历",
+   "entryRoom1": "fb07_35",
+   "entryRoom2": "fb07_35",
+   "BGM": "zhaoze",
+   "conditions": [
+    {
+     "name": "通关",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 7000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 60
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "黄河帮",
+   "official_entryRoom1": "fb07_35",
+   "id": 7
+  },
+  "fb08": {
+   "fbId": "fb08",
+   "name": "青城山",
+   "title": "第八章",
+   "summary": "英雄不慎遭奸计\n青城山上受围攻",
+   "detailDsc": "地图:青城山\n目标:送信\n奖励:8000经验5000潜能70点江湖阅历",
+   "entryRoom1": "fb08_02",
+   "entryRoom2": "fb08_02",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "回到老者旁边",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 8000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 70
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "青城山",
+   "official_entryRoom1": "fb08_02",
+   "id": 8
+  },
+  "fb09": {
+   "fbId": "fb09",
+   "name": "金陵城",
+   "title": "第九章",
+   "summary": "金陵城内恩怨起\n五湖龙王怒涛天",
+   "detailDsc": "地图:金陵城\n目标:劝说萧之羽\n奖励:9000经验5000潜能80点江湖阅历",
+   "entryRoom1": "fb09_12",
+   "entryRoom2": "fb09_01",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "完成任务",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 9000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 80
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "金陵城",
+   "official_entryRoom1": "fb09_12",
+   "id": 9
+  },
+  "fb10": {
+   "fbId": "fb10",
+   "name": "扬州城",
+   "title": "第十章",
+   "summary": "十里扬州春风路\n鸩羽少主循迹来",
+   "detailDsc": "地图:扬州城\n目标:捉住贼人\n奖励:10000经验5000潜能90点江湖阅历",
+   "entryRoom1": "fb10_25",
+   "entryRoom2": "fb10_56",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "通关",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 90
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "扬州城",
+   "official_entryRoom1": "fb10_25",
+   "id": 10
+  },
+  "fb11": {
+   "fbId": "fb11",
+   "name": "南阳",
+   "title": "第一章",
+   "summary": "南阳城中有不平\n仗剑直抒快人心",
+   "detailDsc": "地图:南阳\n目标:杀死虎威山山贼\n奖励:12000经验6000潜能100点江湖阅历",
+   "entryRoom1": "fb11_130",
+   "entryRoom2": "fb11_18",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "新主线通关",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 12000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 6000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 100
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "南阳",
+   "official_entryRoom1": "fb11_130",
+   "id": 11
+  },
+  "fb12": {
+   "fbId": "fb12",
+   "name": "汝州",
+   "title": "第二章",
+   "summary": "汝州城中断银枪\n金风玉露成良缘",
+   "detailDsc": "地图:汝州\n目标:杀死岳熊\n奖励:15000经验7500潜能110点江湖阅历",
+   "entryRoom1": "fb12_03",
+   "entryRoom2": "fb12_03",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "杀死岳熊",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 7500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 110
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "汝州",
+   "official_entryRoom1": "fb12_03",
+   "id": 12
+  },
+  "fb13": {
+   "fbId": "fb13",
+   "name": "嵩山",
+   "title": "第三章",
+   "summary": "天室山秘笈被盗\n剑池坛黑衣再现",
+   "detailDsc": "地图:嵩山\n目标:击败黑衣人\n奖励:18000经验9000潜能120点江湖阅历",
+   "entryRoom1": "fb13_23",
+   "entryRoom2": "fb13_01",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "蒙面人的身份",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 18000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 9000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 120
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "嵩山",
+   "official_entryRoom1": "fb13_23",
+   "id": 13
+  },
+  "fb14": {
+   "fbId": "fb14",
+   "name": "少林寺",
+   "title": "第四章",
+   "summary": "千年古刹遭失窃\n百年武学俱外传",
+   "detailDsc": "地图:少林寺\n目标:击败少林铜人\n奖励:20000经验10000潜能130点江湖阅历",
+   "entryRoom1": "fb14_83",
+   "entryRoom2": "fb14_83",
+   "BGM": "paizhong",
+   "conditions": [
+    {
+     "name": "铜人",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 130
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "少林寺",
+   "official_entryRoom1": "fb14_83",
+   "id": 14
+  },
+  "fb15": {
+   "fbId": "fb15",
+   "name": "苏州城",
+   "title": "第五章",
+   "summary": "苏州城内贼子迹\n阳澄湖边侠客心",
+   "detailDsc": "地图:苏州城\n目标:找寻采花贼\n奖励:20000经验10000潜能140点江湖阅历",
+   "entryRoom1": "fb15_54",
+   "entryRoom2": "fb15_54",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "杀死家丁与凌松羽对话",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 140
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "苏州城",
+   "official_entryRoom1": "fb15_54",
+   "id": 15
+  },
+  "fb16": {
+   "fbId": "fb16",
+   "name": "桃庄",
+   "title": "第六章",
+   "summary": "琴棋诗画数四友\n隐秘深藏有桃庄",
+   "detailDsc": "地图:桃庄\n目标:送酒\n奖励:20000经验10000潜能150点江湖阅历",
+   "entryRoom1": "fb16_01",
+   "entryRoom2": "fb16_01",
+   "BGM": "chengzhenyewan",
+   "conditions": [
+    {
+     "name": "打败妙笔客",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 150
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "梅庄",
+   "official_entryRoom1": "fb16_01",
+   "id": 16
+  },
+  "fb17": {
+   "fbId": "fb17",
+   "name": "龙城山庄",
+   "title": "第七章",
+   "summary": "慕容世居江南岸\n今日无妄遭窃贼",
+   "detailDsc": "地图:龙城山庄\n目标:选择\n奖励:20000经验10000潜能160点江湖阅历",
+   "entryRoom1": "fb17_01",
+   "entryRoom2": "fb17_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "击杀黑衣人",
+     "value": 1
+    },
+    {
+     "name": "逃出燕子坞",
+     "value": 6
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 160
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 160
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "慕容山庄",
+   "official_entryRoom1": "fb17_01",
+   "id": 17
+  },
+  "fb18": {
+   "fbId": "fb18",
+   "name": "华山",
+   "title": "第八章",
+   "summary": "凌云华山顶\n紫霞清风剑",
+   "detailDsc": "地图:华山\n目标:送酒给方敬渊\n奖励:20000经验10000潜能170点江湖阅历",
+   "entryRoom1": "fb18_01",
+   "entryRoom2": "fb18_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "与方敬渊过招",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 170
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "华山",
+   "official_entryRoom1": "fb18_01",
+   "id": 18
+  },
+  "fb19": {
+   "fbId": "fb19",
+   "name": "太行谷",
+   "title": "第九章",
+   "summary": "是非曲直终难断\n绝情总伤多情人",
+   "detailDsc": "地图:太行谷\n目标:解毒\n奖励:20000经验10000潜能180点江湖阅历",
+   "entryRoom1": "fb19_01",
+   "entryRoom2": "fb19_01",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "逃出生天",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 180
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 180
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "绝情谷",
+   "official_entryRoom1": "fb19_01",
+   "id": 19
+  },
+  "fb20": {
+   "fbId": "fb20",
+   "name": "襄阳城",
+   "title": "第十章",
+   "summary": "抗金城中风波起\n荆襄九郡侠名扬",
+   "detailDsc": "地图:襄阳城\n目标:杀死内奸\n奖励:20000经验10000潜能190点江湖阅历",
+   "entryRoom1": "fb20_01",
+   "entryRoom2": "fb20_01",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "杀死陈奇",
+     "value": 1
+    },
+    {
+     "name": "放过陈奇",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 190
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 10000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 190
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "襄阳城",
+   "official_entryRoom1": "fb20_01",
+   "id": 20
+  },
+  "fb200": {
+   "fbId": "fb200",
+   "name": "盛唐阁",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb200_18",
+   "entryRoom2": "fb200_18",
+   "BGM": "tianqifeng",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 2
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "盛唐阁",
+   "official_entryRoom1": "fb200_18",
+   "id": 36
+  },
+  "fb201": {
+   "fbId": "fb201",
+   "name": "酆都城",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb201_50",
+   "entryRoom2": "fb201_50",
+   "BGM": "mengjing",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 2
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "酆都城",
+   "official_entryRoom1": "fb201_50",
+   "id": 37
+  },
+  "fb203": {
+   "fbId": "fb203",
+   "name": "七夕鹊桥",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb203_17",
+   "entryRoom2": "fb203_17",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 3
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "七夕鹊桥",
+   "official_entryRoom1": "fb203_17",
+   "id": 43
+  },
+  "fb204": {
+   "fbId": "fb204",
+   "name": "庙会",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb204_14",
+   "entryRoom2": "fb204_14",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "庙会地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "庙会",
+   "official_entryRoom1": "fb204_14",
+   "id": 44
+  },
+  "fb205": {
+   "fbId": "fb205",
+   "name": "平安小镇",
+   "title": "平安小镇",
+   "summary": "归来今夕岁云徂\n且共平安酒一壶",
+   "detailDsc": "地图:平安小镇\n目标:跟随阿星闯荡平安小镇\n奖励:3000经验3000潜能20点江湖阅历",
+   "entryRoom1": "fb205_14",
+   "entryRoom2": "fb205_14",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 20
+     },
+     {
+      "type": "属性",
+      "name": "money",
+      "value": 1000
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "平安小镇",
+   "official_entryRoom1": "fb205_14",
+   "id": 45
+  },
+  "fb206": {
+   "fbId": "fb206",
+   "name": "地址家园一",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb206_15",
+   "entryRoom2": "fb206_15",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb207": {
+   "fbId": "fb207",
+   "name": "地址家园二",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb207_09",
+   "entryRoom2": "fb207_09",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb208": {
+   "fbId": "fb208",
+   "name": "地址家园三",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb208_12",
+   "entryRoom2": "fb208_12",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb209": {
+   "fbId": "fb209",
+   "name": "地址家园四",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb209_17",
+   "entryRoom2": "fb209_17",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb21": {
+   "fbId": "fb21",
+   "name": "武当山",
+   "title": "第一章",
+   "summary": "拜仙山秘籍被盗\n寻踪迹力挽狂澜",
+   "detailDsc": "地图:武当山\n目标:找回秘籍交给宋远桥\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb21_03",
+   "entryRoom2": "fb21_03",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "找回秘籍交给宋远桥",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "武当山",
+   "official_entryRoom1": "fb21_03",
+   "id": 21
+  },
+  "fb210": {
+   "fbId": "fb210",
+   "name": "七夕天宫",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb210_01",
+   "entryRoom2": "fb210_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 2,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb211": {
+   "fbId": "fb211",
+   "name": "登月楼一层",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb211_01",
+   "entryRoom2": "fb211_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb212": {
+   "fbId": "fb212",
+   "name": "登月楼二层",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb212_01",
+   "entryRoom2": "fb212_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb213": {
+   "fbId": "fb213",
+   "name": "登月楼三层",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb213_01",
+   "entryRoom2": "fb213_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb214": {
+   "fbId": "fb214",
+   "name": "登月楼顶楼",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb214_01",
+   "entryRoom2": "fb214_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb215": {
+   "fbId": "fb215",
+   "name": "凌府",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb215_01",
+   "entryRoom2": "fb215_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 2,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb216": {
+   "fbId": "fb216",
+   "name": "凌府",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb216_01",
+   "entryRoom2": "fb216_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 2,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb217": {
+   "fbId": "fb217",
+   "name": "无间林",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb217_01",
+   "entryRoom2": "fb217_01",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb219": {
+   "fbId": "fb219",
+   "name": "三重幻梦",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb219_09",
+   "entryRoom2": "fb219_09",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb22": {
+   "fbId": "fb22",
+   "name": "落英谷",
+   "title": "第二章",
+   "summary": "落英深处通幽径\n峭壁顶峰藏剑冢",
+   "detailDsc": "地图:落英谷\n目标:寻找剑魔的隐居之地\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb22_02",
+   "entryRoom2": "fb22_02",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "与神雕战斗获胜",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "百花谷",
+   "official_entryRoom1": "fb22_02",
+   "id": 22
+  },
+  "fb220": {
+   "fbId": "fb220",
+   "name": "地宫",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb220_36",
+   "entryRoom2": "fb220_36",
+   "BGM": "mengjing",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 2,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb221": {
+   "fbId": "fb221",
+   "name": "天都峰",
+   "title": "天都峰",
+   "summary": "天都峰上群侠聚\n为护山河天下稷",
+   "detailDsc": "地图:天都峰\n目标:参与武林盟大会\n奖励:3000经验3000潜能20点江湖阅历",
+   "entryRoom1": "fb221_42",
+   "entryRoom2": "fb221_42",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "完成武林盟前置",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 3000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 20
+     },
+     {
+      "type": "属性",
+      "name": "money",
+      "value": 1000
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb222": {
+   "fbId": "fb222",
+   "name": "苍夔谷",
+   "title": "苍夔谷",
+   "summary": "山中苍夔谷\n隐世有秘武",
+   "detailDsc": "地图:苍夔谷\n目标:帮张柔给苗石传话\n奖励:开启拳脚挂机系统20000潜能30000碎银",
+   "entryRoom1": "fb222_98",
+   "entryRoom2": "fb222_98",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "fistsfeetmapwc",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 20000
+     },
+     {
+      "type": "属性",
+      "name": "money",
+      "value": 30000
+     }
+    ],
+    []
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb23": {
+   "fbId": "fb23",
+   "name": "四川唐门",
+   "title": "第三章",
+   "summary": "侠义冠蜀地\n出手为不平",
+   "detailDsc": "地图:四川唐门\n目标:救出萧红叶\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb23_61",
+   "entryRoom2": "fb23_61",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "抵达唐家堡大门",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "四川唐门",
+   "official_entryRoom1": "fb23_61",
+   "id": 23
+  },
+  "fb24": {
+   "fbId": "fb24",
+   "name": "峨眉山",
+   "title": "第四章",
+   "summary": "千载峨眉有奇险\n百年江湖是人生",
+   "detailDsc": "地图:峨眉山\n目标:打败黑衣人\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb24_03",
+   "entryRoom2": "fb24_02",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "结束",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "峨眉山",
+   "official_entryRoom1": "fb24_03",
+   "id": 24
+  },
+  "fb25": {
+   "fbId": "fb25",
+   "name": "长安城",
+   "title": "第五章",
+   "summary": "谪仙楼内救优伶\n长安城中惩奸恶",
+   "detailDsc": "地图:长安城\n目标:杀死衙内\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb25_14",
+   "entryRoom2": "fb25_01",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "离去",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "长安城",
+   "official_entryRoom1": "fb25_14",
+   "id": 25
+  },
+  "fb26": {
+   "fbId": "fb26",
+   "name": "武功镇",
+   "title": "第六章",
+   "summary": "毙山贼侠客出手\n灭镇海武功留名",
+   "detailDsc": "地图:武功镇\n目标:杀死薛镇海\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb26_18",
+   "entryRoom2": "fb26_18",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "杀死薛镇海",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "武功镇",
+   "official_entryRoom1": "fb26_18",
+   "id": 26
+  },
+  "fb27": {
+   "fbId": "fb27",
+   "name": "终南山",
+   "title": "第七章",
+   "summary": "终南山上寻武道\n全真教中会群英",
+   "detailDsc": "地图:终南山\n目标:打败全真高手\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb27_54",
+   "entryRoom2": "fb27_50",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "打败全真精英",
+     "value": 6
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "终南山",
+   "official_entryRoom1": "fb27_54",
+   "id": 27
+  },
+  "fb28": {
+   "fbId": "fb28",
+   "name": "古陵",
+   "title": "第八章",
+   "summary": "终南山后有人烟\n死人陵中藏宝典",
+   "detailDsc": "地图:古陵\n目标:选择\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb28_01",
+   "entryRoom2": "fb28_01",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "打败李莫愁",
+     "value": 1
+    },
+    {
+     "name": "打败小龙女",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "古墓",
+   "official_entryRoom1": "fb28_01",
+   "id": 28
+  },
+  "fb29": {
+   "fbId": "fb29",
+   "name": "万灵谷",
+   "title": "第九章",
+   "summary": "揭面纱黑衣终露首\n寻解药深入万毒窟",
+   "detailDsc": "地图:万灵谷\n目标:取回解药\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb29_23",
+   "entryRoom2": "fb29_23",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "将解药给凌霜",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "五毒教",
+   "official_entryRoom1": "fb29_23",
+   "id": 29
+  },
+  "fb30": {
+   "fbId": "fb30",
+   "name": "大理城",
+   "title": "第十章",
+   "summary": "蛇骨塔中救世子\n大理境内侠名扬",
+   "detailDsc": "地图:大理城\n目标:救出段翡\n奖励:25000经验12500潜能200江湖阅历",
+   "entryRoom1": "fb30_01",
+   "entryRoom2": "fb30_01",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "打败柳玄风",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 25000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 12500
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 5000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 5000
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "大理城",
+   "official_entryRoom1": "fb30_01",
+   "id": 30
+  },
+  "fb301": {
+   "fbId": "fb301",
+   "name": "扬州家园",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb301_217",
+   "entryRoom2": "fb301_217",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "东大街地图",
+   "official_entryRoom1": "fb301_435",
+   "id": 46
+  },
+  "fb302": {
+   "fbId": "fb302",
+   "name": "苏州家园",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb302_217",
+   "entryRoom2": "fb302_217",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "西大街地图",
+   "official_entryRoom1": "fb302_435",
+   "id": 47
+  },
+  "fb303": {
+   "fbId": "fb303",
+   "name": "襄阳家园",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb303_217",
+   "entryRoom2": "fb303_217",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "南大街地图",
+   "official_entryRoom1": "fb303_435",
+   "id": 48
+  },
+  "fb304": {
+   "fbId": "fb304",
+   "name": "长安家园",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb304_217",
+   "entryRoom2": "fb304_217",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "北大街地图",
+   "official_entryRoom1": "fb304_435",
+   "id": 49
+  },
+  "fb305": {
+   "fbId": "fb305",
+   "name": "盛唐阁",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb305_03",
+   "entryRoom2": "fb305_03",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 2,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb306": {
+   "fbId": "fb306",
+   "name": "红松阁",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb306_18",
+   "entryRoom2": "fb306_18",
+   "BGM": "tianqifeng",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30001
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15001
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 201
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb307": {
+   "fbId": "fb307",
+   "name": "论剑坡",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb307_01",
+   "entryRoom2": "fb307_01",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb308": {
+   "fbId": "fb308",
+   "name": "云镇孙府",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb308_16",
+   "entryRoom2": "fb308_16",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  },
+  "fb31": {
+   "fbId": "fb31",
+   "name": "镜照居",
+   "title": "第一章",
+   "summary": "山中有天涧\n神僧居此间",
+   "detailDsc": "地图:镜照居\n目标:找到镜照大师\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb31_03",
+   "entryRoom2": "fb31_03",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "一灯",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "一灯居",
+   "official_entryRoom1": "fb31_03",
+   "id": 31
+  },
+  "fb311": {
+   "fbId": "fb311",
+   "id": 50,
+   "name": "户型1",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb311_60",
+   "entryRoom2": "fb311_60",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型1",
+   "official_entryRoom1": "fb311_60"
+  },
+  "fb312": {
+   "fbId": "fb312",
+   "id": 51,
+   "name": "户型2",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb312_49",
+   "entryRoom2": "fb312_49",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型2",
+   "official_entryRoom1": "fb312_49"
+  },
+  "fb313": {
+   "fbId": "fb313",
+   "id": 52,
+   "name": "户型3",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb313_47",
+   "entryRoom2": "fb313_47",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型3",
+   "official_entryRoom1": "fb313_47"
+  },
+  "fb314": {
+   "fbId": "fb314",
+   "id": 53,
+   "name": "户型4",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb314_52",
+   "entryRoom2": "fb314_52",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型4",
+   "official_entryRoom1": "fb314_52"
+  },
+  "fb315": {
+   "fbId": "fb315",
+   "id": 54,
+   "name": "户型5",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb315_54",
+   "entryRoom2": "fb315_54",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型5",
+   "official_entryRoom1": "fb315_54"
+  },
+  "fb316": {
+   "fbId": "fb316",
+   "id": 55,
+   "name": "户型6",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb316_79",
+   "entryRoom2": "fb316_79",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型6",
+   "official_entryRoom1": "fb316_79"
+  },
+  "fb317": {
+   "fbId": "fb317",
+   "id": 56,
+   "name": "户型7",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb317_01",
+   "entryRoom2": "fb317_01",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型7",
+   "official_entryRoom1": "fb317_01"
+  },
+  "fb318": {
+   "fbId": "fb318",
+   "id": 57,
+   "name": "户型8",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb318_01",
+   "entryRoom2": "fb318_01",
+   "BGM": "chunjiemiaohui",
+   "conditions": [
+    {
+     "name": "平安小镇地图",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_official_sql": true,
+   "in_client_map": false,
+   "official_name": "户型8",
+   "official_entryRoom1": "fb318_01"
+  },
+  "fb32": {
+   "fbId": "fb32",
+   "name": "长恨谷",
+   "title": "第二章",
+   "summary": "沿痕逐迹入深谷\n单刀直入破强敌",
+   "detailDsc": "地图:长恨谷\n目标:追踪柳玄风\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb32_04",
+   "entryRoom2": "fb32_01",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "金宇",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "万劫谷",
+   "official_entryRoom1": "fb32_04",
+   "id": 32
+  },
+  "fb33": {
+   "fbId": "fb33",
+   "name": "无量山",
+   "title": "第三章",
+   "summary": "无量山中破剑阵\n量剑楼里败白衣",
+   "detailDsc": "地图:无量山\n目标:破除无量剑阵\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb33_09",
+   "entryRoom2": "fb33_01",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "刘奇",
+     "value": 3
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "无量山",
+   "official_entryRoom1": "fb33_09",
+   "id": 33
+  },
+  "fb34": {
+   "fbId": "fb34",
+   "name": "天龙寺",
+   "title": "第四章",
+   "summary": "天龙寺内鬼面现\n牟尼堂内恩怨结",
+   "detailDsc": "地图:天龙寺\n目标:牟尼堂是非\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb34_01",
+   "entryRoom2": "fb34_01",
+   "BGM": "simiao",
+   "conditions": [
+    {
+     "name": "攻击柳玄风",
+     "value": 1
+    },
+    {
+     "name": "攻击枯荣禅师",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "天龙寺",
+   "official_entryRoom1": "fb34_01",
+   "id": 34
+  },
+  "fb35": {
+   "fbId": "fb35",
+   "name": "虚渺宫",
+   "title": "第五章",
+   "summary": "攻天山玄风现身\n入密道强敌授首",
+   "detailDsc": "地图:虚渺宫\n目标:虚渺宫风波\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb35_38",
+   "entryRoom2": "fb35_38",
+   "BGM": "tianqifeng",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    },
+    {
+     "name": "柳玄风结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "灵鹫宫",
+   "official_entryRoom1": "fb35_38",
+   "id": 35
+  },
+  "fb36": {
+   "fbId": "fb36",
+   "name": "京城",
+   "title": "第一章",
+   "summary": "周天神功关外传\n二龙夺嫡天下乱",
+   "detailDsc": "地图:京城\n目标:得知玉玺凤印下落\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb36_51",
+   "entryRoom2": "fb36_51",
+   "BGM": "chengzhenbaitian",
+   "conditions": [
+    {
+     "name": "任务完成",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "京城",
+   "official_entryRoom1": "fb36_51",
+   "id": 38
+  },
+  "fb37": {
+   "fbId": "fb37",
+   "name": "皇宫",
+   "title": "第二章",
+   "summary": "二侠勇闯皇宫\n负伤深陷其中",
+   "detailDsc": "地图:皇宫\n目标:获得玉玺凤印\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb37_108",
+   "entryRoom2": "fb37_108",
+   "BGM": "tianqixyu",
+   "conditions": [
+    {
+     "name": "任务完成",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "皇宫",
+   "official_entryRoom1": "fb37_108",
+   "id": 39
+  },
+  "fb38": {
+   "fbId": "fb38",
+   "name": "天启寨",
+   "title": "第三章",
+   "summary": "重归天启帮\n旧怨添新伤",
+   "detailDsc": "地图:天启寨\n目标:打败岳天南\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb38_54",
+   "entryRoom2": "fb38_54",
+   "BGM": "chengzhenyewan",
+   "conditions": [
+    {
+     "name": "任务完成",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "天启寨",
+   "official_entryRoom1": "fb38_54",
+   "id": 40
+  },
+  "fb39": {
+   "fbId": "fb39",
+   "name": "泰山",
+   "title": "第四章",
+   "summary": "探泰山穷途末路\n藏宝点水落石出",
+   "detailDsc": "地图:泰山\n目标:盗取封禅金典\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb39_39",
+   "entryRoom2": "fb39_74",
+   "BGM": "shulin",
+   "conditions": [
+    {
+     "name": "任务完成",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "泰山",
+   "official_entryRoom1": "fb39_39",
+   "id": 41
+  },
+  "fb40": {
+   "fbId": "fb40",
+   "name": "关外",
+   "title": "第五章",
+   "summary": "剑指长白天池\n宝藏重见天日",
+   "detailDsc": "地图:关外\n目标:找到先王宝藏\n奖励:30000经验15000潜能200江湖阅历",
+   "entryRoom1": "fb40_24",
+   "entryRoom2": "fb40_41",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "任务完成",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 0,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": true,
+   "official_name": "关外",
+   "official_entryRoom1": "fb40_24",
+   "id": 42
+  },
+  "fb400": {
+   "fbId": "fb400",
+   "name": "目的地",
+   "title": "",
+   "summary": "",
+   "detailDsc": "",
+   "entryRoom1": "fb400_46",
+   "entryRoom2": "fb400_46",
+   "BGM": "jiaowai",
+   "conditions": [
+    {
+     "name": "童姥结局",
+     "value": 1
+    }
+   ],
+   "awards": [
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ],
+    [
+     {
+      "type": "属性",
+      "name": "exp",
+      "value": 30000
+     },
+     {
+      "type": "属性",
+      "name": "pot",
+      "value": 15000
+     },
+     {
+      "type": "属性",
+      "name": "yueli",
+      "value": 200
+     }
+    ]
+   ],
+   "ouyuopen": 1,
+   "state": 0,
+   "isdeleted": "N",
+   "has_map_appearance": true,
+   "in_client_map": true,
+   "in_official_sql": false,
+   "official_name": "",
+   "official_entryRoom1": "",
+   "id": 0
+  }
+ }
+}

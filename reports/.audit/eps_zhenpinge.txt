@@ -1,0 +1,3 @@
+get_zhenpinge_lottery_list
+do_zhenpinge_lottery
+exchange_zhenpinge_goods

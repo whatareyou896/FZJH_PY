@@ -1,0 +1,1613 @@
+{
+ "total": 301,
+ "stat": {
+  "其他": {
+   "apk_missing": 9,
+   "diff": 26,
+   "same": 17
+  },
+  "F": {
+   "apk_missing": 2,
+   "diff": 28,
+   "same": 16
+  },
+  "C": {
+   "apk_missing": 1,
+   "same": 15,
+   "diff": 11
+  },
+  "D": {
+   "apk_missing": 2,
+   "diff": 13,
+   "same": 6
+  },
+  "E": {
+   "diff": 60,
+   "same": 50
+  },
+  "B": {
+   "diff": 27,
+   "same": 12
+  },
+  "A": {
+   "diff": 6
+  }
+ },
+ "detail": [
+  {
+   "domain": "其他",
+   "rel": "res/Layer/ActionUI/CangJingGeUI.lua",
+   "upd_lines": 1385,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/ActionUI/DrinkMoreUI.lua",
+   "upd_lines": 1113,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/ActionUI/RedeemActivityUI.lua",
+   "upd_lines": 375,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "F",
+   "rel": "res/Layer/CommercialTimeUI/CommercialTimePrivilegeUI.lua",
+   "upd_lines": 543,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "F",
+   "rel": "res/Layer/CommercialTimeUI/CommercialTimeUI.lua",
+   "upd_lines": 946,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/Dialog/DialogUI.lua",
+   "upd_lines": 424,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/Dialog/SelectNumberItemUI.lua",
+   "upd_lines": 702,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "C",
+   "rel": "res/Layer/LianGongUI/LianGongInfoUI.lua",
+   "upd_lines": 502,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "D",
+   "rel": "res/Layer/MapUI/MapBagUI.lua",
+   "upd_lines": 835,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/SetupUI.lua",
+   "upd_lines": 1741,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/SkillUI/MapActivePracticeUI.lua",
+   "upd_lines": 946,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/StoreUI/StoreDialog2UI.lua",
+   "upd_lines": 317,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/Layer/StoreUI/StoreUI.lua",
+   "upd_lines": 1323,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "D",
+   "rel": "res/Layer/StoreUI/YaShiUI.lua",
+   "upd_lines": 651,
+   "apk_lines": 0,
+   "kind": "APK无"
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/HeadView/roleBorderConf.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/activity/Monthlycardysgift.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/activity/shoplist.lua",
+   "upd_lines": 2,
+   "apk_lines": 3,
+   "kind": "差异",
+   "delta": -1
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/activity/viewingHallactivity.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/book/bookSkills.lua",
+   "upd_lines": 2,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 1
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/fightNpcAttrs/npcAttrActivityFB.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/fightNpcTeam.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/items.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/mapInfo.lua",
+   "upd_lines": 5092,
+   "apk_lines": 5748,
+   "kind": "差异",
+   "delta": -656
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/roleBaseData.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/roles.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/rooms.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/challengeMap/statustagsyncmgr.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapConditionAndResult/fb205.lua",
+   "upd_lines": 460,
+   "apk_lines": 460,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/Items.lua",
+   "upd_lines": 143,
+   "apk_lines": 144,
+   "kind": "差异",
+   "delta": -1
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/Rewards.lua",
+   "upd_lines": 40,
+   "apk_lines": 40,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/appearance.lua",
+   "upd_lines": 135,
+   "apk_lines": 150,
+   "kind": "差异",
+   "delta": -15
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/equipment.lua",
+   "upd_lines": 3,
+   "apk_lines": 7,
+   "kind": "差异",
+   "delta": -4
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/homeland.lua",
+   "upd_lines": 8,
+   "apk_lines": 8,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapItemAttr/mask.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapRole/fb205.lua",
+   "upd_lines": 16,
+   "apk_lines": 16,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapRole/fb221.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapRoleBase/fb221.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/map/mapRoom/fb221.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/meridian/HiddenMeridian/MeridianLinkConfig.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/miniGame/fishingInfo.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/activeZhaoComb.lua",
+   "upd_lines": 728,
+   "apk_lines": 727,
+   "kind": "差异",
+   "delta": 1
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/activeZhaoHurt.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/activeZhaoHurtDegree.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/activeZhaoInfo.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/animRes.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/autoZhaoComb.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/autoZhaoInfo.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/battleConst.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buff.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buffAdder.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buffDamage.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buffEffect.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buffEffectAppearance.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/buffIcon.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/prepSkillQualityConf.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/shenBingBuffAdder.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "res/script/newbattle/demo/skillRes.lua",
+   "upd_lines": 15582,
+   "apk_lines": 2083,
+   "kind": "差异",
+   "delta": 13499
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb601.lua",
+   "upd_lines": 31,
+   "apk_lines": 31,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb602.lua",
+   "upd_lines": 31,
+   "apk_lines": 31,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb603.lua",
+   "upd_lines": 37,
+   "apk_lines": 37,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb604.lua",
+   "upd_lines": 25,
+   "apk_lines": 25,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb605.lua",
+   "upd_lines": 25,
+   "apk_lines": 25,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb606.lua",
+   "upd_lines": 39,
+   "apk_lines": 39,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb607.lua",
+   "upd_lines": 58,
+   "apk_lines": 58,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb608.lua",
+   "upd_lines": 31,
+   "apk_lines": 31,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb609.lua",
+   "upd_lines": 44,
+   "apk_lines": 44,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb610.lua",
+   "upd_lines": 35,
+   "apk_lines": 35,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb611.lua",
+   "upd_lines": 46,
+   "apk_lines": 46,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb612.lua",
+   "upd_lines": 28,
+   "apk_lines": 28,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb613.lua",
+   "upd_lines": 34,
+   "apk_lines": 34,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb615.lua",
+   "upd_lines": 37,
+   "apk_lines": 37,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb616.lua",
+   "upd_lines": 34,
+   "apk_lines": 34,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb617.lua",
+   "upd_lines": 16,
+   "apk_lines": 16,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb618.lua",
+   "upd_lines": 25,
+   "apk_lines": 25,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb619.lua",
+   "upd_lines": 25,
+   "apk_lines": 25,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb620.lua",
+   "upd_lines": 35,
+   "apk_lines": 35,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb621.lua",
+   "upd_lines": 19,
+   "apk_lines": 19,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb622.lua",
+   "upd_lines": 31,
+   "apk_lines": 31,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb623.lua",
+   "upd_lines": 31,
+   "apk_lines": 31,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb624.lua",
+   "upd_lines": 37,
+   "apk_lines": 37,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb625.lua",
+   "upd_lines": 39,
+   "apk_lines": 39,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb626.lua",
+   "upd_lines": 18,
+   "apk_lines": 18,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb627.lua",
+   "upd_lines": 23,
+   "apk_lines": 23,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb628.lua",
+   "upd_lines": 29,
+   "apk_lines": 29,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/newmap/map/maps/fb629.lua",
+   "upd_lines": 33,
+   "apk_lines": 33,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "E",
+   "rel": "res/script/npc/taskNpc.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/antiTime.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/familylist.lua",
+   "upd_lines": 62,
+   "apk_lines": 62,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/limitedTimeExperience.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/others/maskRes.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/others/maskUpgrade.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "D",
+   "rel": "res/script/others/monetarymanagement.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/others/officalMaskWords1.lua",
+   "upd_lines": 4,
+   "apk_lines": 4,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/others/officalMaskWords2.lua",
+   "upd_lines": 15,
+   "apk_lines": 15,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/statustags.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/threefriends.lua",
+   "upd_lines": 370,
+   "apk_lines": 449,
+   "kind": "差异",
+   "delta": -79
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/others/tujian.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/others/weekactivity.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "其他",
+   "rel": "res/script/rewardScheme.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "F",
+   "rel": "res/script/roleTitle/newRoleTitleConf.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "C",
+   "rel": "res/script/skill/activeZhao.lua",
+   "upd_lines": 3874,
+   "apk_lines": 4279,
+   "kind": "差异",
+   "delta": -405
+  },
+  {
+   "domain": "C",
+   "rel": "res/script/skill/newSkillanim.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "C",
+   "rel": "res/script/skill/skill.lua",
+   "upd_lines": 2414,
+   "apk_lines": 2441,
+   "kind": "差异",
+   "delta": -27
+  },
+  {
+   "domain": "C",
+   "rel": "res/script/skill/skillAuto.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "C",
+   "rel": "res/script/skill/skillUpgradeConf.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "D",
+   "rel": "res/script/store/storeConfig.lua",
+   "upd_lines": 1,
+   "apk_lines": 1,
+   "kind": "差异",
+   "delta": 0
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/FightSystem/BattleActions/AttackBattleAction/AutoAttack/AutoCombFinish.lua",
+   "upd_lines": 363,
+   "apk_lines": 369,
+   "kind": "差异",
+   "delta": -6
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/FightSystem/FightFormula.lua",
+   "upd_lines": 1381,
+   "apk_lines": 1486,
+   "kind": "差异",
+   "delta": -105
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/FightSystem/FightSkill/HurtDegree.lua",
+   "upd_lines": 866,
+   "apk_lines": 904,
+   "kind": "差异",
+   "delta": -38
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/FightSystem/FightSkill/HurtDegreeGroup.lua",
+   "upd_lines": 165,
+   "apk_lines": 216,
+   "kind": "差异",
+   "delta": -51
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/Helper.lua",
+   "upd_lines": 2144,
+   "apk_lines": 2177,
+   "kind": "差异",
+   "delta": -33
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/extends/Http/BaseHttp.lua",
+   "upd_lines": 405,
+   "apk_lines": 443,
+   "kind": "差异",
+   "delta": -38
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/extends/Http/HttpManager.lua",
+   "upd_lines": 5837,
+   "apk_lines": 6327,
+   "kind": "差异",
+   "delta": -490
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/Action/CangJingGe.lua",
+   "upd_lines": 374,
+   "apk_lines": 380,
+   "kind": "差异",
+   "delta": -6
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/Action/DrinkMore.lua",
+   "upd_lines": 323,
+   "apk_lines": 314,
+   "kind": "差异",
+   "delta": 9
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/models/Action/FistFootShop.lua",
+   "upd_lines": 420,
+   "apk_lines": 418,
+   "kind": "差异",
+   "delta": 2
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/Action/LimitedTimeExperience.lua",
+   "upd_lines": 463,
+   "apk_lines": 427,
+   "kind": "差异",
+   "delta": 36
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/Action/SkillResExchange.lua",
+   "upd_lines": 20,
+   "apk_lines": 49,
+   "kind": "差异",
+   "delta": -29
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/BiGuan/BiGuanModel.lua",
+   "upd_lines": 566,
+   "apk_lines": 484,
+   "kind": "差异",
+   "delta": 82
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/ChallengeMap/ChallengeMap.lua",
+   "upd_lines": 860,
+   "apk_lines": 881,
+   "kind": "差异",
+   "delta": -21
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/ChallengeMap/ChallengeMapSystem.lua",
+   "upd_lines": 582,
+   "apk_lines": 652,
+   "kind": "差异",
+   "delta": -70
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/ChallengeMap/SyncDataSystem/ChallengeMapSyncSystem.lua",
+   "upd_lines": 244,
+   "apk_lines": 257,
+   "kind": "差异",
+   "delta": -13
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/ChallengeMap/result/ChallengeMapResults.lua",
+   "upd_lines": 1140,
+   "apk_lines": 1423,
+   "kind": "差异",
+   "delta": -283
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/Currency/CurrencyUtil.lua",
+   "upd_lines": 96,
+   "apk_lines": 195,
+   "kind": "差异",
+   "delta": -99
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/models/FistFootSystem/FistFootSystem.lua",
+   "upd_lines": 1335,
+   "apk_lines": 1412,
+   "kind": "差异",
+   "delta": -77
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/HomelandModel/DispatchTaskModel/DispatchTaskUtils.lua",
+   "upd_lines": 1024,
+   "apk_lines": 1122,
+   "kind": "差异",
+   "delta": -98
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/models/Meridian/HiddenMeridianBuff/HiddenMeridianBuff.lua",
+   "upd_lines": 152,
+   "apk_lines": 156,
+   "kind": "差异",
+   "delta": -4
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/Meridian/HiddenMeridianSystem/HiddenMeridianSystem.lua",
+   "upd_lines": 1159,
+   "apk_lines": 1248,
+   "kind": "差异",
+   "delta": -89
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/ShenBing/DuanZao/ShenBingDuanZao.lua",
+   "upd_lines": 1081,
+   "apk_lines": 1087,
+   "kind": "差异",
+   "delta": -6
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/ShenBing/XuanBingDongModel.lua",
+   "upd_lines": 560,
+   "apk_lines": 684,
+   "kind": "差异",
+   "delta": -124
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/models/SpringFestival/2019/SFTokenCollection2019.lua",
+   "upd_lines": 409,
+   "apk_lines": 416,
+   "kind": "差异",
+   "delta": -7
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/Store/Goods.lua",
+   "upd_lines": 93,
+   "apk_lines": 100,
+   "kind": "差异",
+   "delta": -7
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/Store/Store.lua",
+   "upd_lines": 1359,
+   "apk_lines": 1183,
+   "kind": "差异",
+   "delta": 176
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/Store/StoreHelper.lua",
+   "upd_lines": 192,
+   "apk_lines": 144,
+   "kind": "差异",
+   "delta": 48
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/YaShiBenefit/YaShiBenefit.lua",
+   "upd_lines": 253,
+   "apk_lines": 257,
+   "kind": "差异",
+   "delta": -4
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/models/account/Account.lua",
+   "upd_lines": 574,
+   "apk_lines": 579,
+   "kind": "差异",
+   "delta": -5
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/models/fight/Fight.lua",
+   "upd_lines": 6627,
+   "apk_lines": 6926,
+   "kind": "差异",
+   "delta": -299
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/models/fight/FightConfig.lua",
+   "upd_lines": 484,
+   "apk_lines": 526,
+   "kind": "差异",
+   "delta": -42
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/fight/FightRole.lua",
+   "upd_lines": 5089,
+   "apk_lines": 5539,
+   "kind": "差异",
+   "delta": -450
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/models/game/Game.lua",
+   "upd_lines": 1180,
+   "apk_lines": 1176,
+   "kind": "差异",
+   "delta": 4
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/inherit/Inherit.lua",
+   "upd_lines": 680,
+   "apk_lines": 681,
+   "kind": "差异",
+   "delta": -1
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/map/BaseMap.lua",
+   "upd_lines": 4502,
+   "apk_lines": 4519,
+   "kind": "差异",
+   "delta": -17
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/map/MapHandle/Modules/CommonModule/CommonResults.lua",
+   "upd_lines": 4228,
+   "apk_lines": 4373,
+   "kind": "差异",
+   "delta": -145
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/map/MapHandle/Modules/CommonModule/CustomNpcUtil.lua",
+   "upd_lines": 615,
+   "apk_lines": 613,
+   "kind": "差异",
+   "delta": 2
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/map/MapHandle/Modules/EMapModule/EMapResults.lua",
+   "upd_lines": 1550,
+   "apk_lines": 1551,
+   "kind": "差异",
+   "delta": -1
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/map/MapHandle/Modules/HomelandModule/GuanJiaModule.lua",
+   "upd_lines": 787,
+   "apk_lines": 827,
+   "kind": "差异",
+   "delta": -40
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/models/pvp1/PVPFight.lua",
+   "upd_lines": 5394,
+   "apk_lines": 5777,
+   "kind": "差异",
+   "delta": -383
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/models/pvp1/PVPFightLayer.lua",
+   "upd_lines": 4231,
+   "apk_lines": 4317,
+   "kind": "差异",
+   "delta": -86
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/pvp1/PVPRole.lua",
+   "upd_lines": 5073,
+   "apk_lines": 5491,
+   "kind": "差异",
+   "delta": -418
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/role/Role.lua",
+   "upd_lines": 5532,
+   "apk_lines": 5585,
+   "kind": "差异",
+   "delta": -53
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/role/RoleObserveModel.lua",
+   "upd_lines": 1261,
+   "apk_lines": 1272,
+   "kind": "差异",
+   "delta": -11
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/role/Role_Attr.lua",
+   "upd_lines": 1153,
+   "apk_lines": 1176,
+   "kind": "差异",
+   "delta": -23
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/models/role/Role_Inherit.lua",
+   "upd_lines": 525,
+   "apk_lines": 530,
+   "kind": "差异",
+   "delta": -5
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/models/role/Role_Item.lua",
+   "upd_lines": 1968,
+   "apk_lines": 1670,
+   "kind": "差异",
+   "delta": 298
+  },
+  {
+   "domain": "A",
+   "rel": "src/app/models/role/module/RoleDefaultModule.lua",
+   "upd_lines": 390,
+   "apk_lines": 394,
+   "kind": "差异",
+   "delta": -4
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/models/skill/BaseSkill.lua",
+   "upd_lines": 1354,
+   "apk_lines": 1420,
+   "kind": "差异",
+   "delta": -66
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/models/skill/skillBreakThrough/SkillBreakThroughSystem.lua",
+   "upd_lines": 263,
+   "apk_lines": 267,
+   "kind": "差异",
+   "delta": -4
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/models/task/ActivityTaskRewardConf.lua",
+   "upd_lines": 151,
+   "apk_lines": 159,
+   "kind": "差异",
+   "delta": -8
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/Activity/CangJingGePresenter.lua",
+   "upd_lines": 322,
+   "apk_lines": 325,
+   "kind": "差异",
+   "delta": -3
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/Activity/DrinkMorePresenters.lua",
+   "upd_lines": 341,
+   "apk_lines": 360,
+   "kind": "差异",
+   "delta": -19
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/Activity/SkillResExchangePresenter.lua",
+   "upd_lines": 102,
+   "apk_lines": 80,
+   "kind": "差异",
+   "delta": 22
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/CommercialTime/CommercialTimePresenter.lua",
+   "upd_lines": 621,
+   "apk_lines": 616,
+   "kind": "差异",
+   "delta": 5
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/CommercialTime/CommercialTimePrivilegePresenter.lua",
+   "upd_lines": 225,
+   "apk_lines": 227,
+   "kind": "差异",
+   "delta": -2
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/presenters/FistFoot/FistFootGuaJiPresenter.lua",
+   "upd_lines": 259,
+   "apk_lines": 261,
+   "kind": "差异",
+   "delta": -2
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/presenters/MapRole/Item/MapRoleItemInfoPresenter.lua",
+   "upd_lines": 518,
+   "apk_lines": 517,
+   "kind": "差异",
+   "delta": 1
+  },
+  {
+   "domain": "C",
+   "rel": "src/app/presenters/Skill/SkillInfo/MySelfSkillInfoPresenter.lua",
+   "upd_lines": 494,
+   "apk_lines": 594,
+   "kind": "差异",
+   "delta": -100
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/presenters/Store/StoreGoodsSelectPresenter.lua",
+   "upd_lines": 373,
+   "apk_lines": 390,
+   "kind": "差异",
+   "delta": -17
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/presenters/Store/StorePresenter.lua",
+   "upd_lines": 288,
+   "apk_lines": 438,
+   "kind": "差异",
+   "delta": -150
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/presenters/TeacherBuild/TeacherBuildGuaJiPresenter.lua",
+   "upd_lines": 230,
+   "apk_lines": 236,
+   "kind": "差异",
+   "delta": -6
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/base/PopupLayerController.lua",
+   "upd_lines": 821,
+   "apk_lines": 842,
+   "kind": "差异",
+   "delta": -21
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/layer/ActionLayer/ActionLayer.lua",
+   "upd_lines": 1299,
+   "apk_lines": 1440,
+   "kind": "差异",
+   "delta": -141
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/layer/ActionLayer/DaXiaChenZhangZhiLuLayer.lua",
+   "upd_lines": 1185,
+   "apk_lines": 1204,
+   "kind": "差异",
+   "delta": -19
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/layer/ChongGuangDuiHuanLayer/ChongGuangDuiHuanLayer.lua",
+   "upd_lines": 553,
+   "apk_lines": 569,
+   "kind": "差异",
+   "delta": -16
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/layer/ControllLayer.lua",
+   "upd_lines": 3147,
+   "apk_lines": 3063,
+   "kind": "差异",
+   "delta": 84
+  },
+  {
+   "domain": "B",
+   "rel": "src/app/views/layer/FightLayer/FightLayer.lua",
+   "upd_lines": 5636,
+   "apk_lines": 5757,
+   "kind": "差异",
+   "delta": -121
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/layer/MainLayer.lua",
+   "upd_lines": 1157,
+   "apk_lines": 1072,
+   "kind": "差异",
+   "delta": 85
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/views/layer/MapLayer/MapBagLayer.lua",
+   "upd_lines": 2398,
+   "apk_lines": 3168,
+   "kind": "差异",
+   "delta": -770
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/views/layer/MapLayer/NpcMapBagLayer.lua",
+   "upd_lines": 1418,
+   "apk_lines": 1453,
+   "kind": "差异",
+   "delta": -35
+  },
+  {
+   "domain": "F",
+   "rel": "src/app/views/layer/ShenBingLayer/CangYiGe.lua",
+   "upd_lines": 827,
+   "apk_lines": 594,
+   "kind": "差异",
+   "delta": 233
+  },
+  {
+   "domain": "E",
+   "rel": "src/app/views/layer/ShenShu/DunDiFuLayer.lua",
+   "upd_lines": 230,
+   "apk_lines": 139,
+   "kind": "差异",
+   "delta": 91
+  },
+  {
+   "domain": "D",
+   "rel": "src/app/views/layer/StoreLayer/YaShiLayer.lua",
+   "upd_lines": 266,
+   "apk_lines": 420,
+   "kind": "差异",
+   "delta": -154
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/ui/ActionUI/DanQingGeUI.lua",
+   "upd_lines": 113,
+   "apk_lines": 119,
+   "kind": "差异",
+   "delta": -6
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/ui/ActionUI/StoreUI.lua",
+   "upd_lines": 233,
+   "apk_lines": 342,
+   "kind": "差异",
+   "delta": -109
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/ui/AttrUI/BagUI.lua",
+   "upd_lines": 1496,
+   "apk_lines": 1468,
+   "kind": "差异",
+   "delta": 28
+  },
+  {
+   "domain": "其他",
+   "rel": "src/app/views/ui/SetupUI.lua",
+   "upd_lines": 1097,
+   "apk_lines": 1099,
+   "kind": "差异",
+   "delta": -2
+  }
+ ],
+ "key_diffs": [
+  {
+   "rel": "res/script/skill/skill.lua",
+   "upd": 809,
+   "apk": 840,
+   "new": 0,
+   "lost": 31,
+   "new_sample": [],
+   "lost_sample": [
+    "bloodbaneFrenzy",
+    "chronStartlString",
+    "dealIron1",
+    "dealIron11",
+    "dealIron12",
+    "dealIron13",
+    "dealIron14",
+    "dealIron15",
+    "dealIron2",
+    "dealIron3"
+   ]
+  },
+  {
+   "rel": "res/script/skill/activeZhao.lua",
+   "upd": 9804,
+   "apk": 11156,
+   "new": 2,
+   "lost": 1354,
+   "new_sample": [
+    "1Xueshangunfaneigong",
+    "1Xueshangunfaqinggong"
+   ],
+   "lost_sample": [
+    "1Xueshangunfaneigong1",
+    "1Xueshangunfaneigong2",
+    "1Xueshangunfaqinggong1",
+    "1Xueshangunfaqinggong2",
+    "BDFYJDDH2",
+    "BDFYS",
+    "BDFYSDHTSE",
+    "BDGJLQBJMS",
+    "BDGJMPJTXJL1",
+    "BDGJMPJTXJL2"
+   ]
+  },
+  {
+   "rel": "res/script/store/storeConfig.lua",
+   "upd": 67,
+   "apk": 70,
+   "new": 0,
+   "lost": 3,
+   "new_sample": [],
+   "lost_sample": [
+    "24jhwxupnpc03",
+    "25huiyuecyshop",
+    "26jxlshop"
+   ]
+  },
+  {
+   "rel": "res/script/rewardScheme.lua",
+   "upd": 1805,
+   "apk": 1949,
+   "new": 0,
+   "lost": 144,
+   "new_sample": [],
+   "lost_sample": [
+    "2026dengyuewenxin1",
+    "2026dengyuewenxin2",
+    "2026dengyuewenxin3",
+    "2026dengyuewenxin4",
+    "2026dengyuewenxin5",
+    "25MidAutumncelue01",
+    "25MidAutumncelue02",
+    "25MidAutumncelue03",
+    "25MidAutumncelue04",
+    "25MidAutumncelue05"
+   ]
+  },
+  {
+   "rel": "res/script/others/weekactivity.lua",
+   "upd": 35,
+   "apk": 35,
+   "new": 0,
+   "lost": 0,
+   "new_sample": [],
+   "lost_sample": []
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/Items.lua",
+   "upd": 7550,
+   "apk": 8034,
+   "new": 1,
+   "lost": 485,
+   "new_sample": [
+    "timeend"
+   ],
+   "lost_sample": [
+    "2025zqhd01",
+    "2025zqhd02",
+    "2025zqhd03",
+    "2025zqhd04",
+    "2025zqhd05",
+    "2025zqhd06",
+    "2025zqhd07",
+    "2025zqhd08",
+    "2025zqhd09",
+    "2025zqhd10"
+   ]
+  }
+ ]
+}

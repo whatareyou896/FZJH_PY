@@ -1,0 +1,246 @@
+
+local MyApp = class("MyApp", cc.load("mvc").AppBase)
+
+function MyApp:onCreate()
+    math.randomseed(os.time())
+end
+
+function MyApp:onEnterBackground()
+	if FILE_IS_LOADING == true then
+		Record:updateUpload()
+
+		User:save()
+		-- 友盟统计 登出
+		Mob.profileSignOff()
+	end
+end
+
+function MyApp:onEnterForeground()
+	if FILE_IS_LOADING == true then
+		-- add by XiaoZhiWei 2017/12/05 10:19:08 华为手机白屏的问题
+		MainControllLayer:uniqueDelayFunc("foreground", 0.5, function()
+			HttpManagerEx:getTime(function(status, errcode, errmsg, data, isEncrypted)
+				if status == 200 and errcode == 0 and data.time ~= nil then
+					BACKGROUND_TIME = BACKGROUND_TIME + tonumber(data.time) - WEB_TIME
+					WEB_TIME = tonumber(data.time)
+					if device.platform == "android" then
+						YXHelper:setWebTime(WEB_TIME)
+					else
+					end
+					NETWORK_STATE = 1
+		    		return true
+				end
+			end, IS_SHOW_WAITING, HTTP_MANAGER_RETRY_TYPE_RETRY)
+		end)
+
+		-- 友盟统计 登入
+		if User:getUserId() > 0 then
+			Mob.profileSignIn(User:getUserId())
+		end
+	end
+end
+
+-- [2026-10-07 定调·M4] MUD 战斗桥:Java onResume 经 callLuaGlobalFunctionWithString 调入
+-- 数据:mudmaind 096 帧推来 {foe_team=挑战图队伍id};玩家=主世界真身(User:getRole())
+-- [M4-06] MUD 战斗桥:096 帧推来 JSON -> 主世界真骨骼战斗(呆呆真身 vs 挑战图 NPC 队)
+-- 演出与 MUD 服务器侧战斗并行;结束点「继续」走 openMud 回 MUD(胜/败/平/逃同一处理)
+function mud_fight_start(json_str)
+    -- [M4-06] 真机两轮实测:onResume 投递常落在引擎重启窗口——User:getRole() 抛错被
+    -- 静默带崩整个函数(连重试都开不出来)。这里全 pcall 化+失败重试,永不静默死。
+    print("[M4] called n=" .. tostring(mud_fight_retry_n))
+    if mud_fight_busy then
+        print("[M4] 上一场演出未结束,跳过")
+        return
+    end
+    local okr, role = pcall(function()
+        return User and User.getRole and User:getRole()
+    end)
+    local okd, scene = pcall(function()
+        return cc.Director:getInstance():getRunningScene()
+    end)
+    if not okr then role = nil end
+    if not okd then scene = nil end
+
+    local function scheduleRetry(reason)
+        local n = (tonumber(mud_fight_retry_n) or 0) + 1
+        if n > 60 then
+            mud_fight_retry_n = nil
+            print("[M4] 放弃: " .. tostring(reason))
+            return
+        end
+        mud_fight_retry_n = n
+        print("[M4] 重试#" .. n .. " (" .. tostring(reason) .. ")")
+        pcall(function()
+            scheduler.performWithDelayGlobal(function()
+                mud_fight_start(json_str)
+            end, 2.0)
+        end)
+    end
+
+    local function fetchJavaJson()
+        return pcall(function()
+            local luaj = require("cocos.cocos2d.luaj")
+            local okc, ret = luaj.callStaticMethod("com/zwyouto/main/Util", "getMudFightJson", {}, "()Ljava/lang/String;")
+            if okc and type(ret) == "string" and #ret > 1 then
+                return ret
+            end
+            return nil
+        end)
+    end
+    local function validJson(s)
+        if type(s) ~= "string" or #s < 2 then
+            return false
+        end
+        local okj, data = pcall(json.decode, s)
+        return okj and type(data) == "table" and data.me ~= nil
+    end
+
+    -- [M4-06] json 自愈:闭包跨 VM 重启会损坏(实测 "json 无效"),Java 槽里永远是最新一场;
+    -- 失效就重取,重取后仍无效走重试(槽可能稍后更新)。
+    if not validJson(json_str) then
+        local okf, j = fetchJavaJson()
+        if okf and validJson(j) then
+            json_str = j
+            print("[M4] 已从 Java 槽刷新 json")
+        end
+    end
+    if not validJson(json_str) then
+        scheduleRetry("json 无效(槽里也没有)")
+        return
+    end
+
+    if not role or not scene then
+        scheduleRetry("未就绪 role=" .. tostring(role ~= nil) .. " scene=" .. tostring(scene ~= nil))
+        return
+    end
+
+    local okstart, err = pcall(function()
+        -- [M4-06] 引导期 require 失败会留下 sentinel 毒标记(报 "loop or previous error",
+        -- 且按类型扫描扫不到,实测两轮)——改用名册:每次重试前按名字清掉整条战斗链,
+        -- 清完 require 就是全新加载;引导完成后必然成功。
+        -- [M4-06] 毒标记完整清理:加载失败的模块缓存为 false(或 sentinel userdata),
+        -- 全表扫掉——这是 "NewClass parent boolean"/"previous error" 的根源(实测:按类型扫
+        -- userdata 扫不到,漏就漏在 false 上)。
+        local _cleared = 0
+        for _k, _v in pairs(package.loaded) do
+            if type(_k) == "string" and (_v == false or type(_v) == "userdata") then
+                package.loaded[_k] = nil
+                _cleared = _cleared + 1
+            end
+        end
+        print("[M4] 毒标记清理: " .. _cleared .. " 个")
+
+        local M4_MODS = {
+            "app.FightSystem.Factory.CharacterFactory.ChallengeMapFightNpcBuilder",
+            "app.FightSystem.Factory.CharacterFactory.ChallengeMapFightPlayerBuilder",
+            "app.FightSystem.Factory.CharacterFactory.NpcCharacterBuilder",
+            "app.FightSystem.Factory.CharacterFactory.CharacterByRoleFactory",
+            "app.FightSystem.FightRunner",
+            "app.FightSystem.Fight.FightFinishCallback",
+            "app.FightSystem.Fight.BattleSystem",
+            "app.models.ChallengeMap.ChallengeMapResource",
+        }
+        for _, _mn in ipairs(M4_MODS) do
+            if package.loaded[_mn] ~= nil then
+                package.loaded[_mn] = nil
+            end
+        end
+        local okj, data = pcall(json.decode, tostring(json_str))
+        if not okj or type(data) ~= "table" then
+            error("json 二次校验失败")
+        end
+        local function reqx(n)
+            local okl, mod = xpcall(function()
+                return require(n)
+            end, function(e)
+                return tostring(e) .. "\nTRACE>> " .. debug.traceback("", 2)
+            end)
+            if not okl then
+                error("require失败[" .. n .. "]: " .. tostring(mod))
+            end
+            return mod
+        end
+        -- 顺序对齐游戏正常路径(ChallengeMap.lua 先 NpcBuilder)
+        local NpcBuilder = reqx("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightNpcBuilder")
+        local PlayerBuilder = reqx("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightPlayerBuilder")
+        local FightRunner = reqx("app.FightSystem.FightRunner")
+        local FightFinishCallback = reqx("app.FightSystem.Fight.FightFinishCallback")
+        local ChallengeMapResource = reqx("app.models.ChallengeMap.ChallengeMapResource")
+
+        local l = PlayerBuilder:create(role):getCharacter()
+        if not l then
+            error("玩家角色构建失败")
+        end
+        l:setTeamId("team_1")
+        l:setPosIndex(1)
+        l:setPlayer(true)
+
+        local teamId = tonumber(data.foe_team) or 1001
+        local team_info = ChallengeMapResource:getInstance():getNpcTeamMapById(teamId)
+        if not team_info then
+            error("敌队 " .. tostring(teamId) .. " 没找到")
+        end
+        local npcAttrs = requireWithEncrypt("script.challengeMap.fightNpcAttrs")
+        local r = {}
+        for i = 1, 3 do
+            local bgId = team_info["pos" .. i .. "NPCbgID"]
+            local attrId = team_info["pos" .. i .. "AttributeID"]
+            if bgId and bgId ~= 0 and attrId then
+                local npcAttrRes = npcAttrs[team_info["pos" .. i .. "AttributeLevel"]]
+                if npcAttrRes then
+                    local nc = NpcBuilder:create()
+                    nc:setAttrRes(npcAttrRes):setAttrId(attrId):setBaseAttrId(bgId)
+                    nc:setName(team_info["pos" .. i .. "NPCname"]):setPosIndex(3 + i)
+                    local npc = nc:build()
+                    if npc then
+                        npc:setTeamId("team_2")
+                        npc:setPosIndex(3 + i)
+                        table.insert(r, npc)
+                    end
+                end
+            end
+        end
+        if #r == 0 then
+            error("敌队成员为空")
+        end
+
+        local finishCallback = FightFinishCallback:create()
+        local function backToMud(fight)
+            mud_fight_busy = nil
+            pcall(function()
+                MainControllLayer:resumeUpdate()
+            end)
+            local luaj = require("cocos.cocos2d.luaj")
+            luaj.callStaticMethod("com/zwyouto/main/Util", "openMud", {}, "()V")
+        end
+        finishCallback:setWinCallbackFunc(backToMud)
+        finishCallback:setLoseCallbackFunc(backToMud)
+        finishCallback:setDrawCallbackFunc(backToMud)
+        finishCallback:setRunawayFunc(backToMud)
+
+        mud_fight_busy = true
+        pcall(function()
+            MainControllLayer:pauseUpdate()
+        end)
+        print("[M4] mapFightRun 启动")
+        FightRunner:mapFightRun({l}, r, finishCallback)
+    end)
+
+    if not okstart then
+        print("[M4] 启动失败: " .. tostring(err))
+        mud_fight_busy = nil
+        scheduleRetry(err)
+        return
+    end
+
+    mud_fight_retry_n = nil
+    -- 真正启动成功后才清 Java 静态槽(否则 MainLayer 兜底领取会重放同一场)
+    pcall(function()
+        local luaj = require("cocos.cocos2d.luaj")
+        luaj.callStaticMethod("com/zwyouto/main/Util", "clearMudFightJson", {}, "()V")
+    end)
+end
+
+-- 加密标记
+MyApp.isEncrypted = true
+return MyApp

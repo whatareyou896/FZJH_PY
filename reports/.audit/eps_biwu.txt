@@ -1,0 +1,17 @@
+get_fight_board
+get_fight_msg2
+get_fight_times2
+get_fight_yuanbao
+get_fight_reward
+get_fight_reward_list
+get_fight_reward_notice
+join_fight2
+fight2
+report_fight_result2
+can_watch_fight
+watch_fight
+unwatch_fight
+use_fight_card
+add_record
+get_out_fight_stage
+get_chanllenge_msg

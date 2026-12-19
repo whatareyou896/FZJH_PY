@@ -1,0 +1,1081 @@
+{
+  "project": "fzjh Python 客户端重构（APK -> Windows 可运行 Python 客户端）",
+  "generated": "2026-12-19",
+  "baseline": {
+    "apk_lua_files": 4292,
+    "apk_lua_lines": 1032525,
+    "decrypted_assets": "E:/PythonProject/fzjh_re/apk_official_decrypted/assets",
+    "private_server": "E:/PythonProject/fzjh_re/jhserver (fz_boot_server.py + fz_api/, 47 modules / ~688 endpoints, 只读)",
+    "existing_host": "E:/PythonProject/fzjh_re/pc_client (lua_host.py / bootstrap.lua / constants.lua / role_bootstrap.lua / role_host.py, 已完成属性链校验)",
+    "python": "D:/software/python/python",
+    "installed": [
+      "lupa 2.9 (lua51)",
+      "PyQt5 5.15",
+      "requests 2.32",
+      "Pillow 10.4",
+      "cryptography 43",
+      "aiohttp",
+      "yaml"
+    ],
+    "missing": [
+      "PyInstaller"
+    ],
+    "plan_doc": "E:/PythonProject/fzjh_re/reports/Python客户端重构-工作量估算与Agent分工.md"
+  },
+  "conventions": {
+    "effort_unit": "人日（1 agent 会话日 ≈ 1 人日，含自测）",
+    "core_owned": [
+      "pc_client/core/**",
+      "pc_client/lua_host.py",
+      "pc_client/bootstrap.lua",
+      "pc_client/shims/*.lua"
+    ],
+    "readonly": [
+      "apk_official_decrypted/**",
+      "jhserver/**",
+      "reports/*.md (已有)"
+    ],
+    "module_owned_pattern": [
+      "pc_client/shims/requests/<module>.lua",
+      "pc_client/probes/<module>/**"
+    ],
+    "ui_owned_pattern": [
+      "pc_client/ui/panels/<screen>.py",
+      "pc_client/ui/<module>.py"
+    ],
+    "deliverable_rule": "每个任务只交三件套：代码（限定目录内）+ 一条退出码 0 的自检命令 + reports/progress/<id>.md(<=30行)",
+    "shim_rule": "非 core agent 不得改公共 shim；发现缺口写进 pc_client/shims/requests/<module>.lua 并在进度卡登记",
+    "lua_runtime_rule": "必须 lupa.lua51（Lua 5.1）；模块加载一律走真实 require；User:setRole 必须在 init 之前"
+  },
+  "tasks": [
+    {
+      "id": "CORE-00",
+      "wave": "W0",
+      "title": "拆分 bootstrap.lua 为 shims/*.lua + 注册表",
+      "estimate_days": 0.5,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/shims/**",
+        "pc_client/lua_host.py",
+        "pc_client/bootstrap.lua",
+        "pc_client/core/loader.py",
+        "pc_client/core/__init__.py",
+        "pc_client/README.md"
+      ],
+      "deliverables": [
+        "pc_client/shims/{00_env,10_cc,20_third,30_helper,40_storage,50_net,60_bus}.lua",
+        "pc_client/core/loader.py",
+        "pc_client/shims/README.md（所有权表）"
+      ],
+      "acceptance": [
+        "D:/software/python/python pc_client/role_host.py 仍 9/9 通过",
+        "旧 import 路径兼容（bootstrap.lua 保留转发）"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 里，把现有 bootstrap.lua(222行) 按职责拆成 pc_client/shims/ 下 00_env / 10_cc / 20_third / 30_helper / 40_storage / 50_net / 60_bus 七个文件 + core/loader.py 按序加载。保持 lua_host.py、role_host.py 现有接口不变，role_host.py 必须仍输出 9/9 校验通过（用 D:/software/python/python 跑）。写 shims/README.md 说明每个文件的 owner 与\"其他 agent 只能读、缺口写 shims/requests/<module>.lua\"的约定。只改 pc_client/ 下自己的文件，apk_official_decrypted/ 与 jhserver/ 只读。",
+      "verify": "D:/software/python/python pc_client/role_host.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 18:58",
+      "submitted_at": "2026-12-19 19:00",
+      "closed_at": "2026-12-19 19:00",
+      "notes": []
+    },
+    {
+      "id": "CORE-00I",
+      "wave": "W0",
+      "title": "shim 热修：require 兼容 .lua 后缀模块名",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/shims/00_env.lua"
+      ],
+      "deliverables": [
+        "shims/00_env.lua：require(name) 对 name 以 .lua 结尾时剥离后缀重试"
+      ],
+      "acceptance": [
+        "require('script.book.literary.lua') / script.exam.exam.lua 等可加载",
+        "全量 models require 780/846（92.2%）"
+      ],
+      "prompt": "原版存在 require('script.book.literary.lua') 这类带 .lua 后缀写法，Lua5.1 会按点分层找不到；在 00_env.lua 末尾包一层 require 剥后缀重试。",
+      "verify": "D:/software/python/python pc_client/role_host.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:14",
+      "submitted_at": "2026-12-19 19:14",
+      "closed_at": "2026-12-19 19:14",
+      "notes": [
+        "2026-12-19 总头登记：CORE-02 抽样 require 时发现（script.*.lua 模块全部 not found），属 00_env 层模块加载兼容热修"
+      ]
+    },
+    {
+      "id": "CORE-00H",
+      "wave": "W0",
+      "title": "shim 热修：pairs 尊重 __pairs（Lua5.2 兼容）",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/shims/00_env.lua"
+      ],
+      "deliverables": [
+        "shims/00_env.lua：全局 pairs 优先 rawget(t,'__pairs')/mt.__pairs"
+      ],
+      "acceptance": [
+        "Role:trimRoleData() 能遍历 third.inherit 实例字段（179 键）",
+        "role_host.py 9/9 输出不变"
+      ],
+      "prompt": "原版 third.inherit 把实例字段存 rawget(self,'__inherit').values，靠 __pairs 遍历；lupa Lua5.1 不认。在 00_env.lua 打补丁。",
+      "verify": "D:/software/python/python pc_client/role_host.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:06",
+      "submitted_at": "2026-12-19 19:06",
+      "closed_at": "2026-12-19 19:06",
+      "notes": [
+        "2026-12-19 由总头登记：CORE-01 实现存档时发现 trimRoleData 只输出 __inherit，属 00_env 层热修；已在 CORE-01 期间完成，补卡消化"
+      ]
+    },
+    {
+      "id": "CORE-01",
+      "wave": "W1",
+      "title": "存档持久化 / DataBase 真实化",
+      "estimate_days": 2,
+      "optional": false,
+      "depends_on": [
+        "CORE-00"
+      ],
+      "owned_paths": [
+        "pc_client/shims/40_storage.lua",
+        "pc_client/core/storage.py",
+        "pc_client/probes/storage/**"
+      ],
+      "deliverables": [
+        "真实 DataBase 读写（JSON 落盘 saves/<userid>.json）",
+        "JMForLua:encrypt/decrypt（复用 jhserver/fz_crypto.py 的 JHHU02 容器）",
+        "cc.UserDefault shim（getStringForKey/setStringForKey/flush）",
+        "支持导入 fzjh_save_*.zip"
+      ],
+      "acceptance": [
+        "User:save() -> 重开进程 -> User:load() -> User:loadRole() 往返全字段相等",
+        "能解析 fzjh_re 下一个真实存档 zip 并得到 Role 对象（final_attr('atk') 为合理数）"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 实现真实存档层：读原版 apk_official_decrypted/assets/src/app/DataBase.lua(288行)、src/app/models/user/User.lua(555行) 与 extends/tableToString.lua，写 shims/40_storage.lua 与 core/storage.py，使 DataBase:getData/setData、luaTableEncode/Decode、JMForLua:encrypt/decrypt、cc.UserDefault 在 Python 侧真实落地（落盘 JSON，目录 pc_client/saves/）。加密容器格式复用 E:/PythonProject/fzjh_re/jhserver/fz_crypto.py。再写 pc_client/probes/storage/run.py 做 save->load->loadRole 往返断言并打印校验结果，退出码 0 为通过。只改 pc_client/shims/40_storage.lua 与 pc_client/core/storage.py（可新增 probes/storage/）。",
+      "verify": "D:/software/python/python pc_client/probes/storage/run.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:06",
+      "submitted_at": "2026-12-19 19:06",
+      "closed_at": "2026-12-19 19:06",
+      "notes": [
+        "2026-12-19 总头重置为 todo 并重新 claim：新快照纳入已验收的 00_env pairs 热修(CORE-00H)，避免热修被算作 CORE-01 越界"
+      ]
+    },
+    {
+      "id": "CORE-02",
+      "wave": "W1",
+      "title": "cc.* 无头核心桩 + 调度器 + UI 静默开关",
+      "estimate_days": 4,
+      "optional": false,
+      "depends_on": [
+        "CORE-00"
+      ],
+      "owned_paths": [
+        "pc_client/shims/10_cc.lua",
+        "pc_client/core/cc_runtime.py",
+        "pc_client/probes/cc/**"
+      ],
+      "deliverables": [
+        "cc.Director/Scheduler/schedule/unschedule/performWithDelay 真实 tick",
+        "cc.Node/Layer/Scene/Sprite/Widget 哑对象（可 addChild、可注册回调、不渲染）",
+        "显示/文件/音频/枚举/KeyCode 等常量与空实现",
+        "UIControl 静默开关（可关闭全部 UI 副作用并收集监听）"
+      ],
+      "acceptance": [
+        "任一 models/*.lua 可 require 不报错（随机抽 30 个）",
+        "schedule 回调能按 tick 触发 10 次",
+        "静默模式下 Layer:create() 返回可挂监听的对象且不抛错"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 实现 Cocos 无头 shim：依据 apk_official_decrypted/assets/src 与 res 中对 cc./ccui./ccexp./display./device. 的引用（约 1169 个符号，头部约 150 个占 80%），写 shims/10_cc.lua + core/cc_runtime.py。要求 Director/Scheduler 真实按帧 tick（schedule/unschedule/performWithDelay/scheduleScriptFunc），Node/Layer/Scene/Sprite/Widget 等为可注册监听的哑对象（addChild/removeFromParent/retain/release/setPosition/runAction 等 no-op 返回 self），display/FileUtils/SimpleAudioEngine/KeyCode 常量齐备，并提供\"UI 静默开关\"让逻辑层 init 里对 UI 的调用全部无害。参考 pc_client/shims 现有写法，Lua 必须是 5.1。验收跑 pc_client/probes/cc/run.py：抽 30 个 models 文件 require 不报错 + tick 测试。只改 shims/10_cc.lua 与 core/cc_runtime.py。",
+      "verify": "D:/software/python/python pc_client/probes/cc/run.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:14",
+      "submitted_at": "2026-12-19 19:14",
+      "closed_at": "2026-12-19 19:14",
+      "notes": [
+        "2026-12-19 总头重置为 todo 并重新 claim：新快照纳入已验收的 00_env require 热修(CORE-00I)"
+      ]
+    },
+    {
+      "id": "CORE-03",
+      "wave": "W1",
+      "title": "third.* 库 shim",
+      "estimate_days": 2.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-00"
+      ],
+      "owned_paths": [
+        "pc_client/shims/20_third.lua",
+        "pc_client/probes/third/**"
+      ],
+      "deliverables": [
+        "rx / async / coroutine / encryptor / json / http / module / cache / Random / inherit / dotween(空桩) / tableProxy / tableToString / class"
+      ],
+      "acceptance": [
+        "json.encode/decode 与 Python json 对拍 20 例全等",
+        "rx 建流并在 tick 派发（或明确退化直通）",
+        "third.class / third.inherit 行为与原版一致（3 例）"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 补 third.* 层：原版在 apk_official_decrypted/assets/src/third/（rx 2318 行、json 388、TableToString 374、http 350、module、async、coroutine、encryptor、cache、Random、inherit、tableProxy、encryptedTable、dotween）。写 shims/20_third.lua：能用纯 Lua 实现的直接 require 原文件（json/TableToString/class/inherit/Random/encryptor），依赖宿主能力的（rx/async/coroutine/module 调度、dotween、tableProxy 加密）给可运行的最小实现或明确退化（恒等/直通）并写注释。验收 pc_client/probes/third/run.py：json 对拍 20 例、rx 流派发 1 例、class/inherit 3 例，退出码 0。只改 shims/20_third.lua（可新增 probes/third/）。",
+      "verify": "D:/software/python/python pc_client/probes/third/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "CORE-04",
+      "wave": "W1",
+      "title": "事件/协程底座（MainCoroutinePool / MessageCenter / addBlockAsyncFunc）",
+      "estimate_days": 2.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-02"
+      ],
+      "owned_paths": [
+        "pc_client/shims/60_bus.lua",
+        "pc_client/core/loop.py",
+        "pc_client/probes/bus/**",
+        "pc_client/shims/30_helper.lua",
+        "pc_client/core/loader.py",
+        "pc_client/shims/00_env.lua"
+      ],
+      "deliverables": [
+        "MainCoroutinePool 真实调度（resume/yield/等待条件）",
+        "Game:addBlockAsyncFunc / MainControllLayer 相关钩子桩",
+        "MessageCenter 广播",
+        "Helper 缺口补齐（tableCover/getOnlyId/getRange 等）",
+        "scheduler.lua(937行) 接入主循环"
+      ],
+      "acceptance": [
+        "3 层嵌套 coroutine.yield 的协程能跑完并回传结果",
+        "while not done do coroutine.yield() end 语义被支持（Http.lua 模式）",
+        "Helper 缺口有单测"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 实现事件与协程底座：读 apk_official_decrypted/assets/src/app/extends/Http/Http.lua、BaseHttp.lua、src/app/MessageCenter.lua、src/app/controllers/scheduler.lua、pc_client 现有 bootstrap.lua，写 shims/60_bus.lua + core/loop.py。核心是 MainCoroutinePool 能真实 resume 协程：支持 `while isFinished == false do coroutine.yield() end`（HTTP 异步等待模式）、支持 Game:addBlockAsyncFunc 排队串行、支持 MessageCenter 广播、Helper 缺失方法补齐。验收 pc_client/probes/bus/run.py：嵌套 yield、条件等待、消息广播三组用例，退出码 0。只改 shims/60_bus.lua 与 core/loop.py。",
+      "verify": "D:/software/python/python pc_client/probes/bus/run.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:37",
+      "submitted_at": "2026-12-19 19:55",
+      "closed_at": "2026-12-19 19:55",
+      "notes": [
+        "2026-12-19 总头补所有权：CORE-04 含把原版 app.Helper(2176行) 并入 shims/30_helper.lua（用户明确指定）",
+        "2026-12-19 总头扩权：为支持 xpcall/pcall 内 coroutine.yield（原版 CoroutineStack/AsyncFunction 依赖，LuaJIT 行为），核心运行时从 lupa.lua51 切到 lupa.lua52；涉及 core/loader.py 与 shims/00_env.lua 的 5.1 API 兼容垫片"
+      ]
+    },
+    {
+      "id": "CORE-05",
+      "wave": "W2",
+      "title": "网络传输 + 加解密 + 签名 + 握手",
+      "estimate_days": 3.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-04"
+      ],
+      "owned_paths": [
+        "pc_client/shims/50_net.lua",
+        "pc_client/core/net.py",
+        "pc_client/probes/net/**"
+      ],
+      "deliverables": [
+        "cc.XMLHttpRequest 的 Python 实现（open/setRequestHeader/send/readyState/status/responseText/onreadystatechange，线程池+主线程回调派发）",
+        "JMForLua:encrypt/decrypt（JHHU02 固定钥 + FZJH03 会话钥）",
+        "响应头 time/nonce/signature 校验透传",
+        "exchange_publickey 握手，DOMAIN 指向 http://127.0.0.1:7900/"
+      ],
+      "acceptance": [
+        "对 127.0.0.1:7900 跑通 get_time、exchange_publickey、getWebConfig、create_account 4 个接口",
+        "解密后的 JSON 能被 json.decode 且 errcode==0",
+        "并发 10 个请求不串回调"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 实现传输层：原版 apk_official_decrypted/assets/src/third/http/Request.lua 完全基于 cc.XMLHttpRequest:new()，src/app/extends/Http/BaseHttp.lua(420行) 负责加密与签名校验(getNouceAndSig)，src/app/extends/Http/Http.lua 负责重试与协程等待。写 shims/50_net.lua + core/net.py：(1) Python 实现 cc.XMLHttpRequest（requests，后台线程执行，结果回主线程触发 onreadystatechange，支持 timeout/responseType/status/responseText）；(2) JMForLua:encrypt/decrypt 复用 E:/PythonProject/fzjh_re/jhserver/fz_crypto.py 的容器（JHHU02 与每会话 FZJH03）；(3) 让 DOMAIN 指向 http://127.0.0.1:7900/；(4) 握手 exchange_publickey 拿到会话钥。验收 pc_client/probes/net/run.py（需先拉起私服：E:/PythonProject/fzjh_re/jhserver 的 start_local.sh 或 fz_boot_server.py --port 7900 --no-relay）打印 4 个接口的解密结果并退出码 0。只改 shims/50_net.lua 与 core/net.py。",
+      "verify": "D:/software/python/python pc_client/probes/net/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "CORE-06",
+      "wave": "W2",
+      "title": "启动/登录链打通（headless 进游戏）",
+      "estimate_days": 5,
+      "optional": false,
+      "depends_on": [
+        "CORE-01",
+        "CORE-02",
+        "CORE-03",
+        "CORE-04",
+        "CORE-05"
+      ],
+      "owned_paths": [
+        "pc_client/core/boot.py",
+        "pc_client/shims/**",
+        "pc_client/probes/boot/**"
+      ],
+      "deliverables": [
+        "core/boot.py：config.lua -> MyApp:run -> MainLayer/ControllLayer -> 启动闸门(checkUpdate/getMd5List/getWebConfig/get_partition_list2/get_token/get_time) -> download_user_file_2 -> User:loadRole -> 角色就绪",
+        "启动日志与失败定位（缺哪个全局/shim）"
+      ],
+      "acceptance": [
+        "一条命令从空目录启动到拿到 Role 并打印 final_attr('atk')、lv、name，退出码 0",
+        "连续跑 3 次无随机崩溃",
+        "未实现 shim 自动汇总到 reports/shim_gaps.md"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 打通 headless 启动链：读 apk_official_decrypted/assets/src/main.lua、config.lua、app/MyApp.lua、app/views/layer/MainLayer.lua 与 ControllLayer.lua、app/views/UpdateLayer.lua（看启动闸门接口顺序），以及 E:/PythonProject/fzjh_re/jhserver/boot_templates/ 与 fz_boot_server.py 头部注释的握手记录。写 core/boot.py + 补齐 shim，使：启动 -> 私服 127.0.0.1:7900 握手 -> 下载存档 -> User:loadRole -> Role 就绪 可一条命令完成。把过程中缺的 shim 记到 reports/shim_gaps.md。验收 pc_client/probes/boot/run.py（先起私服）打印角色摘要并退出码 0，连跑 3 次稳。只改 core/boot.py 与 shims/ 下自己的文件。",
+      "verify": "D:/software/python/python pc_client/probes/boot/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "CORE-07",
+      "wave": "W2",
+      "title": "日志 / 异常 / 录制回放 / 测试夹具",
+      "estimate_days": 1.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-06"
+      ],
+      "owned_paths": [
+        "pc_client/core/replay.py",
+        "pc_client/fixtures/**",
+        "pc_client/probes/replay/**"
+      ],
+      "deliverables": [
+        "接口响应录制成 fixture，可离线回放跑单测",
+        "统一未定义全局告警 + 汇总",
+        "LogSystem/MainLogSystem 落文件"
+      ],
+      "acceptance": [
+        "断网情况下用 fixture 回放能完成启动链（不依赖私服进程）",
+        "fixture 数量 >= 启动链所需接口数"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 写 core/replay.py：录制/回放模式——录制时把每个 HTTP 响应存到 pc_client/fixtures/<seq>_<endpoint>.json，回放时 cc.XMLHttpRequest shim 直接从 fixture 取响应。并提供 LogSystem/MainLogSystem 输出到 pc_client/logs/。验收 pc_client/probes/replay/run.py：先录制一遍启动链，再在无网络模式回放跑通同一路径，退出码 0。只改 core/replay.py 与 fixtures/。",
+      "verify": "D:/software/python/python pc_client/probes/replay/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-01",
+      "wave": "W1",
+      "title": "角色 / 装备 / 背包 / 物品（headless）",
+      "estimate_days": 5,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04"
+      ],
+      "owned_paths": [
+        "pc_client/probes/role/**",
+        "pc_client/shims/requests/mod_role.lua"
+      ],
+      "deliverables": [
+        "装备穿脱 + getCurrTypeByWeapon 切换武学类型",
+        "背包增删/堆叠/容量/物品字典",
+        "Role_Item/Role_Weapon 全链断言"
+      ],
+      "acceptance": [
+        "默认档穿一把剑后 final_attr('atk') 与原版一致（手算或基线快照）",
+        "物品增删 8 例断言通过",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做角色/物品模块探针：范围 apk_official_decrypted/assets/src/app/models/role/(26.9k行,124文件，重点 Role_Item.lua 1670行、Role_Weapon、Role_Attr.lua 1176行、module/RoleModule_*)、models/item、models/bag、role/item。目标：在 headless（lupa lua51 + pc_client 现有宿主）下构造角色，验证 装备穿戴/卸下、武器类型推断（getCurrTypeByWeapon -> 剑法/刀法）、背包装入/取出/堆叠/容量、物品属性汇总，并断言 getFinalAttr。起点参考 pc_client/role_host.py 的 RoleHost/RoleHandle 用法（User:setRole 先于 init、每次访问前切 User）。缺的公共 shim 写 pc_client/shims/requests/mod_role.lua 并登记，不要改公共 shim。验收脚本 pc_client/probes/role/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/role/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-02",
+      "wave": "W1",
+      "title": "武学 / 技能（headless）",
+      "estimate_days": 4.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04"
+      ],
+      "owned_paths": [
+        "pc_client/probes/skill/**",
+        "pc_client/shims/requests/mod_skill.lua"
+      ],
+      "deliverables": [
+        "技能升级/经验/上限（含角色等级上限联动）",
+        "准备位（skillPrepare）切换/校验",
+        "运功/练功/突破（SkillBreakThrough）",
+        "自创武学入口对接"
+      ],
+      "acceptance": [
+        "技能经验曲线 3 例、准备位切换 2 例、突破材料扣减 1 例断言",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做武学/技能模块探针：范围 apk_official_decrypted/assets/src/app/models/skill/(11.6k行,51文件)、presenters/Skill/(5.9k,39文件)、models/ActiveSkillPrepare、ActiveSkillPractice、SkillBreakThrough、models/skill 下 Role_Skill 相关逻辑（原版 Role_Skill.lua 1126行）。参考 fzjh_re/reports/武学技能系统.md 的公式。目标 headless 验证：getLv/getExp 曲线、技能上限受角色等级限制、skillPrepare 6 个准备位(quanjiao1 等)的校验与切换、突破消耗。缺的公共 shim 写 pc_client/shims/requests/mod_skill.lua。验收 pc_client/probes/skill/run.py 退出码 0，并输出每组断言 PASS。",
+      "verify": "D:/software/python/python pc_client/probes/skill/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-03",
+      "wave": "W3",
+      "title": "经脉 / 神兵 / 拳脚 / 自创武学 / 领悟",
+      "estimate_days": 7,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04",
+        "MOD-01"
+      ],
+      "owned_paths": [
+        "pc_client/probes/meridian/**",
+        "pc_client/shims/requests/mod_meridian.lua"
+      ],
+      "deliverables": [
+        "经脉冲穴/加点/flags",
+        "神兵打造与属性加成（是否进入 getFinalAttr buff 链）",
+        "自创武学招式表生成",
+        "拳脚天赋（FistFootSystem）",
+        "领悟(insight)"
+      ],
+      "acceptance": [
+        "5 个子系统各 >=3 条断言",
+        "神兵/经脉加成能在 final_attr 中观测到（或明确记录不进属性链）",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做经脉/神兵/拳脚/自创/领悟模块探针：范围 apk_official_decrypted/assets/src/app/models/Meridian/(7.5k行,60文件)、ShenBing/(6.1k,15)、SelfCreatedSkillSystem/(5.1k,24)、FistFootSystem/(2.3k,11)、presenters/Meridian/(3.1k)、presenters/selfCreatedSkill/(4.1k)、insight。参考 jhserver/fz_api/meridian.py、shenbing.py、fist_liangong.py、fist_main.py、insight.py 里标注的接口契约（★注释有客户端行号）。目标 headless 验证每个系统的核心操作并断言。缺的公共 shim 写 pc_client/shims/requests/mod_meridian.lua。验收 pc_client/probes/meridian/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/meridian/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-04",
+      "wave": "W3",
+      "title": "任务系统（headless）",
+      "estimate_days": 4,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04",
+        "MOD-01"
+      ],
+      "owned_paths": [
+        "pc_client/probes/task/**",
+        "pc_client/shims/requests/mod_task.lua"
+      ],
+      "deliverables": [
+        "主线/支线任务 接取->条件判定->奖励发放->刷新",
+        "师门任务（TeacherBuildSystem）",
+        "日常任务（Task2）",
+        "任务存档字段回写"
+      ],
+      "acceptance": [
+        "接 1 个主线并推进 1 步；师门任务接/交各 1 例；奖励入包/入货币断言",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做任务系统探针：范围 apk_official_decrypted/assets/src/app/models/task/(13.9k行,31文件)、models/Task2/(2.9k,16)、presenters/Tasks/(1.1k)、models/TeacherBuildSystem、presenters/TeacherBuild。参考 fzjh_re/reports/任务地图挂机系统.md。目标 headless 验证：接任务->条件满足->领奖->任务状态回写；师门任务与日常任务各 1 条链路。缺的公共 shim 写 pc_client/shims/requests/mod_task.lua。验收 pc_client/probes/task/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/task/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-05",
+      "wave": "W3",
+      "title": "地图 / 行动 / 移动 / 挂机（headless）",
+      "estimate_days": 7,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04",
+        "MOD-01"
+      ],
+      "owned_paths": [
+        "pc_client/probes/map/**",
+        "pc_client/shims/requests/mod_map.lua"
+      ],
+      "deliverables": [
+        "地图节点图与移动（走原版条件/结果表 res/script/map）",
+        "行动力/时间推进",
+        "挂机计时与产出结算",
+        "MapRole 队伍/状态"
+      ],
+      "acceptance": [
+        "从起点走到相邻节点成功（条件不足则失败）1 例；挂机 60s 产出 1 例；行动力扣减 1 例",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做地图/挂机探针：范围 apk_official_decrypted/assets/src/app/models/map/(33.0k行,58文件：MapHandle、MapRole、UserMap 等)、models/Action/(13.0k,45)、presenters/Map、presenters/MapRole，数据表 res/script/map/、res/script/newmap/、res/script/map/mapConditionAndResult。参考 reports/任务地图挂机系统.md。目标 headless 验证：地图移动（含 condition/result 判定）、行动力扣减、挂机 setTime 推进 60s 后的产出结算。缺的公共 shim 写 pc_client/shims/requests/mod_map.lua。验收 pc_client/probes/map/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/map/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-06",
+      "wave": "W3",
+      "title": "战斗系统（FightSystem headless，最大单体）",
+      "estimate_days": 12.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-02",
+        "CORE-04",
+        "MOD-01",
+        "MOD-02"
+      ],
+      "owned_paths": [
+        "pc_client/probes/fight/**",
+        "pc_client/shims/requests/mod_fight.lua",
+        "pc_client/core/fight_bridge.py"
+      ],
+      "deliverables": [
+        "FightRunner:newRun() -> BattleSystem -> 回合驱动 -> 结算，全程无真实 UI",
+        "setRandomSeed 固定种子可复现",
+        "FightRole.Veiws/UICtrl(7.9k+7.1k) 用哑对象/事件 sink 绕过",
+        "PvE 结算写回 Role",
+        "战斗事件流输出（供 UI-04 用）"
+      ],
+      "acceptance": [
+        "同存档+同种子 3 场，逐回合伤害/血量与基线一致（自建快照后可复跑）",
+        "FightFormula 关键公式 5 例对拍（calAutoZhaoQiDamageAttackValue 等）",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做战斗系统 headless 探针：范围 apk_official_decrypted/assets/src/app/FightSystem/(82.9k行,620文件：FightRunner、Fight/BattleSystem.lua、FightFormula.lua 1485行、FightRole/AttackSystem、FightRole/CharacterBuff、FightBuff/、FightSkill/、BattleActions/、Veiws/、UICtrl/)、models/fight/(16.5k,37)、models/Buff/(2.2k,19)。参考 reports/战斗系统.md（状态机、动作队列、公式、随机种子）。目标：无 UI 下把一场 PvE 战斗从 newRun 跑到结算，事件以回调/sink 输出（不依赖 ccui 节点），随机数用固定种子可复现，结果写回 Role。Veiws/UICtrl 里的 ccui 调用用 CORE-02 的静默哑对象吞掉。缺的公共 shim 写 pc_client/shims/requests/mod_fight.lua。验收 pc_client/probes/fight/run.py：固定种子 3 场输出逐回合日志并退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/fight/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-07",
+      "wave": "W5",
+      "title": "家园系统（headless）",
+      "estimate_days": 3.5,
+      "optional": false,
+      "depends_on": [
+        "CORE-05",
+        "CORE-02",
+        "CORE-04"
+      ],
+      "owned_paths": [
+        "pc_client/probes/homeland/**",
+        "pc_client/shims/requests/mod_homeland.lua"
+      ],
+      "deliverables": [
+        "地皮/家具/仆人/门客/管家/生活产出 headless 验证",
+        "与 homeland_* 接口对齐"
+      ],
+      "acceptance": [
+        "买地、摆家具、派仆人各 1 例",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做家园探针：范围 apk_official_decrypted/assets/src/app/models/HomelandModel/(17.1k行,36文件) 及 related presenters，接口契约看 jhserver/fz_api/homeland_land.py、homeland_furniture.py、homeland_person.py、homeland_life.py。目标 headless 验证地皮/家具/仆人/门客/生活产出核心操作。缺的公共 shim 写 pc_client/shims/requests/mod_homeland.lua。验收 pc_client/probes/homeland/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/homeland/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-08",
+      "wave": "W5",
+      "title": "比武 / PVP / 论剑（headless）",
+      "estimate_days": 5,
+      "optional": false,
+      "depends_on": [
+        "CORE-05",
+        "MOD-06"
+      ],
+      "owned_paths": [
+        "pc_client/probes/biwu/**",
+        "pc_client/shims/requests/mod_biwu.lua"
+      ],
+      "deliverables": [
+        "离线模式（_force_offline_pvp）比武链路",
+        "report_fight_result2 上报",
+        "ReplayBattle 回放桩",
+        "不拨官方 119.23.215.99:9529"
+      ],
+      "acceptance": [
+        "离线跑一轮挑战->上报->领奖，全程只访问 127.0.0.1:7900",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做比武/PVP 探针：范围 apk_official_decrypted/assets/src/app/models/pvp1/(21.3k行,12文件)、models/BiWu、FightSystem 下 NetworkBattle/ReplayBattle 相关、presenters 相关；服务端契约看 jhserver/fz_api/biwu.py 的 ★ 注释。私服通过 _force_offline_pvp 把 PVP 置为离线模式，客户端不得访问官方 119.23.215.99:9529。目标 headless 验证 加入/发起挑战->战斗(MOD-06)->上报结果->领奖。缺的公共 shim 写 pc_client/shims/requests/mod_biwu.lua。验收 pc_client/probes/biwu/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/biwu/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-09",
+      "wave": "W4",
+      "title": "活动 / 商城 / 钱包 / 邮件",
+      "estimate_days": 6,
+      "optional": false,
+      "depends_on": [
+        "CORE-05",
+        "MOD-01"
+      ],
+      "owned_paths": [
+        "pc_client/probes/activity/**",
+        "pc_client/shims/requests/mod_activity.lua"
+      ],
+      "deliverables": [
+        "商店买卖与货币扣减",
+        "钱包/货币（wallet）",
+        "签到/月卡/十载共此约等活动领奖",
+        "邮件领取附件",
+        "活动红点/次数限制字段"
+      ],
+      "acceptance": [
+        "买一件物品 货币扣减+入包；领一封邮件；签到领奖各 1 例",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做活动/商城/钱包/邮件探针：范围 apk_official_decrypted/assets/src/app/presenters/Activity/(10.2k行,42文件)、models/Store/(4.7k,34)、models/Activities、Anniversary、SpringFestival、MailBox、reward；服务端契约看 jhserver/fz_api/shop_store.py、store.py、activities.py、action_festival.py、wallet.py、mailbox.py、items_currency.py。目标 headless 验证 购买、领邮件、签到、月卡类领奖、货币变更。缺的公共 shim 写 pc_client/shims/requests/mod_activity.lua。验收 pc_client/probes/activity/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/activity/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "MOD-10",
+      "wave": "W5",
+      "title": "挑战地图 / 梦境 / 传承 / 师门 / 杂项",
+      "estimate_days": 5,
+      "optional": false,
+      "depends_on": [
+        "CORE-05",
+        "MOD-01",
+        "MOD-06"
+      ],
+      "owned_paths": [
+        "pc_client/probes/challenge/**",
+        "pc_client/shims/requests/mod_challenge.lua"
+      ],
+      "deliverables": [
+        "挑战地图推进 1 关",
+        "梦境层数/奖励",
+        "传承/转生档案字段（nextRole）",
+        "师门建设（TeacherBuild）",
+        "科举/图鉴/挂机收益等杂项抽查"
+      ],
+      "acceptance": [
+        "各子系统 >=2 例断言",
+        "run.py 退出码 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 做挑战地图/梦境/传承/师门/杂项探针：范围 apk_official_decrypted/assets/src/app/models/ChallengeMap/(6.1k)、DreamWorldModel/(5.9k)、models/inherit、models/TeacherBuildSystem、presenters/ChallengeMap、presenters/TeacherBuild，数据 res/script/challengeMap/、res/script/dreamworld/；服务端契约看 jhserver/fz_api/challenge_map.py、dream_world.py、inherit_skin.py、teacher_build.py。目标 headless 各 2 例断言。缺的公共 shim 写 pc_client/shims/requests/mod_challenge.lua。验收 pc_client/probes/challenge/run.py 退出码 0。",
+      "verify": "D:/software/python/python pc_client/probes/challenge/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "UI-01",
+      "wave": "W4",
+      "title": "PyQt5 UI 框架 / 通用控件 / Lua-Qt 桥",
+      "estimate_days": 6,
+      "optional": false,
+      "depends_on": [
+        "CORE-04"
+      ],
+      "owned_paths": [
+        "pc_client/ui/**",
+        "pc_client/core/ui_bridge.py",
+        "pc_client/probes/ui/**"
+      ],
+      "deliverables": [
+        "主窗口 + 面板栈 + 主题（QSS）",
+        "通用控件：虚拟列表/背包格子/属性条/富文本/滚动/Tab/弹窗队列/Toast",
+        "ui_bridge：Lua 回调 -> Qt 信号，主线程派发，防重入，优雅退出"
+      ],
+      "acceptance": [
+        "跨线程回调 100 次不崩",
+        "关窗可退出且不挂线程",
+        "一次 set_attr 后绑定字段刷新（demo 面板）"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 搭 PyQt5 UI 骨架（PyQt5 5.15 已装）：写 pc_client/ui/（main_window.py、theme.py、widgets/）与 core/ui_bridge.py。要点：(1) 主窗口 + QStackedWidget 面板栈 + 弹窗队列；(2) 通用控件（虚拟滚动列表、背包格子、属性进度条、富文本、Tab、Toast、二次确认）；(3) ui_bridge 把 Lua 层回调转成 Qt 信号并在主线程派发（防重入、支持从 lupa 线程安全 post），退出时停线程；(4) 写一个 demo 面板读取 pc_client/role_host.py 的 RoleHandle 显示属性并响应 set_attr。UI 是纯原生 PyQt，不加载任何 Cocos。验收 pc_client/probes/ui/run.py 或手工启动 demo 窗口截图。只改 pc_client/ui/ 与 core/ui_bridge.py。",
+      "verify": "D:/software/python/python pc_client/probes/ui/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "UI-02",
+      "wave": "W4",
+      "title": "核心界面组 A（登录/建角、主HUD、角色属性、背包装备、武学、经脉）",
+      "estimate_days": 8,
+      "optional": false,
+      "depends_on": [
+        "UI-01",
+        "MOD-01",
+        "MOD-02",
+        "MOD-03"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/**"
+      ],
+      "deliverables": [
+        "6 个面板：登录/选档、MainHUD、AttrPanel、BagPanel、SkillPanel、MeridianPanel"
+      ],
+      "acceptance": [
+        "每面板数据取自原版模型、操作写回可持久化",
+        "AttrPanel 数值与 role_host 输出一致",
+        "面板间切换不崩"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 骨架写 6 个核心面板（pc_client/ui/panels/）：登录/选档、主界面 HUD（货币/时间/入口按钮）、角色属性（final_attr 全字段+加点）、背包装备（格子/穿脱/详情）、武学（列表/准备/升级）、经脉。数据源用原版 Lua 模型（经 ui_bridge），不重写业务逻辑；布局参考 apk_official_decrypted/assets/res/Layer/AttrUI、BagLayer、SkillUI、MeridianUI 的功能点但用 Qt 重排。验收 pc_client/probes/ui/run.py 逐面板开合 + 数值断言。",
+      "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels A",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "UI-03",
+      "wave": "W4",
+      "title": "核心界面组 B（任务、地图挂机、商店、活动签到、设置存档、邮件、弹窗）",
+      "estimate_days": 8,
+      "optional": false,
+      "depends_on": [
+        "UI-01",
+        "MOD-04",
+        "MOD-05",
+        "MOD-09"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/**"
+      ],
+      "deliverables": [
+        "7 个面板：TaskPanel、MapPanel(含挂机计时/行动)、StorePanel、ActivityPanel(签到/月卡)、SettingsPanel(存档导入导出 zip)、MailPanel、通用弹窗"
+      ],
+      "acceptance": [
+        "任务可接可交、挂机按钮真实推进计时、存档 zip 导出后再导入成功"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 与 MOD-04/05/09 的探针接口写 7 个面板（pc_client/ui/panels/）：任务列表/追踪、地图与挂机（节点、行动按钮、计时、产出提示）、商店、活动/签到、设置（存档导出为 fzjh_save_*.zip 并支持导入）、邮件、通用弹窗。布局参考 res/Layer 下 TaskUI/MapUI/StoreUI/ActivityUI 的功能点，用 Qt 重排。验收 pc_client/probes/ui/run.py 串联：接任务->移动->挂机 60s->商店购买->导出存档->导入。",
+      "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels B",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "UI-04",
+      "wave": "W5",
+      "title": "战斗演出（事件驱动）",
+      "estimate_days": 5,
+      "optional": false,
+      "depends_on": [
+        "MOD-06",
+        "UI-01"
+      ],
+      "owned_paths": [
+        "pc_client/ui/fight_view.py",
+        "pc_client/ui/panels/fight_panel.py",
+        "pc_client/probes/ui/fight_demo.py"
+      ],
+      "deliverables": [
+        "读 FightSystem 事件流：血条/内力条/招式名/飘字/回合节奏",
+        "加速/跳过/自动",
+        "与 FightRunner 解耦"
+      ],
+      "acceptance": [
+        "同一场战斗：演出不阻塞逻辑；跳过直接出结果；3 场不崩"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 写战斗演出层：pc_client/ui/fight_view.py + ui/panels/fight_panel.py。输入是 MOD-06 探针产出的战斗事件流（攻击/受伤/闪避/招架/Buff/回合切换/胜负），用 QTimer 按节奏回放控件动画（进度条、飘字、招式名），提供 1x/2x/跳过/自动 按钮。不得在 UI 线程里跑逻辑，逻辑由 MOD-06 的 runner 在后台推进、事件经 ui_bridge 派发。布局参考 res/Layer/FightUI(3.2k) 的功能点。验收 pc_client/probes/ui/fight_demo.py 跑 3 场不崩、跳过路径直接出结算。",
+      "verify": "D:/software/python/python pc_client/probes/ui/fight_demo.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "UI-05",
+      "wave": "W6+",
+      "title": "长尾界面（可选，M3/M4，按屏切块）",
+      "estimate_days": 30,
+      "optional": true,
+      "depends_on": [
+        "M3"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/**"
+      ],
+      "deliverables": [
+        "余下 ~40-50 屏：神兵/自创/家园/梦境/比武/师门/图鉴/挑战/科举/赌坊/象棋/论剑…每屏 0.5-1.5 人日"
+      ],
+      "acceptance": [
+        "每屏：能打开、读数据、核心按钮生效"
+      ],
+      "prompt": "从 res/Layer 的目录清单按优先级逐屏补面板（每屏一个任务切块）：神兵 ShenBing、自创 SelfCreatedSkillUI、家园 HomelandUI、梦境 DreamWorldUI、比武 BiWuUI、师门 TeacherBuildUI/TeacherTask、图鉴 TuJianUI、挑战 ChallengeMapUI、科举 ExamUI、赌坊 GamblingHouseUI、象棋 ChessboardUI、论剑 LunJianUI、邮件 MailBoxUI、部分弹窗 Dialog。每屏 1 个文件 pc_client/ui/panels/<name>.py，验收=可打开+读数据+核心按钮生效。",
+      "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "INT-01",
+      "wave": "W5",
+      "title": "端到端联调（客户端 <-> 私服 7900）",
+      "estimate_days": 2,
+      "optional": false,
+      "depends_on": [
+        "M1",
+        "UI-02",
+        "UI-03"
+      ],
+      "owned_paths": [
+        "pc_client/core/e2e.py",
+        "reports/pc_client_progress.md"
+      ],
+      "deliverables": [
+        "登录->主界面->操作->upload_user_file_3 回传->重启再进；存档 zip 导入导出",
+        "联调问题清单"
+      ],
+      "acceptance": [
+        "连续两次重启进入后角色数据一致（金钱/背包/技能）"
+      ],
+      "prompt": "联调 E:/PythonProject/fzjh_re/jhserver（私服 127.0.0.1:7900，启动：fz_boot_server.py --port 7900 --no-relay）与 pc_client：写 core/e2e.py 跑完整闭环 登录->主界面->改属性/买物品->upload_user_file_3->重启客户端->download_user_file_2->核对数据一致。把遇到的接口差异记入 reports/pc_client_progress.md。",
+      "verify": "",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "INT-02",
+      "wave": "W5",
+      "title": "回归测试套件",
+      "estimate_days": 2,
+      "optional": false,
+      "depends_on": [
+        "M1"
+      ],
+      "owned_paths": [
+        "pc_client/tests/**",
+        "pc_client/run_tests.py"
+      ],
+      "deliverables": [
+        "一条命令跑全量：公式 23 例、属性 9 例、战斗固定种子 3 场、任务/背包/商店/地图断言"
+      ],
+      "acceptance": [
+        "run_tests.py 全绿退出码 0；单测失败时非 0"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 建回归套件：收集 probes/*/run.py 与 role_host/lua_host 自检，统一 pc_client/run_tests.py 一条命令跑完并汇总 PASS/FAIL，失败退出码非 0。输出 reports/test_report.md。",
+      "verify": "",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "INT-03",
+      "wave": "W5",
+      "title": "打包发布（Windows 可双击运行）",
+      "estimate_days": 1.5,
+      "optional": false,
+      "depends_on": [
+        "M2"
+      ],
+      "owned_paths": [
+        "pc_client/packaging/**",
+        "pc_client/build_exe.*"
+      ],
+      "deliverables": [
+        "PyInstaller spec 或 embeddable python 目录分发；含 lupa/lua51 dll、Lua 源码树、Qt 插件裁剪；启动 <5s"
+      ],
+      "acceptance": [
+        "干净 Windows 上（仅本机 python 环境）双击启动到主界面；启动耗时 <5s"
+      ],
+      "prompt": "把 E:/PythonProject/fzjh_re/pc_client 打包为 Windows 可运行分发：优先 PyInstaller（若未装先 pip install pyinstaller，需联网）；离线则用 python.org embeddable zip + 目录分发 + bat 启动。带上 lupa 的 _lupa.pyd 与 lua51.dll、pc_client 下 lua 源与 shims、apk_official_decrypted/assets 里需要的表（可裁剪为只读子集）、Qt 必要插件（platforms/qwindows.dll 等）。写 packaging/README.md 与 build 脚本，验收：打包目录双击运行到主界面。",
+      "verify": "",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "INT-04",
+      "wave": "W6+",
+      "title": "资源解包（可选）",
+      "estimate_days": 2,
+      "optional": true,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/assets_extract/**"
+      ],
+      "deliverables": [
+        "从 apk_official_decrypted/assets/res 提取 PNG/MP3/武学图标，Pillow 缩放",
+        "无资源时纯文本主题可 0 成本"
+      ],
+      "acceptance": [
+        "至少提取出图标集与世界地图缩略图各 10 张并可在 UI 中使用"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 写 assets_extract 工具：遍历 apk_official_decrypted/assets/res 下图片/音频（png/jpg/mp3），按用途归类到 pc_client/assets/icons|avatars|maps|audio，Pillow 缩放图标到 64px，输出索引 JSON 供 UI 使用。不做任何写回 APK 的操作。",
+      "verify": "",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": []
+    },
+    {
+      "id": "DOC-01",
+      "wave": "W1",
+      "title": "文档同步：pc_client/README + shims/README（CORE-01/02 后）",
+      "estimate_days": 0.3,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/README.md",
+        "pc_client/shims/README.md"
+      ],
+      "deliverables": [
+        "pc_client/README.md 同步 core/storage.py、core/cc_runtime.py、shims 双模式/真实 cc 能力"
+      ],
+      "acceptance": [
+        "README 文件表/运行命令覆盖 CORE-00~02 实际产物",
+        "shims/README 表格状态与代码一致"
+      ],
+      "prompt": "同步两份 README 到当前实现状态。",
+      "verify": "D:/software/python/python pc_client/core/loader.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:15",
+      "submitted_at": "2026-12-19 19:15",
+      "closed_at": "2026-12-19 19:15",
+      "notes": []
+    },
+    {
+      "id": "DOC-02",
+      "wave": "W1",
+      "title": "文档同步：README + shims/README（CORE-04 后：lua52 运行时/Helper 并入/协程底座）",
+      "estimate_days": 0.3,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/README.md",
+        "pc_client/shims/README.md"
+      ],
+      "deliverables": [
+        "pc_client/README.md 同步 lua52 运行时、30_helper 原版并入、60_bus/core/loop.py/probes/bus、待办与回归命令",
+        "shims/README.md 更新 00_env/30_helper/60_bus 行与当前状态"
+      ],
+      "acceptance": [
+        "README 文件表/运行命令覆盖 CORE-04 实际产物",
+        "shims/README 所有权表与代码一致"
+      ],
+      "prompt": "同步两份 README 到 CORE-04 完成后的状态。",
+      "verify": "D:/software/python/python pc_client/core/loader.py",
+      "state": "done",
+      "owner": "core",
+      "blocked": null,
+      "claimed_at": "2026-12-19 19:55",
+      "submitted_at": "2026-12-19 19:57",
+      "closed_at": "2026-12-19 19:57",
+      "notes": []
+    }
+  ],
+  "updated": "2026-12-19 19:57"
+}

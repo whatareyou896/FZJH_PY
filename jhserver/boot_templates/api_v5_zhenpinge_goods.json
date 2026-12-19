@@ -1,0 +1,150 @@
+{
+ "lottery": [
+  {
+   "id": "100001",
+   "itemId": "mianju1180",
+   "itype": 1,
+   "name": "醉仙",
+   "dsc": "这是一张醉仙的戏曲面具，乃是江湖艺人所制，其质地光滑细腻，也不知是由什么制作而成的。",
+   "icon": "Image/UI/AttrUI/mianju/zuixian.png",
+   "viewtype": 1
+  },
+  {
+   "id": "200001",
+   "itemId": "huaxuyinbox",
+   "itype": 1,
+   "name": "华胥引",
+   "dsc": "一种特殊的轻功身法，据说是唐玄宗时一位隐姓埋名的梨园伶人所创。",
+   "icon": "Image/UI/StoreUI/miji.png",
+   "viewtype": 3
+  },
+  {
+   "id": "100002",
+   "itemId": "mianju1123",
+   "itype": 1,
+   "name": "周姑娘",
+   "dsc": "这是一张周姑娘的戏曲面具，乃是江湖艺人所制，其质地光滑细腻，也不知是由什么制作而成的。",
+   "icon": "Image/UI/AttrUI/mianju/zhouzhangmen.png",
+   "viewtype": 1
+  },
+  {
+   "id": "200002",
+   "itemId": "fengbaojinxingqubox1",
+   "itype": 1,
+   "name": "风暴进行曲",
+   "dsc": "在西洋的一众国度中，有着一群战绩出众的高卢骑士，被西方人誉为：风暴骑士。他们以风驰电掣的战法征服西欧，大马士革钢刀是他们的浪漫，连身金属板甲是他们的荣耀，而他们留下的这套如同风暴般的战刃法，被后人命名为风暴进行曲。",
+   "icon": "Image/UI/StoreUI/miji.png",
+   "viewtype": 3
+  },
+  {
+   "id": "200003",
+   "itemId": "yinyangguiyihuan",
+   "itype": 1,
+   "name": "阴阳归一环",
+   "dsc": "据称是昔日道教祖师创出的一套武功，招式奇绝，尤重双环配合之道，暗合阴阳循环之理，步法则以九宫八卦为基，进退之间极具章法。",
+   "icon": "Image/UI/StoreUI/miji.png",
+   "viewtype": 3
+  },
+  {
+   "id": "100003",
+   "itemId": "mianju1099",
+   "itype": 1,
+   "name": "幽冥教主",
+   "dsc": "这是一张幽冥教主的戏曲面具，乃是江湖艺人所制，其质地光滑细腻，也不知是由什么制作而成的。",
+   "icon": "Image/UI/AttrUI/mianju/youmingjiaozhu1.png",
+   "viewtype": 1
+  },
+  {
+   "id": "100004",
+   "itemId": "mianju1102",
+   "itype": 1,
+   "name": "社神",
+   "dsc": "这是一张社神的戏曲面具，乃是江湖艺人所制，其质地光滑细腻，也不知是由什么制作而成的。",
+   "icon": "Image/UI/AttrUI/mianju/sheshen.png",
+   "viewtype": 1
+  },
+  {
+   "id": "100005",
+   "itemId": "mianju1173",
+   "itype": 1,
+   "name": "白剑枫",
+   "dsc": "这是一张白剑枫的戏曲面具，乃是江湖艺人所制，其质地光滑细腻，也不知是由什么制作而成的。",
+   "icon": "Image/UI/AttrUI/mianju/baijianfeng.png",
+   "viewtype": 1
+  }
+ ],
+ "exchange": [
+  {
+   "id": "400001",
+   "itemId": "duzhijiasu",
+   "itype": 6,
+   "name": "笃志",
+   "dsc": "潜心笃志，可以叫练功事半功倍。",
+   "icon": "Image/UI/StoreUI/duzhi1.png",
+   "viewtype": 0
+  },
+  {
+   "id": "400002",
+   "itemId": "ningshendan",
+   "itype": 10,
+   "name": "凝神丹",
+   "dsc": "一颗褐色浑圆的丹药，散发出淡淡的药味，服用后静心凝神，练功事半功倍。",
+   "icon": "Image/UI/StoreUI/zhuzi.png",
+   "viewtype": 0
+  },
+  {
+   "id": "400003",
+   "itemId": "accpoint",
+   "itype": 6,
+   "name": "固身元气",
+   "dsc": "养气固身，神采焕发，做什么都必然倍道而进。",
+   "icon": "Image/UI/StoreUI/gushenyuanqi.png",
+   "viewtype": 0
+  },
+  {
+   "id": "400004",
+   "itemId": "minditem4",
+   "itype": 6,
+   "name": "聚心丹",
+   "dsc": "一个精致的紫金葫芦中装着的丹药，取之伴有阵阵奇特香气，相传服用此丹可使人神清气爽心旷神怡。",
+   "icon": "res/Image/UI/StoreUI/juxindan.png",
+   "viewtype": 0
+  },
+  {
+   "id": "300002",
+   "itemId": "liuyunganlu",
+   "itype": 1,
+   "name": "流云甘露",
+   "dsc": "可用于恢复精力。",
+   "icon": "Image/UI/StoreUI/liuyunganlu.png",
+   "viewtype": 0
+  },
+  {
+   "id": "300003",
+   "itemId": "jiu106",
+   "itype": 1,
+   "name": "醉梦生",
+   "dsc": "这是一坛醉梦生，相传此酒可以让人忘却烦恼，醉生梦死。",
+   "icon": "Image/UI/StoreUI/juhuajiu100.png",
+   "viewtype": 0
+  },
+  {
+   "id": "300004",
+   "itemId": "qiannengdan",
+   "itype": 1,
+   "name": "潜能丹",
+   "dsc": "潜能丹使用后会提升大量人物潜能。",
+   "icon": "Image/UI/StoreUI/qiannengdan.png",
+   "viewtype": 0
+  },
+  {
+   "id": "300005",
+   "itemId": "xinggongsan",
+   "itype": 1,
+   "name": "行功散",
+   "dsc": "可减少练功时间一小时。",
+   "icon": "Image/UI/StoreUI/shenlishan.png",
+   "viewtype": 0
+  }
+ ]
+}

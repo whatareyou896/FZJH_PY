@@ -1,0 +1,4 @@
+# 2026-10-27 角色作用域迁移触发器
+# 服务端启动时若存在本文件且 identity.json 尚未 scopeMigration=done，
+# 会自动执行 fz_api.role_migrate.migrate(apply=True)（先完整备份）。
+# 迁移完成后本文件可保留，maybe_auto() 会因 identity 已完成而跳过。

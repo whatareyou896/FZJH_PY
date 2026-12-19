@@ -1,0 +1,141 @@
+
+local MyApp = class("MyApp", cc.load("mvc").AppBase)
+
+function MyApp:onCreate()
+    math.randomseed(os.time())
+end
+
+function MyApp:onEnterBackground()
+	if FILE_IS_LOADING == true then
+		Record:updateUpload()
+
+		User:save()
+		-- 友盟统计 登出
+		Mob.profileSignOff()
+	end
+end
+
+function MyApp:onEnterForeground()
+	if FILE_IS_LOADING == true then
+		-- add by XiaoZhiWei 2017/12/05 10:19:08 华为手机白屏的问题
+		MainControllLayer:uniqueDelayFunc("foreground", 0.5, function()
+			HttpManagerEx:getTime(function(status, errcode, errmsg, data, isEncrypted)
+				if status == 200 and errcode == 0 and data.time ~= nil then
+					BACKGROUND_TIME = BACKGROUND_TIME + tonumber(data.time) - WEB_TIME
+					WEB_TIME = tonumber(data.time)
+					if device.platform == "android" then
+						YXHelper:setWebTime(WEB_TIME)
+					else
+					end
+					NETWORK_STATE = 1
+		    		return true
+				end
+			end, IS_SHOW_WAITING, HTTP_MANAGER_RETRY_TYPE_RETRY)
+		end)
+
+		-- 友盟统计 登入
+		if User:getUserId() > 0 then
+			Mob.profileSignIn(User:getUserId())
+		end
+	end
+end
+
+-- [2026-10-07 定调·M4] MUD 战斗桥:Java onResume 经 callLuaGlobalFunctionWithString 调入
+-- 数据:mudmaind 096 帧推来 {foe_team=挑战图队伍id};玩家=主世界真身(User:getRole())
+-- [M4-06] MUD 战斗桥:096 帧推来 JSON -> 主世界真骨骼战斗(呆呆真身 vs 挑战图 NPC 队)
+-- 演出与 MUD 服务器侧战斗并行;结束点「继续」走 openMud 回 MUD(胜/败/平/逃同一处理)
+function mud_fight_start(json_str)
+    print("[M4] mud_fight_start called")
+    local role = User and User.getRole and User:getRole()
+    if not role or not cc.Director:getInstance():getRunningScene() then
+        -- [M4-06] 真机实测:拉起时引擎/存档常未就绪,静默吞掉=战斗页永不出现。
+        -- 2 秒后重试,最多 20 次;json_str 原样带进闭包。
+        local n = (tonumber(mud_fight_retry_n) or 0) + 1
+        if n > 20 then
+            mud_fight_retry_n = nil
+            print("[M4] retry 超限,放弃")
+            return
+        end
+        mud_fight_retry_n = n
+        print("[M4] not ready, retry #" .. n)
+        scheduler.performWithDelayGlobal(function() mud_fight_start(json_str) end, 2.0)
+        return
+    end
+    if mud_fight_busy then
+        print("[M4] 上一场演出未结束,跳过")
+        return
+    end
+    mud_fight_retry_n = nil
+    local ok, data = pcall(json.decode, tostring(json_str or ""))
+    if not ok or type(data) ~= "table" then
+        return
+    end
+    local FightRunner = require("app.FightSystem.FightRunner")
+    local FightFinishCallback = require("app.FightSystem.Fight.FightFinishCallback")
+    local PlayerBuilder = require("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightPlayerBuilder")
+    local NpcBuilder = require("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightNpcBuilder")
+    local ChallengeMapResource = require("app.models.ChallengeMap.ChallengeMapResource")
+
+    local l = PlayerBuilder:create(role):getCharacter()
+    if not l then
+        return
+    end
+    l:setTeamId("team_1")
+    l:setPosIndex(1)
+    l:setPlayer(true)
+
+    local teamId = tonumber(data.foe_team) or 1001
+    local team_info = ChallengeMapResource:getInstance():getNpcTeamMapById(teamId)
+    if not team_info then
+        return
+    end
+    local npcAttrs = requireWithEncrypt("script.challengeMap.fightNpcAttrs")
+    local r = {}
+    for i = 1, 3 do
+        local bgId = team_info["pos" .. i .. "NPCbgID"]
+        local attrId = team_info["pos" .. i .. "AttributeID"]
+        if bgId and bgId ~= 0 and attrId then
+            local npcAttrRes = npcAttrs[team_info["pos" .. i .. "AttributeLevel"]]
+            if npcAttrRes then
+                local nc = NpcBuilder:create()
+                nc:setAttrRes(npcAttrRes):setAttrId(attrId):setBaseAttrId(bgId)
+                nc:setName(team_info["pos" .. i .. "NPCname"]):setPosIndex(3 + i)
+                local npc = nc:build()
+                if npc then
+                    npc:setTeamId("team_2")
+                    npc:setPosIndex(3 + i)
+                    table.insert(r, npc)
+                end
+            end
+        end
+    end
+    if #r == 0 then
+        return
+    end
+
+    local finishCallback = FightFinishCallback:create()
+    local function backToMud(fight)
+        mud_fight_busy = nil
+        MainControllLayer:resumeUpdate()
+        local luaj = require("cocos.cocos2d.luaj")
+        luaj.callStaticMethod("com/zwyouto/main/Util", "openMud", {}, "()V")
+    end
+    finishCallback:setWinCallbackFunc(backToMud)
+    finishCallback:setLoseCallbackFunc(backToMud)
+    finishCallback:setDrawCallbackFunc(backToMud)
+    finishCallback:setRunawayFunc(backToMud)
+
+    -- [M4-06] 提交成功即清 Java 静态槽(否则 MainLayer 兜底领取会重放同一场)
+    pcall(function()
+        local luaj = require("cocos.cocos2d.luaj")
+        luaj.callStaticMethod("com/zwyouto/main/Util", "clearMudFightJson", {}, "()V")
+    end)
+    mud_fight_busy = true
+    MainControllLayer:pauseUpdate()
+    print("[M4] mapFightRun 启动")
+    FightRunner:mapFightRun({l}, r, finishCallback)
+end
+
+-- 加密标记
+MyApp.isEncrypted = true
+return MyApp

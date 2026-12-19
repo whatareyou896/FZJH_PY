@@ -1,0 +1,13 @@
+get_books
+create_zhao
+learn_book
+delete_book
+complete_book
+get_skillName_affixs
+unlock_skillName_affixs
+get_successRate
+get_zhaoColors
+unlock_zhaoColor
+get_zhaoDscs
+unlock_zhaoDsc_xiLie
+set_zhao_attr

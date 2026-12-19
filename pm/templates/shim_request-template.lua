@@ -1,0 +1,14 @@
+-- shim 请求：<module>      （由模块 agent 写，core 合并进公共 shim 后标 .done）
+-- 提交任务的 agent:  <名字>    日期: <YYYY-MM-DD>
+-- 对应任务卡: <ID>
+--
+-- 规则：
+--   1. 只写"公共 shim 缺什么"，不要在这里重定义已存在的 shim
+--   2. 每个缺口写清：触发点（哪个文件哪一行调用）/ 期望行为 / 建议实现位置（shims/10_cc.lua 或 50_net.lua …）
+--   3. core 合并后：python pm/pm.py shim-done mod_<module>
+
+-- [缺口 1] 符号: cc.XXX 或 Helper:xxx
+--   触发点: apk_official_decrypted/assets/src/app/xxx.lua:123
+--   期望行为: ...
+--   建议位置: shims/10_cc.lua
+--   临时绕过（本模块探针里已用）: ...

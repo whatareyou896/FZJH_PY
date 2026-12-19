@@ -1,0 +1,56 @@
+CORE-02 cc.* 无头 shim 自检
+
+--- 1. 调度器 tick ---
+  [OK] 每帧任务 60 tick 触发 60 次
+  [OK] scheduleScriptFunc 返回句柄
+  [OK] unscheduleScriptEntry 后不再触发
+  [OK] interval=0.1 repeat=9 恰好触发 10 次
+  [OK] 有限次任务完成后自动移除
+  [OK] 无限 interval=0.1 一秒触发 10 次（0.1..1.0）
+  [OK] cancel 后不再触发
+  [OK] Python 回调 interval=0.25 一秒触发 4 次（.25/.5/.75/1.0）
+  [OK] scheduleScriptFunc 句柄非空
+  [OK] 0.45s 时尚未触发
+  [OK] 0.55s 时触发一次并自取消
+  [OK] 自取消后不再触发
+  [OK] node:onUpdate 30 tick 触发 30 次
+  [OK] node:unscheduleUpdate 后停止
+  [OK] delayFunc 0.15s 未到点
+  [OK] delayFunc 0.25s 已触发
+  [OK] 一次性任务后 pending=0
+
+--- 2/3. 哑对象树 + 静默开关 + 监听收集 ---
+  [OK] addChild 不抛错
+  [OK] getChildren 数量 = 2
+  [OK] getChildByTag(77) == child
+  [OK] child:getParent() == node
+  [OK] getChildrenCount == 2
+  [OK] removeChild 后数量 = 1
+  [OK] setPosition/getPosition
+  [OK] setContentSize/getContentSize
+  [OK] setScale/getScale
+  [OK] setVisible/isVisible
+  [OK] setTag/getTag
+  [OK] 静默模式 Layer:create() + 挂监听不抛错
+  [OK] 监听收集到 4 条（scriptHandler/keypad/touch/click）
+  [OK] 监听记录含节点类型与事件名
+  [OK] 默认静默 = True
+  [OK] silent=False 时监听记录 silent=False
+  [OK] silent=True 恢复后记录 silent=True
+  [OK] 未知 cc/ccui/ccexp 符号自动 stub 不出错
+  [OK] cc.exports == _G
+
+--- 4. 常量 / 数学 / Director ---
+  [OK] 常量/数学 20 项断言全过
+  [OK] Director 场景/窗口/事件/纹理缓存常用调用不抛错
+  [OK] replaceScene 后 getRunningScene 为 scene
+  [OK] getAnimationInterval 反映 setter
+
+--- 5. 抽样 require（每模块独立运行时） ---
+  抽样 30 个 app.models.* → 通过 29/30
+    [非 cc 层缺口] 1x ...ets/src/app\views\layer\DialogLayer\DialogALayer.lua:97: attempt to call method 'classDefNodeGetInstance' (a nil value)
+  [OK] 抽样 30 个 models require ≥28 通过
+
+== CORE-02 自检汇总 ==
+通过 41 项，失败 0 项
+RESULT: PASS

@@ -1,0 +1,55 @@
+{
+ "errcode": 0,
+ "data": {
+  "list": [
+   {
+    "id": 7,
+    "partition_name": "taptap_4",
+    "platform": "android",
+    "channel": "taptap",
+    "channel_num": 4,
+    "partition_title": "HIW墨羽惊鸿 [新服]",
+    "partition_desc": "玄翎掠夜星如雨，墨羽惊鸿影似霜。",
+    "is_open": "Y",
+    "should_select_migrate": true
+   },
+   {
+    "id": 6,
+    "partition_name": "taptap_3",
+    "platform": "android",
+    "channel": "taptap",
+    "channel_num": 3,
+    "partition_title": "HIR丹凤朝阳 [3服]",
+    "partition_desc": "盛代鸣时原是瑞，高岗立处自成威。",
+    "is_open": "Y",
+    "should_select_migrate": true
+   },
+   {
+    "id": 4,
+    "partition_name": "taptap_2",
+    "platform": "android",
+    "channel": "taptap",
+    "channel_num": 2,
+    "partition_title": "LIME白鹤亮翅 [2服]",
+    "partition_desc": "白鹤唳空晴眇眇，丹沙流涧暮潺潺。",
+    "is_open": "Y",
+    "should_select_migrate": true
+   },
+   {
+    "id": 3,
+    "partition_name": "taptap",
+    "platform": "android",
+    "channel": "taptap",
+    "channel_num": 1,
+    "partition_title": "YEL苍松迎客 [1服]",
+    "partition_desc": "暮雪苍松迎客来，春风芳草故人行。",
+    "is_open": "Y",
+    "should_select_migrate": true
+   }
+  ],
+  "user": {
+   "active_partition": 0
+  }
+ },
+ "rand_t": 1790489401.0872
+}

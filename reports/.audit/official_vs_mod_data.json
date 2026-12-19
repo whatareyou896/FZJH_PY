@@ -1,0 +1,4970 @@
+{
+ "off_total": 4292,
+ "mod_total": 4307,
+ "common": 4204,
+ "only_off": [
+  {
+   "rel": "src/app/views/layer/DebugLayer/AnimOldFightTestLayer.lua",
+   "domain": "其他",
+   "lines": 130
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/SkillEffectCheckError.lua",
+   "domain": "其他",
+   "lines": 20
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckActiveUseTrigger.lua",
+   "domain": "其他",
+   "lines": 54
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAddDamage.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAdjustWeapon.lua",
+   "domain": "其他",
+   "lines": 45
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiBuff.lua",
+   "domain": "B",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiDebuff.lua",
+   "domain": "B",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiEffect.lua",
+   "domain": "其他",
+   "lines": 45
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiPoison.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiType.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrBuff.lua",
+   "domain": "B",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrChange.lua",
+   "domain": "其他",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrConditionTrigger.lua",
+   "domain": "其他",
+   "lines": 43
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrMonitor.lua",
+   "domain": "其他",
+   "lines": 54
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrStacking.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAugmentTag.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBackfire.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBalance.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBaseCheck.lua",
+   "domain": "其他",
+   "lines": 101
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBlinding.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckChangeWeapon.lua",
+   "domain": "其他",
+   "lines": 19
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckConst.lua",
+   "domain": "其他",
+   "lines": 110
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckControl.lua",
+   "domain": "其他",
+   "lines": 47
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCooldownChange.lua",
+   "domain": "其他",
+   "lines": 70
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCounter.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCruor.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageRebound.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageReflection.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageResistanceCorrection.lua",
+   "domain": "其他",
+   "lines": 52
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageToHurt.lua",
+   "domain": "C",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageToQi.lua",
+   "domain": "其他",
+   "lines": 63
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDecontrol.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDeflection.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDelayCooldown.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDelayedEffect.lua",
+   "domain": "其他",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDisarm.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDisperseEffect.lua",
+   "domain": "其他",
+   "lines": 45
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeAddNeiLi.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeAddQi.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeTrigger.lua",
+   "domain": "其他",
+   "lines": 43
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckEffectLink.lua",
+   "domain": "其他",
+   "lines": 69
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckEffectSwitch.lua",
+   "domain": "其他",
+   "lines": 56
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckFactory.lua",
+   "domain": "其他",
+   "lines": 13
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckForget.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckFragileTag.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckHeavyParry.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckHitTrigger.lua",
+   "domain": "其他",
+   "lines": 43
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckImmuneControl.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckImprison.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckJudgmentTrigger.lua",
+   "domain": "其他",
+   "lines": 99
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckMaxSingleDamage.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckMeridianEffectCorrection.lua",
+   "domain": "F",
+   "lines": 55
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiLiAbsorb.lua",
+   "domain": "其他",
+   "lines": 52
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiLiStance.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiliDamage.lua",
+   "domain": "其他",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiliSave.lua",
+   "domain": "其他",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNoEffectTrigger.lua",
+   "domain": "其他",
+   "lines": 69
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryDamageRebound.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryNoTrigger.lua",
+   "domain": "其他",
+   "lines": 77
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryTrigger.lua",
+   "domain": "其他",
+   "lines": 77
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckPassiveHitTrigger.lua",
+   "domain": "其他",
+   "lines": 44
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckPurge.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckQiAbsorb.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckQiStance.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRaiseMeridianEffectOdds.lua",
+   "domain": "F",
+   "lines": 77
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRecordDamage.lua",
+   "domain": "F",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRecoveryCorrection.lua",
+   "domain": "其他",
+   "lines": 52
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSaveDamage.lua",
+   "domain": "其他",
+   "lines": 63
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckShield.lua",
+   "domain": "其他",
+   "lines": 32
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckShieldBreak.lua",
+   "domain": "其他",
+   "lines": 43
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSpecialDelayCooldown.lua",
+   "domain": "其他",
+   "lines": 41
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSteal.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTagTrigger.lua",
+   "domain": "其他",
+   "lines": 44
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTrueDamage.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTypeDisperse.lua",
+   "domain": "其他",
+   "lines": 42
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTypeTransfer.lua",
+   "domain": "其他",
+   "lines": 64
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckUnloadForce.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckWeaponPrepareTrigger.lua",
+   "domain": "其他",
+   "lines": 83
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckWeightRandomTrigger.lua",
+   "domain": "其他",
+   "lines": 58
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckZhenGang.lua",
+   "domain": "其他",
+   "lines": 30
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/DebugHelper.lua",
+   "domain": "其他",
+   "lines": 33
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/MeridianDebug/MeridianDebug.lua",
+   "domain": "F",
+   "lines": 34
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/MeridianDebug/addMeridianImprintingDebugLayer.lua",
+   "domain": "F",
+   "lines": 228
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/MeridianDebug/replaceMeridianImprintingDebugLayer.lua",
+   "domain": "F",
+   "lines": 246
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/RolePrepareSkill/TestRolePrepareSkill.lua",
+   "domain": "其他",
+   "lines": 27
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/RoleStatusTag/RoleStatusTagsTest.lua",
+   "domain": "其他",
+   "lines": 246
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/TestData/InitSomeOldRoleData.lua",
+   "domain": "其他",
+   "lines": 49
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/testOldFightAnimRes.lua",
+   "domain": "其他",
+   "lines": 1
+  }
+ ],
+ "only_mod": [
+  {
+   "rel": "res/Layer/ActionUI/GoodsAndCurrencyExchangeUI.lua",
+   "domain": "D",
+   "lines": 755
+  },
+  {
+   "rel": "res/Layer/ActionUI/LoginMultipleRewardUI.lua",
+   "domain": "其他",
+   "lines": 1550
+  },
+  {
+   "rel": "res/Layer/GoodsInfo/EquipGoodsAttrUI.lua",
+   "domain": "D",
+   "lines": 182
+  },
+  {
+   "rel": "res/Layer/GoodsInfo/EquipGoodsInfoUI.lua",
+   "domain": "D",
+   "lines": 1276
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoGuaJiUI.lua",
+   "domain": "C",
+   "lines": 317
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoInsightConfirmUI.lua",
+   "domain": "C",
+   "lines": 515
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoLevelUI.lua",
+   "domain": "C",
+   "lines": 682
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateConfirmUI.lua",
+   "domain": "C",
+   "lines": 366
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateInfoUI.lua",
+   "domain": "C",
+   "lines": 917
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateMenuUI.lua",
+   "domain": "C",
+   "lines": 848
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMergeConfirmUI.lua",
+   "domain": "C",
+   "lines": 340
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMergeUI.lua",
+   "domain": "C",
+   "lines": 861
+  },
+  {
+   "rel": "res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoStopInsightUI.lua",
+   "domain": "C",
+   "lines": 261
+  },
+  {
+   "rel": "res/Layer/StoreUI/GoodsDuplicatePurchaseUI.lua",
+   "domain": "D",
+   "lines": 450
+  },
+  {
+   "rel": "res/Layer/TaskUI/BtnStyle/GuaJiTaskSkin_7UI.lua",
+   "domain": "其他",
+   "lines": 342
+  },
+  {
+   "rel": "res/Layer/TaskUI/BtnStyle/LiLianTaskSkin_7UI.lua",
+   "domain": "其他",
+   "lines": 175
+  },
+  {
+   "rel": "res/script/activity/challengetaskHD.lua",
+   "domain": "F",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcAttrs/npcAttrActivityFBGM.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcAttrs/npcAttrActivityFBTeamTwo.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/items/hditem2001.lua",
+   "domain": "E",
+   "lines": 8
+  },
+  {
+   "rel": "res/script/challengeMap/items/hditem2101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/items/testitem0101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/oldFightNpcAttr/npcOldAttrBoss02.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/oldFightNpcAttr/npcOldAttrBoss03.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roleBaseData/hdfbnpc2001.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roleBaseData/hdfbnpc2101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roleBaseData/testfbnpc0101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2001.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2002.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2003.lua",
+   "domain": "E",
+   "lines": 36
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2004.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2005.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2006.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2007.lua",
+   "domain": "E",
+   "lines": 29
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2102.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole2103.lua",
+   "domain": "E",
+   "lines": 8
+  },
+  {
+   "rel": "res/script/challengeMap/roles/testrole0101.lua",
+   "domain": "E",
+   "lines": 13
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2001.lua",
+   "domain": "E",
+   "lines": 2
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2002.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2003.lua",
+   "domain": "E",
+   "lines": 14
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2004.lua",
+   "domain": "E",
+   "lines": 2
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2005.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2006.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2007.lua",
+   "domain": "E",
+   "lines": 4
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2102.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom2103.lua",
+   "domain": "E",
+   "lines": 4
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/testroom0101.lua",
+   "domain": "E",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/map/huashanCatalog.lua",
+   "domain": "E",
+   "lines": 2
+  },
+  {
+   "rel": "res/script/skill/activeZhaoMeditateCanye.lua",
+   "domain": "C",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/skill/activeZhaoMeditateConst.lua",
+   "domain": "C",
+   "lines": 1
+  },
+  {
+   "rel": "res/script/skill/activeZhaoMeditateLevel.lua",
+   "domain": "C",
+   "lines": 1
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/ActiveSkillUseCondition/StandbyWeaponCondition.lua",
+   "domain": "B",
+   "lines": 102
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/BasicFightKnowledgeSkill.lua",
+   "domain": "B",
+   "lines": 93
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/SelfCreatedBasicFightSkill.lua",
+   "domain": "B",
+   "lines": 329
+  },
+  {
+   "rel": "src/app/models/Action/GoodsAndCurrencyExchange.lua",
+   "domain": "D",
+   "lines": 204
+  },
+  {
+   "rel": "src/app/models/Action/LoginMultipleReward.lua",
+   "domain": "F",
+   "lines": 316
+  },
+  {
+   "rel": "src/app/models/FengDuTask/FengDuTaskHelper.lua",
+   "domain": "其他",
+   "lines": 36
+  },
+  {
+   "rel": "src/app/models/JumpMapStyle/JumpMapConstants.lua",
+   "domain": "其他",
+   "lines": 31
+  },
+  {
+   "rel": "src/app/models/JumpMapStyle/JumpMapStyle.lua",
+   "domain": "其他",
+   "lines": 353
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1003.lua",
+   "domain": "D",
+   "lines": 53
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck2001.lua",
+   "domain": "D",
+   "lines": 58
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck602.lua",
+   "domain": "D",
+   "lines": 46
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck801.lua",
+   "domain": "D",
+   "lines": 55
+  },
+  {
+   "rel": "src/app/models/fight/Effect/HpRecoverOnHurtEffect.lua",
+   "domain": "B",
+   "lines": 104
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/SelfHurt.lua",
+   "domain": "B",
+   "lines": 20
+  },
+  {
+   "rel": "src/app/models/inherit/InheritPerfect.lua",
+   "domain": "F",
+   "lines": 337
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhaoMeditate/ActiveZhaoMeditateSystem.lua",
+   "domain": "C",
+   "lines": 645
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhaoMeditate/AdvanceCondition.lua",
+   "domain": "C",
+   "lines": 160
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoCanyeClass.lua",
+   "domain": "C",
+   "lines": 25
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoConst.lua",
+   "domain": "C",
+   "lines": 14
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoLevelClass.lua",
+   "domain": "C",
+   "lines": 50
+  },
+  {
+   "rel": "src/app/models/skill/GmSkillLimit.lua",
+   "domain": "C",
+   "lines": 106
+  },
+  {
+   "rel": "src/app/models/task/LiLianTaskHelper.lua",
+   "domain": "E",
+   "lines": 242
+  },
+  {
+   "rel": "src/app/presenters/Activity/GoodsAndCurrencyExchangePresenter.lua",
+   "domain": "D",
+   "lines": 344
+  },
+  {
+   "rel": "src/app/presenters/Activity/LoginMultipleRewardPresenter.lua",
+   "domain": "F",
+   "lines": 257
+  },
+  {
+   "rel": "src/app/presenters/GoodsInfo/EquipGoodsInfoPresenter.lua",
+   "domain": "D",
+   "lines": 102
+  },
+  {
+   "rel": "src/app/presenters/GoodsInfo/GoodsDuplicatePurchasePresenter.lua",
+   "domain": "D",
+   "lines": 143
+  },
+  {
+   "rel": "src/app/presenters/JumpMapStyle/JumpMapStylePrensenter.lua",
+   "domain": "其他",
+   "lines": 196
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoGuaJiPresenter.lua",
+   "domain": "C",
+   "lines": 142
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoInsightConfirmPresenter.lua",
+   "domain": "C",
+   "lines": 65
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoLevelPresenter.lua",
+   "domain": "C",
+   "lines": 158
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateConfirmPresenter.lua",
+   "domain": "C",
+   "lines": 65
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateInfoPresenter.lua",
+   "domain": "C",
+   "lines": 478
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateMenuPresenter.lua",
+   "domain": "C",
+   "lines": 559
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMergeConfirmPresenter.lua",
+   "domain": "C",
+   "lines": 57
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMergePresenter.lua",
+   "domain": "C",
+   "lines": 523
+  },
+  {
+   "rel": "src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoStopInsightPresenter.lua",
+   "domain": "C",
+   "lines": 85
+  },
+  {
+   "rel": "src/app/views/ui/ActionUI/GoodsAndCurrencyExchangeUI.lua",
+   "domain": "D",
+   "lines": 143
+  },
+  {
+   "rel": "src/app/views/ui/ActionUI/LoginMultipleRewardUI.lua",
+   "domain": "其他",
+   "lines": 179
+  },
+  {
+   "rel": "src/app/views/ui/GoodsInfoUI/EquipGoodsAttrUI.lua",
+   "domain": "D",
+   "lines": 52
+  },
+  {
+   "rel": "src/app/views/ui/GoodsInfoUI/EquipGoodsInfoUI.lua",
+   "domain": "D",
+   "lines": 84
+  },
+  {
+   "rel": "src/app/views/ui/GoodsInfoUI/GoodsDuplicatePurchaseUI.lua",
+   "domain": "D",
+   "lines": 282
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoGuaJiUI.lua",
+   "domain": "C",
+   "lines": 78
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoInsightConfirmUI.lua",
+   "domain": "C",
+   "lines": 71
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoLevelUI.lua",
+   "domain": "C",
+   "lines": 60
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateConfirmUI.lua",
+   "domain": "C",
+   "lines": 81
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateInfoUI.lua",
+   "domain": "C",
+   "lines": 144
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateMenuUI.lua",
+   "domain": "C",
+   "lines": 200
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMergeConfirmUI.lua",
+   "domain": "C",
+   "lines": 96
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMergeUI.lua",
+   "domain": "C",
+   "lines": 209
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoStopInsightUI.lua",
+   "domain": "C",
+   "lines": 56
+  }
+ ],
+ "diff_more_off": [
+  {
+   "rel": "res/Layer/Dialog/SelectNumberItemUI.lua",
+   "domain": "其他",
+   "off_lines": 730,
+   "mod_lines": 729,
+   "off_bytes": 26622,
+   "mod_bytes": 26579,
+   "d_lines": 1,
+   "d_bytes": 43
+  },
+  {
+   "rel": "res/Layer/TitleUI.lua",
+   "domain": "其他",
+   "off_lines": 744,
+   "mod_lines": 741,
+   "off_bytes": 27416,
+   "mod_bytes": 27291,
+   "d_lines": 3,
+   "d_bytes": 125
+  },
+  {
+   "rel": "res/script/challengeMap/items/hditem0601.lua",
+   "domain": "E",
+   "off_lines": 9,
+   "mod_lines": 9,
+   "off_bytes": 118785,
+   "mod_bytes": 118716,
+   "d_lines": 0,
+   "d_bytes": 69
+  },
+  {
+   "rel": "res/script/challengeMap/items/hditem1001.lua",
+   "domain": "E",
+   "off_lines": 9,
+   "mod_lines": 9,
+   "off_bytes": 154219,
+   "mod_bytes": 154171,
+   "d_lines": 0,
+   "d_bytes": 48
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1302.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 44144,
+   "mod_bytes": 44135,
+   "d_lines": 0,
+   "d_bytes": 9
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1301.lua",
+   "domain": "E",
+   "off_lines": 22,
+   "mod_lines": 22,
+   "off_bytes": 106097,
+   "mod_bytes": 106091,
+   "d_lines": 0,
+   "d_bytes": 6
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1302.lua",
+   "domain": "E",
+   "off_lines": 2,
+   "mod_lines": 2,
+   "off_bytes": 98357,
+   "mod_bytes": 98355,
+   "d_lines": 0,
+   "d_bytes": 2
+  },
+  {
+   "rel": "res/script/others/officalMaskWords1.lua",
+   "domain": "F",
+   "off_lines": 4,
+   "mod_lines": 4,
+   "off_bytes": 1212574,
+   "mod_bytes": 1211684,
+   "d_lines": 0,
+   "d_bytes": 890
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/CharacterAttr/BaseCharacterAttr.lua",
+   "domain": "B",
+   "off_lines": 979,
+   "mod_lines": 979,
+   "off_bytes": 28581,
+   "mod_bytes": 28574,
+   "d_lines": 0,
+   "d_bytes": 7
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/TiliRecoverSystem/TiliRecoverFunc.lua",
+   "domain": "B",
+   "off_lines": 51,
+   "mod_lines": 49,
+   "off_bytes": 1816,
+   "mod_bytes": 1729,
+   "d_lines": 2,
+   "d_bytes": 87
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/SelfCreatedFightSkill.lua",
+   "domain": "B",
+   "off_lines": 177,
+   "mod_lines": 147,
+   "off_bytes": 5618,
+   "mod_bytes": 4539,
+   "d_lines": 30,
+   "d_bytes": 1079
+  },
+  {
+   "rel": "src/app/FightSystem/UICtrl/CtrlFactory/CharacterCtrlFactory.lua",
+   "domain": "B",
+   "off_lines": 197,
+   "mod_lines": 197,
+   "off_bytes": 7165,
+   "mod_bytes": 7154,
+   "d_lines": 0,
+   "d_bytes": 11
+  },
+  {
+   "rel": "src/app/models/Action/ActionRewardsHelper.lua",
+   "domain": "F",
+   "off_lines": 112,
+   "mod_lines": 73,
+   "off_bytes": 3131,
+   "mod_bytes": 1824,
+   "d_lines": 39,
+   "d_bytes": 1307
+  },
+  {
+   "rel": "src/app/models/Action/DailyTasksActivity.lua",
+   "domain": "F",
+   "off_lines": 193,
+   "mod_lines": 187,
+   "off_bytes": 5077,
+   "mod_bytes": 4890,
+   "d_lines": 6,
+   "d_bytes": 187
+  },
+  {
+   "rel": "src/app/models/Action/DrinkMore.lua",
+   "domain": "F",
+   "off_lines": 324,
+   "mod_lines": 314,
+   "off_bytes": 9336,
+   "mod_bytes": 9226,
+   "d_lines": 10,
+   "d_bytes": 110
+  },
+  {
+   "rel": "src/app/models/Action/JiangHuMiBao.lua",
+   "domain": "F",
+   "off_lines": 368,
+   "mod_lines": 362,
+   "off_bytes": 14905,
+   "mod_bytes": 14152,
+   "d_lines": 6,
+   "d_bytes": 753
+  },
+  {
+   "rel": "src/app/models/Action/LimitedTimeExperience.lua",
+   "domain": "F",
+   "off_lines": 435,
+   "mod_lines": 427,
+   "off_bytes": 12392,
+   "mod_bytes": 12099,
+   "d_lines": 8,
+   "d_bytes": 293
+  },
+  {
+   "rel": "src/app/models/Action/PracticeOfSkill.lua",
+   "domain": "F",
+   "off_lines": 399,
+   "mod_lines": 375,
+   "off_bytes": 13157,
+   "mod_bytes": 12667,
+   "d_lines": 24,
+   "d_bytes": 490
+  },
+  {
+   "rel": "src/app/models/Action/XiangNangMiGe.lua",
+   "domain": "F",
+   "off_lines": 238,
+   "mod_lines": 239,
+   "off_bytes": 5985,
+   "mod_bytes": 5973,
+   "d_lines": -1,
+   "d_bytes": 12
+  },
+  {
+   "rel": "src/app/models/Meridian/System/MeridianRoleSystemImpl.lua",
+   "domain": "F",
+   "off_lines": 529,
+   "mod_lines": 497,
+   "off_bytes": 16017,
+   "mod_bytes": 15444,
+   "d_lines": 32,
+   "d_bytes": 573
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck601.lua",
+   "domain": "D",
+   "off_lines": 42,
+   "mod_lines": 39,
+   "off_bytes": 1304,
+   "mod_bytes": 1217,
+   "d_lines": 3,
+   "d_bytes": 87
+  },
+  {
+   "rel": "src/app/models/family/FamilyPrestige.lua",
+   "domain": "F",
+   "off_lines": 310,
+   "mod_lines": 249,
+   "off_bytes": 7465,
+   "mod_bytes": 6099,
+   "d_lines": 61,
+   "d_bytes": 1366
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/ActiveHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 441,
+   "mod_bytes": 387,
+   "d_lines": 5,
+   "d_bytes": 54
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/AutoHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 425,
+   "mod_bytes": 375,
+   "d_lines": 5,
+   "d_bytes": 50
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/AutoZhaoAddEffectHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 529,
+   "mod_bytes": 453,
+   "d_lines": 5,
+   "d_bytes": 76
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/FistFootHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 457,
+   "mod_bytes": 399,
+   "d_lines": 5,
+   "d_bytes": 58
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/PoisonHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 441,
+   "mod_bytes": 387,
+   "d_lines": 5,
+   "d_bytes": 54
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/ShenBingHurt.lua",
+   "domain": "B",
+   "off_lines": 25,
+   "mod_lines": 20,
+   "off_bytes": 457,
+   "mod_bytes": 399,
+   "d_lines": 5,
+   "d_bytes": 58
+  },
+  {
+   "rel": "src/app/models/game/Game.lua",
+   "domain": "其他",
+   "off_lines": 1188,
+   "mod_lines": 1176,
+   "off_bytes": 39433,
+   "mod_bytes": 38978,
+   "d_lines": 12,
+   "d_bytes": 455
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/SpecialModule/SpecialModule.lua",
+   "domain": "E",
+   "off_lines": 1343,
+   "mod_lines": 1347,
+   "off_bytes": 44468,
+   "mod_bytes": 44453,
+   "d_lines": -4,
+   "d_bytes": 15
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/TaskModule/TaskModule.lua",
+   "domain": "E",
+   "off_lines": 1006,
+   "mod_lines": 1010,
+   "off_bytes": 33293,
+   "mod_bytes": 33278,
+   "d_lines": -4,
+   "d_bytes": 15
+  },
+  {
+   "rel": "src/app/models/map/PingAnTown.lua",
+   "domain": "E",
+   "off_lines": 129,
+   "mod_lines": 93,
+   "off_bytes": 5308,
+   "mod_bytes": 3522,
+   "d_lines": 36,
+   "d_bytes": 1786
+  },
+  {
+   "rel": "src/app/models/pvp1/PVPRole.lua",
+   "domain": "A",
+   "off_lines": 5492,
+   "mod_lines": 5491,
+   "off_bytes": 192302,
+   "mod_bytes": 192164,
+   "d_lines": 1,
+   "d_bytes": 138
+  },
+  {
+   "rel": "src/app/models/role/Role_Task.lua",
+   "domain": "其他",
+   "off_lines": 299,
+   "mod_lines": 298,
+   "off_bytes": 10414,
+   "mod_bytes": 10180,
+   "d_lines": 1,
+   "d_bytes": 234
+  },
+  {
+   "rel": "src/app/models/role/item/UseItem/RoleUseItem_ActiveZhaoBook.lua",
+   "domain": "C",
+   "off_lines": 135,
+   "mod_lines": 135,
+   "off_bytes": 4215,
+   "mod_bytes": 4214,
+   "d_lines": 0,
+   "d_bytes": 1
+  },
+  {
+   "rel": "src/app/models/skill/BasicSkill/ActiveZhao/BasicActiveZhaoCombination.lua",
+   "domain": "C",
+   "off_lines": 296,
+   "mod_lines": 296,
+   "off_bytes": 8501,
+   "mod_bytes": 8453,
+   "d_lines": 0,
+   "d_bytes": 48
+  },
+  {
+   "rel": "src/app/models/skill/SkillInfoViewModel/SkillInfoViewModel.lua",
+   "domain": "C",
+   "off_lines": 405,
+   "mod_lines": 391,
+   "off_bytes": 11968,
+   "mod_bytes": 11636,
+   "d_lines": 14,
+   "d_bytes": 332
+  },
+  {
+   "rel": "src/app/models/task/tasks/task16.lua",
+   "domain": "E",
+   "off_lines": 344,
+   "mod_lines": 308,
+   "off_bytes": 10044,
+   "mod_bytes": 8538,
+   "d_lines": 36,
+   "d_bytes": 1506
+  },
+  {
+   "rel": "src/app/models/task/tasks/task17.lua",
+   "domain": "E",
+   "off_lines": 266,
+   "mod_lines": 255,
+   "off_bytes": 7161,
+   "mod_bytes": 6572,
+   "d_lines": 11,
+   "d_bytes": 589
+  },
+  {
+   "rel": "src/app/models/task/tasks/task19.lua",
+   "domain": "E",
+   "off_lines": 518,
+   "mod_lines": 469,
+   "off_bytes": 17436,
+   "mod_bytes": 15603,
+   "d_lines": 49,
+   "d_bytes": 1833
+  },
+  {
+   "rel": "src/app/models/task/tasks/task20.lua",
+   "domain": "E",
+   "off_lines": 445,
+   "mod_lines": 394,
+   "off_bytes": 12604,
+   "mod_bytes": 10544,
+   "d_lines": 51,
+   "d_bytes": 2060
+  },
+  {
+   "rel": "src/app/models/task/visitTask/VisitTask.lua",
+   "domain": "E",
+   "off_lines": 903,
+   "mod_lines": 859,
+   "off_bytes": 31273,
+   "mod_bytes": 28913,
+   "d_lines": 44,
+   "d_bytes": 2360
+  },
+  {
+   "rel": "src/app/presenters/Activity/JiangHuZhenPinGePresenters.lua",
+   "domain": "F",
+   "off_lines": 460,
+   "mod_lines": 453,
+   "off_bytes": 15831,
+   "mod_bytes": 15217,
+   "d_lines": 7,
+   "d_bytes": 614
+  },
+  {
+   "rel": "src/app/presenters/Activity/SkillResExchangePresenter.lua",
+   "domain": "F",
+   "off_lines": 127,
+   "mod_lines": 80,
+   "off_bytes": 3847,
+   "mod_bytes": 2274,
+   "d_lines": 47,
+   "d_bytes": 1573
+  },
+  {
+   "rel": "src/app/presenters/Activity/XiangNangMiGePresenters.lua",
+   "domain": "F",
+   "off_lines": 271,
+   "mod_lines": 274,
+   "off_bytes": 9740,
+   "mod_bytes": 9133,
+   "d_lines": -3,
+   "d_bytes": 607
+  },
+  {
+   "rel": "src/app/presenters/Skill/SkillInfo/ChallengeMapSkillInfoPresenter.lua",
+   "domain": "C",
+   "off_lines": 42,
+   "mod_lines": 42,
+   "off_bytes": 1310,
+   "mod_bytes": 1309,
+   "d_lines": 0,
+   "d_bytes": 1
+  },
+  {
+   "rel": "src/app/presenters/SkillBreakThrough/SkillBreakThroughPresent.lua",
+   "domain": "C",
+   "off_lines": 197,
+   "mod_lines": 195,
+   "off_bytes": 6833,
+   "mod_bytes": 6762,
+   "d_lines": 2,
+   "d_bytes": 71
+  },
+  {
+   "rel": "src/app/presenters/Tasks/ZhuDongTaskBtnPresenter.lua",
+   "domain": "其他",
+   "off_lines": 82,
+   "mod_lines": 82,
+   "off_bytes": 2352,
+   "mod_bytes": 2350,
+   "d_lines": 0,
+   "d_bytes": 2
+  },
+  {
+   "rel": "src/app/views/layer/ActionLayer/LimitDiscountLayer.lua",
+   "domain": "其他",
+   "off_lines": 154,
+   "mod_lines": 154,
+   "off_bytes": 4690,
+   "mod_bytes": 4662,
+   "d_lines": 0,
+   "d_bytes": 28
+  },
+  {
+   "rel": "src/app/views/layer/DecorativeBoxLayer/DecorativePokedexLayer.lua",
+   "domain": "其他",
+   "off_lines": 504,
+   "mod_lines": 483,
+   "off_bytes": 14035,
+   "mod_bytes": 13896,
+   "d_lines": 21,
+   "d_bytes": 139
+  },
+  {
+   "rel": "src/app/views/layer/PopLayer/HellBridgeLayer.lua",
+   "domain": "其他",
+   "off_lines": 1048,
+   "mod_lines": 1053,
+   "off_bytes": 28307,
+   "mod_bytes": 28291,
+   "d_lines": -5,
+   "d_bytes": 16
+  },
+  {
+   "rel": "src/app/views/layer/PopLayer/LifeDeathBookLayer.lua",
+   "domain": "其他",
+   "off_lines": 314,
+   "mod_lines": 318,
+   "off_bytes": 8716,
+   "mod_bytes": 8700,
+   "d_lines": -4,
+   "d_bytes": 16
+  },
+  {
+   "rel": "src/app/views/layer/ShenShu/DunDiFuLayer.lua",
+   "domain": "E",
+   "off_lines": 222,
+   "mod_lines": 139,
+   "off_bytes": 7821,
+   "mod_bytes": 4858,
+   "d_lines": 83,
+   "d_bytes": 2963
+  },
+  {
+   "rel": "src/app/views/layer/SkillLayer/SkillXiuLianLayer.lua",
+   "domain": "C",
+   "off_lines": 1441,
+   "mod_lines": 1286,
+   "off_bytes": 42486,
+   "mod_bytes": 37085,
+   "d_lines": 155,
+   "d_bytes": 5401
+  },
+  {
+   "rel": "src/app/views/layer/TeacherTaskLayer/ReceiveTeacherTaskLayer.lua",
+   "domain": "其他",
+   "off_lines": 290,
+   "mod_lines": 293,
+   "off_bytes": 11171,
+   "mod_bytes": 10960,
+   "d_lines": -3,
+   "d_bytes": 211
+  },
+  {
+   "rel": "src/app/views/layer/TeacherTaskLayer/TeacherTaskLayer.lua",
+   "domain": "其他",
+   "off_lines": 306,
+   "mod_lines": 299,
+   "off_bytes": 12004,
+   "mod_bytes": 11586,
+   "d_lines": 7,
+   "d_bytes": 418
+  },
+  {
+   "rel": "src/app/views/ui/MapRoleUI/ChallengeMapRoleInfoUI.lua",
+   "domain": "E",
+   "off_lines": 114,
+   "mod_lines": 108,
+   "off_bytes": 3036,
+   "mod_bytes": 2961,
+   "d_lines": 6,
+   "d_bytes": 75
+  },
+  {
+   "rel": "src/app/views/ui/SkillUI/SkillInfoUI.lua",
+   "domain": "其他",
+   "off_lines": 145,
+   "mod_lines": 145,
+   "off_bytes": 3618,
+   "mod_bytes": 3594,
+   "d_lines": 0,
+   "d_bytes": 24
+  },
+  {
+   "rel": "src/app/views/ui/TaskUI/ZhuXianUI.lua",
+   "domain": "其他",
+   "off_lines": 527,
+   "mod_lines": 495,
+   "off_bytes": 16050,
+   "mod_bytes": 15087,
+   "d_lines": 32,
+   "d_bytes": 963
+  }
+ ],
+ "diff_more_mod": [
+  {
+   "rel": "res/Layer/ActionUI/DanQingGeUI.lua",
+   "domain": "其他",
+   "off_lines": 474,
+   "mod_lines": 581,
+   "off_bytes": 17137,
+   "mod_bytes": 20867,
+   "d_lines": -107,
+   "d_bytes": -3730
+  },
+  {
+   "rel": "res/Layer/HomelandUI/MakeMaskUI.lua",
+   "domain": "F",
+   "off_lines": 1335,
+   "mod_lines": 1336,
+   "off_bytes": 48141,
+   "mod_bytes": 48181,
+   "d_lines": -1,
+   "d_bytes": -40
+  },
+  {
+   "rel": "res/Layer/SelfCreatedSkillUI/zhaosLibraryUI.lua",
+   "domain": "C",
+   "off_lines": 675,
+   "mod_lines": 729,
+   "off_bytes": 25987,
+   "mod_bytes": 27961,
+   "d_lines": -54,
+   "d_bytes": -1974
+  },
+  {
+   "rel": "res/Layer/SkillUI/SkillInfoUI.lua",
+   "domain": "其他",
+   "off_lines": 443,
+   "mod_lines": 443,
+   "off_bytes": 16439,
+   "mod_bytes": 16445,
+   "d_lines": 0,
+   "d_bytes": -6
+  },
+  {
+   "rel": "res/script/HeadView/roleBorderConf.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 5459,
+   "mod_bytes": 5812,
+   "d_lines": 0,
+   "d_bytes": -353
+  },
+  {
+   "rel": "res/script/activity/Monthlycardysgift.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 32717,
+   "mod_bytes": 32925,
+   "d_lines": 0,
+   "d_bytes": -208
+  },
+  {
+   "rel": "res/script/activity/challengetaskPZ.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2379,
+   "mod_bytes": 3217,
+   "d_lines": 0,
+   "d_bytes": -838
+  },
+  {
+   "rel": "res/script/activity/challengetaskTJ.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 3042,
+   "mod_bytes": 5828,
+   "d_lines": 0,
+   "d_bytes": -2786
+  },
+  {
+   "rel": "res/script/activity/specialMaskgift.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 360,
+   "mod_bytes": 474,
+   "d_lines": 0,
+   "d_bytes": -114
+  },
+  {
+   "rel": "res/script/book/bookSkills.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 145348,
+   "mod_bytes": 147902,
+   "d_lines": 0,
+   "d_bytes": -2554
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcAttrs.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 834,
+   "mod_bytes": 1022,
+   "d_lines": 0,
+   "d_bytes": -188
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcAttrs/npcAttrActivityFB.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1998373,
+   "mod_bytes": 2010355,
+   "d_lines": 0,
+   "d_bytes": -11982
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcAttrs/npcAttrHardFBTest.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 32911,
+   "mod_bytes": 34987,
+   "d_lines": 0,
+   "d_bytes": -2076
+  },
+  {
+   "rel": "res/script/challengeMap/fightNpcTeam.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 258117,
+   "mod_bytes": 324680,
+   "d_lines": 0,
+   "d_bytes": -66563
+  },
+  {
+   "rel": "res/script/challengeMap/items.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2118,
+   "mod_bytes": 2311,
+   "d_lines": 0,
+   "d_bytes": -193
+  },
+  {
+   "rel": "res/script/challengeMap/items/hditem1301.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 84356,
+   "mod_bytes": 84511,
+   "d_lines": 0,
+   "d_bytes": -155
+  },
+  {
+   "rel": "res/script/challengeMap/mapInfo.lua",
+   "domain": "E",
+   "off_lines": 5488,
+   "mod_lines": 5748,
+   "off_bytes": 543847,
+   "mod_bytes": 568384,
+   "d_lines": -260,
+   "d_bytes": -24537
+  },
+  {
+   "rel": "res/script/challengeMap/oldFightNpcAttr.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 254,
+   "mod_bytes": 424,
+   "d_lines": 0,
+   "d_bytes": -170
+  },
+  {
+   "rel": "res/script/challengeMap/oldFightNpcAttr/npcOldAttrBoss.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 572830,
+   "mod_bytes": 778108,
+   "d_lines": 0,
+   "d_bytes": -205278
+  },
+  {
+   "rel": "res/script/challengeMap/oldFightNpcAttr/npcOldAttrElite.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 307804,
+   "mod_bytes": 341742,
+   "d_lines": 0,
+   "d_bytes": -33938
+  },
+  {
+   "rel": "res/script/challengeMap/roleBaseData.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1652,
+   "mod_bytes": 1872,
+   "d_lines": 0,
+   "d_bytes": -220
+  },
+  {
+   "rel": "res/script/challengeMap/roles.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 7947,
+   "mod_bytes": 8644,
+   "d_lines": 0,
+   "d_bytes": -697
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole0601.lua",
+   "domain": "E",
+   "off_lines": 2,
+   "mod_lines": 2,
+   "off_bytes": 71865,
+   "mod_bytes": 71956,
+   "d_lines": 0,
+   "d_bytes": -91
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1001.lua",
+   "domain": "E",
+   "off_lines": 21,
+   "mod_lines": 21,
+   "off_bytes": 103912,
+   "mod_bytes": 103921,
+   "d_lines": 0,
+   "d_bytes": -9
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1003.lua",
+   "domain": "E",
+   "off_lines": 21,
+   "mod_lines": 21,
+   "off_bytes": 96293,
+   "mod_bytes": 96356,
+   "d_lines": 0,
+   "d_bytes": -63
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1005.lua",
+   "domain": "E",
+   "off_lines": 21,
+   "mod_lines": 21,
+   "off_bytes": 101177,
+   "mod_bytes": 101249,
+   "d_lines": 0,
+   "d_bytes": -72
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1006.lua",
+   "domain": "E",
+   "off_lines": 21,
+   "mod_lines": 21,
+   "off_bytes": 104776,
+   "mod_bytes": 104828,
+   "d_lines": 0,
+   "d_bytes": -52
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1007.lua",
+   "domain": "E",
+   "off_lines": 21,
+   "mod_lines": 21,
+   "off_bytes": 104019,
+   "mod_bytes": 104111,
+   "d_lines": 0,
+   "d_bytes": -92
+  },
+  {
+   "rel": "res/script/challengeMap/roles/hdrole1905.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 13669,
+   "mod_bytes": 13671,
+   "d_lines": 0,
+   "d_bytes": -2
+  },
+  {
+   "rel": "res/script/challengeMap/rooms.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 7199,
+   "mod_bytes": 7896,
+   "d_lines": 0,
+   "d_bytes": -697
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1303.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 102420,
+   "mod_bytes": 102486,
+   "d_lines": 0,
+   "d_bytes": -66
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1304.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 103104,
+   "mod_bytes": 103110,
+   "d_lines": 0,
+   "d_bytes": -6
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1305.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 107190,
+   "mod_bytes": 107212,
+   "d_lines": 0,
+   "d_bytes": -22
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1306.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 100282,
+   "mod_bytes": 100346,
+   "d_lines": 0,
+   "d_bytes": -64
+  },
+  {
+   "rel": "res/script/challengeMap/rooms/hdroom1307.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 100372,
+   "mod_bytes": 100382,
+   "d_lines": 0,
+   "d_bytes": -10
+  },
+  {
+   "rel": "res/script/map/map.lua",
+   "domain": "E",
+   "off_lines": 3442,
+   "mod_lines": 3464,
+   "off_bytes": 375791,
+   "mod_bytes": 376627,
+   "d_lines": -22,
+   "d_bytes": -836
+  },
+  {
+   "rel": "res/script/map/mapConditionAndResult/fb19.lua",
+   "domain": "E",
+   "off_lines": 17,
+   "mod_lines": 17,
+   "off_bytes": 60310,
+   "mod_bytes": 71565,
+   "d_lines": 0,
+   "d_bytes": -11255
+  },
+  {
+   "rel": "res/script/map/mapConditionAndResult/fb205.lua",
+   "domain": "E",
+   "off_lines": 460,
+   "mod_lines": 460,
+   "off_bytes": 2067853,
+   "mod_bytes": 2106335,
+   "d_lines": 0,
+   "d_bytes": -38482
+  },
+  {
+   "rel": "res/script/map/mapItem/fb19.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 28480,
+   "mod_bytes": 29099,
+   "d_lines": 0,
+   "d_bytes": -619
+  },
+  {
+   "rel": "res/script/map/mapItem/fb205.lua",
+   "domain": "E",
+   "off_lines": 89,
+   "mod_lines": 89,
+   "off_bytes": 367908,
+   "mod_bytes": 372278,
+   "d_lines": 0,
+   "d_bytes": -4370
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/Items.lua",
+   "domain": "E",
+   "off_lines": 143,
+   "mod_lines": 144,
+   "off_bytes": 2221767,
+   "mod_bytes": 2235438,
+   "d_lines": -1,
+   "d_bytes": -13671
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/Rewards.lua",
+   "domain": "E",
+   "off_lines": 40,
+   "mod_lines": 40,
+   "off_bytes": 677283,
+   "mod_bytes": 689919,
+   "d_lines": 0,
+   "d_bytes": -12636
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/appearance.lua",
+   "domain": "E",
+   "off_lines": 147,
+   "mod_lines": 150,
+   "off_bytes": 23063,
+   "mod_bytes": 23582,
+   "d_lines": -3,
+   "d_bytes": -519
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/equipment.lua",
+   "domain": "E",
+   "off_lines": 3,
+   "mod_lines": 7,
+   "off_bytes": 733664,
+   "mod_bytes": 761650,
+   "d_lines": -4,
+   "d_bytes": -27986
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/homeland.lua",
+   "domain": "E",
+   "off_lines": 8,
+   "mod_lines": 8,
+   "off_bytes": 130032,
+   "mod_bytes": 134189,
+   "d_lines": 0,
+   "d_bytes": -4157
+  },
+  {
+   "rel": "res/script/map/mapItemAttr/mask.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 92322,
+   "mod_bytes": 94186,
+   "d_lines": 0,
+   "d_bytes": -1864
+  },
+  {
+   "rel": "res/script/map/mapRole/fb05.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 2,
+   "off_bytes": 48540,
+   "mod_bytes": 81899,
+   "d_lines": -1,
+   "d_bytes": -33359
+  },
+  {
+   "rel": "res/script/map/mapRole/fb18.lua",
+   "domain": "E",
+   "off_lines": 4,
+   "mod_lines": 4,
+   "off_bytes": 65993,
+   "mod_bytes": 66818,
+   "d_lines": 0,
+   "d_bytes": -825
+  },
+  {
+   "rel": "res/script/map/mapRole/fb19.lua",
+   "domain": "E",
+   "off_lines": 2,
+   "mod_lines": 2,
+   "off_bytes": 23064,
+   "mod_bytes": 26333,
+   "d_lines": 0,
+   "d_bytes": -3269
+  },
+  {
+   "rel": "res/script/map/mapRole/fb201.lua",
+   "domain": "E",
+   "off_lines": 3,
+   "mod_lines": 3,
+   "off_bytes": 124228,
+   "mod_bytes": 124238,
+   "d_lines": 0,
+   "d_bytes": -10
+  },
+  {
+   "rel": "res/script/map/mapRole/fb205.lua",
+   "domain": "E",
+   "off_lines": 16,
+   "mod_lines": 16,
+   "off_bytes": 946906,
+   "mod_bytes": 954051,
+   "d_lines": 0,
+   "d_bytes": -7145
+  },
+  {
+   "rel": "res/script/map/mapRole/fb221.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 123064,
+   "mod_bytes": 123078,
+   "d_lines": 0,
+   "d_bytes": -14
+  },
+  {
+   "rel": "res/script/map/mapRoleBase/fb05.lua",
+   "domain": "E",
+   "off_lines": 4,
+   "mod_lines": 5,
+   "off_bytes": 38063,
+   "mod_bytes": 92006,
+   "d_lines": -1,
+   "d_bytes": -53943
+  },
+  {
+   "rel": "res/script/map/mapRoleBase/fb19.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 2,
+   "off_bytes": 28528,
+   "mod_bytes": 30058,
+   "d_lines": -1,
+   "d_bytes": -1530
+  },
+  {
+   "rel": "res/script/map/mapRoleBase/fb205.lua",
+   "domain": "E",
+   "off_lines": 2,
+   "mod_lines": 2,
+   "off_bytes": 474369,
+   "mod_bytes": 475546,
+   "d_lines": 0,
+   "d_bytes": -1177
+  },
+  {
+   "rel": "res/script/map/mapRoom/fb05.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 2,
+   "off_bytes": 22276,
+   "mod_bytes": 32288,
+   "d_lines": -1,
+   "d_bytes": -10012
+  },
+  {
+   "rel": "res/script/map/mapRoom/fb19.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 29098,
+   "mod_bytes": 29173,
+   "d_lines": 0,
+   "d_bytes": -75
+  },
+  {
+   "rel": "res/script/map/mapRoom/fb205.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 26738,
+   "mod_bytes": 26939,
+   "d_lines": 0,
+   "d_bytes": -201
+  },
+  {
+   "rel": "res/script/miniGame/fishingInfo.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2188,
+   "mod_bytes": 2547,
+   "d_lines": 0,
+   "d_bytes": -359
+  },
+  {
+   "rel": "res/script/miniGame/puzzleGameConfig.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 17,
+   "off_bytes": 3737,
+   "mod_bytes": 10450,
+   "d_lines": -16,
+   "d_bytes": -6713
+  },
+  {
+   "rel": "res/script/miniGame/questionBankInfo.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 9042,
+   "mod_bytes": 22565,
+   "d_lines": 0,
+   "d_bytes": -13523
+  },
+  {
+   "rel": "res/script/miniGame/questionInfo.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1058,
+   "mod_bytes": 1299,
+   "d_lines": 0,
+   "d_bytes": -241
+  },
+  {
+   "rel": "res/script/newbattle/demo/RandWeightAdders.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 19819,
+   "mod_bytes": 20437,
+   "d_lines": 0,
+   "d_bytes": -618
+  },
+  {
+   "rel": "res/script/newbattle/demo/activeZhaoComb.lua",
+   "domain": "B",
+   "off_lines": 727,
+   "mod_lines": 727,
+   "off_bytes": 6458272,
+   "mod_bytes": 6551247,
+   "d_lines": 0,
+   "d_bytes": -92975
+  },
+  {
+   "rel": "res/script/newbattle/demo/activeZhaoHurt.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 810372,
+   "mod_bytes": 820639,
+   "d_lines": 0,
+   "d_bytes": -10267
+  },
+  {
+   "rel": "res/script/newbattle/demo/activeZhaoHurtDegree.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 165946,
+   "mod_bytes": 166579,
+   "d_lines": 0,
+   "d_bytes": -633
+  },
+  {
+   "rel": "res/script/newbattle/demo/activeZhaoInfo.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 230994,
+   "mod_bytes": 232750,
+   "d_lines": 0,
+   "d_bytes": -1756
+  },
+  {
+   "rel": "res/script/newbattle/demo/animRes.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 357640,
+   "mod_bytes": 363655,
+   "d_lines": 0,
+   "d_bytes": -6015
+  },
+  {
+   "rel": "res/script/newbattle/demo/autoZhaoComb.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1804276,
+   "mod_bytes": 1814799,
+   "d_lines": 0,
+   "d_bytes": -10523
+  },
+  {
+   "rel": "res/script/newbattle/demo/autoZhaoInfo.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 810502,
+   "mod_bytes": 813584,
+   "d_lines": 0,
+   "d_bytes": -3082
+  },
+  {
+   "rel": "res/script/newbattle/demo/buff.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 127608,
+   "mod_bytes": 133798,
+   "d_lines": 0,
+   "d_bytes": -6190
+  },
+  {
+   "rel": "res/script/newbattle/demo/buffAdder.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 3034142,
+   "mod_bytes": 3129453,
+   "d_lines": 0,
+   "d_bytes": -95311
+  },
+  {
+   "rel": "res/script/newbattle/demo/buffDamage.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 54654,
+   "mod_bytes": 54863,
+   "d_lines": 0,
+   "d_bytes": -209
+  },
+  {
+   "rel": "res/script/newbattle/demo/buffEffect.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 88237,
+   "mod_bytes": 89404,
+   "d_lines": 0,
+   "d_bytes": -1167
+  },
+  {
+   "rel": "res/script/newbattle/demo/buffIcon.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 13139,
+   "mod_bytes": 13785,
+   "d_lines": 0,
+   "d_bytes": -646
+  },
+  {
+   "rel": "res/script/newbattle/demo/enterFightBuffAdder.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 460,
+   "mod_bytes": 628,
+   "d_lines": 0,
+   "d_bytes": -168
+  },
+  {
+   "rel": "res/script/newbattle/demo/prepSkillQualityConf.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 70456,
+   "mod_bytes": 70882,
+   "d_lines": 0,
+   "d_bytes": -426
+  },
+  {
+   "rel": "res/script/newbattle/demo/shenBingBuffAdder.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 93266,
+   "mod_bytes": 94570,
+   "d_lines": 0,
+   "d_bytes": -1304
+  },
+  {
+   "rel": "res/script/newbattle/demo/shenbingDataTemplate.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 15190,
+   "mod_bytes": 15430,
+   "d_lines": 0,
+   "d_bytes": -240
+  },
+  {
+   "rel": "res/script/newbattle/demo/skillRes.lua",
+   "domain": "B",
+   "off_lines": 2069,
+   "mod_lines": 2083,
+   "off_bytes": 437708,
+   "mod_bytes": 441712,
+   "d_lines": -14,
+   "d_bytes": -4004
+  },
+  {
+   "rel": "res/script/newbattle/demo/textRes.lua",
+   "domain": "B",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2049,
+   "mod_bytes": 2348,
+   "d_lines": 0,
+   "d_bytes": -299
+  },
+  {
+   "rel": "res/script/npc/fubenai.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 13210,
+   "mod_bytes": 18541,
+   "d_lines": 0,
+   "d_bytes": -5331
+  },
+  {
+   "rel": "res/script/others/Activetask.lua",
+   "domain": "其他",
+   "off_lines": 7,
+   "mod_lines": 7,
+   "off_bytes": 3915,
+   "mod_bytes": 6911,
+   "d_lines": 0,
+   "d_bytes": -2996
+  },
+  {
+   "rel": "res/script/others/Experiencetask.lua",
+   "domain": "其他",
+   "off_lines": 6,
+   "mod_lines": 6,
+   "off_bytes": 6757,
+   "mod_bytes": 8007,
+   "d_lines": 0,
+   "d_bytes": -1250
+  },
+  {
+   "rel": "res/script/others/antiTime.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 4872,
+   "mod_bytes": 5340,
+   "d_lines": 0,
+   "d_bytes": -468
+  },
+  {
+   "rel": "res/script/others/bagUpgrade.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2257,
+   "mod_bytes": 6929,
+   "d_lines": 0,
+   "d_bytes": -4672
+  },
+  {
+   "rel": "res/script/others/familylist.lua",
+   "domain": "其他",
+   "off_lines": 62,
+   "mod_lines": 62,
+   "off_bytes": 1105351,
+   "mod_bytes": 1115365,
+   "d_lines": 0,
+   "d_bytes": -10014
+  },
+  {
+   "rel": "res/script/others/maskRes.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 134209,
+   "mod_bytes": 140114,
+   "d_lines": 0,
+   "d_bytes": -5905
+  },
+  {
+   "rel": "res/script/others/maskUpgrade.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 174795,
+   "mod_bytes": 184006,
+   "d_lines": 0,
+   "d_bytes": -9211
+  },
+  {
+   "rel": "res/script/others/monetarymanagement.lua",
+   "domain": "D",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 7691,
+   "mod_bytes": 10307,
+   "d_lines": 0,
+   "d_bytes": -2616
+  },
+  {
+   "rel": "res/script/others/officalMaskWords2.lua",
+   "domain": "F",
+   "off_lines": 15,
+   "mod_lines": 15,
+   "off_bytes": 1070162,
+   "mod_bytes": 1086628,
+   "d_lines": 0,
+   "d_bytes": -16466
+  },
+  {
+   "rel": "res/script/others/specialSyntheticMask.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 258,
+   "mod_bytes": 335,
+   "d_lines": 0,
+   "d_bytes": -77
+  },
+  {
+   "rel": "res/script/others/statustags.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1957,
+   "mod_bytes": 5211,
+   "d_lines": 0,
+   "d_bytes": -3254
+  },
+  {
+   "rel": "res/script/others/threefriends.lua",
+   "domain": "其他",
+   "off_lines": 370,
+   "mod_lines": 449,
+   "off_bytes": 31336,
+   "mod_bytes": 36156,
+   "d_lines": -79,
+   "d_bytes": -4820
+  },
+  {
+   "rel": "res/script/others/tujian.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 38247,
+   "mod_bytes": 39123,
+   "d_lines": 0,
+   "d_bytes": -876
+  },
+  {
+   "rel": "res/script/others/wareHouseUpgrade.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2254,
+   "mod_bytes": 6926,
+   "d_lines": 0,
+   "d_bytes": -4672
+  },
+  {
+   "rel": "res/script/rewardScheme.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 209104,
+   "mod_bytes": 215612,
+   "d_lines": 0,
+   "d_bytes": -6508
+  },
+  {
+   "rel": "res/script/roleTitle/newRoleTitleConf.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 49298,
+   "mod_bytes": 49606,
+   "d_lines": 0,
+   "d_bytes": -308
+  },
+  {
+   "rel": "res/script/skill/activeZhao.lua",
+   "domain": "C",
+   "off_lines": 4120,
+   "mod_lines": 4279,
+   "off_bytes": 8457164,
+   "mod_bytes": 9057255,
+   "d_lines": -159,
+   "d_bytes": -600091
+  },
+  {
+   "rel": "res/script/skill/newSkillanim.lua",
+   "domain": "C",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 184484,
+   "mod_bytes": 185630,
+   "d_lines": 0,
+   "d_bytes": -1146
+  },
+  {
+   "rel": "res/script/skill/skill.lua",
+   "domain": "C",
+   "off_lines": 2431,
+   "mod_lines": 2441,
+   "off_bytes": 648849,
+   "mod_bytes": 652368,
+   "d_lines": -10,
+   "d_bytes": -3519
+  },
+  {
+   "rel": "res/script/skill/skillAuto.lua",
+   "domain": "C",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1776188,
+   "mod_bytes": 1784503,
+   "d_lines": 0,
+   "d_bytes": -8315
+  },
+  {
+   "rel": "res/script/skill/skillUpgradeConf.lua",
+   "domain": "C",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 983,
+   "mod_bytes": 1233,
+   "d_lines": 0,
+   "d_bytes": -250
+  },
+  {
+   "rel": "res/script/skin/UISkinlistConfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 956,
+   "mod_bytes": 1091,
+   "d_lines": 0,
+   "d_bytes": -135
+  },
+  {
+   "rel": "res/script/skin/baguiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2473,
+   "mod_bytes": 2899,
+   "d_lines": 0,
+   "d_bytes": -426
+  },
+  {
+   "rel": "res/script/skin/familybuilduiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1952,
+   "mod_bytes": 2318,
+   "d_lines": 0,
+   "d_bytes": -366
+  },
+  {
+   "rel": "res/script/skin/familyuiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2672,
+   "mod_bytes": 3136,
+   "d_lines": 0,
+   "d_bytes": -464
+  },
+  {
+   "rel": "res/script/skin/guajitaskuiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 1722,
+   "mod_bytes": 2026,
+   "d_lines": 0,
+   "d_bytes": -304
+  },
+  {
+   "rel": "res/script/skin/mainuiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2353,
+   "mod_bytes": 2743,
+   "d_lines": 0,
+   "d_bytes": -390
+  },
+  {
+   "rel": "res/script/skin/skilluiconfig.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 3201,
+   "mod_bytes": 3730,
+   "d_lines": 0,
+   "d_bytes": -529
+  },
+  {
+   "rel": "res/script/store/goodsSearch.lua",
+   "domain": "D",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 383580,
+   "mod_bytes": 396882,
+   "d_lines": 0,
+   "d_bytes": -13302
+  },
+  {
+   "rel": "res/script/store/shoplist.lua",
+   "domain": "D",
+   "off_lines": 9,
+   "mod_lines": 9,
+   "off_bytes": 622159,
+   "mod_bytes": 690951,
+   "d_lines": 0,
+   "d_bytes": -68792
+  },
+  {
+   "rel": "res/script/store/storeConfig.lua",
+   "domain": "D",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 24261,
+   "mod_bytes": 25392,
+   "d_lines": 0,
+   "d_bytes": -1131
+  },
+  {
+   "rel": "src/app/DataBase.lua",
+   "domain": "其他",
+   "off_lines": 246,
+   "mod_lines": 334,
+   "off_bytes": 6114,
+   "mod_bytes": 9628,
+   "d_lines": -88,
+   "d_bytes": -3514
+  },
+  {
+   "rel": "src/app/FightSystem/BattleActions/AttackBattleAction/RecoverAction/RecoverQiAction.lua",
+   "domain": "B",
+   "off_lines": 128,
+   "mod_lines": 169,
+   "off_bytes": 4320,
+   "mod_bytes": 5878,
+   "d_lines": -41,
+   "d_bytes": -1558
+  },
+  {
+   "rel": "src/app/FightSystem/Configuration/ActiveSkillConf.lua",
+   "domain": "B",
+   "off_lines": 74,
+   "mod_lines": 256,
+   "off_bytes": 2607,
+   "mod_bytes": 10505,
+   "d_lines": -182,
+   "d_bytes": -7898
+  },
+  {
+   "rel": "src/app/FightSystem/Configuration/BattleConstConf.lua",
+   "domain": "B",
+   "off_lines": 15,
+   "mod_lines": 52,
+   "off_bytes": 354,
+   "mod_bytes": 1610,
+   "d_lines": -37,
+   "d_bytes": -1256
+  },
+  {
+   "rel": "src/app/FightSystem/Factory/CharacterFactory/CharacterByRoleFactory.lua",
+   "domain": "B",
+   "off_lines": 456,
+   "mod_lines": 466,
+   "off_bytes": 18050,
+   "mod_bytes": 18597,
+   "d_lines": -10,
+   "d_bytes": -547
+  },
+  {
+   "rel": "src/app/FightSystem/Factory/CharacterFactory/TestCharacterByRoleFactory.lua",
+   "domain": "B",
+   "off_lines": 503,
+   "mod_lines": 510,
+   "off_bytes": 19430,
+   "mod_bytes": 19718,
+   "d_lines": -7,
+   "d_bytes": -288
+  },
+  {
+   "rel": "src/app/FightSystem/Factory/FightSkillFactory/SkillFactory.lua",
+   "domain": "B",
+   "off_lines": 160,
+   "mod_lines": 176,
+   "off_bytes": 5241,
+   "mod_bytes": 5812,
+   "d_lines": -16,
+   "d_bytes": -571
+  },
+  {
+   "rel": "src/app/FightSystem/FightCharacterBuilder/PlayerBuilder/APlayerFightCharacterBuilder.lua",
+   "domain": "B",
+   "off_lines": 442,
+   "mod_lines": 627,
+   "off_bytes": 18842,
+   "mod_bytes": 25747,
+   "d_lines": -185,
+   "d_bytes": -6905
+  },
+  {
+   "rel": "src/app/FightSystem/FightCommons.lua",
+   "domain": "B",
+   "off_lines": 294,
+   "mod_lines": 299,
+   "off_bytes": 6637,
+   "mod_bytes": 6728,
+   "d_lines": -5,
+   "d_bytes": -91
+  },
+  {
+   "rel": "src/app/FightSystem/FightFormula.lua",
+   "domain": "B",
+   "off_lines": 1484,
+   "mod_lines": 1486,
+   "off_bytes": 74668,
+   "mod_bytes": 74823,
+   "d_lines": -2,
+   "d_bytes": -155
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/CharacterAttr/PlayerAttr.lua",
+   "domain": "B",
+   "off_lines": 1158,
+   "mod_lines": 1163,
+   "off_bytes": 47221,
+   "mod_bytes": 47467,
+   "d_lines": -5,
+   "d_bytes": -246
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/CharacterBuff/Effects/BuffEffect12.lua",
+   "domain": "B",
+   "off_lines": 184,
+   "mod_lines": 229,
+   "off_bytes": 6499,
+   "mod_bytes": 9840,
+   "d_lines": -45,
+   "d_bytes": -3341
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/CharacterSkillSystem/CharacterSkillSystem.lua",
+   "domain": "B",
+   "off_lines": 644,
+   "mod_lines": 699,
+   "off_bytes": 20852,
+   "mod_bytes": 22445,
+   "d_lines": -55,
+   "d_bytes": -1593
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/CharacterSkillSystem/FightCharacterSkillHelper.lua",
+   "domain": "B",
+   "off_lines": 62,
+   "mod_lines": 75,
+   "off_bytes": 2218,
+   "mod_bytes": 2655,
+   "d_lines": -13,
+   "d_bytes": -437
+  },
+  {
+   "rel": "src/app/FightSystem/FightRole/NewFightCharacter.lua",
+   "domain": "B",
+   "off_lines": 1901,
+   "mod_lines": 1923,
+   "off_bytes": 59779,
+   "mod_bytes": 60614,
+   "d_lines": -22,
+   "d_bytes": -835
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/ActiveSkillUseCondition/PrepAndUseSkillCondition.lua",
+   "domain": "B",
+   "off_lines": 142,
+   "mod_lines": 143,
+   "off_bytes": 5018,
+   "mod_bytes": 5133,
+   "d_lines": -1,
+   "d_bytes": -115
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/ActiveSkillUseCondition/PrepSkillCondition.lua",
+   "domain": "B",
+   "off_lines": 141,
+   "mod_lines": 142,
+   "off_bytes": 4565,
+   "mod_bytes": 4681,
+   "d_lines": -1,
+   "d_bytes": -116
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/ActiveSkillUseCondition/SkillLevelConditon.lua",
+   "domain": "B",
+   "off_lines": 98,
+   "mod_lines": 106,
+   "off_bytes": 2913,
+   "mod_bytes": 3327,
+   "d_lines": -8,
+   "d_bytes": -414
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/ActiveSkillUseCondition/UseWeaponCondition.lua",
+   "domain": "B",
+   "off_lines": 68,
+   "mod_lines": 67,
+   "off_bytes": 2040,
+   "mod_bytes": 2045,
+   "d_lines": 1,
+   "d_bytes": -5
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/BasicFightActiveSkill.lua",
+   "domain": "B",
+   "off_lines": 323,
+   "mod_lines": 349,
+   "off_bytes": 9849,
+   "mod_bytes": 11426,
+   "d_lines": -26,
+   "d_bytes": -1577
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/BasicFightSkill.lua",
+   "domain": "B",
+   "off_lines": 435,
+   "mod_lines": 487,
+   "off_bytes": 12611,
+   "mod_bytes": 14633,
+   "d_lines": -52,
+   "d_bytes": -2022
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/Factory/FightSkillFactory.lua",
+   "domain": "B",
+   "off_lines": 22,
+   "mod_lines": 30,
+   "off_bytes": 532,
+   "mod_bytes": 794,
+   "d_lines": -8,
+   "d_bytes": -262
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/HurtDegree.lua",
+   "domain": "B",
+   "off_lines": 903,
+   "mod_lines": 904,
+   "off_bytes": 32912,
+   "mod_bytes": 32941,
+   "d_lines": -1,
+   "d_bytes": -29
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/HurtDegreeGroup.lua",
+   "domain": "B",
+   "off_lines": 196,
+   "mod_lines": 216,
+   "off_bytes": 8559,
+   "mod_bytes": 9384,
+   "d_lines": -20,
+   "d_bytes": -825
+  },
+  {
+   "rel": "src/app/FightSystem/FightSkill/SelfCreatedSkillBattleQuality.lua",
+   "domain": "B",
+   "off_lines": 52,
+   "mod_lines": 63,
+   "off_bytes": 1710,
+   "mod_bytes": 1762,
+   "d_lines": -11,
+   "d_bytes": -52
+  },
+  {
+   "rel": "src/app/FightSystem/FightState/State/FightBattleState.lua",
+   "domain": "B",
+   "off_lines": 164,
+   "mod_lines": 168,
+   "off_bytes": 5621,
+   "mod_bytes": 5774,
+   "d_lines": -4,
+   "d_bytes": -153
+  },
+  {
+   "rel": "src/app/FightSystem/FightState/State/FightEnterState.lua",
+   "domain": "B",
+   "off_lines": 235,
+   "mod_lines": 236,
+   "off_bytes": 7032,
+   "mod_bytes": 7109,
+   "d_lines": -1,
+   "d_bytes": -77
+  },
+  {
+   "rel": "src/app/FightSystem/UICtrl/CharacterUICtrl.lua",
+   "domain": "B",
+   "off_lines": 1102,
+   "mod_lines": 1102,
+   "off_bytes": 29919,
+   "mod_bytes": 29999,
+   "d_lines": 0,
+   "d_bytes": -80
+  },
+  {
+   "rel": "src/app/FightSystem/Veiws/CharacterInfoViews/CharactersInfoAreaViewCtrl.lua",
+   "domain": "B",
+   "off_lines": 376,
+   "mod_lines": 376,
+   "off_bytes": 11612,
+   "mod_bytes": 11710,
+   "d_lines": 0,
+   "d_bytes": -98
+  },
+  {
+   "rel": "src/app/FightSystem/Veiws/ViewCommonModel/ViewCharacterSkill/ViewActiveSkill.lua",
+   "domain": "B",
+   "off_lines": 202,
+   "mod_lines": 208,
+   "off_bytes": 4883,
+   "mod_bytes": 5128,
+   "d_lines": -6,
+   "d_bytes": -245
+  },
+  {
+   "rel": "src/app/extends/Http/BaseHttp.lua",
+   "domain": "其他",
+   "off_lines": 421,
+   "mod_lines": 461,
+   "off_bytes": 14268,
+   "mod_bytes": 16467,
+   "d_lines": -40,
+   "d_bytes": -2199
+  },
+  {
+   "rel": "src/app/extends/Http/HttpManager.lua",
+   "domain": "其他",
+   "off_lines": 5961,
+   "mod_lines": 6357,
+   "off_bytes": 271283,
+   "mod_bytes": 288861,
+   "d_lines": -396,
+   "d_bytes": -17578
+  },
+  {
+   "rel": "src/app/extends/tableToString.lua",
+   "domain": "其他",
+   "off_lines": 382,
+   "mod_lines": 390,
+   "off_bytes": 12504,
+   "mod_bytes": 12879,
+   "d_lines": -8,
+   "d_bytes": -375
+  },
+  {
+   "rel": "src/app/models/Action/CangJingGe.lua",
+   "domain": "F",
+   "off_lines": 374,
+   "mod_lines": 380,
+   "off_bytes": 9614,
+   "mod_bytes": 9786,
+   "d_lines": -6,
+   "d_bytes": -172
+  },
+  {
+   "rel": "src/app/models/Action/ChallengeClearTimes.lua",
+   "domain": "F",
+   "off_lines": 233,
+   "mod_lines": 233,
+   "off_bytes": 5806,
+   "mod_bytes": 5836,
+   "d_lines": 0,
+   "d_bytes": -30
+  },
+  {
+   "rel": "src/app/models/Action/DanQingGe.lua",
+   "domain": "F",
+   "off_lines": 239,
+   "mod_lines": 236,
+   "off_bytes": 6078,
+   "mod_bytes": 6483,
+   "d_lines": 3,
+   "d_bytes": -405
+  },
+  {
+   "rel": "src/app/models/Action/FistFootShop.lua",
+   "domain": "C",
+   "off_lines": 420,
+   "mod_lines": 418,
+   "off_bytes": 10281,
+   "mod_bytes": 10383,
+   "d_lines": 2,
+   "d_bytes": -102
+  },
+  {
+   "rel": "src/app/models/Action/JiangHuZhenPinGe.lua",
+   "domain": "F",
+   "off_lines": 322,
+   "mod_lines": 335,
+   "off_bytes": 8965,
+   "mod_bytes": 9407,
+   "d_lines": -13,
+   "d_bytes": -442
+  },
+  {
+   "rel": "src/app/models/Action/MingShiZhiYue.lua",
+   "domain": "F",
+   "off_lines": 178,
+   "mod_lines": 304,
+   "off_bytes": 4963,
+   "mod_bytes": 10783,
+   "d_lines": -126,
+   "d_bytes": -5820
+  },
+  {
+   "rel": "src/app/models/Action/NewRandomGift.lua",
+   "domain": "F",
+   "off_lines": 305,
+   "mod_lines": 321,
+   "off_bytes": 8504,
+   "mod_bytes": 8941,
+   "d_lines": -16,
+   "d_bytes": -437
+  },
+  {
+   "rel": "src/app/models/Action/NianBeast.lua",
+   "domain": "F",
+   "off_lines": 245,
+   "mod_lines": 245,
+   "off_bytes": 6398,
+   "mod_bytes": 6408,
+   "d_lines": 0,
+   "d_bytes": -10
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/ChallengeMap.lua",
+   "domain": "E",
+   "off_lines": 873,
+   "mod_lines": 881,
+   "off_bytes": 28226,
+   "mod_bytes": 28772,
+   "d_lines": -8,
+   "d_bytes": -546
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/ChallengeMapExpendItem.lua",
+   "domain": "E",
+   "off_lines": 91,
+   "mod_lines": 113,
+   "off_bytes": 1913,
+   "mod_bytes": 2952,
+   "d_lines": -22,
+   "d_bytes": -1039
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/ChallengeMapRoleInfo.lua",
+   "domain": "E",
+   "off_lines": 220,
+   "mod_lines": 242,
+   "off_bytes": 7694,
+   "mod_bytes": 8352,
+   "d_lines": -22,
+   "d_bytes": -658
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/ChallengeMapSystem.lua",
+   "domain": "E",
+   "off_lines": 577,
+   "mod_lines": 652,
+   "off_bytes": 18015,
+   "mod_bytes": 23295,
+   "d_lines": -75,
+   "d_bytes": -5280
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/MapBattle/ChallengeMapOldFightBuilder.lua",
+   "domain": "E",
+   "off_lines": 106,
+   "mod_lines": 112,
+   "off_bytes": 3301,
+   "mod_bytes": 3664,
+   "d_lines": -6,
+   "d_bytes": -363
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/MapFightFinishCallback/AChallengeFinishCallback.lua",
+   "domain": "E",
+   "off_lines": 164,
+   "mod_lines": 171,
+   "off_bytes": 5229,
+   "mod_bytes": 5754,
+   "d_lines": -7,
+   "d_bytes": -525
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/MapFightFinishCallback/DuelChallengeFightCallback.lua",
+   "domain": "E",
+   "off_lines": 80,
+   "mod_lines": 85,
+   "off_bytes": 2391,
+   "mod_bytes": 2538,
+   "d_lines": -5,
+   "d_bytes": -147
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/MapFightFinishCallback/NormalChallengeFightFinishCallback.lua",
+   "domain": "E",
+   "off_lines": 54,
+   "mod_lines": 58,
+   "off_bytes": 1614,
+   "mod_bytes": 1760,
+   "d_lines": -4,
+   "d_bytes": -146
+  },
+  {
+   "rel": "src/app/models/ChallengeMap/result/ChallengeMapResults.lua",
+   "domain": "E",
+   "off_lines": 1409,
+   "mod_lines": 1423,
+   "off_bytes": 36770,
+   "mod_bytes": 37298,
+   "d_lines": -14,
+   "d_bytes": -528
+  },
+  {
+   "rel": "src/app/models/ChangeHouseSkin/PreReviewTaskSystem/PreReviewLiLianTaskSystem.lua",
+   "domain": "其他",
+   "off_lines": 66,
+   "mod_lines": 69,
+   "off_bytes": 1551,
+   "mod_bytes": 1615,
+   "d_lines": -3,
+   "d_bytes": -64
+  },
+  {
+   "rel": "src/app/models/Chapman/Chapman.lua",
+   "domain": "其他",
+   "off_lines": 524,
+   "mod_lines": 532,
+   "off_bytes": 21372,
+   "mod_bytes": 21796,
+   "d_lines": -8,
+   "d_bytes": -424
+  },
+  {
+   "rel": "src/app/models/Chapman/CkChapman.lua",
+   "domain": "其他",
+   "off_lines": 254,
+   "mod_lines": 262,
+   "off_bytes": 6596,
+   "mod_bytes": 7207,
+   "d_lines": -8,
+   "d_bytes": -611
+  },
+  {
+   "rel": "src/app/models/CommercialTime/CommercialTime.lua",
+   "domain": "F",
+   "off_lines": 329,
+   "mod_lines": 382,
+   "off_bytes": 9098,
+   "mod_bytes": 10290,
+   "d_lines": -53,
+   "d_bytes": -1192
+  },
+  {
+   "rel": "src/app/models/FistFootSystem/FistFootSystem.lua",
+   "domain": "C",
+   "off_lines": 1335,
+   "mod_lines": 1412,
+   "off_bytes": 37362,
+   "mod_bytes": 40459,
+   "d_lines": -77,
+   "d_bytes": -3097
+  },
+  {
+   "rel": "src/app/models/FondDream/ActiveZhao/FondActiveZhao.lua",
+   "domain": "C",
+   "off_lines": 154,
+   "mod_lines": 159,
+   "off_bytes": 6353,
+   "mod_bytes": 6610,
+   "d_lines": -5,
+   "d_bytes": -257
+  },
+  {
+   "rel": "src/app/models/HomelandModel/DispatchTaskModel/DispatchTaskManager.lua",
+   "domain": "F",
+   "off_lines": 780,
+   "mod_lines": 791,
+   "off_bytes": 24850,
+   "mod_bytes": 25526,
+   "d_lines": -11,
+   "d_bytes": -676
+  },
+  {
+   "rel": "src/app/models/HomelandModel/DispatchTaskModel/DispatchTaskUtils.lua",
+   "domain": "F",
+   "off_lines": 1024,
+   "mod_lines": 1122,
+   "off_bytes": 31438,
+   "mod_bytes": 36694,
+   "d_lines": -98,
+   "d_bytes": -5256
+  },
+  {
+   "rel": "src/app/models/HomelandModel/FurnitureModel/FunitureTemplate.lua",
+   "domain": "F",
+   "off_lines": 1114,
+   "mod_lines": 1123,
+   "off_bytes": 32925,
+   "mod_bytes": 33649,
+   "d_lines": -9,
+   "d_bytes": -724
+  },
+  {
+   "rel": "src/app/models/HomelandModel/HomelandRoleModel/HomelandRoleTemplate.lua",
+   "domain": "F",
+   "off_lines": 605,
+   "mod_lines": 624,
+   "off_bytes": 21578,
+   "mod_bytes": 22953,
+   "d_lines": -19,
+   "d_bytes": -1375
+  },
+  {
+   "rel": "src/app/models/HomelandModel/RoomModel/RoomUpgradeModel.lua",
+   "domain": "F",
+   "off_lines": 239,
+   "mod_lines": 245,
+   "off_bytes": 8666,
+   "mod_bytes": 9049,
+   "d_lines": -6,
+   "d_bytes": -383
+  },
+  {
+   "rel": "src/app/models/Meridian/BasicMeridianImprintingPage.lua",
+   "domain": "F",
+   "off_lines": 130,
+   "mod_lines": 132,
+   "off_bytes": 4154,
+   "mod_bytes": 4217,
+   "d_lines": -2,
+   "d_bytes": -63
+  },
+  {
+   "rel": "src/app/models/Meridian/HiddenMeridianBuff/Condition/SelfCreatedSkillAffixCountCondition.lua",
+   "domain": "B",
+   "off_lines": 45,
+   "mod_lines": 50,
+   "off_bytes": 1390,
+   "mod_bytes": 1543,
+   "d_lines": -5,
+   "d_bytes": -153
+  },
+  {
+   "rel": "src/app/models/Meridian/HiddenMeridianSystem/HiddenMeridianSystem.lua",
+   "domain": "F",
+   "off_lines": 1237,
+   "mod_lines": 1248,
+   "off_bytes": 34632,
+   "mod_bytes": 35284,
+   "d_lines": -11,
+   "d_bytes": -652
+  },
+  {
+   "rel": "src/app/models/Poison/PoisonFormula.lua",
+   "domain": "其他",
+   "off_lines": 156,
+   "mod_lines": 168,
+   "off_bytes": 5184,
+   "mod_bytes": 5624,
+   "d_lines": -12,
+   "d_bytes": -440
+  },
+  {
+   "rel": "src/app/models/RolePrepareSkill/RolePrepareSkill.lua",
+   "domain": "其他",
+   "off_lines": 170,
+   "mod_lines": 199,
+   "off_bytes": 4794,
+   "mod_bytes": 6526,
+   "d_lines": -29,
+   "d_bytes": -1732
+  },
+  {
+   "rel": "src/app/models/SelfCreatedSkillSystem/SelfCreatedSkill/SelfCreatedSkill.lua",
+   "domain": "C",
+   "off_lines": 647,
+   "mod_lines": 651,
+   "off_bytes": 18588,
+   "mod_bytes": 18930,
+   "d_lines": -4,
+   "d_bytes": -342
+  },
+  {
+   "rel": "src/app/models/SelfCreatedSkillSystem/SelfCreatedSkillPropSystem.lua",
+   "domain": "C",
+   "off_lines": 73,
+   "mod_lines": 80,
+   "off_bytes": 2238,
+   "mod_bytes": 2646,
+   "d_lines": -7,
+   "d_bytes": -408
+  },
+  {
+   "rel": "src/app/models/SelfCreatedSkillSystem/SelfCreatedSkillSystem.lua",
+   "domain": "C",
+   "off_lines": 629,
+   "mod_lines": 634,
+   "off_bytes": 19779,
+   "mod_bytes": 20008,
+   "d_lines": -5,
+   "d_bytes": -229
+  },
+  {
+   "rel": "src/app/models/ServerAction/ServerActionSystem.lua",
+   "domain": "其他",
+   "off_lines": 829,
+   "mod_lines": 853,
+   "off_bytes": 23097,
+   "mod_bytes": 23801,
+   "d_lines": -24,
+   "d_bytes": -704
+  },
+  {
+   "rel": "src/app/models/ShenBing/CangYiGeModel.lua",
+   "domain": "F",
+   "off_lines": 396,
+   "mod_lines": 475,
+   "off_bytes": 11417,
+   "mod_bytes": 15892,
+   "d_lines": -79,
+   "d_bytes": -4475
+  },
+  {
+   "rel": "src/app/models/ShenBing/ForgeSkill/ForgeSkill.lua",
+   "domain": "F",
+   "off_lines": 234,
+   "mod_lines": 245,
+   "off_bytes": 7778,
+   "mod_bytes": 8159,
+   "d_lines": -11,
+   "d_bytes": -381
+  },
+  {
+   "rel": "src/app/models/ShenBing/ShenBingDesc.lua",
+   "domain": "F",
+   "off_lines": 745,
+   "mod_lines": 766,
+   "off_bytes": 27135,
+   "mod_bytes": 28050,
+   "d_lines": -21,
+   "d_bytes": -915
+  },
+  {
+   "rel": "src/app/models/ShenBing/ShenBingRepair.lua",
+   "domain": "F",
+   "off_lines": 899,
+   "mod_lines": 912,
+   "off_bytes": 32702,
+   "mod_bytes": 33240,
+   "d_lines": -13,
+   "d_bytes": -538
+  },
+  {
+   "rel": "src/app/models/ShenBing/ShenBingWareHouse.lua",
+   "domain": "F",
+   "off_lines": 239,
+   "mod_lines": 270,
+   "off_bytes": 6664,
+   "mod_bytes": 7862,
+   "d_lines": -31,
+   "d_bytes": -1198
+  },
+  {
+   "rel": "src/app/models/ShenBing/XuanBingDongModel.lua",
+   "domain": "F",
+   "off_lines": 635,
+   "mod_lines": 684,
+   "off_bytes": 19548,
+   "mod_bytes": 21438,
+   "d_lines": -49,
+   "d_bytes": -1890
+  },
+  {
+   "rel": "src/app/models/SpringFestival/2019/SFTokenCollection2019.lua",
+   "domain": "其他",
+   "off_lines": 409,
+   "mod_lines": 416,
+   "off_bytes": 14463,
+   "mod_bytes": 14783,
+   "d_lines": -7,
+   "d_bytes": -320
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/ADuplicatePurchaseCheck.lua",
+   "domain": "D",
+   "off_lines": 54,
+   "mod_lines": 77,
+   "off_bytes": 1961,
+   "mod_bytes": 2570,
+   "d_lines": -23,
+   "d_bytes": -609
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1001.lua",
+   "domain": "D",
+   "off_lines": 32,
+   "mod_lines": 31,
+   "off_bytes": 1027,
+   "mod_bytes": 1036,
+   "d_lines": 1,
+   "d_bytes": -9
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1002.lua",
+   "domain": "D",
+   "off_lines": 36,
+   "mod_lines": 35,
+   "off_bytes": 1138,
+   "mod_bytes": 1171,
+   "d_lines": 1,
+   "d_bytes": -33
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck101.lua",
+   "domain": "D",
+   "off_lines": 35,
+   "mod_lines": 35,
+   "off_bytes": 1006,
+   "mod_bytes": 1062,
+   "d_lines": 0,
+   "d_bytes": -56
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck201.lua",
+   "domain": "D",
+   "off_lines": 34,
+   "mod_lines": 38,
+   "off_bytes": 1038,
+   "mod_bytes": 1341,
+   "d_lines": -4,
+   "d_bytes": -303
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck301.lua",
+   "domain": "D",
+   "off_lines": 32,
+   "mod_lines": 36,
+   "off_bytes": 975,
+   "mod_bytes": 1247,
+   "d_lines": -4,
+   "d_bytes": -272
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck401.lua",
+   "domain": "D",
+   "off_lines": 49,
+   "mod_lines": 59,
+   "off_bytes": 1647,
+   "mod_bytes": 1923,
+   "d_lines": -10,
+   "d_bytes": -276
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck501.lua",
+   "domain": "D",
+   "off_lines": 49,
+   "mod_lines": 59,
+   "off_bytes": 1614,
+   "mod_bytes": 1890,
+   "d_lines": -10,
+   "d_bytes": -276
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck701.lua",
+   "domain": "D",
+   "off_lines": 81,
+   "mod_lines": 93,
+   "off_bytes": 2869,
+   "mod_bytes": 3244,
+   "d_lines": -12,
+   "d_bytes": -375
+  },
+  {
+   "rel": "src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheckHelper.lua",
+   "domain": "D",
+   "off_lines": 77,
+   "mod_lines": 94,
+   "off_bytes": 2414,
+   "mod_bytes": 3116,
+   "d_lines": -17,
+   "d_bytes": -702
+  },
+  {
+   "rel": "src/app/models/Store/Goods.lua",
+   "domain": "D",
+   "off_lines": 98,
+   "mod_lines": 100,
+   "off_bytes": 1754,
+   "mod_bytes": 1779,
+   "d_lines": -2,
+   "d_bytes": -25
+  },
+  {
+   "rel": "src/app/models/Store/GoodsHelper.lua",
+   "domain": "D",
+   "off_lines": 318,
+   "mod_lines": 591,
+   "off_bytes": 9985,
+   "mod_bytes": 19736,
+   "d_lines": -273,
+   "d_bytes": -9751
+  },
+  {
+   "rel": "src/app/models/Store/Store.lua",
+   "domain": "D",
+   "off_lines": 1136,
+   "mod_lines": 1183,
+   "off_bytes": 32517,
+   "mod_bytes": 34539,
+   "d_lines": -47,
+   "d_bytes": -2022
+  },
+  {
+   "rel": "src/app/models/Task2/HangUpTaskSystem.lua",
+   "domain": "其他",
+   "off_lines": 975,
+   "mod_lines": 1085,
+   "off_bytes": 35412,
+   "mod_bytes": 41622,
+   "d_lines": -110,
+   "d_bytes": -6210
+  },
+  {
+   "rel": "src/app/models/Task2/LiLianTaskSystem.lua",
+   "domain": "其他",
+   "off_lines": 278,
+   "mod_lines": 298,
+   "off_bytes": 7936,
+   "mod_bytes": 8556,
+   "d_lines": -20,
+   "d_bytes": -620
+  },
+  {
+   "rel": "src/app/models/Task2/PlayerHangUpTask.lua",
+   "domain": "其他",
+   "off_lines": 342,
+   "mod_lines": 355,
+   "off_bytes": 8978,
+   "mod_bytes": 9406,
+   "d_lines": -13,
+   "d_bytes": -428
+  },
+  {
+   "rel": "src/app/models/Task2/TestHangUpTaskUtil.lua",
+   "domain": "其他",
+   "off_lines": 324,
+   "mod_lines": 341,
+   "off_bytes": 9081,
+   "mod_bytes": 9755,
+   "d_lines": -17,
+   "d_bytes": -674
+  },
+  {
+   "rel": "src/app/models/account/Account.lua",
+   "domain": "其他",
+   "off_lines": 574,
+   "mod_lines": 579,
+   "off_bytes": 20879,
+   "mod_bytes": 21386,
+   "d_lines": -5,
+   "d_bytes": -507
+  },
+  {
+   "rel": "src/app/models/book/BookLiterary.lua",
+   "domain": "其他",
+   "off_lines": 321,
+   "mod_lines": 330,
+   "off_bytes": 8254,
+   "mod_bytes": 8864,
+   "d_lines": -9,
+   "d_bytes": -610
+  },
+  {
+   "rel": "src/app/models/book/ReadBook.lua",
+   "domain": "其他",
+   "off_lines": 745,
+   "mod_lines": 753,
+   "off_bytes": 19901,
+   "mod_bytes": 20472,
+   "d_lines": -8,
+   "d_bytes": -571
+  },
+  {
+   "rel": "src/app/models/fight/Effect/EffectFactory.lua",
+   "domain": "B",
+   "off_lines": 15,
+   "mod_lines": 16,
+   "off_bytes": 474,
+   "mod_bytes": 552,
+   "d_lines": -1,
+   "d_bytes": -78
+  },
+  {
+   "rel": "src/app/models/fight/Effect/SaveDamageEffect.lua",
+   "domain": "B",
+   "off_lines": 130,
+   "mod_lines": 157,
+   "off_bytes": 2849,
+   "mod_bytes": 3555,
+   "d_lines": -27,
+   "d_bytes": -706
+  },
+  {
+   "rel": "src/app/models/fight/Fight.lua",
+   "domain": "B",
+   "off_lines": 6863,
+   "mod_lines": 6926,
+   "off_bytes": 286606,
+   "mod_bytes": 288861,
+   "d_lines": -63,
+   "d_bytes": -2255
+  },
+  {
+   "rel": "src/app/models/fight/FightRole.lua",
+   "domain": "B",
+   "off_lines": 5522,
+   "mod_lines": 5539,
+   "off_bytes": 193475,
+   "mod_bytes": 194010,
+   "d_lines": -17,
+   "d_bytes": -535
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/BaseHurt.lua",
+   "domain": "B",
+   "off_lines": 39,
+   "mod_lines": 51,
+   "off_bytes": 620,
+   "mod_bytes": 805,
+   "d_lines": -12,
+   "d_bytes": -185
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/HurtFactory.lua",
+   "domain": "B",
+   "off_lines": 18,
+   "mod_lines": 19,
+   "off_bytes": 586,
+   "mod_bytes": 638,
+   "d_lines": -1,
+   "d_bytes": -52
+  },
+  {
+   "rel": "src/app/models/fight/Hurt/Ihurt.lua",
+   "domain": "B",
+   "off_lines": 12,
+   "mod_lines": 18,
+   "off_bytes": 164,
+   "mod_bytes": 232,
+   "d_lines": -6,
+   "d_bytes": -68
+  },
+  {
+   "rel": "src/app/models/game/GameConst.lua",
+   "domain": "其他",
+   "off_lines": 32,
+   "mod_lines": 33,
+   "off_bytes": 1403,
+   "mod_bytes": 1448,
+   "d_lines": -1,
+   "d_bytes": -45
+  },
+  {
+   "rel": "src/app/models/game/GameStart.lua",
+   "domain": "其他",
+   "off_lines": 175,
+   "mod_lines": 187,
+   "off_bytes": 5548,
+   "mod_bytes": 6290,
+   "d_lines": -12,
+   "d_bytes": -742
+  },
+  {
+   "rel": "src/app/models/inherit/Inherit.lua",
+   "domain": "F",
+   "off_lines": 680,
+   "mod_lines": 758,
+   "off_bytes": 23370,
+   "mod_bytes": 26329,
+   "d_lines": -78,
+   "d_bytes": -2959
+  },
+  {
+   "rel": "src/app/models/item/BaseItem.lua",
+   "domain": "其他",
+   "off_lines": 1785,
+   "mod_lines": 1796,
+   "off_bytes": 52277,
+   "mod_bytes": 53040,
+   "d_lines": -11,
+   "d_bytes": -763
+  },
+  {
+   "rel": "src/app/models/map/BaseMap.lua",
+   "domain": "E",
+   "off_lines": 4502,
+   "mod_lines": 4519,
+   "off_bytes": 138235,
+   "mod_bytes": 138618,
+   "d_lines": -17,
+   "d_bytes": -383
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/CommonModule/CommonResults.lua",
+   "domain": "E",
+   "off_lines": 4369,
+   "mod_lines": 4373,
+   "off_bytes": 141518,
+   "mod_bytes": 142094,
+   "d_lines": -4,
+   "d_bytes": -576
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/HomelandModule/GuanJiaModule.lua",
+   "domain": "E",
+   "off_lines": 787,
+   "mod_lines": 827,
+   "off_bytes": 32309,
+   "mod_bytes": 34308,
+   "d_lines": -40,
+   "d_bytes": -1999
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/HomelandModule/HomelandModule.lua",
+   "domain": "E",
+   "off_lines": 898,
+   "mod_lines": 910,
+   "off_bytes": 32510,
+   "mod_bytes": 33378,
+   "d_lines": -12,
+   "d_bytes": -868
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/HomelandModule/ServantModule.lua",
+   "domain": "E",
+   "off_lines": 737,
+   "mod_lines": 740,
+   "off_bytes": 29210,
+   "mod_bytes": 29531,
+   "d_lines": -3,
+   "d_bytes": -321
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/TaskModule/TeacherTask.lua",
+   "domain": "E",
+   "off_lines": 629,
+   "mod_lines": 704,
+   "off_bytes": 24269,
+   "mod_bytes": 26560,
+   "d_lines": -75,
+   "d_bytes": -2291
+  },
+  {
+   "rel": "src/app/models/map/UserMap.lua",
+   "domain": "E",
+   "off_lines": 1052,
+   "mod_lines": 1058,
+   "off_bytes": 29877,
+   "mod_bytes": 30302,
+   "d_lines": -6,
+   "d_bytes": -425
+  },
+  {
+   "rel": "src/app/models/npc/Npc.lua",
+   "domain": "其他",
+   "off_lines": 1279,
+   "mod_lines": 1386,
+   "off_bytes": 37221,
+   "mod_bytes": 42107,
+   "d_lines": -107,
+   "d_bytes": -4886
+  },
+  {
+   "rel": "src/app/models/pvp1/PVPFight.lua",
+   "domain": "B",
+   "off_lines": 5724,
+   "mod_lines": 5777,
+   "off_bytes": 237454,
+   "mod_bytes": 239259,
+   "d_lines": -53,
+   "d_bytes": -1805
+  },
+  {
+   "rel": "src/app/models/pvp1/PVPFightLayer.lua",
+   "domain": "B",
+   "off_lines": 4291,
+   "mod_lines": 4317,
+   "off_bytes": 194326,
+   "mod_bytes": 195285,
+   "d_lines": -26,
+   "d_bytes": -959
+  },
+  {
+   "rel": "src/app/models/role/Role.lua",
+   "domain": "A",
+   "off_lines": 5536,
+   "mod_lines": 5657,
+   "off_bytes": 168253,
+   "mod_bytes": 174256,
+   "d_lines": -121,
+   "d_bytes": -6003
+  },
+  {
+   "rel": "src/app/models/role/RoleObserveModel.lua",
+   "domain": "A",
+   "off_lines": 1262,
+   "mod_lines": 1294,
+   "off_bytes": 61579,
+   "mod_bytes": 63385,
+   "d_lines": -32,
+   "d_bytes": -1806
+  },
+  {
+   "rel": "src/app/models/role/Role_ActiveZhao.lua",
+   "domain": "C",
+   "off_lines": 1857,
+   "mod_lines": 1863,
+   "off_bytes": 69133,
+   "mod_bytes": 69718,
+   "d_lines": -6,
+   "d_bytes": -585
+  },
+  {
+   "rel": "src/app/models/role/Role_Attr.lua",
+   "domain": "A",
+   "off_lines": 1153,
+   "mod_lines": 1176,
+   "off_bytes": 31365,
+   "mod_bytes": 32374,
+   "d_lines": -23,
+   "d_bytes": -1009
+  },
+  {
+   "rel": "src/app/models/role/Role_Inherit.lua",
+   "domain": "F",
+   "off_lines": 525,
+   "mod_lines": 530,
+   "off_bytes": 15917,
+   "mod_bytes": 16216,
+   "d_lines": -5,
+   "d_bytes": -299
+  },
+  {
+   "rel": "src/app/models/role/Role_Item.lua",
+   "domain": "D",
+   "off_lines": 1655,
+   "mod_lines": 1670,
+   "off_bytes": 42446,
+   "mod_bytes": 42751,
+   "d_lines": -15,
+   "d_bytes": -305
+  },
+  {
+   "rel": "src/app/models/role/Role_Skill.lua",
+   "domain": "其他",
+   "off_lines": 1104,
+   "mod_lines": 1135,
+   "off_bytes": 29378,
+   "mod_bytes": 30903,
+   "d_lines": -31,
+   "d_bytes": -1525
+  },
+  {
+   "rel": "src/app/models/role/Role_Weapon.lua",
+   "domain": "其他",
+   "off_lines": 124,
+   "mod_lines": 134,
+   "off_bytes": 3094,
+   "mod_bytes": 3599,
+   "d_lines": -10,
+   "d_bytes": -505
+  },
+  {
+   "rel": "src/app/models/role/attr/NaturalAttributePlan/BasicNaturalPlan.lua",
+   "domain": "A",
+   "off_lines": 174,
+   "mod_lines": 182,
+   "off_bytes": 4910,
+   "mod_bytes": 5443,
+   "d_lines": -8,
+   "d_bytes": -533
+  },
+  {
+   "rel": "src/app/models/role/bag/Bag.lua",
+   "domain": "D",
+   "off_lines": 213,
+   "mod_lines": 243,
+   "off_bytes": 5612,
+   "mod_bytes": 7465,
+   "d_lines": -30,
+   "d_bytes": -1853
+  },
+  {
+   "rel": "src/app/models/role/bag/WareHouse.lua",
+   "domain": "D",
+   "off_lines": 206,
+   "mod_lines": 227,
+   "off_bytes": 6069,
+   "mod_bytes": 7269,
+   "d_lines": -21,
+   "d_bytes": -1200
+  },
+  {
+   "rel": "src/app/models/role/item/AddItem/AddNoLimitItemExecutor.lua",
+   "domain": "其他",
+   "off_lines": 205,
+   "mod_lines": 247,
+   "off_bytes": 4972,
+   "mod_bytes": 5855,
+   "d_lines": -42,
+   "d_bytes": -883
+  },
+  {
+   "rel": "src/app/models/role/lianGong/LianGongSystem.lua",
+   "domain": "C",
+   "off_lines": 962,
+   "mod_lines": 980,
+   "off_bytes": 26001,
+   "mod_bytes": 27002,
+   "d_lines": -18,
+   "d_bytes": -1001
+  },
+  {
+   "rel": "src/app/models/role/lianGong/XiuLianSystem.lua",
+   "domain": "C",
+   "off_lines": 1124,
+   "mod_lines": 1139,
+   "off_bytes": 30148,
+   "mod_bytes": 30914,
+   "d_lines": -15,
+   "d_bytes": -766
+  },
+  {
+   "rel": "src/app/models/skill/ActiveZhao.lua",
+   "domain": "C",
+   "off_lines": 1301,
+   "mod_lines": 1377,
+   "off_bytes": 49732,
+   "mod_bytes": 52661,
+   "d_lines": -76,
+   "d_bytes": -2929
+  },
+  {
+   "rel": "src/app/models/skill/BaseSkill.lua",
+   "domain": "C",
+   "off_lines": 1354,
+   "mod_lines": 1420,
+   "off_bytes": 42720,
+   "mod_bytes": 44957,
+   "d_lines": -66,
+   "d_bytes": -2237
+  },
+  {
+   "rel": "src/app/models/skill/BasicSkill/BasicActiveSkillManager.lua",
+   "domain": "C",
+   "off_lines": 150,
+   "mod_lines": 153,
+   "off_bytes": 5462,
+   "mod_bytes": 5618,
+   "d_lines": -3,
+   "d_bytes": -156
+  },
+  {
+   "rel": "src/app/models/skill/BasicSkill/BasicSkill.lua",
+   "domain": "C",
+   "off_lines": 252,
+   "mod_lines": 336,
+   "off_bytes": 7864,
+   "mod_bytes": 11610,
+   "d_lines": -84,
+   "d_bytes": -3746
+  },
+  {
+   "rel": "src/app/models/skill/Skill.lua",
+   "domain": "C",
+   "off_lines": 1769,
+   "mod_lines": 2123,
+   "off_bytes": 66442,
+   "mod_bytes": 81082,
+   "d_lines": -354,
+   "d_bytes": -14640
+  },
+  {
+   "rel": "src/app/models/skill/SkillEffect.lua",
+   "domain": "C",
+   "off_lines": 1179,
+   "mod_lines": 1187,
+   "off_bytes": 39332,
+   "mod_bytes": 39503,
+   "d_lines": -8,
+   "d_bytes": -171
+  },
+  {
+   "rel": "src/app/models/skill/SkillInfoViewModel/ChallengeMapSkillInfoViewModel.lua",
+   "domain": "C",
+   "off_lines": 42,
+   "mod_lines": 46,
+   "off_bytes": 1363,
+   "mod_bytes": 1648,
+   "d_lines": -4,
+   "d_bytes": -285
+  },
+  {
+   "rel": "src/app/models/skill/SkillInfoViewModel/TeacherSkillInfoViewModel.lua",
+   "domain": "C",
+   "off_lines": 29,
+   "mod_lines": 40,
+   "off_bytes": 733,
+   "mod_bytes": 1230,
+   "d_lines": -11,
+   "d_bytes": -497
+  },
+  {
+   "rel": "src/app/models/task/ActivityTaskRewardConf.lua",
+   "domain": "E",
+   "off_lines": 151,
+   "mod_lines": 159,
+   "off_bytes": 4895,
+   "mod_bytes": 5216,
+   "d_lines": -8,
+   "d_bytes": -321
+  },
+  {
+   "rel": "src/app/models/task/BaseTask.lua",
+   "domain": "E",
+   "off_lines": 1759,
+   "mod_lines": 1811,
+   "off_bytes": 53240,
+   "mod_bytes": 54758,
+   "d_lines": -52,
+   "d_bytes": -1518
+  },
+  {
+   "rel": "src/app/models/task/tasks/task18.lua",
+   "domain": "E",
+   "off_lines": 144,
+   "mod_lines": 152,
+   "off_bytes": 4657,
+   "mod_bytes": 4890,
+   "d_lines": -8,
+   "d_bytes": -233
+  },
+  {
+   "rel": "src/app/models/task/tasks/task21.lua",
+   "domain": "E",
+   "off_lines": 179,
+   "mod_lines": 184,
+   "off_bytes": 4427,
+   "mod_bytes": 4613,
+   "d_lines": -5,
+   "d_bytes": -186
+  },
+  {
+   "rel": "src/app/models/task/teacherGuaJiTask/TeacherGuaJiTaskUtil.lua",
+   "domain": "E",
+   "off_lines": 1723,
+   "mod_lines": 1779,
+   "off_bytes": 62854,
+   "mod_bytes": 66999,
+   "d_lines": -56,
+   "d_bytes": -4145
+  },
+  {
+   "rel": "src/app/models/task/teacherTask/teacherTask.lua",
+   "domain": "E",
+   "off_lines": 5253,
+   "mod_lines": 5273,
+   "off_bytes": 167094,
+   "mod_bytes": 167777,
+   "d_lines": -20,
+   "d_bytes": -683
+  },
+  {
+   "rel": "src/app/models/user/User.lua",
+   "domain": "其他",
+   "off_lines": 556,
+   "mod_lines": 560,
+   "off_bytes": 20027,
+   "mod_bytes": 20124,
+   "d_lines": -4,
+   "d_bytes": -97
+  },
+  {
+   "rel": "src/app/presenters/Activity/CangJingGePresenter.lua",
+   "domain": "F",
+   "off_lines": 322,
+   "mod_lines": 325,
+   "off_bytes": 10902,
+   "mod_bytes": 11106,
+   "d_lines": -3,
+   "d_bytes": -204
+  },
+  {
+   "rel": "src/app/presenters/Activity/DanQingGePresenter.lua",
+   "domain": "F",
+   "off_lines": 257,
+   "mod_lines": 351,
+   "off_bytes": 8064,
+   "mod_bytes": 12380,
+   "d_lines": -94,
+   "d_bytes": -4316
+  },
+  {
+   "rel": "src/app/presenters/Activity/DrinkMorePresenters.lua",
+   "domain": "F",
+   "off_lines": 341,
+   "mod_lines": 360,
+   "off_bytes": 10898,
+   "mod_bytes": 11313,
+   "d_lines": -19,
+   "d_bytes": -415
+  },
+  {
+   "rel": "src/app/presenters/Activity/LimitedTimeExperiencePresenters.lua",
+   "domain": "F",
+   "off_lines": 311,
+   "mod_lines": 323,
+   "off_bytes": 9968,
+   "mod_bytes": 10290,
+   "d_lines": -12,
+   "d_bytes": -322
+  },
+  {
+   "rel": "src/app/presenters/Activity/MingShiZhiYuePresenters.lua",
+   "domain": "F",
+   "off_lines": 264,
+   "mod_lines": 278,
+   "off_bytes": 7490,
+   "mod_bytes": 8176,
+   "d_lines": -14,
+   "d_bytes": -686
+  },
+  {
+   "rel": "src/app/presenters/Activity/NewRandomGiftPresenters.lua",
+   "domain": "F",
+   "off_lines": 204,
+   "mod_lines": 213,
+   "off_bytes": 6932,
+   "mod_bytes": 7191,
+   "d_lines": -9,
+   "d_bytes": -259
+  },
+  {
+   "rel": "src/app/presenters/Activity/NianBeastPresenters.lua",
+   "domain": "F",
+   "off_lines": 351,
+   "mod_lines": 358,
+   "off_bytes": 12247,
+   "mod_bytes": 12464,
+   "d_lines": -7,
+   "d_bytes": -217
+  },
+  {
+   "rel": "src/app/presenters/ChallengeMap/ChallengeMapDetailPresenter.lua",
+   "domain": "E",
+   "off_lines": 298,
+   "mod_lines": 312,
+   "off_bytes": 9258,
+   "mod_bytes": 10424,
+   "d_lines": -14,
+   "d_bytes": -1166
+  },
+  {
+   "rel": "src/app/presenters/ChallengeMap/MiniGame/PuzzleGamePresenter.lua",
+   "domain": "E",
+   "off_lines": 117,
+   "mod_lines": 129,
+   "off_bytes": 3007,
+   "mod_bytes": 3553,
+   "d_lines": -12,
+   "d_bytes": -546
+  },
+  {
+   "rel": "src/app/presenters/CommercialTime/CommercialTimePresenter.lua",
+   "domain": "F",
+   "off_lines": 616,
+   "mod_lines": 676,
+   "off_bytes": 20207,
+   "mod_bytes": 22094,
+   "d_lines": -60,
+   "d_bytes": -1887
+  },
+  {
+   "rel": "src/app/presenters/FistFoot/FistFootGuaJiPresenter.lua",
+   "domain": "C",
+   "off_lines": 259,
+   "mod_lines": 261,
+   "off_bytes": 8063,
+   "mod_bytes": 8165,
+   "d_lines": -2,
+   "d_bytes": -102
+  },
+  {
+   "rel": "src/app/presenters/FistFoot/SpeedUpGuaJiPresenter.lua",
+   "domain": "C",
+   "off_lines": 270,
+   "mod_lines": 271,
+   "off_bytes": 6527,
+   "mod_bytes": 6638,
+   "d_lines": -1,
+   "d_bytes": -111
+  },
+  {
+   "rel": "src/app/presenters/GoodsInfo/GoodsPresenterFactory.lua",
+   "domain": "D",
+   "off_lines": 32,
+   "mod_lines": 35,
+   "off_bytes": 1193,
+   "mod_bytes": 1349,
+   "d_lines": -3,
+   "d_bytes": -156
+  },
+  {
+   "rel": "src/app/presenters/LianGong/LianGongDetailPresenter.lua",
+   "domain": "C",
+   "off_lines": 275,
+   "mod_lines": 275,
+   "off_bytes": 7623,
+   "mod_bytes": 7666,
+   "d_lines": 0,
+   "d_bytes": -43
+  },
+  {
+   "rel": "src/app/presenters/LianGong/XinShenPresenter.lua",
+   "domain": "C",
+   "off_lines": 293,
+   "mod_lines": 374,
+   "off_bytes": 8821,
+   "mod_bytes": 13608,
+   "d_lines": -81,
+   "d_bytes": -4787
+  },
+  {
+   "rel": "src/app/presenters/MapRole/RoleAttr/MapRoleAttrPresenter.lua",
+   "domain": "其他",
+   "off_lines": 401,
+   "mod_lines": 400,
+   "off_bytes": 11263,
+   "mod_bytes": 11363,
+   "d_lines": 1,
+   "d_bytes": -100
+  },
+  {
+   "rel": "src/app/presenters/MapRole/RoleInfo/ChallengeMapRoleInfoPresenter.lua",
+   "domain": "E",
+   "off_lines": 265,
+   "mod_lines": 364,
+   "off_bytes": 7322,
+   "mod_bytes": 10737,
+   "d_lines": -99,
+   "d_bytes": -3415
+  },
+  {
+   "rel": "src/app/presenters/Meridian/HiddenMeridian/HiddenMeridianMenuPresenter.lua",
+   "domain": "F",
+   "off_lines": 735,
+   "mod_lines": 735,
+   "off_bytes": 22495,
+   "mod_bytes": 22516,
+   "d_lines": 0,
+   "d_bytes": -21
+  },
+  {
+   "rel": "src/app/presenters/Skill/BaseSkillInfoPopPresenter.lua",
+   "domain": "C",
+   "off_lines": 40,
+   "mod_lines": 66,
+   "off_bytes": 1018,
+   "mod_bytes": 1992,
+   "d_lines": -26,
+   "d_bytes": -974
+  },
+  {
+   "rel": "src/app/presenters/Skill/NormalSkill/FondDreamMapNormalSkillInfoPopPresenter.lua",
+   "domain": "C",
+   "off_lines": 22,
+   "mod_lines": 31,
+   "off_bytes": 821,
+   "mod_bytes": 1290,
+   "d_lines": -9,
+   "d_bytes": -469
+  },
+  {
+   "rel": "src/app/presenters/Skill/NormalSkill/MapNormalSkillInfoPopPresenter.lua",
+   "domain": "C",
+   "off_lines": 162,
+   "mod_lines": 181,
+   "off_bytes": 4799,
+   "mod_bytes": 5731,
+   "d_lines": -19,
+   "d_bytes": -932
+  },
+  {
+   "rel": "src/app/presenters/Skill/NormalSkill/NeiGongSkillInfoPresenter.lua",
+   "domain": "C",
+   "off_lines": 192,
+   "mod_lines": 212,
+   "off_bytes": 5154,
+   "mod_bytes": 5797,
+   "d_lines": -20,
+   "d_bytes": -643
+  },
+  {
+   "rel": "src/app/presenters/Skill/NormalSkill/NormalSkillInfoPresenter.lua",
+   "domain": "C",
+   "off_lines": 320,
+   "mod_lines": 360,
+   "off_bytes": 10613,
+   "mod_bytes": 12259,
+   "d_lines": -40,
+   "d_bytes": -1646
+  },
+  {
+   "rel": "src/app/presenters/Skill/NormalSkill/TeacherSkillPresenter.lua",
+   "domain": "C",
+   "off_lines": 133,
+   "mod_lines": 145,
+   "off_bytes": 3332,
+   "mod_bytes": 4333,
+   "d_lines": -12,
+   "d_bytes": -1001
+  },
+  {
+   "rel": "src/app/presenters/Skill/SkillDetail/BasicSkillDetail.lua",
+   "domain": "C",
+   "off_lines": 229,
+   "mod_lines": 389,
+   "off_bytes": 6339,
+   "mod_bytes": 12195,
+   "d_lines": -160,
+   "d_bytes": -5856
+  },
+  {
+   "rel": "src/app/presenters/Skill/SkillDetail/BasicSkillDetailPresenter.lua",
+   "domain": "C",
+   "off_lines": 322,
+   "mod_lines": 443,
+   "off_bytes": 10992,
+   "mod_bytes": 15421,
+   "d_lines": -121,
+   "d_bytes": -4429
+  },
+  {
+   "rel": "src/app/presenters/Skill/SkillInfo/MySelfSkillInfoPresenter.lua",
+   "domain": "C",
+   "off_lines": 542,
+   "mod_lines": 594,
+   "off_bytes": 16158,
+   "mod_bytes": 17751,
+   "d_lines": -52,
+   "d_bytes": -1593
+  },
+  {
+   "rel": "src/app/presenters/Skill/SkillInfo/TeacherSkillInfoPresenter.lua",
+   "domain": "C",
+   "off_lines": 227,
+   "mod_lines": 260,
+   "off_bytes": 5790,
+   "mod_bytes": 6937,
+   "d_lines": -33,
+   "d_bytes": -1147
+  },
+  {
+   "rel": "src/app/presenters/Store/StoreGoodsSelectPresenter.lua",
+   "domain": "D",
+   "off_lines": 379,
+   "mod_lines": 390,
+   "off_bytes": 10100,
+   "mod_bytes": 10382,
+   "d_lines": -11,
+   "d_bytes": -282
+  },
+  {
+   "rel": "src/app/presenters/Store/StorePresenter.lua",
+   "domain": "D",
+   "off_lines": 418,
+   "mod_lines": 438,
+   "off_bytes": 14552,
+   "mod_bytes": 15344,
+   "d_lines": -20,
+   "d_bytes": -792
+  },
+  {
+   "rel": "src/app/presenters/Tasks/MainTaskPresenter.lua",
+   "domain": "其他",
+   "off_lines": 598,
+   "mod_lines": 602,
+   "off_bytes": 17702,
+   "mod_bytes": 17809,
+   "d_lines": -4,
+   "d_bytes": -107
+  },
+  {
+   "rel": "src/app/presenters/XiuLian/XiuLianDetailPresenter.lua",
+   "domain": "C",
+   "off_lines": 287,
+   "mod_lines": 287,
+   "off_bytes": 7972,
+   "mod_bytes": 8015,
+   "d_lines": 0,
+   "d_bytes": -43
+  },
+  {
+   "rel": "src/app/presenters/XiuLian/XiuLianPresenter.lua",
+   "domain": "C",
+   "off_lines": 1071,
+   "mod_lines": 1071,
+   "off_bytes": 29734,
+   "mod_bytes": 29777,
+   "d_lines": 0,
+   "d_bytes": -43
+  },
+  {
+   "rel": "src/app/presenters/selfCreatedSkill/zhaosLibrary/LiLianMapZhaosLibraryPresenter.lua",
+   "domain": "C",
+   "off_lines": 172,
+   "mod_lines": 173,
+   "off_bytes": 6352,
+   "mod_bytes": 6407,
+   "d_lines": -1,
+   "d_bytes": -55
+  },
+  {
+   "rel": "src/app/presenters/selfCreatedSkill/zhaosLibrary/ZhaosLibraryPresenter.lua",
+   "domain": "C",
+   "off_lines": 356,
+   "mod_lines": 373,
+   "off_bytes": 13184,
+   "mod_bytes": 85585,
+   "d_lines": -17,
+   "d_bytes": -72401
+  },
+  {
+   "rel": "src/app/views/StartGameLayer.lua",
+   "domain": "其他",
+   "off_lines": 428,
+   "mod_lines": 428,
+   "off_bytes": 13812,
+   "mod_bytes": 13821,
+   "d_lines": 0,
+   "d_bytes": -9
+  },
+  {
+   "rel": "src/app/views/base/PopupLayerController.lua",
+   "domain": "其他",
+   "off_lines": 829,
+   "mod_lines": 842,
+   "off_bytes": 39454,
+   "mod_bytes": 40579,
+   "d_lines": -13,
+   "d_bytes": -1125
+  },
+  {
+   "rel": "src/app/views/layer/ActionLayer/ActionLayer.lua",
+   "domain": "其他",
+   "off_lines": 1367,
+   "mod_lines": 1452,
+   "off_bytes": 45994,
+   "mod_bytes": 48320,
+   "d_lines": -85,
+   "d_bytes": -2326
+  },
+  {
+   "rel": "src/app/views/layer/ActionLayer/DaXiaChenZhangZhiLuLayer.lua",
+   "domain": "其他",
+   "off_lines": 1185,
+   "mod_lines": 1204,
+   "off_bytes": 32663,
+   "mod_bytes": 33125,
+   "d_lines": -19,
+   "d_bytes": -462
+  },
+  {
+   "rel": "src/app/views/layer/ActionLayer/SignInMaskGiftLayer.lua",
+   "domain": "F",
+   "off_lines": 203,
+   "mod_lines": 216,
+   "off_bytes": 7619,
+   "mod_bytes": 8402,
+   "d_lines": -13,
+   "d_bytes": -783
+  },
+  {
+   "rel": "src/app/views/layer/AttrLayer/AttrLayer.lua",
+   "domain": "其他",
+   "off_lines": 523,
+   "mod_lines": 532,
+   "off_bytes": 17943,
+   "mod_bytes": 18399,
+   "d_lines": -9,
+   "d_bytes": -456
+  },
+  {
+   "rel": "src/app/views/layer/ChongGuangDuiHuanLayer/ChongGuangDuiHuanLayer.lua",
+   "domain": "其他",
+   "off_lines": 553,
+   "mod_lines": 569,
+   "off_bytes": 19008,
+   "mod_bytes": 19664,
+   "d_lines": -16,
+   "d_bytes": -656
+  },
+  {
+   "rel": "src/app/views/layer/ControllLayer.lua",
+   "domain": "其他",
+   "off_lines": 3045,
+   "mod_lines": 3063,
+   "off_bytes": 119618,
+   "mod_bytes": 120578,
+   "d_lines": -18,
+   "d_bytes": -960
+  },
+  {
+   "rel": "src/app/views/layer/CreateRoleLayer.lua",
+   "domain": "其他",
+   "off_lines": 221,
+   "mod_lines": 232,
+   "off_bytes": 7395,
+   "mod_bytes": 8185,
+   "d_lines": -11,
+   "d_bytes": -790
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/DebugConfig.lua",
+   "domain": "其他",
+   "off_lines": 190,
+   "mod_lines": 193,
+   "off_bytes": 5503,
+   "mod_bytes": 5761,
+   "d_lines": -3,
+   "d_bytes": -258
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/MeridianDebug/MeridianDebugLayer.lua",
+   "domain": "F",
+   "off_lines": 112,
+   "mod_lines": 205,
+   "off_bytes": 3369,
+   "mod_bytes": 6730,
+   "d_lines": -93,
+   "d_bytes": -3361
+  },
+  {
+   "rel": "src/app/views/layer/DebugLayer/TestLayer.lua",
+   "domain": "其他",
+   "off_lines": 11338,
+   "mod_lines": 25757,
+   "off_bytes": 364593,
+   "mod_bytes": 944303,
+   "d_lines": -14419,
+   "d_bytes": -579710
+  },
+  {
+   "rel": "src/app/views/layer/FightLayer/FightLayer.lua",
+   "domain": "B",
+   "off_lines": 5731,
+   "mod_lines": 5757,
+   "off_bytes": 252737,
+   "mod_bytes": 253636,
+   "d_lines": -26,
+   "d_bytes": -899
+  },
+  {
+   "rel": "src/app/views/layer/GongFuPageLayer/ActiveZhaoBookCaseLayer.lua",
+   "domain": "C",
+   "off_lines": 739,
+   "mod_lines": 795,
+   "off_bytes": 22374,
+   "mod_bytes": 25387,
+   "d_lines": -56,
+   "d_bytes": -3013
+  },
+  {
+   "rel": "src/app/views/layer/GongFuPageLayer/BookCaseLayer.lua",
+   "domain": "其他",
+   "off_lines": 533,
+   "mod_lines": 585,
+   "off_bytes": 15736,
+   "mod_bytes": 18809,
+   "d_lines": -52,
+   "d_bytes": -3073
+  },
+  {
+   "rel": "src/app/views/layer/GongFuPageLayer/BookLiteraryLayer.lua",
+   "domain": "其他",
+   "off_lines": 661,
+   "mod_lines": 802,
+   "off_bytes": 18656,
+   "mod_bytes": 23955,
+   "d_lines": -141,
+   "d_bytes": -5299
+  },
+  {
+   "rel": "src/app/views/layer/HomelandLayer/RoomRenovationLayer.lua",
+   "domain": "F",
+   "off_lines": 366,
+   "mod_lines": 381,
+   "off_bytes": 11549,
+   "mod_bytes": 12457,
+   "d_lines": -15,
+   "d_bytes": -908
+  },
+  {
+   "rel": "src/app/views/layer/InheritLayer/InheritConsultLayer.lua",
+   "domain": "F",
+   "off_lines": 446,
+   "mod_lines": 458,
+   "off_bytes": 14211,
+   "mod_bytes": 14866,
+   "d_lines": -12,
+   "d_bytes": -655
+  },
+  {
+   "rel": "src/app/views/layer/MainLayer.lua",
+   "domain": "其他",
+   "off_lines": 1079,
+   "mod_lines": 1072,
+   "off_bytes": 34899,
+   "mod_bytes": 34982,
+   "d_lines": 7,
+   "d_bytes": -83
+  },
+  {
+   "rel": "src/app/views/layer/MapLayer/MapBagLayer.lua",
+   "domain": "D",
+   "off_lines": 2398,
+   "mod_lines": 3168,
+   "off_bytes": 100165,
+   "mod_bytes": 134826,
+   "d_lines": -770,
+   "d_bytes": -34661
+  },
+  {
+   "rel": "src/app/views/layer/MapLayer/NpcMapBagLayer.lua",
+   "domain": "D",
+   "off_lines": 1418,
+   "mod_lines": 1453,
+   "off_bytes": 41657,
+   "mod_bytes": 43704,
+   "d_lines": -35,
+   "d_bytes": -2047
+  },
+  {
+   "rel": "src/app/views/layer/RoleLayer/FamilySalesInfoLayer.lua",
+   "domain": "其他",
+   "off_lines": 370,
+   "mod_lines": 384,
+   "off_bytes": 15825,
+   "mod_bytes": 16694,
+   "d_lines": -14,
+   "d_bytes": -869
+  },
+  {
+   "rel": "src/app/views/layer/SalesLayer/SalesLayer.lua",
+   "domain": "其他",
+   "off_lines": 873,
+   "mod_lines": 884,
+   "off_bytes": 27801,
+   "mod_bytes": 28561,
+   "d_lines": -11,
+   "d_bytes": -760
+  },
+  {
+   "rel": "src/app/views/layer/ShenBingLayer/DuanZao/FurnaceLayer.lua",
+   "domain": "F",
+   "off_lines": 1637,
+   "mod_lines": 1643,
+   "off_bytes": 63125,
+   "mod_bytes": 63451,
+   "d_lines": -6,
+   "d_bytes": -326
+  },
+  {
+   "rel": "src/app/views/layer/ShenBingLayer/NewShenBingLayer.lua",
+   "domain": "F",
+   "off_lines": 427,
+   "mod_lines": 439,
+   "off_bytes": 12672,
+   "mod_bytes": 13153,
+   "d_lines": -12,
+   "d_bytes": -481
+  },
+  {
+   "rel": "src/app/views/layer/ShenBingLayer/ShenBingRemake.lua",
+   "domain": "F",
+   "off_lines": 566,
+   "mod_lines": 570,
+   "off_bytes": 25181,
+   "mod_bytes": 25371,
+   "d_lines": -4,
+   "d_bytes": -190
+  },
+  {
+   "rel": "src/app/views/layer/SkillLayer/SkillInfoLayer.lua",
+   "domain": "其他",
+   "off_lines": 174,
+   "mod_lines": 179,
+   "off_bytes": 4528,
+   "mod_bytes": 4783,
+   "d_lines": -5,
+   "d_bytes": -255
+  },
+  {
+   "rel": "src/app/views/layer/TeacherGuaJiTaskLayer/GuaJiTaskProgressLayer.lua",
+   "domain": "其他",
+   "off_lines": 423,
+   "mod_lines": 519,
+   "off_bytes": 11982,
+   "mod_bytes": 15987,
+   "d_lines": -96,
+   "d_bytes": -4005
+  },
+  {
+   "rel": "src/app/views/layer/TeacherLayer/TeacherLayer.lua",
+   "domain": "其他",
+   "off_lines": 546,
+   "mod_lines": 550,
+   "off_bytes": 17223,
+   "mod_bytes": 17293,
+   "d_lines": -4,
+   "d_bytes": -70
+  },
+  {
+   "rel": "src/app/views/layer/TeacherTaskLayer/AppointRecordTeacherTaskLayer.lua",
+   "domain": "F",
+   "off_lines": 157,
+   "mod_lines": 159,
+   "off_bytes": 5631,
+   "mod_bytes": 5766,
+   "d_lines": -2,
+   "d_bytes": -135
+  },
+  {
+   "rel": "src/app/views/layer/TeacherTaskLayer/AppointTeacherTaskLayer.lua",
+   "domain": "其他",
+   "off_lines": 280,
+   "mod_lines": 306,
+   "off_bytes": 9846,
+   "mod_bytes": 11016,
+   "d_lines": -26,
+   "d_bytes": -1170
+  },
+  {
+   "rel": "src/app/views/layer/TeacherTaskLayer/TeacherTaskDetailsLayer.lua",
+   "domain": "其他",
+   "off_lines": 199,
+   "mod_lines": 200,
+   "off_bytes": 7087,
+   "mod_bytes": 7163,
+   "d_lines": -1,
+   "d_bytes": -76
+  },
+  {
+   "rel": "src/app/views/layer/TuJianLayer/TuJianSkillInFoPopLayer.lua",
+   "domain": "其他",
+   "off_lines": 705,
+   "mod_lines": 756,
+   "off_bytes": 20698,
+   "mod_bytes": 22137,
+   "d_lines": -51,
+   "d_bytes": -1439
+  },
+  {
+   "rel": "src/app/views/ui/ActionUI/DanQingGeUI.lua",
+   "domain": "其他",
+   "off_lines": 113,
+   "mod_lines": 119,
+   "off_bytes": 2578,
+   "mod_bytes": 2858,
+   "d_lines": -6,
+   "d_bytes": -280
+  },
+  {
+   "rel": "src/app/views/ui/ActionUI/NewRandomGiftUI.lua",
+   "domain": "其他",
+   "off_lines": 338,
+   "mod_lines": 344,
+   "off_bytes": 9333,
+   "mod_bytes": 9469,
+   "d_lines": -6,
+   "d_bytes": -136
+  },
+  {
+   "rel": "src/app/views/ui/SelfCreatedSkillUI/ZhaosLibraryUI.lua",
+   "domain": "C",
+   "off_lines": 195,
+   "mod_lines": 207,
+   "off_bytes": 5713,
+   "mod_bytes": 5974,
+   "d_lines": -12,
+   "d_bytes": -261
+  },
+  {
+   "rel": "src/app/views/ui/SetupUI.lua",
+   "domain": "其他",
+   "off_lines": 1095,
+   "mod_lines": 1099,
+   "off_bytes": 34845,
+   "mod_bytes": 34976,
+   "d_lines": -4,
+   "d_bytes": -131
+  },
+  {
+   "rel": "src/app/views/ui/TitleUI.lua",
+   "domain": "其他",
+   "off_lines": 916,
+   "mod_lines": 919,
+   "off_bytes": 33315,
+   "mod_bytes": 33401,
+   "d_lines": -3,
+   "d_bytes": -86
+  },
+  {
+   "rel": "src/third/async/AsyncFunction.lua",
+   "domain": "其他",
+   "off_lines": 183,
+   "mod_lines": 194,
+   "off_bytes": 4729,
+   "mod_bytes": 5483,
+   "d_lines": -11,
+   "d_bytes": -754
+  },
+  {
+   "rel": "src/third/tableProxy/TableProxy.lua",
+   "domain": "其他",
+   "off_lines": 328,
+   "mod_lines": 347,
+   "off_bytes": 10535,
+   "mod_bytes": 11645,
+   "d_lines": -19,
+   "d_bytes": -1110
+  }
+ ],
+ "diff_same_size": [
+  {
+   "rel": "res/script/activity/wareHouseProgressAwards.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 278,
+   "mod_bytes": 278,
+   "d_lines": 0,
+   "d_bytes": 0
+  },
+  {
+   "rel": "res/script/map/mapItem/fb15.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 62536,
+   "mod_bytes": 62536,
+   "d_lines": 0,
+   "d_bytes": 0
+  },
+  {
+   "rel": "res/script/npc/taskNpc.lua",
+   "domain": "E",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 213788,
+   "mod_bytes": 213788,
+   "d_lines": 0,
+   "d_bytes": 0
+  },
+  {
+   "rel": "res/script/others/limitedTimeExperience.lua",
+   "domain": "其他",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 8797,
+   "mod_bytes": 8797,
+   "d_lines": 0,
+   "d_bytes": 0
+  },
+  {
+   "rel": "res/script/others/weekactivity.lua",
+   "domain": "F",
+   "off_lines": 1,
+   "mod_lines": 1,
+   "off_bytes": 2680,
+   "mod_bytes": 2680,
+   "d_lines": 0,
+   "d_bytes": 0
+  },
+  {
+   "rel": "src/app/models/map/MapHandle/Modules/EMapModule/EMapResults.lua",
+   "domain": "E",
+   "off_lines": 1551,
+   "mod_lines": 1551,
+   "off_bytes": 56702,
+   "mod_bytes": 56702,
+   "d_lines": 0,
+   "d_bytes": 0
+  }
+ ]
+}

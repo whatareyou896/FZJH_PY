@@ -1,0 +1,15 @@
+putin_furniture
+remove_furniture
+upload_furniture_extra
+revamp_room_attr
+transform_room
+update_home_attr
+push_affair
+process_affair
+process_pay_affairs
+get_affair_list
+restore_user_map
+upload_map_extra
+get_client_data
+get_ckitems_list_by_uid
+upload_client_data

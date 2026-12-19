@@ -1,0 +1,7 @@
+gm_xinshen_max
+gm_meridian_all
+gm_shenbing_all
+gm_shenbing_limit
+gm_forge_all
+gm_shenbing_edit
+gm_shenbing_weight

@@ -1,0 +1,66 @@
+{
+ "_captured_at_utc": "2026-10-20T23:47:41Z",
+ "_source": "fz_official_capture (protocol-probe)",
+ "endpoints": {
+  "get_land_info": {
+   "captured_at_utc": "2026-10-20T23:47:41Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": [],
+    "rand_t": 1792540062.384
+   }
+  },
+  "get_home_switch": {
+   "captured_at_utc": "2026-10-20T23:47:41Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "yinpiao": 1250
+    },
+    "rand_t": 1792540067.0038
+   }
+  },
+  "get_homeland_cost/1": {
+   "captured_at_utc": "2026-10-20T23:47:41Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "servants_pay": {
+      "yinpiao": 605,
+      "yuanbao": 0
+     },
+     "land_pay": {
+      "daily": 0,
+      "total": 0
+     }
+    },
+    "rand_t": 1792540067.5567
+   }
+  },
+  "get_homeland_cost/1001": {
+   "captured_at_utc": "2026-10-20T23:47:41Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "servants_pay": {
+      "yinpiao": 0,
+      "yuanbao": 0
+     },
+     "land_pay": {
+      "daily": 0,
+      "total": 0
+     }
+    },
+    "rand_t": 1792540068.0014
+   }
+  }
+ }
+}

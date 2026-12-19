@@ -1,0 +1,8 @@
+get_user_anecdote
+challengemap_enter
+challengemap_finish
+challengemap_award
+challengemap_confirm_consume
+challengemap_is_customs
+challengemap_abort_entry
+reenter_challengemap

@@ -1,0 +1,33 @@
+{
+  "id": "DOC-02",
+  "owner": "core",
+  "claimed_at": "2026-12-19 19:55",
+  "owned_paths": [
+    "pc_client/README.md",
+    "pc_client/shims/README.md"
+  ],
+  "snapshot": {
+    "pc_client/bootstrap.lua": "952:1797677984224257500",
+    "pc_client/constants.lua": "4380:1797673681712631600",
+    "pc_client/lua_host.py": "5204:1797677997139514300",
+    "pc_client/README.md": "14836:1797678923309239500",
+    "pc_client/role_bootstrap.lua": "2503:1797675131118667300",
+    "pc_client/role_host.py": "12492:1797675388997525900",
+    "pc_client/core/cc_runtime.py": "5666:1797678637572743400",
+    "pc_client/core/loader.py": "6389:1797680817494093400",
+    "pc_client/core/loop.py": "7741:1797680947421191200",
+    "pc_client/core/storage.py": "19796:1797678215131940400",
+    "pc_client/core/__init__.py": "137:1797677983598886200",
+    "pc_client/probes/bus/run.py": "27325:1797681175300673500",
+    "pc_client/probes/cc/run.py": "14516:1797678855374077100",
+    "pc_client/probes/storage/run.py": "12084:1797678337965266800",
+    "pc_client/shims/00_env.lua": "9577:1797681143848296500",
+    "pc_client/shims/10_cc.lua": "39384:1797678847628769100",
+    "pc_client/shims/20_third.lua": "1106:1797677965807068300",
+    "pc_client/shims/30_helper.lua": "3595:1797680493852640200",
+    "pc_client/shims/40_storage.lua": "4617:1797678208172824700",
+    "pc_client/shims/50_net.lua": "556:1797677966776673700",
+    "pc_client/shims/60_bus.lua": "11764:1797680914744822300",
+    "pc_client/shims/README.md": "4227:1797678923313249900"
+  }
+}

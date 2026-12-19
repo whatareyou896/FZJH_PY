@@ -1,0 +1,40 @@
+CORE-01 存储层自检　root = C:\Users\AUSU\AppData\Local\Temp\fzjh_storage_probe__oghzig3
+--- 父进程：存档 → 落盘 → 导出 ---
+  [OK] attach 后 DataBase 为原版 app.DataBase
+  [OK] attach 后 JMForLua/FileUtils/luaTableEncode 就位
+  [OK] JMForLua 加密为 JHHU02 hex（4a4848553032...）
+  [OK] JMForLua 解密还原
+  [OK] JMForLua 对明文透传
+  [OK] UserDefault 写入 userdefault.json
+  [OK] UserDefault 读回
+  [OK] 角色档落盘 saves/luaTablePath/<md5(RoleData)>
+  [OK] 角色档是 hex 密文（非明文）
+  [OK] 解密后是 luaTable 文本
+  [OK] DataBase:getRoleData() 字段齐全（userid/name/lv/exp/skills）
+     RoleData 字段数: 179（存档前 trimRoleData 输出，含原版默认字段）
+     存档前属性: atk=580.4919 def=207.8444 dodge=104.0217 parry=151.8750 effectStr=35.0000 effectDex=22.5000
+  [OK] export_zip 产出 manifest/RoleData.lua/userdefault.json
+     导出包: fzjh_save_20261219_190623.zip（3 个条目，5308 B）
+
+--- 子进程（全新解释器）读档验证 ---
+  [OK] DataBase:getRoleData() 返回 table
+  [OK] RoleData 全字段深度相等
+  [OK] 读档属性 atk       = 580.4919479
+  [OK] 读档属性 def       = 207.8444331
+  [OK] 读档属性 dodge     = 104.021728
+  [OK] 读档属性 parry     = 151.875
+  [OK] 读档属性 effectStr = 35
+  [OK] 读档属性 effectDex = 22.5
+  [OK] 读档属性 lv        = 50
+  [OK] 读档属性 exp       = 15748
+  [OK] import_zip 识别 PC 备份包
+  [OK] import_zip 解析出 RoleData
+  [OK] import 后读回与原始数据相等
+  [OK] import 后属性一致 (atk=580.491948)
+  [OK] import_zip 识别账号 v2 包
+  [OK] v2 包解析 userid=23456/lv=12
+VERIFY PASS（0 项失败）
+  [OK] 子进程验证 rc=0
+
+== CORE-01 自检汇总 ==
+RESULT: PASS

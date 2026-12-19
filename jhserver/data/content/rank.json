@@ -1,0 +1,23 @@
+{
+ "endpoints": {
+  "/api/v5/get_board/1": {
+   "captured_at_utc": "2026-10-20T22:11:18Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "POST",
+   "dataset": "api_v5_get_board_1@20261020T221118Z",
+   "payload": {
+    "errcode": 500,
+    "errmsg": "游戏档案数据不存在,有疑问请联系客服",
+    "sig": {
+     "time": "1792534284.0774",
+     "nouce": "SlDVTa",
+     "signature": "17d25075e1e1b3a2e6950396fbfe196d"
+    }
+   }
+  }
+ },
+ "_captured_at_utc": "2026-10-20T22:11:18Z",
+ "_source": "fz_apply_content.py",
+ "_notes": "由台账数据集 api_v5_get_board_1@20261020T221118Z 应用",
+ "_applied_at_utc": "2026-10-20T22:15:54Z"
+}

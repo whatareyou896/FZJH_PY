@@ -1,0 +1,84 @@
+
+local MyApp = class("MyApp", cc.load("mvc").AppBase)
+
+function MyApp:onCreate()
+    math.randomseed(os.time())
+end
+
+function MyApp:onEnterBackground()
+	if FILE_IS_LOADING == true then
+		Record:updateUpload()
+
+		User:save()
+		-- 友盟统计 登出
+		Mob.profileSignOff()
+	end
+end
+
+function MyApp:onEnterForeground()
+	if FILE_IS_LOADING == true then
+		-- add by XiaoZhiWei 2017/12/05 10:19:08 华为手机白屏的问题
+		MainControllLayer:uniqueDelayFunc("foreground", 0.5, function()
+			HttpManagerEx:getTime(function(status, errcode, errmsg, data, isEncrypted)
+				if status == 200 and errcode == 0 and data.time ~= nil then
+					BACKGROUND_TIME = BACKGROUND_TIME + tonumber(data.time) - WEB_TIME
+					WEB_TIME = tonumber(data.time)
+					if device.platform == "android" then
+						YXHelper:setWebTime(WEB_TIME)
+					else
+					end
+					NETWORK_STATE = 1
+		    		return true
+				end
+			end, IS_SHOW_WAITING, HTTP_MANAGER_RETRY_TYPE_RETRY)
+		end)
+
+		-- 友盟统计 登入
+		if User:getUserId() > 0 then
+			Mob.profileSignIn(User:getUserId())
+		end
+	end
+end
+
+-- [2026-10-07 定调·M4] MUD 战斗桥:Java onResume 经 callLuaGlobalFunctionWithString 调入
+-- 数据:mudmaind 096 帧推来 {foe_team=挑战图队伍id};玩家=主世界真身(User:getRole())
+function mud_fight_start(json_str)
+	local ok, data = pcall(json.decode, tostring(json_str or ""))
+	if not ok or type(data) ~= "table" then return end
+	local FightRunner = require("app.FightSystem.FightRunner")
+	local FightFinishCallback = require("app.FightSystem.Fight.FightFinishCallback")
+	local FightCommons = require("app.FightSystem.FightCommons")
+	local PlayerBuilder = require("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightPlayerBuilder")
+	local NpcBuilder = require("app.FightSystem.Factory.CharacterFactory.ChallengeMapFightNpcBuilder")
+	local ChallengeMapResource = require("app.models.ChallengeMap.ChallengeMapResource")
+
+	local l = PlayerBuilder:create(User:getRole()):getCharacter()
+	l:setPlayer(true)
+	l:setPosIndex(1)
+	local pos = FightCommons.CHARACTER_POSITION[1]
+	l:setPosition(pos.x, pos.y, 0)
+
+	local teamId = tonumber(data.foe_team) or 1001
+	local team_info = ChallengeMapResource:getInstance():getNpcTeamMapById(teamId)
+	local npcRes = assert(requireWithEncrypt("script.challengeMap.fightNpcAttrs")[team_info.pos1AttributeLevel])
+	local r = NpcBuilder:create()
+	r:setAttrRes(npcRes):setAttrId(team_info.pos1AttributeID):setBaseAttrId(team_info.pos1NPCbgID):setName(team_info.pos1NPCname):setPosIndex(3)
+	local pos2 = FightCommons.CHARACTER_POSITION[3]
+	r:setPosition(pos2.x, pos2.y, 0)
+
+	local finishCallback = FightFinishCallback:create()
+	finishCallback:setWinCallbackFunc(function()
+		local luaj = require("cocos.cocos2d.luaj")
+		luaj.callStaticMethod("com/zwyouto/main/Util", "openMud", {}, "()V")
+	end)
+	finishCallback:setLoseCallbackFunc(function()
+		local luaj = require("cocos.cocos2d.luaj")
+		luaj.callStaticMethod("com/zwyouto/main/Util", "openMud", {}, "()V")
+	end)
+
+	FightRunner:mapFightRun({l}, {r}, finishCallback)
+end
+
+-- 加密标记
+MyApp.isEncrypted = true
+return MyApp

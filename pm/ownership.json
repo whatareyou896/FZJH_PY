@@ -1,0 +1,37 @@
+{
+  "project_root": "E:/PythonProject/fzjh_re",
+  "scope_roots": [
+    "pc_client"
+  ],
+  "ignore": [
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache",
+    "saves",
+    "logs",
+    "*.log"
+  ],
+  "readonly": [
+    {
+      "name": "apk_official_decrypted",
+      "path": "apk_official_decrypted",
+      "mode": "deep"
+    },
+    {
+      "name": "apk_decrypted",
+      "path": "apk_decrypted",
+      "mode": "deep"
+    },
+    {
+      "name": "jhserver_src",
+      "path": "jhserver",
+      "mode": "glob",
+      "globs": [
+        "*.py",
+        "fz_api/*.py",
+        "*.sh",
+        "*.bat"
+      ]
+    }
+  ]
+}

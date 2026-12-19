@@ -1,0 +1,21 @@
+{
+  "id": "CORE-00",
+  "owner": "core",
+  "claimed_at": "2026-12-19 18:58",
+  "owned_paths": [
+    "pc_client/shims/**",
+    "pc_client/lua_host.py",
+    "pc_client/bootstrap.lua",
+    "pc_client/core/loader.py",
+    "pc_client/core/__init__.py",
+    "pc_client/README.md"
+  ],
+  "snapshot": {
+    "pc_client/bootstrap.lua": "7085:1797675292869287100",
+    "pc_client/constants.lua": "4380:1797673681712631600",
+    "pc_client/lua_host.py": "5491:1797675293091594500",
+    "pc_client/README.md": "6959:1797675967517960300",
+    "pc_client/role_bootstrap.lua": "2503:1797675131118667300",
+    "pc_client/role_host.py": "12492:1797675388997525900"
+  }
+}

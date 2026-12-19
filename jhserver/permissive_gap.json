@@ -1,0 +1,982 @@
+{
+ "action": [
+  "accelerate_break_through_realm",
+  "accelerate_thoroughfare_vessel",
+  "add_currency",
+  "add_currency_number",
+  "add_daily_task_point",
+  "add_egg_challenge_times",
+  "add_employee",
+  "add_land_gift",
+  "add_npc_record",
+  "add_record/lunjian",
+  "add_user_mingbi",
+  "add_user_prestige",
+  "add_zhounian_jifen",
+  "beput_ckitems",
+  "bfmingtie_exchange_spcl",
+  "bidding_land",
+  "black_market_store",
+  "build_teacherBuild",
+  "buy_black_goods",
+  "buy_cuiLianCaiLiao_store_goods",
+  "buy_fistFootShop_dailyGoods",
+  "buy_fistFootShop_specialOffer",
+  "buy_goods_3",
+  "buy_lottery_treasure_currency",
+  "buy_luck_box_good",
+  "buy_lucky_goods",
+  "buy_matters",
+  "buy_merchant_goods",
+  "buy_merit_goods",
+  "buy_npc_goods",
+  "buy_sect_exchangeGoods",
+  "buy_sect_supportGoods",
+  "buy_spend_reward",
+  "buy_storage_box",
+  "buy_sutra_pavilion_goods",
+  "buy_ui_theme",
+  "cancel_break_through_realm",
+  "cancel_thoroughfare_vessel",
+  "challengemap_award",
+  "challengemap_confirm_consume",
+  "challengemap_enter",
+  "challengemap_finish",
+  "claim_all_new_login_reward",
+  "claim_single_new_login_reward",
+  "complete_book",
+  "consume_special_props",
+  "createNextRoleTask",
+  "create_role",
+  "create_zhao",
+  "delete_all_data",
+  "delete_book",
+  "delete_my_guanzhi",
+  "delete_processed_emails",
+  "detection_goods",
+  "do_mingren_lottery",
+  "do_mingwu_lottery",
+  "do_share",
+  "do_yuanbao_lottery",
+  "donate_teacherBuild",
+  "dream_floor_complete",
+  "dreamworld_complete",
+  "employ_materials",
+  "enter_next_treasury",
+  "exchange_award_to_sachet_new",
+  "exchange_cuiLianCaiLiao_store_integral",
+  "exchange_danqing_pavilion_item",
+  "exchange_lucky_point",
+  "exchange_yashi_welfare_reward",
+  "exchange_yinpiao",
+  "execute_sectGuidance",
+  "expel_nian",
+  "fight2",
+  "finish_break_through_realm",
+  "finish_qixi_task",
+  "finish_teacherBuild_task",
+  "finish_thoroughfare_vessel",
+  "fond_dream_floor_complete",
+  "fond_dreamworld_complete",
+  "get_new_login_reward_Info",
+  "get_recycle_activity_info",
+  "join_family",
+  "join_fight",
+  "join_fight2",
+  "learn_book",
+  "lianGongFinish",
+  "lianGongStart",
+  "lianGongUseXingGongSan",
+  "lottery_treasure_result",
+  "lottery_treasure_reward",
+  "make_payMask",
+  "make_randomMask",
+  "make_weapon",
+  "martial_upgrade",
+  "martial_upgrade_add_currency",
+  "mask_upgrade",
+  "migrate_to_new_package2",
+  "outgoing_ckitems",
+  "personal_boat_msg",
+  "push_affair",
+  "putin_furniture",
+  "read_email",
+  "realname_auth",
+  "realname_send",
+  "receive_multi_festival_gift",
+  "receive_payMask_gift",
+  "receive_spring_new_reward",
+  "receive_yuanbao_plan_gift",
+  "recycle_items",
+  "reenter_challengemap",
+  "remove_attribute_point",
+  "remove_config_point",
+  "remove_furniture",
+  "remove_room",
+  "reset_task",
+  "send_email",
+  "send_verify_code",
+  "set_fistFootShop_dailyCost",
+  "set_zhao_attr",
+  "settle_overdue_dream",
+  "settle_overdue_fond_dream",
+  "shop_exchange_goods",
+  "special_item_exchange",
+  "speedUp_teacherBuild_task",
+  "start_break_through_realm",
+  "start_hang_up_task",
+  "start_teacherBuild_task",
+  "start_thoroughfare_vessel",
+  "stop_teacherBuild_task",
+  "submit_task",
+  "test_add_martial_currency",
+  "test_delete_initial_meirongwan",
+  "test_exchange_goods",
+  "test_update_yashi",
+  "toast_qian",
+  "transfer_homegate_group",
+  "transform_room",
+  "treasury_lottery",
+  "unlock_hidden_meridian_gems",
+  "unlock_practice_skill_reward",
+  "unlock_skillName_affixs",
+  "unlock_waking_dream_pay_reward",
+  "unlock_zhaoColor",
+  "unlock_zhaoDsc_xiLie",
+  "unwatch_fight",
+  "updata_teacherBuild_flag",
+  "update_currency_by_type",
+  "update_employee_data",
+  "update_employee_extra",
+  "update_unlock_record",
+  "upgrade_teacherBuild",
+  "upgrade_user_bag",
+  "upgrade_weapon",
+  "upload_client_data",
+  "upload_map_extra",
+  "upload_wish_data",
+  "upload_zhengji",
+  "use_fight_card",
+  "use_homebw",
+  "use_ui_theme",
+  "vote_to_jhsanyou",
+  "watch_fight",
+  "xiuLianFinish",
+  "xiuLianStart",
+  "youxia_upgrade_condition",
+  "zhao_practice",
+  "zhao_upgrade"
+ ],
+ "read": [
+  "can_watch_fight",
+  "challengemap_is_customs",
+  "check_email_white",
+  "check_goods_valid",
+  "check_has_yashi",
+  "check_whether_exam",
+  "forget_zhao_page",
+  "get_activity_calendar",
+  "get_all_email_rewards",
+  "get_all_numrsper",
+  "get_applestore_list",
+  "get_archive_list",
+  "get_attribute_times",
+  "get_bidding_return_point",
+  "get_bind_info",
+  "get_boat_board",
+  "get_boat_reward",
+  "get_books",
+  "get_buy_order_id",
+  "get_challengemap_task_info",
+  "get_challengemap_task_reward",
+  "get_ckitems_list",
+  "get_ckitems_list_by_uid",
+  "get_client_data",
+  "get_common_fuben",
+  "get_config_times",
+  "get_cuiLianCaiLiao_store_list",
+  "get_cuiLianCaiLiao_store_reward",
+  "get_daily_task_list",
+  "get_daily_task_reward",
+  "get_danqing_pavilion_info",
+  "get_danqing_pavilion_reward",
+  "get_devote_list",
+  "get_devote_list_by_yuanbao",
+  "get_discount_coupon",
+  "get_diy_goods",
+  "get_dream_goods",
+  "get_duanwu_reward_notice",
+  "get_egg_challenge_info",
+  "get_email",
+  "get_email_info",
+  "get_email_reward",
+  "get_email_rewards_list",
+  "get_employee_data",
+  "get_employee_list",
+  "get_equinox_times",
+  "get_event_record",
+  "get_exam_point",
+  "get_exam_reward",
+  "get_expel_reward",
+  "get_expel_reward_list",
+  "get_festivalmap_info",
+  "get_fight_board",
+  "get_fight_msg2",
+  "get_fight_reward",
+  "get_fight_reward_list",
+  "get_fight_reward_notice",
+  "get_fight_times2",
+  "get_fight_yuanbao",
+  "get_first_festival_gift",
+  "get_fistFootShop_info",
+  "get_fond_dream_role",
+  "get_game_activity",
+  "get_goods",
+  "get_guaike_reward",
+  "get_guanzhi_fenlu",
+  "get_guide_task_point",
+  "get_help_document",
+  "get_hidden_meridian_info",
+  "get_history_notice",
+  "get_history_weapon",
+  "get_homeland_cost",
+  "get_jhms_desc",
+  "get_land_store_list",
+  "get_location_max",
+  "get_lottery_list",
+  "get_lottery_treasure_list",
+  "get_luck_box_good",
+  "get_luck_box_list",
+  "get_lucky_goods",
+  "get_makeMask_info",
+  "get_manage_payment",
+  "get_martial_upgrade_currency",
+  "get_mask_list",
+  "get_merchant_event_info",
+  "get_merchant_store_list",
+  "get_merit_goods",
+  "get_mingbi_list",
+  "get_mingren_lottery_list",
+  "get_mingwu_lottery_list",
+  "get_multi_festival_gift_list",
+  "get_order_id",
+  "get_other_skills",
+  "get_payMask_gift_info",
+  "get_practice_skill_reward",
+  "get_practice_skill_reward_list",
+  "get_prestige_goods",
+  "get_qixi_reward",
+  "get_random_userdata",
+  "get_random_weapon_desc",
+  "get_recharge_benefits_info",
+  "get_recharge_benefits_reward",
+  "get_record_skills",
+  "get_reward",
+  "get_sachet_attic_new_list",
+  "get_sect_exchangeStore",
+  "get_sect_merit_store",
+  "get_server_resource_count",
+  "get_seventh_reward/1",
+  "get_seventh_reward/2",
+  "get_share_link",
+  "get_shop_info",
+  "get_skillName_affixs",
+  "get_smithy_info",
+  "get_smithy_reward",
+  "get_spend_plan_gift_list",
+  "get_spend_reward",
+  "get_spend_reward_list",
+  "get_spring_new_reward",
+  "get_storage_box",
+  "get_successRate",
+  "get_sutra_pavilion_goods",
+  "get_sutra_pavilion_list",
+  "get_toast_reward",
+  "get_toast_reward_list",
+  "get_total_spend_award",
+  "get_total_spend_detail",
+  "get_training_task_list",
+  "get_training_task_reward",
+  "get_treasury_info",
+  "get_treasury_reward",
+  "get_user_guanzhi",
+  "get_user_info",
+  "get_user_shenbings",
+  "get_user_upload_info",
+  "get_viewing_hall",
+  "get_viewing_privilege_info",
+  "get_viewing_privilege_reward",
+  "get_viewing_reward",
+  "get_voucher_prize_2",
+  "get_waking_dream_info",
+  "get_waking_dream_reward",
+  "get_wish_list/1",
+  "get_wumen_trial_info",
+  "get_wumen_trial_reward",
+  "get_xianshilibao_gift_list_2",
+  "get_yuanbao_consumption_info",
+  "get_yuanbao_consumption_reward",
+  "get_yuanbao_lottery_list",
+  "get_yuanbao_plan_gift_list",
+  "get_yueka_times",
+  "get_zhaoColors",
+  "get_zhaoDscs",
+  "get_zhao_practiceInfo",
+  "get_zhao_upgrade_matters",
+  "get_zhaocaijinbao_info",
+  "get_zhaocaijinbao_reward",
+  "matters_shop_info",
+  "query_bidding_info",
+  "receive_spend_plan_gift_list",
+  "refresh_training_task_list",
+  "save_employee_list",
+  "test_get_hang_task",
+  "view_currency_by_type"
+ ],
+ "modules": {
+  "app\\models\\account\\Account.lua": [
+   "get_email",
+   "send_email",
+   "get_bind_info",
+   "send_verify_code",
+   "upload_user_file_4"
+  ],
+  "app\\models\\AchievementSystem\\AchievementSystem.lua": [
+   "update_unlock_record"
+  ],
+  "app\\models\\Action\\AnniversaryLoginReward.lua": [
+   "get_anniversary_login_list",
+   "get_anniversary_login_reward"
+  ],
+  "app\\models\\Action\\BaiDuanGe.lua": [
+   "get_login_reward_list",
+   "get_login_reward"
+  ],
+  "app\\models\\Action\\CangJingGe.lua": [
+   "get_sutra_pavilion_list",
+   "buy_sutra_pavilion_goods",
+   "get_sutra_pavilion_goods"
+  ],
+  "app\\models\\Action\\ChallengeClearTimes.lua": [
+   "get_challengemap_task_info",
+   "get_challengemap_task_reward"
+  ],
+  "app\\models\\Action\\CuiLianCaiLiaoStore.lua": [
+   "get_cuiLianCaiLiao_store_list",
+   "buy_cuiLianCaiLiao_store_goods",
+   "get_cuiLianCaiLiao_store_reward",
+   "exchange_cuiLianCaiLiao_store_integral"
+  ],
+  "app\\models\\Action\\DailyTasksActivity.lua": [
+   "get_daily_task_list",
+   "get_daily_task_reward",
+   "add_daily_task_point"
+  ],
+  "app\\models\\Action\\DanQingGe.lua": [
+   "get_danqing_pavilion_info",
+   "exchange_danqing_pavilion_item",
+   "get_danqing_pavilion_reward"
+  ],
+  "app\\models\\Action\\DieJinChongZhi.lua": [
+   "get_total_spend_detail",
+   "get_total_spend_award"
+  ],
+  "app\\models\\Action\\DrinkMore.lua": [
+   "get_toast_reward_list",
+   "toast_qian",
+   "get_toast_reward"
+  ],
+  "app\\models\\Action\\FisrtCharge.lua": [
+   "get_spring_new_reward",
+   "receive_spring_new_reward"
+  ],
+  "app\\models\\Action\\FistFootShop.lua": [
+   "get_fistFootShop_info",
+   "set_fistFootShop_dailyCost",
+   "buy_fistFootShop_dailyGoods",
+   "buy_fistFootShop_specialOffer"
+  ],
+  "app\\models\\Action\\JiangHuDuoBao.lua": [
+   "get_lottery_treasure_list",
+   "lottery_treasure_result",
+   "lottery_treasure_reward",
+   "buy_lottery_treasure_currency"
+  ],
+  "app\\models\\Action\\JiangHuMiBao.lua": [
+   "get_spend_reward_list",
+   "get_spend_reward",
+   "buy_spend_reward"
+  ],
+  "app\\models\\Action\\JiangHuMingWuLuAction.lua": [
+   "employ_materials",
+   "detection_goods",
+   "get_mingwu_lottery_list",
+   "do_mingwu_lottery"
+  ],
+  "app\\models\\Action\\JiangHuYiRenLuAction.lua": [
+   "get_mingren_lottery_list",
+   "do_mingren_lottery",
+   "bfmingtie_exchange_spcl"
+  ],
+  "app\\models\\Action\\JuBaoPen.lua": [
+   "get_zhaocaijinbao_info",
+   "get_zhaocaijinbao_reward"
+  ],
+  "app\\models\\Action\\KungFuTrails.lua": [
+   "get_wumen_trial_info",
+   "get_wumen_trial_reward"
+  ],
+  "app\\models\\Action\\LimitedTimeExperience.lua": [
+   "get_training_task_list",
+   "refresh_training_task_list",
+   "get_training_task_reward"
+  ],
+  "app\\models\\Action\\NewRandomGift.lua": [
+   "get_luck_box_list",
+   "buy_luck_box_good",
+   "get_luck_box_good"
+  ],
+  "app\\models\\Action\\NianBeast.lua": [
+   "get_expel_reward_list",
+   "expel_nian",
+   "get_expel_reward"
+  ],
+  "app\\models\\Action\\PracticeOfSkill.lua": [
+   "get_practice_skill_reward_list",
+   "get_practice_skill_reward",
+   "unlock_practice_skill_reward"
+  ],
+  "app\\models\\Action\\QiXiFestival.lua": [
+   "finish_qixi_task"
+  ],
+  "app\\models\\Action\\QuestionAndAnswer.lua": [
+   "get_answer_status",
+   "set_answer_status"
+  ],
+  "app\\models\\Action\\SkillResExchange.lua": [
+   "get_merchant_event_info"
+  ],
+  "app\\models\\Action\\SmithyAction.lua": [
+   "get_smithy_info",
+   "get_smithy_reward"
+  ],
+  "app\\models\\Action\\SpringEquinox.lua": [
+   "get_recharge_benefits_info",
+   "get_recharge_benefits_reward"
+  ],
+  "app\\models\\Action\\WakeUpAction.lua": [
+   "get_waking_dream_info",
+   "get_waking_dream_reward",
+   "unlock_waking_dream_pay_reward"
+  ],
+  "app\\models\\Action\\WareHouseActivity.lua": [
+   "get_treasury_info",
+   "treasury_lottery",
+   "get_treasury_reward",
+   "enter_next_treasury"
+  ],
+  "app\\models\\Action\\WuJueChallenge.lua": [
+   "get_egg_challenge_info",
+   "add_egg_challenge_times"
+  ],
+  "app\\models\\Action\\XiangNangMiGe.lua": [
+   "get_sachet_attic_new_list",
+   "exchange_award_to_sachet_new"
+  ],
+  "app\\models\\Action\\YiZhiQianJin.lua": [
+   "get_yuanbao_plan_gift_list",
+   "receive_yuanbao_plan_gift"
+  ],
+  "app\\models\\Action\\YuanBaoConsumeAction.lua": [
+   "get_yuanbao_consumption_info",
+   "get_yuanbao_consumption_reward"
+  ],
+  "app\\models\\Action\\FestivalLanternRiddle\\FestivalLanternRiddleRewardModel.lua": [
+   "add_currency",
+   "add_currency_number",
+   "check_goods_valid"
+  ],
+  "app\\models\\ActiveSkillPractice\\ActiveSkillPracticeModel.lua": [
+   "get_zhao_practiceInfo",
+   "zhao_practice",
+   "forget_zhao_page"
+  ],
+  "app\\models\\AttrPointRemove\\AttrPointRemove.lua": [
+   "get_attribute_times",
+   "remove_attribute_point"
+  ],
+  "app\\models\\BiWu\\BiWu.lua": [
+   "get_fight_board",
+   "watch_fight",
+   "unwatch_fight",
+   "get_fight_msg2",
+   "join_fight2",
+   "fight2",
+   "report_fight_result2",
+   "use_fight_card",
+   "get_fight_times2",
+   "get_fight_yuanbao",
+   "can_watch_fight",
+   "get_fight_reward_list",
+   "get_fight_reward",
+   "get_fight_reward_notice",
+   "add_record/lunjian"
+  ],
+  "app\\models\\ChallengeMap\\ChallengeMapSystem.lua": [
+   "reenter_challengemap",
+   "challengemap_enter",
+   "challengemap_is_customs",
+   "challengemap_confirm_consume",
+   "challengemap_finish",
+   "challengemap_award"
+  ],
+  "app\\models\\ChangeHouseSkin\\ChangeHouseSkin.lua": [
+   "buy_ui_theme",
+   "use_ui_theme"
+  ],
+  "app\\models\\Chapman\\Chapman.lua": [
+   "black_market_store",
+   "get_mingbi_list",
+   "get_storage_box",
+   "get_prestige_goods"
+  ],
+  "app\\models\\Chapman\\CkChapman.lua": [
+   "buy_storage_box"
+  ],
+  "app\\models\\CommercialTime\\CommercialTime.lua": [
+   "get_viewing_hall",
+   "get_viewing_reward"
+  ],
+  "app\\models\\departFromFamily\\DepartFromFamily.lua": [
+   "transfer_homegate_group"
+  ],
+  "app\\models\\DreamWorldModel\\DreamSystem.lua": [
+   "dream_floor_complete",
+   "dreamworld_complete"
+  ],
+  "app\\models\\DreamWorldModel\\DreamTalentModel.lua": [
+   "get_event_record"
+  ],
+  "app\\models\\Exam\\Exam.lua": [
+   "get_exam_reward"
+  ],
+  "app\\models\\family\\FamilyPrestige.lua": [
+   "add_user_prestige"
+  ],
+  "app\\models\\FondDream\\FondDreamSystem.lua": [
+   "fond_dream_floor_complete",
+   "fond_dreamworld_complete"
+  ],
+  "app\\models\\GuideSystem\\GuideSystem.lua": [
+   "get_guide_task_point"
+  ],
+  "app\\models\\HomelandModel\\ChatModel.lua": [
+   "update_employee_data"
+  ],
+  "app\\models\\HomelandModel\\DiQiModel.lua": [
+   "get_manage_payment"
+  ],
+  "app\\models\\HomelandModel\\FangQiModel.lua": [
+   "get_all_numrsper",
+   "get_homeland_cost"
+  ],
+  "app\\models\\HomelandModel\\JiangHuGuaiKeModel.lua": [
+   "get_guaike_reward"
+  ],
+  "app\\models\\HomelandModel\\XiangLuModel.lua": [
+   "settle_overdue_dream"
+  ],
+  "app\\models\\HomelandModel\\AffairModel\\Affair.lua": [
+   "push_affair"
+  ],
+  "app\\models\\HomelandModel\\DispatchTaskModel\\DispatchTaskManager.lua": [
+   "update_employee_extra"
+  ],
+  "app\\models\\HomelandModel\\FurnitureModel\\FurnitureModel.lua": [
+   "putin_furniture",
+   "remove_furniture"
+  ],
+  "app\\models\\HomelandModel\\HomelandRoleModel\\GuanJiaModel.lua": [
+   "view_currency_by_type",
+   "add_employee",
+   "save_employee_list",
+   "get_employee_list"
+  ],
+  "app\\models\\HomelandModel\\MapMeetModel\\MapMeetUtil.lua": [
+   "get_employee_data"
+  ],
+  "app\\models\\HomelandModel\\RoomModel\\RoomUpgradeModel.lua": [
+   "transform_room"
+  ],
+  "app\\models\\MailBox\\MailBoxModel.lua": [
+   "get_email_info",
+   "read_email",
+   "get_email_reward",
+   "get_email_rewards_list",
+   "get_all_email_rewards",
+   "delete_processed_emails"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\CommonModule\\CommonResults.lua": [
+   "get_config_times",
+   "get_guanzhi_fenlu",
+   "upload_zhengji",
+   "delete_my_guanzhi",
+   "add_zhounian_jifen",
+   "settle_overdue_fond_dream",
+   "get_fond_dream_role",
+   "martial_upgrade_add_currency",
+   "special_item_exchange",
+   "youxia_upgrade_condition"
+  ],
+  "app\\models\\Anniversary\\AnniversaryOfThird.lua": [
+   "update_currency_by_type"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\FestivalModule\\FestivalModule.lua": [
+   "add_user_mingbi",
+   "get_seventh_reward/1",
+   "get_seventh_reward/2",
+   "get_random_userdata",
+   "get_discount_coupon",
+   "shop_exchange_goods"
+  ],
+  "app\\models\\Meridian\\Rebuild\\ImprintingRebuild.lua": [
+   "remove_config_point"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\FestivalModule\\NewYearChuanMenModule.lua": [
+   "add_land_gift"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\HomelandModule\\FurnitureModule.lua": [
+   "get_client_data",
+   "get_ckitems_list_by_uid"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\HomelandModule\\HomelandModule.lua": [
+   "exchange_yinpiao",
+   "get_common_fuben",
+   "get_location_max"
+  ],
+  "app\\models\\ZhiZuoZu\\ZhiZuoZu.lua": [
+   "add_npc_record",
+   "get_mask_list"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\SpecialModule\\SpecialModule.lua": [
+   "get_equinox_times"
+  ],
+  "app\\models\\map\\MapHandle\\Modules\\SpecialModule\\ChildModule\\ExamModule.lua": [
+   "check_whether_exam",
+   "get_exam_point"
+  ],
+  "app\\models\\mask\\MaskModel.lua": [
+   "mask_upgrade"
+  ],
+  "app\\models\\mask\\MaskSystem.lua": [
+   "get_makeMask_info",
+   "make_randomMask",
+   "make_payMask",
+   "get_payMask_gift_info",
+   "receive_payMask_gift"
+  ],
+  "app\\models\\Meridian\\HiddenMeridianSystem\\HiddenMeridianSystem.lua": [
+   "get_hidden_meridian_info",
+   "start_break_through_realm",
+   "accelerate_break_through_realm",
+   "finish_break_through_realm",
+   "cancel_break_through_realm",
+   "start_thoroughfare_vessel",
+   "accelerate_thoroughfare_vessel",
+   "finish_thoroughfare_vessel",
+   "cancel_thoroughfare_vessel",
+   "unlock_hidden_meridian_gems",
+   "execute_sectGuidance"
+  ],
+  "app\\models\\order\\Order.lua": [
+   "get_order_id"
+  ],
+  "app\\models\\pvp1\\PVPPlayerListUI.lua": [
+   "get_user_info"
+  ],
+  "app\\models\\recordAndLearnSKills\\recordAndLearnSKills.lua": [
+   "get_record_skills"
+  ],
+  "app\\models\\role\\RoleObserveModel.lua": [
+   "get_devote_list"
+  ],
+  "app\\models\\role\\Role_Family.lua": [
+   "join_family"
+  ],
+  "app\\models\\ShenBing\\DuanZao\\ShenBingDuanZao.lua": [
+   "upgrade_user_bag",
+   "upload_client_data"
+  ],
+  "app\\models\\role\\item\\UseItem\\RoleUseItem_XuJuanLiHe.lua": [
+   "consume_special_props"
+  ],
+  "app\\models\\SelfCreatedSkillSystem\\SelfCreatedSkillModel.lua": [
+   "get_books",
+   "create_zhao",
+   "delete_book",
+   "complete_book",
+   "get_zhaoColors",
+   "unlock_zhaoColor",
+   "get_zhaoDscs",
+   "unlock_zhaoDsc_xiLie",
+   "get_skillName_affixs",
+   "unlock_skillName_affixs",
+   "set_zhao_attr",
+   "get_successRate",
+   "learn_book"
+  ],
+  "app\\models\\SelfCreatedSkillSystem\\SelfCreatedSkillTask\\SelfCreatedSkillTaskModel.lua": [
+   "reset_task",
+   "submit_task"
+  ],
+  "app\\models\\server\\SwitchServerController.lua": [
+   "migrate_to_new_package2"
+  ],
+  "app\\models\\ServerAction\\ServerActionSystem.lua": [
+   "lianGongStart",
+   "lianGongFinish",
+   "lianGongUseXingGongSan",
+   "xiuLianStart",
+   "xiuLianFinish"
+  ],
+  "app\\models\\ShenBing\\CangYiGeModel.lua": [
+   "beput_ckitems",
+   "outgoing_ckitems",
+   "get_ckitems_list"
+  ],
+  "app\\models\\ShenBing\\ShenBingRepair.lua": [
+   "get_user_shenbings"
+  ],
+  "app\\models\\skill\\skillBreakThrough\\SkillBreakThroughSystem.lua": [
+   "martial_upgrade",
+   "zhao_upgrade"
+  ],
+  "app\\models\\Store\\BlackStore.lua": [
+   "buy_black_goods"
+  ],
+  "app\\models\\Store\\FamilyExchangeStore.lua": [
+   "get_sect_exchangeStore",
+   "buy_sect_exchangeGoods"
+  ],
+  "app\\models\\Store\\ReputationStore.lua": [
+   "get_sect_merit_store",
+   "buy_merit_goods",
+   "get_merit_goods"
+  ],
+  "app\\models\\Store\\Store.lua": [
+   "get_merchant_store_list",
+   "buy_merchant_goods"
+  ],
+  "app\\models\\Store\\TeacherBuildResExchangeStore.lua": [
+   "buy_sect_supportGoods"
+  ],
+  "app\\models\\Store\\XuJuanStore.lua": [
+   "matters_shop_info",
+   "buy_matters"
+  ],
+  "app\\models\\Store\\DuplicatePurchaseCheck\\DuplicatePurchaseCheck701.lua": [
+   "get_server_resource_count"
+  ],
+  "app\\models\\Store\\StoreBag\\XuJuanBag.lua": [
+   "get_zhao_upgrade_matters"
+  ],
+  "app\\models\\Task2\\HangUpTaskSystem.lua": [
+   "start_hang_up_task"
+  ],
+  "app\\models\\Task2\\TestHangUpTaskUtil.lua": [
+   "test_get_hang_task"
+  ],
+  "app\\models\\TeacherBuildSystem\\TeacherBuildSystem.lua": [
+   "start_teacherBuild_task",
+   "stop_teacherBuild_task",
+   "finish_teacherBuild_task",
+   "speedUp_teacherBuild_task",
+   "build_teacherBuild",
+   "donate_teacherBuild",
+   "upgrade_teacherBuild"
+  ],
+  "app\\models\\transCheck\\TransCheck.lua": [
+   "buy_goods_3",
+   "get_buy_order_id"
+  ],
+  "app\\models\\wxShare\\WXShare.lua": [
+   "get_reward"
+  ],
+  "app\\models\\YaShiBenefit\\YaShiBenefit.lua": [
+   "exchange_yashi_welfare_reward"
+  ],
+  "app\\presenters\\ChallengeMap\\JiangHuAnecdotePresenter.lua": [
+   "get_festivalmap_info"
+  ],
+  "app\\presenters\\CommercialTime\\CommercialTimePrivilegePresenter.lua": [
+   "get_viewing_privilege_info",
+   "get_viewing_privilege_reward"
+  ],
+  "app\\presenters\\Skill\\SkillInfo\\MySelfSkillInfoPresenter.lua": [
+   "get_martial_upgrade_currency"
+  ],
+  "app\\views\\StartGameLayer.lua": [
+   "login",
+   "get_history_weapon"
+  ],
+  "app\\views\\layer\\ArchiveLayer.lua": [
+   "get_archive_list"
+  ],
+  "app\\views\\layer\\CreateRoleLayer.lua": [
+   "create_role"
+  ],
+  "app\\views\\layer\\MainLayer.lua": [
+   "get_login_reward_info"
+  ],
+  "app\\views\\layer\\ActionLayer\\ActionLayer.lua": [
+   "personal_boat_msg",
+   "get_game_activity",
+   "get_login_yuandan_info"
+  ],
+  "app\\views\\layer\\ActionLayer\\ActivityCalendarLayer.lua": [
+   "get_activity_calendar"
+  ],
+  "app\\views\\layer\\ActionLayer\\AnniversaryCelebrationConversionLayer.lua": [
+   "get_shop_info"
+  ],
+  "app\\views\\layer\\ActionLayer\\AnZhuoLeiJiChongZhiLayer.lua": [
+   "get_multi_festival_gift_list",
+   "receive_multi_festival_gift"
+  ],
+  "app\\views\\layer\\ActionLayer\\AnZhuoShouChongLayer.lua": [
+   "get_first_festival_gift"
+  ],
+  "app\\views\\layer\\ActionLayer\\BoatPersonalRankingLayer.lua": [
+   "get_boat_reward",
+   "get_duanwu_reward_notice"
+  ],
+  "app\\views\\layer\\ActionLayer\\ChongZhiChouJiangLayer.lua": [
+   "get_lottery_list"
+  ],
+  "app\\views\\layer\\ActionLayer\\ChongZhiJiaSongLayer.lua": [
+   "get_yueka_times"
+  ],
+  "app\\views\\layer\\ActionLayer\\ConsumeWingLayer.lua": [
+   "get_spend_plan_gift_list",
+   "receive_spend_plan_gift_list"
+  ],
+  "app\\views\\layer\\ActionLayer\\FlyKiteLayer.lua": [
+   "get_boat_board"
+  ],
+  "app\\views\\layer\\ActionLayer\\HaoYunDuiHuanLayer.lua": [
+   "exchange_lucky_point"
+  ],
+  "app\\views\\layer\\ActionLayer\\JiangHuHaoYunLaiLayer.lua": [
+   "get_lucky_goods",
+   "buy_lucky_goods"
+  ],
+  "app\\views\\layer\\ActionLayer\\LaBaChongZhiChouJiangLayer.lua": [
+   "get_yuanbao_lottery_list",
+   "do_yuanbao_lottery"
+  ],
+  "app\\views\\layer\\ActionLayer\\LoginRewardLayer.lua": [
+   "set_login_yuandan_reward"
+  ],
+  "app\\views\\layer\\ActionLayer\\NewSignInGiftBagLayer.lua": [
+   "get_voucher_prize_2"
+  ],
+  "app\\views\\layer\\ActionLayer\\PhysicalLotteryLayer.lua": [
+   "get_user_upload_info"
+  ],
+  "app\\views\\layer\\ActionLayer\\RandomGiftLayer.lua": [
+   "get_diy_goods"
+  ],
+  "app\\views\\layer\\ActionLayer\\XianShiPointLayer.lua": [
+   "get_xianshilibao_gift_list_2"
+  ],
+  "app\\views\\layer\\ActionLayer\\ZhangDanLayer.lua": [
+   "get_share_link",
+   "do_share"
+  ],
+  "app\\views\\layer\\ActionLayer\\QiXiFestival_2019\\QiXiRankLayer.lua": [
+   "get_qixi_reward"
+  ],
+  "app\\views\\layer\\ChineseValentineLayer\\ChineseValentineMyQiyuanDialog.lua": [
+   "get_wish_list/1"
+  ],
+  "app\\views\\layer\\ChineseValentineLayer\\PrayTreeLayer.lua": [
+   "upload_wish_data"
+  ],
+  "app\\views\\layer\\DebugLayer\\TestLayer.lua": [
+   "get_user_guanzhi",
+   "delete_all_data",
+   "check_has_yashi",
+   "test_update_yashi",
+   "test_add_martial_currency",
+   "test_delete_initial_meirongwan"
+  ],
+  "app\\views\\layer\\DebugLayer\\GMLayer.lua": [
+   "test_exchange_goods"
+  ],
+  "app\\views\\layer\\DialogLayer\\DengLuJiangLiLayer.lua": [
+   "get_login_yuanbao"
+  ],
+  "app\\models\\DreamWorldModel\\DreamSalesModel.lua": [
+   "get_dream_goods"
+  ],
+  "app\\views\\layer\\EmailLayer\\BindingIdcardLayer.lua": [
+   "realname_send",
+   "realname_auth"
+  ],
+  "app\\views\\layer\\EmailLayer\\BindingTestMailLayer.lua": [
+   "check_email_white"
+  ],
+  "app\\models\\map\\UserMap.lua": [
+   "upload_map_extra"
+  ],
+  "app\\views\\layer\\HomelandLayer\\ServantRewardLayer.lua": [
+   "use_homebw"
+  ],
+  "app\\views\\layer\\HomelandLayer\\PurchaseLayer\\BiddingLayer.lua": [
+   "bidding_land"
+  ],
+  "app\\views\\layer\\HomelandLayer\\PurchaseLayer\\BiddingQueryLayer.lua": [
+   "query_bidding_info",
+   "get_bidding_return_point"
+  ],
+  "app\\views\\layer\\HomelandLayer\\PurchaseLayer\\BuyLandLayer.lua": [
+   "get_land_store_list"
+  ],
+  "app\\views\\layer\\InheritLayer\\InheritConsultLayer.lua": [
+   "get_other_skills"
+  ],
+  "app\\views\\layer\\InheritLayer\\InheritSetNameLayer.lua": [
+   "createNextRoleTask"
+  ],
+  "app\\views\\layer\\MapLayer\\NpcMapBagLayer.lua": [
+   "buy_npc_goods"
+  ],
+  "app\\views\\layer\\PayLayer\\YuanBaoPayLayer.lua": [
+   "get_goods"
+  ],
+  "app\\views\\layer\\RoleLayer\\RoleObserveLayer.lua": [
+   "get_help_document"
+  ],
+  "app\\views\\layer\\SalesLayer\\SalesLayer.lua": [
+   "get_devote_list_by_yuanbao"
+  ],
+  "app\\views\\layer\\ShenBingLayer\\DaZao.lua": [
+   "make_weapon"
+  ],
+  "app\\views\\layer\\ShenBingLayer\\ShenBingLayer.lua": [
+   "upgrade_weapon"
+  ],
+  "app\\views\\layer\\ShenBingLayer\\XiuLi.lua": [
+   "get_random_weapon_desc"
+  ],
+  "app\\views\\layer\\StoreLayer\\PayLayer.lua": [
+   "get_applestore_list"
+  ],
+  "app\\views\\layer\\StoreLayer\\YueKaLayer.lua": [
+   "get_jhms_desc"
+  ],
+  "app\\views\\ui\\SetupUI.lua": [
+   "get_history_notice"
+  ]
+ }
+}

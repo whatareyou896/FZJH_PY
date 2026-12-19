@@ -1,0 +1,1 @@
+return {["面具配置"]={[1]={id=1,goodsId="100203",series=1,sorts=1,makecondition={{7,135},{11,21}}},[2]={id=2,goodsId="100214",series=1,sorts=2,makecondition={{7,135},{11,21}}},[3]={id=3,goodsId="100227",series=1,sorts=3,makecondition={{7,135},{11,21}}},[4]={id=4,goodsId="100242",series=2,sorts=1,makecondition={{7,140},{11,21}}}}}

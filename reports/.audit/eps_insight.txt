@@ -1,0 +1,6 @@
+get_insight_data
+start_insight
+cancel_insight
+complete_insight
+execute_fuse
+advance_insight_realm

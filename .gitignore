@@ -1,0 +1,9 @@
+# Python caches / IDE
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+.vscode/
+
+# Runtime save data (produced by pc_client probes)
+pc_client/saves/

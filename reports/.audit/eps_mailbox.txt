@@ -1,0 +1,7 @@
+get_email_info
+get_email_reward
+get_email_rewards_list
+read_email
+delete_email
+delete_processed_emails
+get_all_email_rewards

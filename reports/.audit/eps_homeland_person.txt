@@ -1,0 +1,12 @@
+get_employee_data
+update_employee_data
+update_employee_extra
+get_employee_list
+add_employee
+delete_employee
+save_employee_list
+get_all_persons
+use_homebw
+get_guaike_reward
+gm_list_employees
+gm_set_person_trait

@@ -1,0 +1,11 @@
+{
+ "accountId": "4c79e148a9097e0f",
+ "roles": {},
+ "emptiedSlots": [],
+ "activeSlot": 0,
+ "warnings": [
+  "active slot 没有角色，迁移后走建号流程"
+ ],
+ "backup": "E:\\PythonProject\\fzjh_re\\jhserver\\backups\\role_scope_20261219_171108_2l01nwz7",
+ "ok": true
+}

@@ -1,0 +1,6 @@
+upload_acquisition_log
+upload_client_error_message
+upload_error_msg
+upload_fzjh_stat
+upload_weapon_repair_log
+collect_spring_data

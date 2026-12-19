@@ -1,0 +1,67 @@
+=== DOMAIN STATS ===
+A: diff=4 same=1 apk_missing=0
+B: diff=25 same=11 apk_missing=0
+C: diff=14 same=7 apk_missing=1
+D: diff=11 same=8 apk_missing=3
+E: diff=56 same=47 apk_missing=0
+F: diff=27 same=25 apk_missing=2
+其他: diff=34 same=17 apk_missing=8
+=== SIGNIFICANT CHANGES (line delta >= 30 or APK无) ===
+其他|res/Layer/ActionUI/CangJingGeUI.lua|1385|0|APK无
+其他|res/Layer/ActionUI/DrinkMoreUI.lua|1113|0|APK无
+其他|res/Layer/ActionUI/RedeemActivityUI.lua|375|0|APK无
+F|res/Layer/CommercialTimeUI/CommercialTimePrivilegeUI.lua|543|0|APK无
+F|res/Layer/CommercialTimeUI/CommercialTimeUI.lua|946|0|APK无
+其他|res/Layer/Dialog/DialogUI.lua|424|0|APK无
+其他|res/Layer/Dialog/SelectNumberItemUI.lua|702|0|APK无
+其他|res/Layer/LianGongUI/LianGongInfoUI.lua|502|0|APK无
+其他|res/Layer/MapUI/MapBagUI.lua|835|0|APK无
+其他|res/Layer/SetupUI.lua|1741|0|APK无
+C|res/Layer/SkillUI/MapActivePracticeUI.lua|946|0|APK无
+D|res/Layer/StoreUI/StoreDialog2UI.lua|317|0|APK无
+D|res/Layer/StoreUI/StoreUI.lua|1323|0|APK无
+D|res/Layer/StoreUI/YaShiUI.lua|651|0|APK无
+E|res/script/challengeMap/mapInfo.lua|5092|5748|差异
+B|res/script/newbattle/demo/skillRes.lua|15582|2083|差异
+其他|res/script/others/threefriends.lua|370|449|差异
+C|res/script/skill/activeZhao.lua|3874|4279|差异
+B|src/app/FightSystem/FightFormula.lua|1381|1486|差异
+C|src/app/FightSystem/FightSkill/HurtDegree.lua|866|904|差异
+C|src/app/FightSystem/FightSkill/HurtDegreeGroup.lua|165|216|差异
+其他|src/app/Helper.lua|2144|2177|差异
+其他|src/app/extends/Http/BaseHttp.lua|405|443|差异
+其他|src/app/extends/Http/HttpManager.lua|5837|6327|差异
+F|src/app/models/Action/LimitedTimeExperience.lua|463|427|差异
+F|src/app/models/BiGuan/BiGuanModel.lua|566|484|差异
+其他|src/app/models/ChallengeMap/ChallengeMapSystem.lua|582|652|差异
+其他|src/app/models/ChallengeMap/result/ChallengeMapResults.lua|1140|1423|差异
+D|src/app/models/Currency/CurrencyUtil.lua|96|195|差异
+其他|src/app/models/FistFootSystem/FistFootSystem.lua|1335|1412|差异
+F|src/app/models/HomelandModel/DispatchTaskModel/DispatchTaskUtils.lua|1024|1122|差异
+F|src/app/models/Meridian/HiddenMeridianSystem/HiddenMeridianSystem.lua|1159|1248|差异
+F|src/app/models/ShenBing/XuanBingDongModel.lua|560|684|差异
+D|src/app/models/Store/Store.lua|1359|1183|差异
+D|src/app/models/Store/StoreHelper.lua|192|144|差异
+B|src/app/models/fight/Fight.lua|6627|6926|差异
+B|src/app/models/fight/FightConfig.lua|484|526|差异
+B|src/app/models/fight/FightRole.lua|5089|5539|差异
+E|src/app/models/map/MapHandle/Modules/CommonModule/CommonResults.lua|4228|4373|差异
+E|src/app/models/map/MapHandle/Modules/HomelandModule/GuanJiaModule.lua|787|827|差异
+B|src/app/models/pvp1/PVPFight.lua|5394|5777|差异
+B|src/app/models/pvp1/PVPFightLayer.lua|4231|4317|差异
+B|src/app/models/pvp1/PVPRole.lua|5073|5491|差异
+A|src/app/models/role/Role.lua|5532|5585|差异
+D|src/app/models/role/Role_Item.lua|1968|1670|差异
+C|src/app/models/skill/BaseSkill.lua|1354|1420|差异
+C|src/app/presenters/Skill/SkillInfo/MySelfSkillInfoPresenter.lua|494|594|差异
+D|src/app/presenters/Store/StorePresenter.lua|288|438|差异
+其他|src/app/views/layer/ActionLayer/ActionLayer.lua|1299|1440|差异
+其他|src/app/views/layer/ControllLayer.lua|3147|3063|差异
+B|src/app/views/layer/FightLayer/FightLayer.lua|5636|5757|差异
+其他|src/app/views/layer/MainLayer.lua|1157|1072|差异
+其他|src/app/views/layer/MapLayer/MapBagLayer.lua|2398|3168|差异
+其他|src/app/views/layer/MapLayer/NpcMapBagLayer.lua|1418|1453|差异
+F|src/app/views/layer/ShenBingLayer/CangYiGe.lua|827|594|差异
+E|src/app/views/layer/ShenShu/DunDiFuLayer.lua|230|139|差异
+D|src/app/views/layer/StoreLayer/YaShiLayer.lua|266|420|差异
+D|src/app/views/ui/ActionUI/StoreUI.lua|233|342|差异

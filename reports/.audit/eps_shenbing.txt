@@ -1,0 +1,11 @@
+contains_blocked_word
+get_random_weapon_desc
+get_user_shenbings
+get_weapon_cuilian_num
+incr_weapon_cuilian_num
+make_weapon
+martial_upgrade
+remove_yuanbao
+update_data_state
+upgrade_weapon
+zhao_upgrade

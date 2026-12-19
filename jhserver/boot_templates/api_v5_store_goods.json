@@ -1,0 +1,178 @@
+[
+ {
+  "itemId": "dundifu",
+  "name": "遁地符",
+  "dsc": "一张画满咒文的纸符，可以用来施展奇门遁甲术，使用后会偶然出现意想不到的结果，请谨慎使用。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/dundifu.png",
+  "price": 10,
+  "id": "1",
+  "number": 1
+ },
+ {
+  "itemId": "fenshenfu",
+  "name": "分身符",
+  "dsc": "一张画满咒文的纸符 ，可以用来创造一个分身。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/fenshenfu.png",
+  "price": 10,
+  "id": "2",
+  "number": 1
+ },
+ {
+  "itemId": "jingxinwan",
+  "name": "静心丸",
+  "dsc": "一颗散发着淡淡香气的药丸，具有凝神静心的功效，可以提升闭关修炼成功率，并且不会走火入魔。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/jingxinwan.png",
+  "price": 50,
+  "id": "3",
+  "number": 1
+ },
+ {
+  "itemId": "liuyunganlu",
+  "name": "流云甘露",
+  "dsc": "这是一瓶用玉瓶装着的流云甘露，据说喝下之后可保精力充沛。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/liuyunganlu.png",
+  "price": 100,
+  "id": "4",
+  "number": 1
+ },
+ {
+  "itemId": "mingjingdan1",
+  "name": "明境丹",
+  "dsc": "这是一颗莹润的丹药，以菩提子为主药，辅以多种草药炼制而成。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/jiuzhuanjindan.png",
+  "price": 500,
+  "id": "5",
+  "number": 1
+ },
+ {
+  "itemId": "putizi1",
+  "name": "菩提子",
+  "dsc": "这是一颗晶莹如玉的菩提子，采自灵山佛祖座前，珍稀无比，乃万年菩提树之实，功能化百劫，渡千灾，与天地同寿。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/putizi.png",
+  "price": 300,
+  "id": "6",
+  "number": 1
+ },
+ {
+  "itemId": "qiannengdan",
+  "name": "潜能丹",
+  "dsc": "这是一粒潜能丹，晶莹透亮，散发着一丝丝香气。据说使用后能增加潜能。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/qiannengdan.png",
+  "price": 60,
+  "id": "7",
+  "number": 1
+ },
+ {
+  "itemId": "sancaidan",
+  "name": "三才丹",
+  "dsc": "一颗红色的丹药，散发着清香，闻着让人神清气爽，此物可让人免费培元一次经脉天赋。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/sancaidan.png",
+  "price": 0,
+  "id": "8",
+  "number": 1
+ },
+ {
+  "itemId": "shuye18",
+  "name": "飞仙剑法残页之三",
+  "dsc": "",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/canye.png",
+  "price": 200,
+  "id": "9",
+  "number": 1
+ },
+ {
+  "itemId": "shuye23",
+  "name": "弦音刀法残页之四",
+  "dsc": "",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/canye.png",
+  "price": 400,
+  "id": "10",
+  "number": 1
+ },
+ {
+  "itemId": "shuye28",
+  "name": "逍遥无相剑法残页之四",
+  "dsc": "",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/canye.png",
+  "price": 400,
+  "id": "11",
+  "number": 1
+ },
+ {
+  "itemId": "shuye58",
+  "name": "夜冥霜掌残页之三",
+  "dsc": "",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/canye.png",
+  "price": 200,
+  "id": "12",
+  "number": 1
+ },
+ {
+  "itemId": "tianxiangyulu1",
+  "name": "天香玉露",
+  "dsc": "这是附着在灵芝上的一滴晶莹剔透的玉露，传说采自灵山，千年来以灵芝为母，不断的吸取着日精月华，具有着无比神奇的功效。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/tianxiangyulu.png",
+  "price": 50,
+  "id": "13",
+  "number": 1
+ },
+ {
+  "itemId": "wuchenguo1",
+  "name": "无尘果",
+  "dsc": "这是一颗莹白如玉的丹药，炼制此丹药的高僧向往无尘.认为不沾凡尘才最适合修行悟境。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/zhuzi.png",
+  "price": 1000,
+  "id": "14",
+  "number": 1
+ },
+ {
+  "itemId": "xinggongsan",
+  "name": "行功散",
+  "dsc": "这是一粒淡蓝色的药丸，散发着浓重的药味。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/shenlishan.png",
+  "price": 0,
+  "id": "15",
+  "number": 1
+ },
+ {
+  "itemId": "xiyanshui",
+  "name": "洗颜水",
+  "dsc": "一瓶金灿灿的泥水，散发着难闻的味道，据说可以养血美颜。",
+  "priceUnit": "yuanbao",
+  "itype": 1,
+  "icon": "Image/UI/StoreUI/xiyanshui.png",
+  "price": 50,
+  "id": "16",
+  "number": 1
+ }
+]

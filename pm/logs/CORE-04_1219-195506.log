@@ -1,0 +1,119 @@
+协程执行开始：	httpLike
+协程执行完成：	httpLike	耗时:	0
+协程执行开始：	outer
+协程执行开始：	inner
+协程执行完成：	inner	耗时:	0
+协程执行完成：	outer	耗时:	0
+协程执行开始：	second
+协程执行完成：	second	耗时:	0
+协程执行开始：	bad
+CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:	[string "<python>"]:4: boom-in-block
+stack traceback:
+	[C]: in function 'xpcall'
+	..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:19: in function <..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:16>
+协程执行完成：	bad	耗时:	0
+协程执行开始：	good
+协程执行完成：	good	耗时:	0
+removeObjListenerTest successful
+removeListenerTest successful
+addListenerTest successful
+notifyTest successful
+[string "<python>"]:1: x
+stack traceback:
+	[C]: in function 'error'
+	[string "<python>"]:1: in function <[string "<python>"]:1>
+	[C]: in function 'xpcall'
+	...nProject/fzjh_re/apk_decrypted/assets/src/app\Helper.lua:1593: in function 'try'
+	[string "<python>"]:1: in function <[string "<python>"]:1>
+	(...tail calls...)
+协程执行开始：	hold
+协程执行完成：	hold	耗时:	0
+CORE-04 协程/事件底座 + Helper 并入 自检
+
+--- 1. 运行时协程语义（Lua 5.2） ---
+  [OK] 运行时为 Lua 5.2
+  [OK] 嵌套 3 层 yield 首帧让出 ("y3",5)
+  [OK] 第 2 次 resume 传值 10 并拿到最终结果 "final:26"
+  [OK] 协程结束状态 dead
+  [OK] xpcall 包裹函数体内可 yield（3 次 resume）
+  [OK] socket.gettime 为数值且前进（走 PC_WALLTIME 墙钟）
+  [OK] socket.gettime 接近宿主 time.time()
+
+--- 2. CoroutineStack / Game:addBlockAsyncFunc（阻塞协程栈） ---
+  [OK] 全局 Game / CoroutineStack / MainControllLayer 已就位
+  [OK] 等待条件未满足：协程仍在栈中且未完成
+  [OK] 阻塞帧计数递增（busy 占用逻辑帧）
+  [OK] 条件满足后 `while ... yield` 模式跑完并回传副作用
+  [OK] 嵌套 push 串行顺序 outer1,outer2,inner1,inner2,outer3,outer4,second
+  [OK] 队列清空且无逻辑循环错误
+  [OK] drain 帧数合理（7 个执行步 + 1 个完成确认 = 8 帧内）
+  [OK] 阻塞协程抛错隔离：后续任务仍执行、队列清空
+
+--- 3. MainCoroutinePool / AsyncFunction ---
+  [OK] add 后池计数=1 且 contains("basic")=true
+  [OK] 2 帧后只 resume 2 次（每帧队首协程一次）
+  [OK] yield 3 次共 5 帧完成并被移出池（hits=3, done=true）
+  [OK] contains 在完成后为 false
+  [OK] 池任务 3 层嵌套 yield 按序执行并回传结果
+  [OK] 池任务跑完后池清空
+  [OK] addAsync 入池
+  [OK] addAsync 经 await 完成（begin,step1,step2）且池清空
+  [OK] AsyncFunction:asyncCall 经 yield 回传 (41, "ok")（xpcall 内 yield）
+
+--- 4. scheduler.lua 接入主循环 ---
+  [OK] 原版 scheduler 模块可加载
+  [OK] scheduleGlobal(0.25) 1 秒触发 4 次
+  [OK] scheduleUpdateGlobal 每帧触发 60 次
+  [OK] performWithDelayGlobal(0.5) 0.5 秒触发 1 次
+  [OK] unscheduleGlobal 后不再触发（period 仍 4 / frame 仍 60）
+  [OK] 取消后 cc 调度器无残留任务
+
+--- 5. MessageCenter 广播 ---
+  [OK] 全局 MessageCenter 为原版模块
+  [OK] 广播顺序 / removeListener / removeObjListener / 无监听不报错
+  [OK] removeObjListener 后事件表已清理
+  [OK] 重复 addListener 抛错（原版 "this listener is already exits"）
+  [OK] 原版 MessageCenter:testCase() 4 项内置断言通过
+
+--- 6. Helper 并入（原版 app.Helper 2176 行 + 4 处无头补丁） ---
+  [OK] Helper 方法数 ≥ 85（原版 84 + 补丁）
+  [OK] 原版关键方法齐备（getDef/getLeaf/GetValueFromScript/tableCover/classDefNodeGetInstance）
+  [OK] P2/P4 补丁方法存在（mathCeil/mathRound/getValueFromScript）
+  [OK] isNan: 0/0 / ±inf → true；1 / "x" / nil → false
+  [OK] getDef("5",5)==5（类型不符取默认）、getDef(nil,7)==7、getDef(false,true)==false
+  [OK] getRange(10,1,5)==5 / getRange(-1,0,5)==0 / getRange(3,1,5)==3
+  [OK] mathFloor: 3.7→3, -3.7→-4, 0/0→0；mathCeil(3.2)=4；mathRound(2.5)=3
+  [OK] P3 全局别名 mathFloor/mathCeil/mathRound/getRange 可用
+  [OK] tableCover 递归覆盖、保留 dst 旧字段、返回 dst 本身
+  [OK] getLeaf 返回 parent,key；getLeafValue 取到 7；缺路径返回 nil
+  [OK] GetValueFromScript("10+5")==15；带参数 lv*2→42；数字直返
+  [OK] getTimeStampWithStringDate("20261219",12) → 2026121912
+  [OK] getTimeStampWithFullStringDate("20261219120000") 往返一致
+  [OK] sec2timeDsc(3661)=(1,1,1)；sec3timeDsc(90061)=(1,1,1,1)
+  [OK] date("%Y", 1797652800) == "2026"（原版 os.date 时区修正）
+  [OK] switch(2, ...) 走分支函数
+  [OK] isTrue: 1/true→true，0/false→false
+  [OK] try() 捕获异常不抛出并返回 false,errmsg（xpcall 语义）
+  [OK] defVars 生成 getFoo/setFoo（默认 5 → set 9）
+  [OK] getOppositeDirection("left")=="right" / isChinese 中→true 英→false
+  [OK] numberToStringWithPlus(±5) = "+5"/"-5"；getRandomString 单值；percentFunc(100) 必中
+  [OK] requireWithEncrypt 返回可读表（DataValidationTable 代理）
+  [OK] createEncryptTable 明文恒等（40_storage 覆盖）；createEncryptTableWithRecursive 可用
+
+--- 7. shim 拼接与 Lua 5.2 兼容垫片 ---
+  [OK] 垫片 unpack / loadstring / math.mod / table.maxn / setfenv 存在
+  [OK] unpack({1,2,3})→3 个值；math.mod(7,3)==1；table.maxn({[1]=1,[5]=5})==5
+  [OK] loadstring("return 1+1")() == 2
+  [OK] TableProxy 已接管 table.getn / table.insert / pairs（原版行为）
+  [OK] 全局 MessageCenter / MainCoroutinePool / BlockCoroutinPool / CoroutineStack 就位
+  [OK] Game:setLogicLoop / setRenderLoop 钩子被 _PC_BUS.step 调用
+  [OK] 阻塞协程占用帧时逻辑循环被跳过（4 帧占用→hits=0，第 5 帧恢复→1）
+  [OK] stats 字段完整（frame/clock/block_frames/logic_frames/errors）
+
+--- 8. Helper 并入后的 models require 覆盖率 ---
+  抽样 30 个 app.models.* → 通过 30/30（20.5s）
+  [OK] 抽样 30 个 models require ≥29 通过
+
+== CORE-04 自检汇总 ==
+通过 67 项，失败 0 项
+RESULT: PASS

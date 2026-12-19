@@ -1,0 +1,20 @@
+{
+  "created": "2026-12-19 18:51",
+  "fp": {
+    "apk_official_decrypted": {
+      "hash": "c36d6bc5e0f2d07c213cdebce0571b3d912512e8",
+      "files": 4292,
+      "bytes": 141481438
+    },
+    "apk_decrypted": {
+      "hash": "b329dac84fa93a4036e552d416d40b6529351669",
+      "files": 4307,
+      "bytes": 147272711
+    },
+    "jhserver_src": {
+      "hash": "1549346c9b042c9e85aa3c82ec10a235296e9ca7",
+      "files": 56,
+      "bytes": 3141633
+    }
+  }
+}

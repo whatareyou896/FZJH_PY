@@ -1,0 +1,15 @@
+get_dream_world
+get_fight_times
+get_growth_info
+get_jhsanyou_list
+get_sign_history_prize
+get_sign_prize
+get_spring_festival_list
+join_fight
+remove_room
+test_other_skill
+test_reset_my_reward
+test_set_meridian_talent_page
+test_yueka
+upload_user_file_4
+vote_to_jhsanyou

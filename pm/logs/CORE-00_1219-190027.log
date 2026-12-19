@@ -1,0 +1,63 @@
+========================================================================
+第二步：最小角色存档 → 还原 Role 对象 → 完整属性链
+========================================================================
+存档摘要: name=测试侠客 lv=50 exp=15748 age=30 技能=['jibenquanjiao', 'jibenzhaojia', 'jibenqinggong', 'jibenneigong', 'haotianzhang'] 准备={'quanjiao1': 'haotianzhang'} 装备={}
+
+--- 基础字段（getAttr）---
+  name     = 测试侠客
+  sex      = 男
+  age      = 30
+  lv       = 50
+  exp      = 15748
+  str      = 30
+  dex      = 20
+  con      = 25
+  int      = 15
+  secStr   = 10
+  secDex   = 5
+  secCon   = 5
+  secInt   = 0
+  neili    = 500
+  neiliMax = 600
+  qi       = 800
+  qiMax    = 1000
+  money    = 12345
+
+--- 派生方法 ---
+  getLv()        = 50
+  getExp()       = 15748
+  getEffectStr() = 35
+  getEffectDex() = 22.5
+  getSkillLvAndFactor("quanjiao1","atk") = (99.5, 85)
+  getSkillLv("jibenquanjiao") = 99
+  getSkillLv("haotianzhang")  = 92
+
+--- getFinalAttr（走 RoleModule 子模块链）---
+  atk        = 580.491948
+  def        = 207.844433
+  dodge      = 104.021728
+  parry      = 151.875000
+  qiMax      = 1000
+  neiliMax   = 600
+  effectStr  = 35
+  effectDex  = 22.500000
+  effectCon  = 27.500000
+  effectInt  = 15
+  jiaLi      = 0
+
+--- 手算校验（Python 直接套原版公式）---
+  effectStr = str + 0.5*secStr         期望=35                   Lua=35                   OK
+  effectDex = dex + 0.5*secDex         期望=22.5                 Lua=22.5                 OK
+  atk（含 skillLv/factor/jiaLiAtk）       期望=580.4919479          Lua=580.4919479          OK
+  def                                  期望=207.8444331          Lua=207.8444331          OK
+  dodge                                期望=104.021728           Lua=104.021728           OK
+  parry                                期望=151.875              Lua=151.875              OK
+  Skill:getLv(15000)                   期望=99                   Lua=99                   OK
+
+--- 动态改字段 setAttr("secStr", 30) ---
+  effectStr（secStr=30 → 45）            期望=45                   Lua=45                   OK
+  atk（secStr=30 重算）                    期望=648.7851182          Lua=648.7851182          OK
+
+手算校验: 9/9 通过
+
+RESULT: PASS

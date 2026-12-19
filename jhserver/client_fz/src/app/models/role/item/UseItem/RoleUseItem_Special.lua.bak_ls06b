@@ -1,0 +1,68 @@
+--[[
+Descripttion: 
+version: 
+Author: LvBin
+Date: 2023-01-30 16:52:58
+--]]
+local NewClass = require("third.class.NewClass")
+local AbstractUseItem = require("app.models.role.item.UseItem.AbstractRoleUseItem")
+
+local RoleUseItem_Special = {}
+
+function RoleUseItem_Special:__doUseItem()
+    local item = self._item
+    local role = self._role
+
+    --@desc 使用物品，获得服务器奖励
+    if item.rewardid ~= "" and item.rewardid ~= nil and item.rewardid ~= 0 then
+        self:__getWebReward(3,item.rewardid,role)
+    elseif item.rewardIds ~= "" and item.rewardIds ~= nil and item.rewardIds ~= 0 then
+        self:__getWebReward(1,item.rewardIds,role)
+    end
+
+    return true
+end
+
+--@desc 获服务器奖励
+function RoleUseItem_Special:__getWebReward(rewardType,rewardId,role)
+    local item = self._item
+
+    if rewardType == nil or rewardId == nil or MapIsEmpty(role) then
+        return
+    end
+
+    local context = {
+        params = {
+            rewardType = rewardType,
+            rewardId = rewardId,
+            roleAttr = {lv = role:getLv(), menpaiId = role:getFamilyId(), qiMax = role:getFinalAttr("qiMax"), neiliMax = role:getFinalAttr("neiliMax")}
+        },
+        role = role,
+        map = User:getRole():getCurrMap(),
+        callback = function(rewardData)
+            role:addItemCount(item.id , -1)
+            PopText("消耗"..item.name.."X1")
+
+            self:__onUseAft()
+        end
+    }
+
+    -- ★★ 2026-10-08 单机版补丁（老板实测"打开的礼包没有生效"根因）：
+    --   原版这里 `User:getRole():getDreamSystem():getWebReward(context)` ——
+    --   **主世界（非梦境）getDreamSystem() 返回 nil** ⇒ 调用链在发请求之前就
+    --   `attempt to index a nil value` 崩掉（被 xpcall 吞掉 ⇒ 表象=点"使用"毫无反应），
+    --   这正是三个梦境礼包此前只能"购买时记账"、点开没反应的原因。
+    --   而 DreamSystem:getWebReward 本身只是 `RewardManager2:getWebReward(context)` 一层
+    --   转发（见 DreamSystem.lua:2208）——主世界直接调 RewardManager2 语义完全一致。
+    --   修=主世界回退直调 RewardManager2 ⇒ 特殊类物品在主世界背包里点"使用"也能发货。
+    local drSystem = User:getRole():getDreamSystem()
+    if drSystem then
+        drSystem:getWebReward(context)
+    else
+        local RewardManager2 = require("app.models.reward.RewardManager2")
+        RewardManager2:getWebReward(context)
+    end
+end
+
+
+return NewClass("RoleUseItem_Special", {AbstractUseItem}, RoleUseItem_Special)

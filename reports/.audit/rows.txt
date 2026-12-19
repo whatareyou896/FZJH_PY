@@ -1,0 +1,294 @@
+--- ONLY_OFF_ROWS ---
+| B | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiBuff.lua` | 31 |
+| B | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiDebuff.lua` | 31 |
+| B | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrBuff.lua` | 32 |
+| C | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageToHurt.lua` | 42 |
+| F | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckMeridianEffectCorrection.lua` | 55 |
+| F | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRaiseMeridianEffectOdds.lua` | 77 |
+| F | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRecordDamage.lua` | 30 |
+| F | `src/app/views/layer/DebugLayer/MeridianDebug/MeridianDebug.lua` | 34 |
+| F | `src/app/views/layer/DebugLayer/MeridianDebug/addMeridianImprintingDebugLayer.lua` | 228 |
+| F | `src/app/views/layer/DebugLayer/MeridianDebug/replaceMeridianImprintingDebugLayer.lua` | 246 |
+| 其他 | `src/app/views/layer/DebugLayer/AnimOldFightTestLayer.lua` | 130 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/SkillEffectCheckError.lua` | 20 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckActiveUseTrigger.lua` | 54 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAddDamage.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAdjustWeapon.lua` | 45 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiEffect.lua` | 45 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiPoison.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAntiType.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrChange.lua` | 32 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrConditionTrigger.lua` | 43 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrMonitor.lua` | 54 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAttrStacking.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckAugmentTag.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBackfire.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBalance.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBaseCheck.lua` | 101 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckBlinding.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckChangeWeapon.lua` | 19 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckConst.lua` | 110 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckControl.lua` | 47 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCooldownChange.lua` | 70 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCounter.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckCruor.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageRebound.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageReflection.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageResistanceCorrection.lua` | 52 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDamageToQi.lua` | 63 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDecontrol.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDeflection.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDelayCooldown.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDelayedEffect.lua` | 32 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDisarm.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDisperseEffect.lua` | 45 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeAddNeiLi.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeAddQi.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckDodgeTrigger.lua` | 43 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckEffectLink.lua` | 69 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckEffectSwitch.lua` | 56 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckFactory.lua` | 13 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckForget.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckFragileTag.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckHeavyParry.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckHitTrigger.lua` | 43 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckImmuneControl.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckImprison.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckJudgmentTrigger.lua` | 99 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckMaxSingleDamage.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiLiAbsorb.lua` | 52 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiLiStance.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiliDamage.lua` | 32 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNeiliSave.lua` | 32 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckNoEffectTrigger.lua` | 69 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryDamageRebound.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryNoTrigger.lua` | 77 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckParryTrigger.lua` | 77 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckPassiveHitTrigger.lua` | 44 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckPurge.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckQiAbsorb.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckQiStance.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckRecoveryCorrection.lua` | 52 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSaveDamage.lua` | 63 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckShield.lua` | 32 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckShieldBreak.lua` | 43 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSpecialDelayCooldown.lua` | 41 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckSteal.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTagTrigger.lua` | 44 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTrueDamage.lua` | 31 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTypeDisperse.lua` | 42 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckTypeTransfer.lua` | 64 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckUnloadForce.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckWeaponPrepareTrigger.lua` | 83 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckWeightRandomTrigger.lua` | 58 |
+| 其他 | `src/app/views/layer/DebugLayer/CheckUtil/effectCheck/EffectCheckZhenGang.lua` | 30 |
+| 其他 | `src/app/views/layer/DebugLayer/DebugHelper.lua` | 33 |
+| 其他 | `src/app/views/layer/DebugLayer/RolePrepareSkill/TestRolePrepareSkill.lua` | 27 |
+| 其他 | `src/app/views/layer/DebugLayer/RoleStatusTag/RoleStatusTagsTest.lua` | 246 |
+| 其他 | `src/app/views/layer/DebugLayer/TestData/InitSomeOldRoleData.lua` | 49 |
+| 其他 | `src/app/views/layer/DebugLayer/testOldFightAnimRes.lua` | 1 |
+--- MORE_OFF_ROWS ---
+| C | `src/app/views/layer/SkillLayer/SkillXiuLianLayer.lua` | 1441 / 1286 | +5401 |
+| E | `src/app/views/layer/ShenShu/DunDiFuLayer.lua` | 222 / 139 | +2963 |
+| E | `src/app/models/task/visitTask/VisitTask.lua` | 903 / 859 | +2360 |
+| E | `src/app/models/task/tasks/task20.lua` | 445 / 394 | +2060 |
+| E | `src/app/models/task/tasks/task19.lua` | 518 / 469 | +1833 |
+| E | `src/app/models/map/PingAnTown.lua` | 129 / 93 | +1786 |
+| F | `src/app/presenters/Activity/SkillResExchangePresenter.lua` | 127 / 80 | +1573 |
+| E | `src/app/models/task/tasks/task16.lua` | 344 / 308 | +1506 |
+| F | `src/app/models/family/FamilyPrestige.lua` | 310 / 249 | +1366 |
+| F | `src/app/models/Action/ActionRewardsHelper.lua` | 112 / 73 | +1307 |
+| B | `src/app/FightSystem/FightSkill/SelfCreatedFightSkill.lua` | 177 / 147 | +1079 |
+| 其他 | `src/app/views/ui/TaskUI/ZhuXianUI.lua` | 527 / 495 | +963 |
+| F | `res/script/others/officalMaskWords1.lua` | 4 / 4 | +890 |
+| F | `src/app/models/Action/JiangHuMiBao.lua` | 368 / 362 | +753 |
+| F | `src/app/presenters/Activity/JiangHuZhenPinGePresenters.lua` | 460 / 453 | +614 |
+| F | `src/app/presenters/Activity/XiangNangMiGePresenters.lua` | 271 / 274 | +607 |
+| E | `src/app/models/task/tasks/task17.lua` | 266 / 255 | +589 |
+| F | `src/app/models/Meridian/System/MeridianRoleSystemImpl.lua` | 529 / 497 | +573 |
+| F | `src/app/models/Action/PracticeOfSkill.lua` | 399 / 375 | +490 |
+| 其他 | `src/app/models/game/Game.lua` | 1188 / 1176 | +455 |
+| 其他 | `src/app/views/layer/TeacherTaskLayer/TeacherTaskLayer.lua` | 306 / 299 | +418 |
+| C | `src/app/models/skill/SkillInfoViewModel/SkillInfoViewModel.lua` | 405 / 391 | +332 |
+| F | `src/app/models/Action/LimitedTimeExperience.lua` | 435 / 427 | +293 |
+| 其他 | `src/app/models/role/Role_Task.lua` | 299 / 298 | +234 |
+| 其他 | `src/app/views/layer/TeacherTaskLayer/ReceiveTeacherTaskLayer.lua` | 290 / 293 | +211 |
+| F | `src/app/models/Action/DailyTasksActivity.lua` | 193 / 187 | +187 |
+| 其他 | `src/app/views/layer/DecorativeBoxLayer/DecorativePokedexLayer.lua` | 504 / 483 | +139 |
+| A | `src/app/models/pvp1/PVPRole.lua` | 5492 / 5491 | +138 |
+| 其他 | `res/Layer/TitleUI.lua` | 744 / 741 | +125 |
+| F | `src/app/models/Action/DrinkMore.lua` | 324 / 314 | +110 |
+| B | `src/app/FightSystem/FightRole/TiliRecoverSystem/TiliRecoverFunc.lua` | 51 / 49 | +87 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck601.lua` | 42 / 39 | +87 |
+| B | `src/app/models/fight/Hurt/AutoZhaoAddEffectHurt.lua` | 25 / 20 | +76 |
+| E | `src/app/views/ui/MapRoleUI/ChallengeMapRoleInfoUI.lua` | 114 / 108 | +75 |
+| C | `src/app/presenters/SkillBreakThrough/SkillBreakThroughPresent.lua` | 197 / 195 | +71 |
+| E | `res/script/challengeMap/items/hditem0601.lua` | 9 / 9 | +69 |
+| B | `src/app/models/fight/Hurt/FistFootHurt.lua` | 25 / 20 | +58 |
+| B | `src/app/models/fight/Hurt/ShenBingHurt.lua` | 25 / 20 | +58 |
+| B | `src/app/models/fight/Hurt/ActiveHurt.lua` | 25 / 20 | +54 |
+| B | `src/app/models/fight/Hurt/PoisonHurt.lua` | 25 / 20 | +54 |
+| B | `src/app/models/fight/Hurt/AutoHurt.lua` | 25 / 20 | +50 |
+| E | `res/script/challengeMap/items/hditem1001.lua` | 9 / 9 | +48 |
+| C | `src/app/models/skill/BasicSkill/ActiveZhao/BasicActiveZhaoCombination.lua` | 296 / 296 | +48 |
+| 其他 | `res/Layer/Dialog/SelectNumberItemUI.lua` | 730 / 729 | +43 |
+| 其他 | `src/app/views/layer/ActionLayer/LimitDiscountLayer.lua` | 154 / 154 | +28 |
+| 其他 | `src/app/views/ui/SkillUI/SkillInfoUI.lua` | 145 / 145 | +24 |
+| 其他 | `src/app/views/layer/PopLayer/HellBridgeLayer.lua` | 1048 / 1053 | +16 |
+| 其他 | `src/app/views/layer/PopLayer/LifeDeathBookLayer.lua` | 314 / 318 | +16 |
+| E | `src/app/models/map/MapHandle/Modules/SpecialModule/SpecialModule.lua` | 1343 / 1347 | +15 |
+| E | `src/app/models/map/MapHandle/Modules/TaskModule/TaskModule.lua` | 1006 / 1010 | +15 |
+| F | `src/app/models/Action/XiangNangMiGe.lua` | 238 / 239 | +12 |
+| B | `src/app/FightSystem/UICtrl/CtrlFactory/CharacterCtrlFactory.lua` | 197 / 197 | +11 |
+| E | `res/script/challengeMap/roles/hdrole1302.lua` | 1 / 1 | +9 |
+| B | `src/app/FightSystem/FightRole/CharacterAttr/BaseCharacterAttr.lua` | 979 / 979 | +7 |
+| E | `res/script/challengeMap/rooms/hdroom1301.lua` | 22 / 22 | +6 |
+| E | `res/script/challengeMap/rooms/hdroom1302.lua` | 2 / 2 | +2 |
+| 其他 | `src/app/presenters/Tasks/ZhuDongTaskBtnPresenter.lua` | 82 / 82 | +2 |
+| C | `src/app/models/role/item/UseItem/RoleUseItem_ActiveZhaoBook.lua` | 135 / 135 | +1 |
+| C | `src/app/presenters/Skill/SkillInfo/ChallengeMapSkillInfoPresenter.lua` | 42 / 42 | +1 |
+--- ONLY_MOD_ROWS ---
+| B | `src/app/FightSystem/FightSkill/ActiveSkillUseCondition/StandbyWeaponCondition.lua` | 102 |
+| B | `src/app/FightSystem/FightSkill/BasicFightKnowledgeSkill.lua` | 93 |
+| B | `src/app/FightSystem/FightSkill/SelfCreatedBasicFightSkill.lua` | 329 |
+| B | `src/app/models/fight/Effect/HpRecoverOnHurtEffect.lua` | 104 |
+| B | `src/app/models/fight/Hurt/SelfHurt.lua` | 20 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoGuaJiUI.lua` | 317 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoInsightConfirmUI.lua` | 515 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoLevelUI.lua` | 682 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateConfirmUI.lua` | 366 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateInfoUI.lua` | 917 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMeditateMenuUI.lua` | 848 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMergeConfirmUI.lua` | 340 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoMergeUI.lua` | 861 |
+| C | `res/Layer/SkillUI/ActiveZhaoMeditate/ActiveZhaoStopInsightUI.lua` | 261 |
+| C | `res/script/skill/activeZhaoMeditateCanye.lua` | 1 |
+| C | `res/script/skill/activeZhaoMeditateConst.lua` | 1 |
+| C | `res/script/skill/activeZhaoMeditateLevel.lua` | 1 |
+| C | `src/app/models/skill/ActiveZhaoMeditate/ActiveZhaoMeditateSystem.lua` | 645 |
+| C | `src/app/models/skill/ActiveZhaoMeditate/AdvanceCondition.lua` | 160 |
+| C | `src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoCanyeClass.lua` | 25 |
+| C | `src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoConst.lua` | 14 |
+| C | `src/app/models/skill/ActiveZhaoMeditate/Config/ActiveZhaoLevelClass.lua` | 50 |
+| C | `src/app/models/skill/GmSkillLimit.lua` | 106 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoGuaJiPresenter.lua` | 142 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoInsightConfirmPresenter.lua` | 65 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoLevelPresenter.lua` | 158 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateConfirmPresenter.lua` | 65 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateInfoPresenter.lua` | 478 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMeditateMenuPresenter.lua` | 559 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMergeConfirmPresenter.lua` | 57 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoMergePresenter.lua` | 523 |
+| C | `src/app/presenters/Skill/ActiveZhaoMeditate/ActiveZhaoStopInsightPresenter.lua` | 85 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoGuaJiUI.lua` | 78 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoInsightConfirmUI.lua` | 71 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoLevelUI.lua` | 60 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateConfirmUI.lua` | 81 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateInfoUI.lua` | 144 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMeditateMenuUI.lua` | 200 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMergeConfirmUI.lua` | 96 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoMergeUI.lua` | 209 |
+| C | `src/app/views/ui/SkillUI/ActiveZhaoMeditateUI/ActiveZhaoStopInsightUI.lua` | 56 |
+| D | `res/Layer/ActionUI/GoodsAndCurrencyExchangeUI.lua` | 755 |
+| D | `res/Layer/GoodsInfo/EquipGoodsAttrUI.lua` | 182 |
+| D | `res/Layer/GoodsInfo/EquipGoodsInfoUI.lua` | 1276 |
+| D | `res/Layer/StoreUI/GoodsDuplicatePurchaseUI.lua` | 450 |
+| D | `src/app/models/Action/GoodsAndCurrencyExchange.lua` | 204 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1003.lua` | 53 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck2001.lua` | 58 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck602.lua` | 46 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck801.lua` | 55 |
+| D | `src/app/presenters/Activity/GoodsAndCurrencyExchangePresenter.lua` | 344 |
+| D | `src/app/presenters/GoodsInfo/EquipGoodsInfoPresenter.lua` | 102 |
+| D | `src/app/presenters/GoodsInfo/GoodsDuplicatePurchasePresenter.lua` | 143 |
+| D | `src/app/views/ui/ActionUI/GoodsAndCurrencyExchangeUI.lua` | 143 |
+| D | `src/app/views/ui/GoodsInfoUI/EquipGoodsAttrUI.lua` | 52 |
+| D | `src/app/views/ui/GoodsInfoUI/EquipGoodsInfoUI.lua` | 84 |
+| D | `src/app/views/ui/GoodsInfoUI/GoodsDuplicatePurchaseUI.lua` | 282 |
+| E | `res/script/challengeMap/fightNpcAttrs/npcAttrActivityFBGM.lua` | 1 |
+| E | `res/script/challengeMap/fightNpcAttrs/npcAttrActivityFBTeamTwo.lua` | 1 |
+| E | `res/script/challengeMap/items/hditem2001.lua` | 8 |
+| E | `res/script/challengeMap/items/hditem2101.lua` | 1 |
+| E | `res/script/challengeMap/items/testitem0101.lua` | 1 |
+| E | `res/script/challengeMap/oldFightNpcAttr/npcOldAttrBoss02.lua` | 1 |
+| E | `res/script/challengeMap/oldFightNpcAttr/npcOldAttrBoss03.lua` | 1 |
+| E | `res/script/challengeMap/roleBaseData/hdfbnpc2001.lua` | 1 |
+| E | `res/script/challengeMap/roleBaseData/hdfbnpc2101.lua` | 1 |
+| E | `res/script/challengeMap/roleBaseData/testfbnpc0101.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2001.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2002.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2003.lua` | 36 |
+| E | `res/script/challengeMap/roles/hdrole2004.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2005.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2006.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2007.lua` | 29 |
+| E | `res/script/challengeMap/roles/hdrole2101.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2102.lua` | 1 |
+| E | `res/script/challengeMap/roles/hdrole2103.lua` | 8 |
+| E | `res/script/challengeMap/roles/testrole0101.lua` | 13 |
+| E | `res/script/challengeMap/rooms/hdroom2001.lua` | 2 |
+| E | `res/script/challengeMap/rooms/hdroom2002.lua` | 1 |
+| E | `res/script/challengeMap/rooms/hdroom2003.lua` | 14 |
+| E | `res/script/challengeMap/rooms/hdroom2004.lua` | 2 |
+| E | `res/script/challengeMap/rooms/hdroom2005.lua` | 1 |
+| E | `res/script/challengeMap/rooms/hdroom2006.lua` | 1 |
+| E | `res/script/challengeMap/rooms/hdroom2007.lua` | 4 |
+| E | `res/script/challengeMap/rooms/hdroom2101.lua` | 1 |
+| E | `res/script/challengeMap/rooms/hdroom2102.lua` | 1 |
+| E | `res/script/challengeMap/rooms/hdroom2103.lua` | 4 |
+| E | `res/script/challengeMap/rooms/testroom0101.lua` | 1 |
+| E | `res/script/map/huashanCatalog.lua` | 2 |
+| E | `src/app/models/task/LiLianTaskHelper.lua` | 242 |
+| F | `res/script/activity/challengetaskHD.lua` | 1 |
+| F | `src/app/models/Action/LoginMultipleReward.lua` | 316 |
+| F | `src/app/models/inherit/InheritPerfect.lua` | 337 |
+| F | `src/app/presenters/Activity/LoginMultipleRewardPresenter.lua` | 257 |
+| 其他 | `res/Layer/ActionUI/LoginMultipleRewardUI.lua` | 1550 |
+| 其他 | `res/Layer/TaskUI/BtnStyle/GuaJiTaskSkin_7UI.lua` | 342 |
+| 其他 | `res/Layer/TaskUI/BtnStyle/LiLianTaskSkin_7UI.lua` | 175 |
+| 其他 | `src/app/models/FengDuTask/FengDuTaskHelper.lua` | 36 |
+| 其他 | `src/app/models/JumpMapStyle/JumpMapConstants.lua` | 31 |
+| 其他 | `src/app/models/JumpMapStyle/JumpMapStyle.lua` | 353 |
+| 其他 | `src/app/presenters/JumpMapStyle/JumpMapStylePrensenter.lua` | 196 |
+| 其他 | `src/app/views/ui/ActionUI/LoginMultipleRewardUI.lua` | 179 |
+--- MORE_MOD_ROWS (top 40 by delta) ---
+| E | `res/script/challengeMap/roles/hdrole1905.lua` | 1 / 1 | -2 |
+| B | `src/app/FightSystem/FightSkill/ActiveSkillUseCondition/UseWeaponCondition.lua` | 68 / 67 | -5 |
+| 其他 | `res/Layer/SkillUI/SkillInfoUI.lua` | 443 / 443 | -6 |
+| E | `res/script/challengeMap/rooms/hdroom1304.lua` | 1 / 1 | -6 |
+| E | `res/script/challengeMap/roles/hdrole1001.lua` | 21 / 21 | -9 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1001.lua` | 32 / 31 | -9 |
+| 其他 | `src/app/views/StartGameLayer.lua` | 428 / 428 | -9 |
+| E | `res/script/challengeMap/rooms/hdroom1307.lua` | 1 / 1 | -10 |
+| E | `res/script/map/mapRole/fb201.lua` | 3 / 3 | -10 |
+| F | `src/app/models/Action/NianBeast.lua` | 245 / 245 | -10 |
+| E | `res/script/map/mapRole/fb221.lua` | 1 / 1 | -14 |
+| F | `src/app/presenters/Meridian/HiddenMeridian/HiddenMeridianMenuPresenter.lua` | 735 / 735 | -21 |
+| E | `res/script/challengeMap/rooms/hdroom1305.lua` | 1 / 1 | -22 |
+| D | `src/app/models/Store/Goods.lua` | 98 / 100 | -25 |
+| B | `src/app/FightSystem/FightSkill/HurtDegree.lua` | 903 / 904 | -29 |
+| F | `src/app/models/Action/ChallengeClearTimes.lua` | 233 / 233 | -30 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck1002.lua` | 36 / 35 | -33 |
+| F | `res/Layer/HomelandUI/MakeMaskUI.lua` | 1335 / 1336 | -40 |
+| C | `src/app/presenters/LianGong/LianGongDetailPresenter.lua` | 275 / 275 | -43 |
+| C | `src/app/presenters/XiuLian/XiuLianDetailPresenter.lua` | 287 / 287 | -43 |
+| C | `src/app/presenters/XiuLian/XiuLianPresenter.lua` | 1071 / 1071 | -43 |
+| 其他 | `src/app/models/game/GameConst.lua` | 32 / 33 | -45 |
+| E | `res/script/challengeMap/roles/hdrole1006.lua` | 21 / 21 | -52 |
+| B | `src/app/FightSystem/FightSkill/SelfCreatedSkillBattleQuality.lua` | 52 / 63 | -52 |
+| B | `src/app/models/fight/Hurt/HurtFactory.lua` | 18 / 19 | -52 |
+| C | `src/app/presenters/selfCreatedSkill/zhaosLibrary/LiLianMapZhaosLibraryPresenter.lua` | 172 / 173 | -55 |
+| D | `src/app/models/Store/DuplicatePurchaseCheck/DuplicatePurchaseCheck101.lua` | 35 / 35 | -56 |
+| E | `res/script/challengeMap/roles/hdrole1003.lua` | 21 / 21 | -63 |
+| F | `src/app/models/Meridian/BasicMeridianImprintingPage.lua` | 130 / 132 | -63 |
+| E | `res/script/challengeMap/rooms/hdroom1306.lua` | 1 / 1 | -64 |
+| 其他 | `src/app/models/ChangeHouseSkin/PreReviewTaskSystem/PreReviewLiLianTaskSystem.lua` | 66 / 69 | -64 |
+| E | `res/script/challengeMap/rooms/hdroom1303.lua` | 1 / 1 | -66 |
+| B | `src/app/models/fight/Hurt/Ihurt.lua` | 12 / 18 | -68 |
+| 其他 | `src/app/views/layer/TeacherLayer/TeacherLayer.lua` | 546 / 550 | -70 |
+| E | `res/script/challengeMap/roles/hdrole1005.lua` | 21 / 21 | -72 |
+| E | `res/script/map/mapRoom/fb19.lua` | 1 / 1 | -75 |
+| 其他 | `src/app/views/layer/TeacherTaskLayer/TeacherTaskDetailsLayer.lua` | 199 / 200 | -76 |
+| F | `res/script/others/specialSyntheticMask.lua` | 1 / 1 | -77 |
+| B | `src/app/FightSystem/FightState/State/FightEnterState.lua` | 235 / 236 | -77 |
+| B | `src/app/models/fight/Effect/EffectFactory.lua` | 15 / 16 | -78 |

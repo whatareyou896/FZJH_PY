@@ -1,0 +1,13 @@
+get_dream_goods
+buy_dream_goods
+dream_floor_complete
+dreamworld_complete
+get_dream_role
+upload_dream_role
+upload_fond_dream_role
+get_event_record
+upload_event_record
+fond_dream_floor_complete
+fond_dreamworld_complete
+get_fond_dream_reward
+get_web_reward

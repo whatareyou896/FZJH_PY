@@ -1,0 +1,147 @@
+<#document >
+  <manifest versionCode="2102" versionName="2.1.02" installLocation="0" compileSdkVersion="30" compileSdkVersionCodename="11" package="com.xhtt.app.fzjh" platformBuildVersionCode="30" platformBuildVersionName="11">
+    <uses-sdk minSdkVersion="24" targetSdkVersion="30">
+    <uses-permission name="android.permission.INTERNET">
+    <uses-permission name="android.permission.ACCESS_NETWORK_STATE">
+    <uses-permission name="android.permission.WRITE_EXTERNAL_STORAGE">
+    <uses-permission name="android.permission.READ_EXTERNAL_STORAGE">
+    <uses-permission name="android.permission.REQUEST_INSTALL_PACKAGES">
+    <uses-permission name="android.permission.READ_PHONE_STATE">
+    <uses-permission name="com.asus.msa.SupplementaryDID.ACCESS">
+    <uses-permission name="freemme.permission.msa">
+    <queries >
+      <intent >
+        <action name="*">
+        <data scheme="tbopen">
+      <package name="com.eg.android.AlipayGphone">
+      <package name="com.eg.android.AlipayGphoneRC">
+      <package name="hk.alipay.wallet">
+      <package name="hk.alipay.walletRC">
+      <package name="com.ss.android.ugc.aweme">
+      <package name="com.ss.android.ugc.aweme.lite">
+      <intent >
+        <action name="android.intent.action.VIEW">
+        <category name="android.intent.category.BROWSABLE">
+        <data scheme="https">
+    <supports-screens anyDensity="True" smallScreens="True" normalScreens="True" largeScreens="True" resizeable="True">
+    <uses-permission name="android.permission.ACCESS_WIFI_STATE">
+    <uses-permission name="android.permission.ACCESS_FINE_LOCATION">
+    <uses-permission name="android.permission.ACCESS_COARSE_LOCATION">
+    <permission name="com.xhtt.app.fzjh.openadsdk.permission.TT_PANGOLIN" protectionLevel="0x2">
+    <uses-permission name="com.xhtt.app.fzjh.openadsdk.permission.TT_PANGOLIN">
+    <uses-permission name="android.permission.QUERY_ALL_PACKAGES">
+    <uses-feature glEsVersion="0x20000">
+    <uses-permission name="android.permission.CHANGE_NETWORK_STATE">
+    <uses-permission name="android.permission.CHANGE_WIFI_STATE">
+    <uses-permission name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS">
+    <uses-permission name="android.permission.MODIFY_AUDIO_SETTINGS">
+    <uses-permission name="android.permission.SYSTEM_ALERT_WINDOW">
+    <uses-permission name="android.permission.VIBRATE">
+    <uses-permission name="android.webkit.permission.PLUGIN">
+    <uses-permission name="android.permission.INTERACT_ACROSS_USERS_FULL">
+    <uses-permission name="android.permission.KILL_BACKGROUND_PROCESSES">
+    <uses-permission name="android.permission.FOREGROUND_SERVICE">
+    <uses-permission name="android.permission.WAKE_LOCK">
+    <application theme="@ref/0x0103012a" label="@ref/0x7f0c002b" icon="@ref/0x7f0a0000" name="com.xhtt.app.fzjh.FzBootApp" allowBackup="False" hardwareAccelerated="True" supportsRtl="True" isGame="True" extractNativeLibs="True" usesCleartextTraffic="True" appComponentFactory="android.support.v4.app.CoreComponentFactory">
+      <uses-library name="org.apache.http.legacy" required="False">
+      <meta-data name="fzjh_channel" value="guanfang">
+      <activity theme="@ref/0x7f0d00af" name="com.xhtt.app.fzjh.wxapi.WXPayEntryActivity" exported="True" launchMode="1">
+      <activity theme="@ref/0x7f0d00ac" label="@ref/0x7f0c002b" name="com.xhtt.app.fzjh.wxapi.WXEntryActivity" exported="True" launchMode="1" screenOrientation="1">
+      <activity theme="@ref/0x01030006" name="com.alipay.sdk.app.H5PayActivity" exported="False" configChanges="0x40003df4">
+      <activity theme="@ref/0x01030006" name="com.alipay.sdk.app.H5AuthActivity" exported="False" configChanges="0x40003df4">
+      <activity theme="@ref/0x01030010" name="com.alipay.sdk.app.PayResultActivity" exported="True" launchMode="3" configChanges="0x40003df4">
+      <activity theme="@ref/0x01030010" name="com.alipay.sdk.app.AlipayResultActivity" exported="True" launchMode="2" configChanges="0x40003df4">
+      <activity name="com.alipay.sdk.app.H5OpenAuthActivity" exported="False" screenOrientation="3" configChanges="0x40003df4" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x01030010" name="com.alipay.sdk.app.APayEntranceActivity" exported="False" configChanges="0x40003df4">
+      <provider name="com.bytedance.sdk.openadsdk.TTFileProvider" exported="False" authorities="com.xhtt.app.fzjh.TTFileProvider" grantUriPermissions="True">
+        <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="@ref/0x7f0f0001">
+      <meta-data name="android.app.lib_name" value="cocos2dlua">
+      <provider name="com.xhtt.app.fzjh.LocalFileProvider" exported="False" authorities="com.xhtt.app.fzjh.fzjh.files.provider" grantUriPermissions="True">
+        <meta-data name="android.support.FILE_PROVIDER_PATHS" resource="@ref/0x7f0f0000">
+      <activity theme="@ref/0x7f0d00ac" label="@ref/0x7f0c002b" name="org.cocos2dx.lua.AppActivity" screenOrientation="1" configChanges="0x40000de0">
+      <service name="com.xhtt.app.fzjh.service.MainService" enabled="True" exported="False">
+      <activity theme="@ref/0x7f0d00ad" label="@ref/0x7f0c002b" name="com.xhtt.app.fzjh.activity.LauncherActivity" launchMode="0" screenOrientation="1" configChanges="0x40000de0" alwaysRetainTaskState="True">
+        <intent-filter >
+          <action name="android.intent.action.MAIN">
+          <category name="android.intent.category.LAUNCHER">
+      <service name="com.liulishuo.filedownloader.services.FileDownloadService$SharedMainProcessService">
+      <service name="com.liulishuo.filedownloader.services.FileDownloadService$SeparateProcessService" process=":filedownloader">
+      <receiver name="com.byazt.lp.Collector" enabled="True" exported="False">
+      <activity theme="@ref/0x01030010" name="com.ss.android.downloadlib.activity.TTDelegateActivity" exported="False" launchMode="2">
+      <activity theme="@ref/0x01030010" name="com.byazt.fl.JumpKllkActivity" exported="False" launchMode="2">
+      <receiver name="com.byazt.wa.DownloadReceiver" exported="False">
+      <activity name="com.ss.android.socialbase.appdownloader.view.DownloadHandleNotificationActivity" exported="False" launchMode="2">
+      <service name="com.byazt.n.DownloadHandlerService" exported="False" stopWithTask="True">
+      <activity theme="@ref/0x0103000b" name="com.ss.android.socialbase.appdownloader.view.DownloadTaskDeleteActivity" exported="False" launchMode="2">
+      <activity theme="@ref/0x0103000b" name="com.byazt.v.JumpUnknownSourceActivity" exported="False" launchMode="2">
+      <service name="com.byazt.n.RetryJobSchedulerService" permission="android.permission.BIND_JOB_SERVICE" enabled="True" exported="False" stopWithTask="True">
+      <service name="com.byazt.l.DownloadNotificationService" exported="False" stopWithTask="True">
+      <service name="com.byazt.a.CSJDownloadService" exported="False" stopWithTask="True">
+      <service name="com.byazt.i.DownloadHandleService" exported="False" stopWithTask="True">
+      <service name="com.byazt.a.SqlDownloadCacheService" exported="False" stopWithTask="True">
+      <service name="com.byazt.a.CSJIndependentProcessDownloadService" exported="False" process=":downloader" stopWithTask="True">
+        <intent-filter >
+          <action name="com.ss.android.socialbase.downloader.remote">
+      <activity name="com.bytedance.sdk.openadsdk.core.activity.base.TTNativePageActivity" exported="False" launchMode="0" configChanges="0x4a0" windowSoftInputMode="0x2">
+      <activity name="com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity" exported="False" launchMode="0" configChanges="0x4a0" windowSoftInputMode="0x2">
+      <activity theme="@ref/0x01030010" name="com.bytedance.sdk.openadsdk.core.activity.base.TTSevenScreenWebPageActivity" exported="False" launchMode="0" configChanges="0x4a0" windowSoftInputMode="0x2">
+      <activity name="com.bytedance.sdk.openadsdk.core.activity.base.TTVideoWebPageActivity" exported="False" launchMode="0" configChanges="0x4a0" windowSoftInputMode="0x2">
+      <activity name="com.bytedance.sdk.openadsdk.core.activity.base.TTVideoScrollWebPageActivity" exported="False" launchMode="0" configChanges="0x4a0" windowSoftInputMode="0x2">
+      <activity theme="@ref/0x01030010" name="com.bytedance.sdk.openadsdk.core.activity.base.TTDelegateActivity" exported="False" launchMode="0">
+      <activity name="com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity" exported="False" launchMode="0" screenOrientation="1" configChanges="0x4a0">
+      <activity name="com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoActivity" exported="False" launchMode="0" screenOrientation="1" configChanges="0x4a0">
+      <activity name="com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoLandscapeActivity" exported="False" launchMode="0" screenOrientation="0" configChanges="0x4a0">
+      <activity name="com.bytedance.sdk.openadsdk.core.component.reward.activity.TTFullScreenVideoLandscapeActivity" exported="False" launchMode="0" screenOrientation="0" configChanges="0x4a0">
+      <service name="com.byazt.xx.BinderPoolService" exported="False">
+      <activity theme="@ref/0x01030006" name="com.byazt.ff.Stub_Standard_Activity" exported="False" launchMode="0" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x01030006" name="com.byazt.ff.Stub_Standard_Portrait_Activity" exported="False" launchMode="0" screenOrientation="1" configChanges="0x6e0" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x0103000f" name="com.byazt.ff.Stub_Standard_Activity_T" exported="False" launchMode="0" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x01030006" name="com.byazt.ff.Stub_Standard_Landscape_Activity" exported="False" launchMode="0" screenOrientation="0" configChanges="0x6e0" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x01030006" name="com.byazt.ff.Stub_Activity" exported="False" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity theme="@ref/0x0103000f" name="com.byazt.ff.Stub_SingleTask_Activity_T" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byazt.ff.Stub_SingleTask_Activity" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <provider name="com.byazt.hh.DownloaderServerManager" exported="False" process=":downloader" authorities="com.xhtt.app.fzjh.pangle.servermanager.downloader.com.bytedance.sdk.openadsdk.adhost">
+      <provider name="com.byazt.hh.MainServerManager" exported="False" authorities="com.xhtt.app.fzjh.pangle.servermanager.main">
+      <provider name="com.byazt.yx.TTMultiProvider" exported="False" authorities="com.xhtt.app.fzjh.TTMultiProvider">
+      <service name="com.byazt.uag.ApiDownloadHandlerService" exported="False" stopWithTask="True">
+      <activity name="com.byazt.uag.ApiDownloadHandleNotificationActivity" exported="False" launchMode="2">
+      <provider name="com.byazt.ozr.MainServerManager" exported="False" authorities="com.xhtt.app.fzjh.pangle.servermanager.main">
+      <provider name="com.byazt.hii.MainProcessProviderProxy" exported="False" authorities="com.xhtt.app.fzjh.pangle.provider.proxy.main">
+      <provider name="com.byazt.yr.FileProvider" exported="False" authorities="com.xhtt.app.fzjh.pangle.fileprovider" grantUriPermissions="True">
+      <activity name="com.bytedance.android.openliveplugin.stub.activity.DouyinAuthorizeActivityProxy" exported="True">
+      <activity name="com.bytedance.android.openliveplugin.stub.activity.DouyinAuthorizeActivityLiveProcessProxy" exported="True" process=":bytelive">
+      <provider name="com.bytedance.android.openliveplugin.process.server.LiveServerManager" exported="False" process=":bytelive" authorities="com.xhtt.app.fzjh.bytedance.android.openliveplugin.process.server.LiveServerManager">
+      <activity theme="@ref/0x0103000d" name="com.bytedance.android.openliveplugin.stub.activity.StubActivity$Activity_Portrait" exported="False" screenOrientation="1" configChanges="0x42a0">
+      <activity theme="@ref/0x0103000d" name="com.bytedance.android.openliveplugin.stub.activity.StubActivity$Activity_Portrait2" exported="False" screenOrientation="1" configChanges="0x42a0">
+      <activity theme="@ref/0x0103000d" name="com.bytedance.android.openliveplugin.stub.activity.StubActivity$Activity_Portrait3" exported="False" screenOrientation="1" configChanges="0x42a0">
+      <activity theme="@ref/0x0103000d" name="com.bytedance.android.openliveplugin.stub.activity.StubActivity$Activity_Portrait4" exported="False" screenOrientation="1" configChanges="0x42a0">
+      <activity theme="@ref/0x0103000d" name="com.bytedance.android.openliveplugin.stub.activity.StubActivity$Activity_Portrait5" exported="False" screenOrientation="1" configChanges="0x42a0">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTask4" exported="False" process=":bytelive" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop3" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop2" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop5" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop4" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_standard" exported="False" process=":bytelive" launchMode="0" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop1" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTask1" exported="False" process=":bytelive" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTop6" exported="False" process=":bytelive" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTask2" exported="False" process=":bytelive" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleTask3" exported="False" process=":bytelive" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTask1" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTask2" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTask3" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTask4" exported="False" launchMode="2" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_standard" exported="False" launchMode="0" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop1" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop2" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleInstance1" exported="False" launchMode="3" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop5" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop6" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop3" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_main_singleTop4" exported="False" launchMode="1" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <activity name="com.byted.live.lite.Activity_bytelive_singleInstance1" exported="False" process=":bytelive" launchMode="3" configChanges="0x4e0" windowSoftInputMode="0x12">
+      <provider name="com.byted.live.lite.ServerManager_bytelive" exported="False" process=":bytelive" authorities="com.xhtt.app.fzjh.pangle.servermanager.bytelive.com.byted.live.lite">
+      <provider name="com.byted.live.lite.ServerManager_push" exported="False" process=":push" authorities="com.xhtt.app.fzjh.pangle.servermanager.push.com.byted.live.lite">
+      <provider name="com.byted.live.lite.ServerManager_downloader" exported="False" process=":downloader" authorities="com.xhtt.app.fzjh.pangle.servermanager.downloader.com.byted.live.lite">
+      <activity theme="@ref/0x01030010" name="com.bytedance.msdk.api.activity.TTDelegateActivity" exported="False">
+      <activity theme="@ref/0x01030010" name="com.bytedance.msdk.api.activity.TTTransparentActivity" exported="False" configChanges="0x490">

@@ -1,0 +1,49 @@
+{
+ "_captured_at_utc": "2026-10-20T22:53:53Z",
+ "_source": "fz_official_capture (protocol-probe)",
+ "endpoints": {
+  "/api/v5/get_email_info": {
+   "captured_at_utc": "2026-10-20T22:53:53Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "emailMaxNum": 50,
+     "emailList": []
+    },
+    "rand_t": 1792536838.1905
+   }
+  },
+  "/api/v5/get_email_rewards_list": {
+   "captured_at_utc": "2026-10-20T22:53:53Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "loc_items": [],
+     "net_items": [],
+     "loc_attrs": [],
+     "net_attrs": [],
+     "new_currencys": [],
+     "title_items": []
+    },
+    "rand_t": 1792536838.6461
+   }
+  },
+  "/api/v5/get_history_notice": {
+   "captured_at_utc": "2026-10-20T22:53:53Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "url": "http://cdn.xiaohoutiaotiao.com/notice/kxyxzx/a7ec9fa9ac8ba58963bc3fcb16c09f76.html",
+     "version": 1295
+    },
+    "rand_t": 1792536839.1272
+   }
+  }
+ }
+}

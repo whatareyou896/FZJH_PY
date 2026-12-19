@@ -1,0 +1,29 @@
+{
+ "endpoints": {
+  "/api/v5/get_sign_list": {
+   "captured_at_utc": "2026-10-20T22:15:47Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "dataset": "api_v5_get_sign_list@20261020T221547Z",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "beginDate": "20261021",
+     "endDate": "20261208",
+     "seasonId": 75,
+     "signedList": [],
+     "historySignCount": 0,
+     "prizeList": [],
+     "prizeId": 15,
+     "yuanbao": 20,
+     "createDate": "20261019"
+    },
+    "rand_t": 1792534553.1346
+   }
+  }
+ },
+ "_captured_at_utc": "2026-10-20T22:15:47Z",
+ "_source": "fz_apply_content.py",
+ "_notes": "由台账数据集 api_v5_get_sign_list@20261020T221547Z 应用",
+ "_applied_at_utc": "2026-10-20T22:15:54Z"
+}

@@ -1,0 +1,1514 @@
+[
+ {
+  "key": "testpill_xiantian",
+  "name": "先天属性丹",
+  "dsc": "服用后随机一项先天属性 +10（臂力 / 悟性 / 根骨 / 身法）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_fuyuan",
+  "name": "福源丹",
+  "dsc": "服用后福气+10。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_dugujiujian",
+  "name": "独孤九剑传功丹",
+  "dsc": "服下后立刻学会「独孤九剑」：武学等级拉满，破招/以快打快两大绝技全部学会、拉满并自动进槽（武学改造验证）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_qingxin",
+  "name": "清心参茶",
+  "dsc": "递给继承人一盏清心参茶，喝下后疲劳值立刻全部恢复，可以继续培养。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_jianghudushu",
+  "name": "江湖毒术传功丹",
+  "dsc": "服下立刻学会「江湖毒术」（医圣余光白毕生所学），之后可研读《百毒谱》解锁毒术配方，神兵任务链需要。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_pijuan",
+  "name": "安神枕",
+  "dsc": "睡前抱着一觉酣睡，醒来疲倦值 +500（疲倦值 ≥80 才能入梦，入梦一次消耗 80）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_exp",
+  "name": "经验潜能包",
+  "dsc": "打开可获得 100 万经验、10 万潜能，以及内力/气血/精力/真气/经脉经验等各 1 万。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_currency",
+  "name": "货币礼包",
+  "dsc": "打开可获得各类货币各 10 万。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_tiangongshi",
+  "name": "天工石礼包",
+  "dsc": "打开获得 5 颗天工石（把天工石按在装饰箱上，装饰箱容量就会变大），可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_putizi",
+  "name": "菩提子礼包",
+  "dsc": "打开获得 5 颗菩提子（服下内力上限 +300，服到内力上限极限为止），可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_meitan",
+  "name": "锻造煤炭礼包",
+  "dsc": "打开获得融铁煤×20 + 无烟煤×5（神兵锻造投入炉中提升炉温的燃料），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_dupeifang",
+  "name": "毒术配方宝箱",
+  "dsc": "打开随机参悟 3 个毒药配方（需书匣里已放入《百毒谱》等毒术书籍），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_duanzaokuangshi",
+  "name": "锻造矿石包",
+  "dsc": "打开获得锻造矿石全套：精铜、镔铁、青金、百炼寒铁、铜精、铁精、云钢、青云金铁、赤日铁、墨金、寒铜金精、磁母 各×5（锻造炉投料用，不同矿石打造不同兵器），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpill_duanzaozhishu",
+  "name": "锻造之术传功丹",
+  "dsc": "服下立刻学会「锻造之术」（欧冶子毕生所学），之后可研读锻造图谱、提升锻造品质——神兵锻造必备。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_duyaocai",
+  "name": "百毒药材包",
+  "dsc": "打开随机获得 10 种毒药药材、每种 10 份（自动放进药囊），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_baseskill",
+  "name": "基础武学包",
+  "dsc": "打开后 12 门基础武学（拳脚/剑法/刀法/内功/轻功/招架/暗器/鞭法/棍法/毒技/乐器/双持）直接到 500 级。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_randskill",
+  "name": "随机武学宝箱",
+  "dsc": "打开**随机学会一门武学**（只给没学过的那 686 门里的随机一门，1 级起；已学会的不重复给）。想拉满再用满级包，可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_randknow",
+  "name": "知识宝箱",
+  "dsc": "打开**随机学会一门知识类技能**（兵法战策/禅宗心法/丹匮玄功/长生诀… 共 64 门，只给没学过的随机一门）。可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_mask",
+  "name": "面具礼包",
+  "dsc": "打开随机获得 3 张面具（奖池是全部面具，可重复购买）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_pill",
+  "name": "先天丹礼包",
+  "dsc": "打开获得 5 颗先天属性丹 + 5 颗福源丹。先天属性丹每颗随机给一项先天属性 +10（臂力/悟性/根骨/身法），福源丹每颗 +10 福缘；可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_weapon",
+  "name": "武器礼包",
+  "dsc": "打开获得**1 把随机顶级武器**（按伤害排前列那批）+ 随机 3 种锻造材料 ×10，可重复购买换着开。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_meridian",
+  "name": "经脉礼包",
+  "dsc": "打开随机获得 3 种经脉丹药 ×5（经脉丹/真气丹/醒身丸/春元丹/渡元丹/安神丹/特制檀香），冲穴、通脉用的就是这些，可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_shenbing",
+  "name": "神兵淬炼包",
+  "dsc": "打开随机获得 3 种淬炼材料 ×10（锐金/玄铁/陨铁/秘银/龙陨天铁… 共 22 种），淬炼神兵用，可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_home",
+  "name": "家园建材包",
+  "dsc": "打开获得 6 种师门/家园建材各 100（修缮、升级建筑用），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_tupu",
+  "name": "锻造图谱包",
+  "dsc": "打开随机获得 3 本锻造图谱（记录各种武器的打造配方），可重复购买集齐。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_alchemy",
+  "name": "炼制材料包",
+  "dsc": "打开随机获得 3 种制药材料 ×10 + 3 种合成材料 ×10，炼丹/合成用，可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_menkecard",
+  "name": "沧浪帖包",
+  "dsc": "打开获得 5 张沧浪帖（门客招募面板「换一批」用），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_reward",
+  "name": "赏赐礼包",
+  "dsc": "打开获得 1 万碎银 + 1 万银票 + 1 万元宝 + 5 个上好香囊（赏赐给门客/管家用的礼物），可重复购买。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "testpack_learnall",
+  "name": "武学总纲（学会全部武学）",
+  "dsc": "打开后**直接学会游戏里的全部武学**（含知识类/氪金/限时那些平时拿不到的），等级 1 级起，学完再用满级包拉满即可，不占背包。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpill_forget",
+  "name": "忘忧丹",
+  "dsc": "服用后**忘记所有已学武学与主动技能**（相当于技能洗点，之后可以重新学）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_homelevel",
+  "name": "一键提升地契/房契",
+  "dsc": "购买即生效：把房契/地契换成**最高档**（阳口悬钟：63 间房、户型 huxing012），管家那边的「招募仆人 / 房屋改造 / 户型图」就会全部出现。（买完回主界面再进家园即可看到新房子）",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_break100",
+  "name": "经脉冲脉丹（冲穴必成）",
+  "dsc": "服用后**永久生效**：以后每一次冲穴（经脉窍关）都必定成功，不会再有失败/暗疾/真气紊乱。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_hiddenbreak100",
+  "name": "隐脉冲脉丹（冲脉必成）",
+  "dsc": "服用后**永久生效**：以后每一次隐脉冲脉都必定成功。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpill_family",
+  "name": "易门丹",
+  "dsc": "服用后**退出门派**（清掉门派归属），之后可以重新拜师选择门派。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "diligent",
+  "name": "大量勤建之志",
+  "dsc": "勤谨鼓劲，做师门的日常任务时可以一气呵成（这里的效果：**师门名绩 +500、师门贡献 +500**）。",
+  "price": 1,
+  "group": "mall"
+ },
+ {
+  "key": "testpack_maxskill",
+  "name": "武学与主动技能满级包",
+  "dsc": "打开后**已学会的所有武学**直接到一个高等级（600 级，实际受各武学上限限制），**所有主动技能**经验拉满（主动技能等级跟着武学等级走）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_books_AzoicHook",
+  "name": "无生钩 书页包",
+  "dsc": "打开获得《无生钩》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_BigDipperSowrdVII",
+  "name": "北斗七式 书页包",
+  "dsc": "打开获得《北斗七式》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_BreakSandAndArmy",
+  "name": "催沙破军掌 书页包",
+  "dsc": "打开获得《催沙破军掌》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_BurnDownlswd",
+  "name": "烬灭剑法 书页包",
+  "dsc": "打开获得《烬灭剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ClearRippleGripWood",
+  "name": "清涟揽木手 书页包",
+  "dsc": "打开获得《清涟揽木手》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_DaybreakerPunch",
+  "name": "贯日拳法 书页包",
+  "dsc": "打开获得《贯日拳法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_DefyingDeath",
+  "name": "何惧死 书页包",
+  "dsc": "打开获得《何惧死》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_DrunkDragonSubdue",
+  "name": "笑醉御龙拳 书页包",
+  "dsc": "打开获得《笑醉御龙拳》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_DrunkFlipSky",
+  "name": "大醉掀天掌 书页包",
+  "dsc": "打开获得《大醉掀天掌》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_EarthlyRealmEightTunes",
+  "name": "红尘八音 书页包",
+  "dsc": "打开获得《红尘八音》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_EnterFormationSong",
+  "name": "入阵曲 书页包",
+  "dsc": "打开获得《入阵曲》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_FearlessBattle",
+  "name": "无惧战 书页包",
+  "dsc": "打开获得《无惧战》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_GrapHeartTenThunder",
+  "name": "掌心十雷 书页包",
+  "dsc": "打开获得《掌心十雷》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_HeavenReversalFinger",
+  "name": "倒转天罡指法 书页包",
+  "dsc": "打开获得《倒转天罡指法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ImperishableForm",
+  "name": "不坏身 书页包",
+  "dsc": "打开获得《不坏身》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_JudgeFatePen",
+  "name": "掌命判官笔 书页包",
+  "dsc": "打开获得《掌命判官笔》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_MysticSunFist",
+  "name": "玄阳拳 书页包",
+  "dsc": "打开获得《玄阳拳》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_OccultCraneFeather",
+  "name": "鹤羽玄机剑 书页包",
+  "dsc": "打开获得《鹤羽玄机剑》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_OldTreeBreakWave",
+  "name": "苍木破浪腿 书页包",
+  "dsc": "打开获得《苍木破浪腿》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_PeachBlossomSong",
+  "name": "玄都吟 书页包",
+  "dsc": "打开获得《玄都吟》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_PhaselessSwordMight",
+  "name": "无相剑意 书页包",
+  "dsc": "打开获得《无相剑意》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ScatteredStarRain",
+  "name": "星离雨散镖 书页包",
+  "dsc": "打开获得《星离雨散镖》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ShadowyStrike",
+  "name": "太阴指 书页包",
+  "dsc": "打开获得《太阴指》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ShatteringJadeKnife",
+  "name": "碎玉刀法 书页包",
+  "dsc": "打开获得《碎玉刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_SixPhaseConfusion",
+  "name": "六相乱神 书页包",
+  "dsc": "打开获得《六相乱神》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_SpringAutumnSwordplay",
+  "name": "春秋剑法 书页包",
+  "dsc": "打开获得《春秋剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_SyncreticGoldRing",
+  "name": "六合吞金环 书页包",
+  "dsc": "打开获得《六合吞金环》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_TigerEndImpass",
+  "name": "虎破天罗枪 书页包",
+  "dsc": "打开获得《虎破天罗枪》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_TitanSword",
+  "name": "巨阙剑意 书页包",
+  "dsc": "打开获得《巨阙剑意》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_TriUnityRighteousPalm",
+  "name": "三才正意掌法 书页包",
+  "dsc": "打开获得《三才正意掌法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_VengeanceFinger",
+  "name": "睚眦剑指 书页包",
+  "dsc": "打开获得《睚眦剑指》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_WindController",
+  "name": "驭风手 书页包",
+  "dsc": "打开获得《驭风手》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_antiinvasionSing",
+  "name": "破虏吟 书页包",
+  "dsc": "打开获得《破虏吟》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_baguadaofa",
+  "name": "八卦刀法 书页包",
+  "dsc": "打开获得《八卦刀法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_baimangbianfa",
+  "name": "灵蟒鞭术 书页包",
+  "dsc": "打开获得《灵蟒鞭术》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_baiyuanjianfa",
+  "name": "白猿剑法 书页包",
+  "dsc": "打开获得《白猿剑法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_baiyuantongbeiquan",
+  "name": "白猿通背拳 书页包",
+  "dsc": "打开获得《白猿通背拳》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_bigDipperZenStick",
+  "name": "天罡禅武棍 书页包",
+  "dsc": "打开获得《天罡禅武棍》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_bloodbaneFrenzy",
+  "name": "血煞狂刀 书页包",
+  "dsc": "打开获得《血煞狂刀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_brightLunaSword",
+  "name": "月华剑法 书页包",
+  "dsc": "打开获得《月华剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_caiweijianfa",
+  "name": "采薇剑法 书页包",
+  "dsc": "打开获得《采薇剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_cangfengdaofa",
+  "name": "藏锋刀法 书页包",
+  "dsc": "打开获得《藏锋刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_canghubu",
+  "name": "藏狐步 书页包",
+  "dsc": "打开获得《藏狐步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_cangxueguyingshi",
+  "name": "苍雪孤鹰势 书页包",
+  "dsc": "打开获得《苍雪孤鹰势》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_changshengjue",
+  "name": "长生诀 书页包",
+  "dsc": "打开获得《长生诀》的武学书页 7 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_chilianlingbo",
+  "name": "赤练凌波 书页包",
+  "dsc": "打开获得《赤练凌波》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_chunyanggong",
+  "name": "纯阳功 书页包",
+  "dsc": "打开获得《纯阳功》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_closeShaveMagic",
+  "name": "天幸承仙术 书页包",
+  "dsc": "打开获得《天幸承仙术》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_damoshenchanzhangfa",
+  "name": "达摩神禅杖法 书页包",
+  "dsc": "打开获得《达摩神禅杖法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_dankuixuangong",
+  "name": "丹匮玄功 书页包",
+  "dsc": "打开获得《丹匮玄功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_deceiveHvnsFW",
+  "name": "弥天玄步 书页包",
+  "dsc": "打开获得《弥天玄步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_disartBlazClaw",
+  "name": "拆离折火爪 书页包",
+  "dsc": "打开获得《拆离折火爪》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_duantijing",
+  "name": "锻体经 书页包",
+  "dsc": "打开获得《锻体经》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_duohunmice",
+  "name": "夺魂秘册 书页包",
+  "dsc": "打开获得《夺魂秘册》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_eightGatLtaStaff",
+  "name": "八门八煞棍 书页包",
+  "dsc": "打开获得《八门八煞棍》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_esoterPrimordReturn",
+  "name": "玄冥归藏决 书页包",
+  "dsc": "打开获得《玄冥归藏决》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_essenceDevoured",
+  "name": "万毒蚀魄 书页包",
+  "dsc": "打开获得《万毒蚀魄》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_fanliangyidaofa",
+  "name": "反天常刀法 书页包",
+  "dsc": "打开获得《反天常刀法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_feixianjianfa",
+  "name": "飞仙剑法 书页包",
+  "dsc": "打开获得《飞仙剑法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_feiyingshisanshi",
+  "name": "飞影十三逝 书页包",
+  "dsc": "打开获得《飞影十三逝》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_fengbaojinxingqu",
+  "name": "风暴进行曲 书页包",
+  "dsc": "打开获得《风暴进行曲》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_fengshanjianfa",
+  "name": "封山剑法 书页包",
+  "dsc": "打开获得《封山剑法》的武学书页 2 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_flowCloudsInkSils",
+  "name": "流云墨影 书页包",
+  "dsc": "打开获得《流云墨影》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_forbearancePairSword",
+  "name": "隐龙出渊剑法 书页包",
+  "dsc": "打开获得《隐龙出渊剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_frenzBoneWhip",
+  "name": "狂骨鞭法 书页包",
+  "dsc": "打开获得《狂骨鞭法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_geludaofa",
+  "name": "问鼎刀法 书页包",
+  "dsc": "打开获得《问鼎刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_ghstStlHvnStep",
+  "name": "窃天鬼步 书页包",
+  "dsc": "打开获得《窃天鬼步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_grabwindtoadhand",
+  "name": "蟾影捕风手 书页包",
+  "dsc": "打开获得《蟾影捕风手》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_greenWindHuan",
+  "name": "青岚环诀 书页包",
+  "dsc": "打开获得《青岚环诀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hanbingguizhua",
+  "name": "寒冰鬼抓 书页包",
+  "dsc": "打开获得《寒冰鬼抓》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hanxuebianfa",
+  "name": "寒雪鞭法 书页包",
+  "dsc": "打开获得《寒雪鞭法》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_heishasishijiuzhua",
+  "name": "黑煞四十九爪 书页包",
+  "dsc": "打开获得《黑煞四十九爪》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hidingSkyStride",
+  "name": "天藏步 书页包",
+  "dsc": "打开获得《天藏步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_huagumianzhang",
+  "name": "蚀骨掌法 书页包",
+  "dsc": "打开获得《蚀骨掌法》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hualingliushuizhang",
+  "name": "花零流水掌 书页包",
+  "dsc": "打开获得《花零流水掌》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_huaxuyin",
+  "name": "华胥引 书页包",
+  "dsc": "打开获得《华胥引》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hujiadaofa1",
+  "name": "白衣卿相刀 书页包",
+  "dsc": "打开获得《白衣卿相刀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_hundLegPiercSoulHook",
+  "name": "百足刺魂钩 书页包",
+  "dsc": "打开获得《百足刺魂钩》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_immolCallMystic",
+  "name": "丰沮道藏 书页包",
+  "dsc": "打开获得《丰沮道藏》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_innatePointSwitch",
+  "name": "易天诀 书页包",
+  "dsc": "打开获得《易天诀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_itavanaBreakBarrier",
+  "name": "寒林尊破障 书页包",
+  "dsc": "打开获得《寒林尊破障》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiangshibufa",
+  "name": "僵尸步法 书页包",
+  "dsc": "打开获得《僵尸步法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiangxingpoegou",
+  "name": "将行破恶钩 书页包",
+  "dsc": "打开获得《将行破恶钩》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiayishengong",
+  "name": "焕衣神功 书页包",
+  "dsc": "打开获得《焕衣神功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jincuodaofa",
+  "name": "金错刀法 书页包",
+  "dsc": "打开获得《金错刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jingbogunfa",
+  "name": "惊波棍法 书页包",
+  "dsc": "打开获得《惊波棍法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jingxinjing",
+  "name": "镜心经 书页包",
+  "dsc": "打开获得《镜心经》的武学书页 7 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiugongliuhezhang",
+  "name": "九宫五行掌 书页包",
+  "dsc": "打开获得《九宫五行掌》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiulongbianfa",
+  "name": "九龙鞭法 书页包",
+  "dsc": "打开获得《九龙鞭法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiutianxianglongtui",
+  "name": "九天翔龙腿 书页包",
+  "dsc": "打开获得《九天翔龙腿》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_jiuyinbaituopian",
+  "name": "阴符鸩羽篇 书页包",
+  "dsc": "打开获得《阴符鸩羽篇》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_kusangbangfa",
+  "name": "啼血棒法 书页包",
+  "dsc": "打开获得《啼血棒法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_kwTransform",
+  "name": "溯源诀 书页包",
+  "dsc": "打开获得《溯源诀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_liehuobianfa",
+  "name": "烈火鞭法 书页包",
+  "dsc": "打开获得《烈火鞭法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_lingxiaoxinfa",
+  "name": "凌霄心法 书页包",
+  "dsc": "打开获得《凌霄心法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_lingxiyizhi",
+  "name": "灵羽一指 书页包",
+  "dsc": "打开获得《灵羽一指》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_lingyuanxinfa",
+  "name": "灵元心法 书页包",
+  "dsc": "打开获得《灵元心法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_liushiyunxingshenfa",
+  "name": "流石陨星身法 书页包",
+  "dsc": "打开获得《流石陨星身法》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_meihuashengong",
+  "name": "傲梅诀 书页包",
+  "dsc": "打开获得《傲梅诀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_mengtianzhang",
+  "name": "梦天掌 书页包",
+  "dsc": "打开获得《梦天掌》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_meridianConvert",
+  "name": "洞元录 书页包",
+  "dsc": "打开获得《洞元录》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_mortalAnnals",
+  "name": "浮世录 书页包",
+  "dsc": "打开获得《浮世录》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_niyangong",
+  "name": "逆焰功 书页包",
+  "dsc": "打开获得《逆焰功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_peripateticismgun",
+  "name": "逍遥棍法 书页包",
+  "dsc": "打开获得《逍遥棍法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_purifyHellAxe",
+  "name": "罗刹诛罪斧 书页包",
+  "dsc": "打开获得《罗刹诛罪斧》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_purifyMind",
+  "name": "焚净经 书页包",
+  "dsc": "打开获得《焚净经》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qianhunlie",
+  "name": "千魂裂 书页包",
+  "dsc": "打开获得《千魂裂》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qianlongfeidun",
+  "name": "潜龙飞遁 书页包",
+  "dsc": "打开获得《潜龙飞遁》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qijingjianzhang",
+  "name": "棋经剑掌 书页包",
+  "dsc": "打开获得《棋经剑掌》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qingdishengong",
+  "name": "青帝神功 书页包",
+  "dsc": "打开获得《青帝神功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qingfengbufa",
+  "name": "清风步法 书页包",
+  "dsc": "打开获得《清风步法》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qinlonggong",
+  "name": "御龙功 书页包",
+  "dsc": "打开获得《御龙功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qishadaofa",
+  "name": "七杀刀法 书页包",
+  "dsc": "打开获得《七杀刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_qixingmizongbu",
+  "name": "七星迷踪步 书页包",
+  "dsc": "打开获得《七星迷踪步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_sanshoubapu",
+  "name": "散手八扑 书页包",
+  "dsc": "打开获得《散手八扑》的武学书页 2 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_shengongguifu",
+  "name": "神工鬼斧 书页包",
+  "dsc": "打开获得《神工鬼斧》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_shenxingbaibian",
+  "name": "神行天步 书页包",
+  "dsc": "打开获得《神行天步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_shockmountaintoadleg",
+  "name": "地蟾镇山腿 书页包",
+  "dsc": "打开获得《地蟾镇山腿》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_soulBreakInFlash",
+  "name": "三息断魂 书页包",
+  "dsc": "打开获得《三息断魂》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_soulSevFixSun",
+  "name": "断魂定巽指 书页包",
+  "dsc": "打开获得《断魂定巽指》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_soulStepStride",
+  "name": "踏魂虚渡步 书页包",
+  "dsc": "打开获得《踏魂虚渡步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_spiritBindCircles",
+  "name": "三魂归阴环 书页包",
+  "dsc": "打开获得《三魂归阴环》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_stygSoulGraspClaw",
+  "name": "催魂冥爪 书页包",
+  "dsc": "打开获得《催魂冥爪》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_taixuangong",
+  "name": "太玄经 书页包",
+  "dsc": "打开获得《太玄经》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_takongxubu",
+  "name": "虚空踏步 书页包",
+  "dsc": "打开获得《虚空踏步》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tiancantuifa",
+  "name": "天残腿法 书页包",
+  "dsc": "打开获得《天残腿法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianleipo",
+  "name": "天雷破 书页包",
+  "dsc": "打开获得《天雷破》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianlongchangong",
+  "name": "天龙禅功 书页包",
+  "dsc": "打开获得《天龙禅功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianmozhi",
+  "name": "天魔指 书页包",
+  "dsc": "打开获得《天魔指》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tiannvsanhuashou",
+  "name": "天女散花手 书页包",
+  "dsc": "打开获得《天女散花手》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianwangbuxinzhenfa",
+  "name": "阎罗刺魂针法 书页包",
+  "dsc": "打开获得《阎罗刺魂针法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianyanxinjing",
+  "name": "天衍心经 书页包",
+  "dsc": "打开获得《天衍心经》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tianzhufozhi",
+  "name": "天竺无量指 书页包",
+  "dsc": "打开获得《天竺无量指》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tiexueshijian",
+  "name": "铁血誓剑 书页包",
+  "dsc": "打开获得《铁血誓剑》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_tingfengjing",
+  "name": "听风经 书页包",
+  "dsc": "打开获得《听风经》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_vastBlade",
+  "name": "溟涨刀法 书页包",
+  "dsc": "打开获得《溟涨刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wangshenggong",
+  "name": "往生功 书页包",
+  "dsc": "打开获得《往生功》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wuhenjin",
+  "name": "无痕劲 书页包",
+  "dsc": "打开获得《无痕劲》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wuhuduanmendao",
+  "name": "五虎断门刀 书页包",
+  "dsc": "打开获得《五虎断门刀》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wulangbaguagun",
+  "name": "五郎八卦棍 书页包",
+  "dsc": "打开获得《五郎八卦棍》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wushashenzhang",
+  "name": "五煞神掌 书页包",
+  "dsc": "打开获得《五煞神掌》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wuxingdunfa",
+  "name": "五行遁法 书页包",
+  "dsc": "打开获得《五行遁法》的武学书页 1 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wuxingquan",
+  "name": "五行拳 书页包",
+  "dsc": "打开获得《五行拳》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_wuxudaofa",
+  "name": "戊戌刀法 书页包",
+  "dsc": "打开获得《戊戌刀法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xiangmashu",
+  "name": "相马术 书页包",
+  "dsc": "打开获得《相马术》的武学书页 1 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xiangmozhangfa",
+  "name": "镇恶杖法 书页包",
+  "dsc": "打开获得《镇恶杖法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xianyindaofa",
+  "name": "弦音刀法 书页包",
+  "dsc": "打开获得《弦音刀法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xiaolifeidao",
+  "name": "探花飞刀 书页包",
+  "dsc": "打开获得《探花飞刀》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xiaoyaowuxiangjian",
+  "name": "逍遥无相剑 书页包",
+  "dsc": "打开获得《逍遥无相剑》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xikuangyijuan",
+  "name": "西狂遗卷 书页包",
+  "dsc": "打开获得《西狂遗卷》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xinbawangqiangfa",
+  "name": "霸王枪法 书页包",
+  "dsc": "打开获得《霸王枪法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xinmingyugong",
+  "name": "天机诀 书页包",
+  "dsc": "打开获得《天机诀》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_xuanmingshenzhang",
+  "name": "夜冥霜掌 书页包",
+  "dsc": "打开获得《夜冥霜掌》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yangjiaqiangfa",
+  "name": "杨家枪法 书页包",
+  "dsc": "打开获得《杨家枪法》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yanshuangfei",
+  "name": "燕双飞 书页包",
+  "dsc": "打开获得《燕双飞》的武学书页 3 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yanyunpiaomiaobufa",
+  "name": "烟云缥缈步法 书页包",
+  "dsc": "打开获得《烟云缥缈步法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yechagunfa",
+  "name": "小夜叉棍法 书页包",
+  "dsc": "打开获得《小夜叉棍法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yidaoliu",
+  "name": "一刀流 书页包",
+  "dsc": "打开获得《一刀流》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yilanshizhang",
+  "name": "猗兰十章 书页包",
+  "dsc": "打开获得《猗兰十章》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yinfengzhua",
+  "name": "哭魂夜爪 书页包",
+  "dsc": "打开获得《哭魂夜爪》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yinyangdaoluanrenfa",
+  "name": "天地乱序刃法 书页包",
+  "dsc": "打开获得《天地乱序刃法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yinyangguiyihuan",
+  "name": "阴阳归一环 书页包",
+  "dsc": "打开获得《阴阳归一环》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yirongshu",
+  "name": "易容术 书页包",
+  "dsc": "打开获得《易容术》的武学书页 1 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yuanyanglianhuantui",
+  "name": "鸳鸯连环腿 书页包",
+  "dsc": "打开获得《鸳鸯连环腿》的武学书页 2 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yuenvjianfa",
+  "name": "越女剑法 书页包",
+  "dsc": "打开获得《越女剑法》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_yuxianjue2",
+  "name": "羽仙诀 书页包",
+  "dsc": "打开获得《羽仙诀》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zhengaoxuanjing",
+  "name": "振槁玄经 书页包",
+  "dsc": "打开获得《振槁玄经》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zhouyukuangfengfu",
+  "name": "骤雨狂风斧 书页包",
+  "dsc": "打开获得《骤雨狂风斧》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zhuiyingsuifengqiang",
+  "name": "追影随风枪 书页包",
+  "dsc": "打开获得《追影随风枪》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zhuxianqinyin",
+  "name": "朱弦琴音 书页包",
+  "dsc": "打开获得《朱弦琴音》的武学书页 5 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zouxueshisijing",
+  "name": "走穴十四经 书页包",
+  "dsc": "打开获得《走穴十四经》的武学书页 2 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_books_zuibaxiangunfa",
+  "name": "醉八仙棍法 书页包",
+  "dsc": "打开获得《醉八仙棍法》的武学书页 4 种 ×5（只发这一门，不占背包格，在书箱里学）。想集齐别的武学就买对应那门，可重复购买。",
+  "price": 1,
+  "group": "books"
+ },
+ {
+  "key": "testpack_dreamsupply",
+  "name": "梦境补给礼盒",
+  "dsc": "江湖异宝，梦中因缘。打开随机获得五类梦境补给（回血回内的丹药、异宝等）各五个，自动放进你名下的梦内行囊，下次入梦随行。可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_dreamtreasure",
+  "name": "梦境寻宝礼包",
+  "dsc": "内有碎银一万两，及铜环钥、百解钥各三把。打开即记入名下，下次入梦自动放进你的梦内背包。可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_dreamlamp",
+  "name": "续魂灯礼包",
+  "dsc": "续魂灯×3。梦内气血归零时自动消耗一盏原地满状态复活（梦境不会重置）；想主动重置梦境的玩家请勿购买或先用完。打开即记入名下，下次入梦自动随行。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "testpack_clearbag",
+  "name": "行囊清理符",
+  "dsc": "一张画着聚宝盆的符纸。使用后可将行囊中所有可出售的物品一次性卖成银钱（杂物随之清出背包）；任务物品、神兵、身上装备与准备中的兵器会保留。可重复购买。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "baidupu1",
+  "name": "百毒谱宝箱",
+  "dsc": "这是一个宝箱，里面装有百毒谱（医圣余光白所著毒术书籍，放入书匣研读可提升江湖毒术）。打开获得《百毒谱》×1。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "drugyaonang",
+  "name": "余光白的药囊",
+  "dsc": "医圣余光白用过的药囊，里面收集了一些常见的毒药药材。打开获得：曼陀罗花×5、虞美人×5、甘草×10、千金子×5、半夏×5、防风×5。",
+  "price": 1,
+  "group": "resource"
+ },
+ {
+  "key": "sancaidan",
+  "name": "三才丹",
+  "dsc": "一颗红色的丹药，散发着清香。经脉培元时使用可不消耗真气重新培元一个经脉天赋（培元界面自动消耗）。",
+  "price": 1,
+  "group": "general"
+ },
+ {
+  "key": "dingzhiwan",
+  "name": "定志丸",
+  "dsc": "经脉培元时使用的丹药，每服用 21 颗提高一档获得特殊经脉天赋的几率（需至少传承一次；培元界面自动消耗）。",
+  "price": 1,
+  "group": "general"
+ }
+]

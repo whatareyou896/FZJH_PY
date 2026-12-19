@@ -1,0 +1,63 @@
+{
+ "_captured_at_utc": "2026-10-20T22:46:33Z",
+ "_source": "fz_official_capture (protocol-probe)",
+ "endpoints": {
+  "/api/v5/get_applestore_list": {
+   "captured_at_utc": "2026-10-20T22:46:33Z",
+   "host": "android.fzjh.xiaohoutiaotiao.com",
+   "method": "GET",
+   "payload": {
+    "errcode": 0,
+    "data": {
+     "store_status": "OPEN",
+     "list": [
+      {
+       "id": 1,
+       "name": "一袋元宝",
+       "dsc": "+100",
+       "price": "6元",
+       "key": "com.mkjump.mud.product1",
+       "real_price": 6,
+       "yuanbao": 100
+      },
+      {
+       "id": 2,
+       "name": "一盒元宝",
+       "dsc": "+320",
+       "price": "18元",
+       "key": "com.mkjump.mud.product2",
+       "real_price": 18,
+       "yuanbao": 320
+      },
+      {
+       "id": 3,
+       "name": "鳌拜的私房钱",
+       "dsc": "+1080",
+       "price": "60元",
+       "key": "com.mkjump.mud.product3",
+       "real_price": 60,
+       "yuanbao": 1080
+      },
+      {
+       "id": 4,
+       "name": "秦王的宝藏",
+       "dsc": "+3200",
+       "price": "168元",
+       "key": "com.mkjump.mud.product4",
+       "real_price": 168,
+       "yuanbao": 3200
+      }
+     ],
+     "discount": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2
+     },
+     "eleven": 1
+    },
+    "rand_t": 1792536399.5088
+   }
+  }
+ }
+}
