@@ -1255,12 +1255,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client/core/boot.py 修 download_role()：真实私服 download_user_file_2 响应外层 net.decrypt 后，doc[\"data\"] 仍是 JHHU02/FZJH03 二次加密串（以 465a4a483033 开头，即 hex(\"FZJH03\")），当前直接 json.loads(doc[\"data\"]) 会 JSONDecodeError。修法：若 data 是 str 且以 465a4a483033 开头则再 net.decrypt(data) 后 json.loads；否则维持现状（str 直接 loads / list 直接用）。参考 pc_client/core/e2e.py login_download() 的正确写法。只改 pc_client/core/boot.py，改完跑 D:/software/python/python pc_client/probes/boot/run.py 与 D:/software/python/python pc_client/core/e2e.py 均 rc=0。",
       "verify": "D:/software/python/python pc_client/probes/boot/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "core-hotfix",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 10:32",
+      "submitted_at": "2026-12-20 10:35",
+      "closed_at": "2026-12-20 10:36",
       "notes": [
         "2026-12-20 10:05 总头开卡（R18）：INT-01 联调发现 boot.py:download_role 未对 JHHU02 二次加密 data 再解密，真实私服路径必崩（e2e 已用正确逻辑验证 21 项 PASS）。"
       ]
@@ -1386,10 +1386,10 @@
       ],
       "prompt": "依据 QA 审计 P1④/R16：在 E:/PythonProject/fzjh_re/pc_client 新增 probes/_common.py（提供 LocalServer/port_open/chk/sec/read_contract 等公共件，路径由 __file__ 推导），然后把 probes/{activity,biwu,boot,homeland,net,replay}/run.py 中的重复 LocalServer 与重复 chk/sec 定义迁移复用（输出文案与断言数保持不变，只允许等价重构；不得改断言语义/减少断言）；同时去掉硬编码 E:/PythonProject/fzjh_re 默认路径（bootstrap.lua:19、shims/00_env.lua:114、probes/fight/run.py:43、probes/ui/fight_demo.py:52），统一走模块位置/环境变量推导。注意 probes/ui/run.py 归 UI-03H 已修，不要改它。验收：run_tests.py 全量 PASS rc=0 + 上述 grep 断言 + 换 cwd 运行 loader PASS。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
-      "state": "todo",
-      "owner": null,
+      "state": "claimed",
+      "owner": "int-05",
       "blocked": null,
-      "claimed_at": null,
+      "claimed_at": "2026-12-20 10:32",
       "submitted_at": null,
       "closed_at": null,
       "notes": [
@@ -1433,5 +1433,5 @@
       ]
     }
   ],
-  "updated": "2026-12-20 10:29"
+  "updated": "2026-12-20 10:36"
 }

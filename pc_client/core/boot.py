@@ -250,7 +250,13 @@ class BootRuntime:
             if int(doc.get('errcode') or 0) != 0:
                 self._step('download_user_file_2', False, 'errcode=%s（无存档）' % doc.get('errcode'))
                 raise RuntimeError('download_user_file_2 errcode=%s' % doc.get('errcode'))
-            arr = _json.loads(doc['data']) if isinstance(doc.get('data'), str) else doc.get('data')
+            # 接口差异：download_user_file_2 的 data 是 JHHU02/FZJH03 二次加密串
+            # （hex("FZJH03") = 465a4a483033 开头），需再 net.decrypt 一次才是 [{role}]。
+            # 明文字符串 / 已是 list 保持原兼容（对齐 core/e2e.py login_download）。
+            data = doc.get('data')
+            if isinstance(data, str) and data.startswith('465a4a483033'):
+                data = net.decrypt(data)
+            arr = _json.loads(data) if isinstance(data, str) else data
             role_data = arr[0] if isinstance(arr, list) and arr else (arr if isinstance(arr, dict) else None)
             if not isinstance(role_data, dict):
                 self._step('download_user_file_2', False, 'role_data 非对象')
