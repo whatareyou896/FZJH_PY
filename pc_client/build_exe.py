@@ -41,6 +41,16 @@ def _p(*parts):
     return os.path.join(*parts)
 
 
+def source_commit():
+    """当前源码 commit hash（R26 对冲：dist 与源码版本一致性标记）。"""
+    try:
+        r = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
+                           capture_output=True, text=True, timeout=10)
+        return (r.stdout or '').strip() if r.returncode == 0 else 'unknown'
+    except Exception:  # noqa: BLE001
+        return 'unknown'
+
+
 def check_prereq():
     """返回 (ok, 说明)。"""
     problems = []
@@ -81,10 +91,17 @@ def build():
         return 1
 
     # 1) PyInstaller onedir 冻结
+    #    UI-05Z：输出到全新 stage 目录再覆盖式合入 APPDIR —— PyInstaller 的 COLLECT
+    #    对已存在的 dist/FZJHClient 会整目录删除（4737 文件），触发 bulk-delete 守卫。
+    #    stage 目录带时间戳保证每次全新（无删除），合入用 copytree(dirs_exist_ok)。
+    import time as _time
+    stamp = _time.strftime('%Y%m%d_%H%M%S')
+    stage = _p(DIST, '_stage_%s' % stamp)
+    build_wp = _p(BUILD, 'wp_%s' % stamp)
     cmd = [
         PYTHON, '-m', 'PyInstaller',
         '--noconfirm', '--onedir',
-        '--distpath', DIST, '--workpath', BUILD,
+        '--distpath', stage, '--workpath', build_wp,
         '--specpath', PACKAGING,
         '--name', 'FZJHClient',
         '--paths', HERE,
@@ -98,21 +115,30 @@ def build():
         '--hidden-import', 'PyQt5.QtWidgets',
         _p(PACKAGING, 'main.py'),
     ]
-    print('[build] 运行 PyInstaller（onedir）…')
+    print('[build] 运行 PyInstaller（onedir）→ stage %s…' % stage)
     r = subprocess.run(cmd, cwd=ROOT)
     if r.returncode != 0:
         print('[build] PyInstaller 失败 rc=%d' % r.returncode)
         return r.returncode
+    staged_app = _p(stage, 'FZJHClient')
+    staged_exe = _p(staged_app, 'FZJHClient.exe')
+    if not os.path.isfile(staged_exe):
+        print('[build] 未生成 %s' % staged_exe)
+        return 1
+    # 覆盖式合入目标目录（不删除旧文件；同名文件被新版覆盖）
+    print('[build] 覆盖式合入 %s（不整目录删除）…' % APPDIR)
+    os.makedirs(APPDIR, exist_ok=True)
+    shutil.copytree(staged_app, APPDIR, dirs_exist_ok=True)
     if not os.path.isfile(EXE):
-        print('[build] 未生成 %s' % EXE)
+        print('[build] 合入后未生成 %s' % EXE)
         return 1
 
     # 2) 复制原版 Lua 源码树到 exe 同级（只读；loader.ROOT=exe 同级 → 命中）
-    if os.path.isdir(ASSETS_DST):
-        shutil.rmtree(ASSETS_DST, ignore_errors=True)
+    #    UI-05Z：改为覆盖式（dirs_exist_ok），不做整目录 rmtree —— 避免 bulk-delete 守卫
+    #    误伤（INT-04H 同类修复）。assets 源稳定、文件名不变，覆盖同名即可。
     os.makedirs(os.path.dirname(ASSETS_DST), exist_ok=True)
     print('[build] 复制 apk_decrypted/assets → exe 同级（约 150M，稍候）…')
-    shutil.copytree(ASSETS_SRC, ASSETS_DST)
+    shutil.copytree(ASSETS_SRC, ASSETS_DST, dirs_exist_ok=True)
 
     # 3) 复制 packaged assets（INT-04 产物，可选；UI 图标降级用）
     packed_assets = _p(HERE, 'assets')
@@ -120,9 +146,19 @@ def build():
         shutil.copytree(packed_assets, _p(APPDIR, 'assets'),
                         dirs_exist_ok=True, ignore=shutil.ignore_patterns('.tmp_build'))
 
+    # 4) 源码版本标记（R26：dist 与源码 commit 一致性）
+    commit = source_commit()
+    with open(_p(APPDIR, 'BUILD_INFO.txt'), 'w', encoding='utf-8') as f:
+        f.write('source_commit=%s\n' % commit)
+        f.write('built_at=%s\n' % subprocess.run(
+            ['git', 'log', '-1', '--format=%ci'], cwd=ROOT,
+            capture_output=True, text=True).stdout.strip())
+        f.write('note=fzjh PC client onedir build; assets copied from apk_decrypted\n')
+
     size_mb = sum(os.path.getsize(_p(dp, f)) / 1024 / 1024
                   for dp, _, fs in os.walk(APPDIR) for f in fs)
     print('[build] 完成：%s（%.1f MB）' % (EXE, size_mb))
+    print('[build] source_commit=%s（见 BUILD_INFO.txt）' % commit)
     print('[build] 双击 %s 启动；自检：设 QT_QPA_PLATFORM=offscreen 后加 --smoke 参数。' % EXE)
     return 0
 

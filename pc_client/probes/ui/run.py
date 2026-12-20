@@ -877,6 +877,78 @@ __RET.bought_name=bl[1] and bl[1].name or ""
     return 0 if not FAILURES else 1
 
 
+def main_panels_all():
+    """UI-05Z 聚合收口：逐个真实执行 UI-01 默认 + A/B + lt_a..lt_h 八探针。
+
+    用子进程执行（各探针有独立 FAILURES/OKS 与 QApplication，避免同进程状态污染），
+    捕获各自 stdout 解析 RESULT 行的项数，汇总 PASS/FAIL 与逐组项数。
+    """
+    import re
+    import subprocess
+
+    py = sys.executable
+    here = os.path.dirname(os.path.abspath(__file__))     # pc_client/probes/ui
+    client = os.path.dirname(os.path.dirname(here))       # pc_client/
+    env = os.environ.copy()
+    env['QT_QPA_PLATFORM'] = 'offscreen'
+
+    # (标签, 命令, 期望项数 or None=不严格校验)
+    # 注：A/B 分支项数随 UI-03H 返工已增至 29/52（历史值 26/36），
+    #     故不设硬期望，只汇总真实项数；lt_a..h 各自 RESULT 行带项数。
+    groups = [
+        ('UI-01 默认', [py, os.path.join(here, 'run.py')], None),
+        ('UI-02 A', [py, os.path.join(here, 'run.py'), '--panels', 'A'], None),
+        ('UI-03 B', [py, os.path.join(here, 'run.py'), '--panels', 'B'], None),
+    ]
+    for tag, mod in [
+        ('A 武学养成', 'lt_a_cultivation'),
+        ('B 家园生活', 'lt_b_homeland'),
+        ('C 比武PVP', 'lt_c_pvp'),
+        ('D 挑战梦境', 'lt_d_challenge'),
+        ('E 图鉴棋牌', 'lt_e_collection'),
+        ('F 经济长尾', 'lt_f_economy'),
+        ('G 社交系统', 'lt_g_misc'),
+        ('H 扫尾弹窗', 'lt_h_sweep'),
+    ]:
+        groups.append(('UI-05' + tag, [py, os.path.join(here, mod + '.py')], None))
+
+    print('== UI-05Z 聚合收口：--panels all（逐个真实执行 11 组）==')
+    results = []
+    for label, cmd, expect in groups:
+        t0 = time.time()
+        try:
+            r = subprocess.run(cmd, cwd=client, env=env, capture_output=True, timeout=180)
+            out = (r.stdout or b'') + (r.stderr or b'')
+            text = out.decode('utf-8', errors='replace')
+            rc = r.returncode
+        except Exception as exc:  # noqa: BLE001
+            text, rc = repr(exc), -1
+        # 解析 RESULT 行：PASS（N 项通过 / M 项失败）或 RESULT: PASS / FAIL（UI-01/A/B 格式）
+        m = re.search(r'RESULT:\s*(PASS|FAIL)[^\d]*(\d+)?\s*项通过', text)
+        if m:
+            status, n = m.group(1), int(m.group(2) or 0)
+        else:
+            m2 = re.search(r'RESULT:\s*(PASS|FAIL)', text)
+            status = m2.group(1) if m2 else 'FAIL'
+            # A/B/默认分支用 check()/[PASS] 行，统计真实项数
+            n = text.count('[PASS]')
+        ok = (rc == 0 and status == 'PASS' and (expect is None or n == expect))
+        results.append((label, ok, rc, status, n, expect, time.time() - t0))
+        print('  [%s] %-16s rc=%d %s %d 项%s（%.1fs）' % (
+            'OK' if ok else 'FAIL', label, rc, status, n,
+            ('/期望%d' % expect) if expect else '', time.time() - t0))
+        if not ok:
+            tail = '\n'.join(text.strip().splitlines()[-6:])
+            print('      | ' + tail.replace('\n', '\n      | '))
+
+    bad = [r for r in results if not r[1]]
+    total = sum(r[4] for r in results)
+    print('\n汇总: %d 组执行，%d 组 PASS，%d 组 FAIL，累计 %d 项自检' % (
+        len(results), len(results) - len(bad), len(bad), total))
+    print('RESULT: %s' % ('PASS' if not bad else 'FAIL'))
+    return 0 if not bad else 1
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     if '--panels' in args:
@@ -886,4 +958,6 @@ if __name__ == '__main__':
             sys.exit(main_panels())
         if kind == 'B':
             sys.exit(main_panels_b())
+        if kind == 'all':
+            sys.exit(main_panels_all())
     sys.exit(main())

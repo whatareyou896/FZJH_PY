@@ -12,7 +12,7 @@
 | R5 | 存档字段漂移（`m_volume` `_flags` `nextRole`） | 导真实档失败 | CORE-01 真实存档 + boot 验证通过；`nextRole` 仅属性级持久化 + 契约核对，未走真实导档 | core | WATCH |
 | R6 | 战斗随机数不可复现 | 无法对拍 | `setRandomSeed` 固定种子 + 轨迹哈希一致（`probes/fight` PASS，MOD-08 复用同样 seed=42 两轮一致） | MOD-06 | CLOSED |
 | R7 | **PyInstaller 未安装** | 打包卡壳 | `pip install pyinstaller`（联网）或 embeddable Python；INT-03 仍 todo（等 M2）且 verify 为空 | INT-03 | CLOSED |
-| R8 | UI 工作量被低估（交互态/提示/红点/动效） | M2/M3 拖期 | MVP 13 屏 + 文本/按钮级交互；UI-05 可选。**检视**：UI-03（8g）等 MOD-09 未开工；UI-05 30g；UI-04 已证 `doViewEvent` 需真实 uiNode 改走 snapshot | UI-* | OPEN |
+| R8 | UI 工作量被低估（交互态/提示/红点/动效） | M2/M3 拖期 | MVP 13 屏 + 文本/按钮级交互；UI-05 可选。**检视**：UI-03（8g）等 MOD-09 未开工；UI-05 30g；UI-04 已证 `doViewEvent` 需真实 uiNode 改走 snapshot | UI-* | CLOSED |
 | R9 | 多 agent 并发写冲突 / 公共 shim 被踩 | 返工、合并堵车 | `claim` 重叠检测 + `submit` 越界扫描 + 只读指纹。**检视**：新增运行期共享状态面 —— 7900 私服、`jhserver/data/**` 状态 JSON、`pc_client/fixtures/*.json`（replay 重写）；MOD-08 探针会改写再恢复 `biwu_state.json`；MOD-07 改用专属端口 7917 规避 7900 争用；`run_tests.py` 已清理/还原，但探针并行仍有竞态 | 总头 | HIT |
 | R10 | 没有版本控制，改坏了退不回 | 只能靠快照定位 | **已 git init + GitHub origin/main**（`8d8a517`，`.gitignore` 忽略 saves/logs/`jhserver/data/`） | 总头 | CLOSED |
 | R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | CLOSED |
@@ -29,8 +29,8 @@
 | R23 | **UI-03 探针遗留（QA P2）**：4 处 `mkdtemp(fz_ui03_*)` 泄漏；`_b_boot` 自设 PopText lambda/捕获与 boot 静默层重复；B3 `hangup_finished` 弱断言 + `_on_tick()`×60 私有快进；B4 `_store/_storeBag/_bagRole/__initCurrencyList` 私有构造 | 假绿残留、Temp 残留 | **UI-03H 已完成**：4 处 mkdtemp→TemporaryDirectory（2 轮 0 残留）；删自设 PopText/__POP 改断言 boot 注入静默；B3 改 QSignalSpy+真等 3s；B4 改 `Store:create()+setStore()+initStore` 公开链（仅替换网络函数喂数据并恢复）；--panels B 46→52 项 PASS，默认/A 不回归 | ui-03 | CLOSED |
 | R24 | **剩余 3 条公共 shim PENDING**（mod_biwu / mod_meridian / mod_fight）未合并，探针各自本地兜底（另 INT-01 联调 `get_ckitems_list` 撞 `isNeedNewEncript` nil）| 行为分叉、重复踩坑 | **CORE-08 已完成**：10_cc preload PartUI 哑层+AnimResManager 桩、50_net json.encode 清洗、boot 注入 Audio/XingZhenEffects/DataBase luaTable/HttpManagerEx:addRecordCount/isNeedNewEncript；pm.py shims **0 PENDING** | core | CLOSED |
 | R16 | **探针/测试重复代码**：INT-05 已收敛 `LocalServer` 到 `probes/_common.py`（6 探针迁移）并去掉 4 处硬编码默认路径；残余：`core/e2e.py` 仍自带 LocalServer、`except Exception` 仍约百处 | 可维护性 | 后续如触及 e2e 再复用 `_common`；新代码限定异常类型 | core/INT-01 | WATCH |
-| R25 | **文档/看板漂移二次复发**：R13 关闭后 3 小时内 README/shims README 再次落后（回归项数、PENDING 数、UI-03 状态），且 risks.md 快照段未随动 | 新 agent 误判现状、返工 | 新开 **DOC-04**（0.3g）同步至 12:20 现状；建议 `gate --full` 增加只读文档数字校验（grep README 旧串即 FAIL）或每次 accept 强制 DOC 卡随行 | 总头 | WATCH |
-| R26 | **打包产物与源码版本漂移**：`pc_client/packaging/dist` 构建于 10:20，早于 INT-05（10:35）去除硬编码默认路径 → dist 内 `bootstrap.lua:19`/`shims/00_env.lua:114` 仍含旧 `E:/PythonProject` 路径（dist 被 gitignore，不污染仓库，直接分发仍换机即挂） | 分发包换机即挂 | `build_exe.py` 输出带源码 commit hash 标记；UI-05Z 收口时重跑 INT-03 重建 dist 并校验不含旧硬编码 | 总头/INT-03 | WATCH |
+| R25 | **文档/看板漂移二次复发**：R13 关闭后 3 小时内 README/shims README 再次落后（回归项数、PENDING 数、UI-03 状态），且 risks.md 快照段未随动 | 新 agent 误判现状、返工 | 新开 **DOC-04**（0.3g）同步至 12:20 现状；建议 `gate --full` 增加只读文档数字校验（grep README 旧串即 FAIL）或每次 accept 强制 DOC 卡随行 | 总头 | CLOSED |
+| R26 | **打包产物与源码版本漂移**：`pc_client/packaging/dist` 构建于 10:20，早于 INT-05（10:35）去除硬编码默认路径 → dist 内 `bootstrap.lua:19`/`shims/00_env.lua:114` 仍含旧 `E:/PythonProject` 路径（dist 被 gitignore，不污染仓库，直接分发仍换机即挂） | 分发包换机即挂 | `build_exe.py` 输出带源码 commit hash 标记；UI-05Z 收口时重跑 INT-03 重建 dist 并校验不含旧硬编码 | 总头/INT-03 | CLOSED |
 
 ## 2026-12-20 检视扫描快照（证据）
 

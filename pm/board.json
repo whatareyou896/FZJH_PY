@@ -944,19 +944,16 @@
       ],
       "prompt": "从 res/Layer 的目录清单按优先级逐屏补面板（每屏一个任务切块）：神兵 ShenBing、自创 SelfCreatedSkillUI、家园 HomelandUI、梦境 DreamWorldUI、比武 BiWuUI、师门 TeacherBuildUI/TeacherTask、图鉴 TuJianUI、挑战 ChallengeMapUI、科举 ExamUI、赌坊 GamblingHouseUI、象棋 ChessboardUI、论剑 LunJianUI、邮件 MailBoxUI、部分弹窗 Dialog。每屏 1 个文件 pc_client/ui/panels/<name>.py，验收=可打开+读数据+核心按钮生效。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
-      "state": "todo",
-      "owner": null,
-      "blocked": {
-        "reason": "已拆分为 UI-05A..H + UI-05Z（见 pm/plans/UI-05-split.md）；母卡估时 0（30.0g 守恒在子卡），不再直接领取",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "state": "done",
+      "owner": "lead",
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
-      "closed_at": null,
+      "closed_at": "2026-12-20 13:35",
       "notes": [
         "2026-12-20 08:25 总头检视（R8/R16）：M3 后按屏拆卡再派（30g 不可整卡交单会话）；与 UI-03 共用 pc_client/ui/panels/** 禁止并行；复用 UI-01 widgets/INT-04 index.json；每屏验收为真实交互断言。",
-        "2026-12-20 11:25 总头：按 pm/plans/UI-05-split.md 拆卡（A–H 8 组 + Z 聚合，30.0g 守恒）；子卡等 M3 后 unblock 派发。"
+        "2026-12-20 11:25 总头：按 pm/plans/UI-05-split.md 拆卡（A–H 8 组 + Z 聚合，30.0g 守恒）；子卡等 M3 后 unblock 派发。",
+        "2026-12-20 13:35 总头收尾：全部子卡 UI-05A–H + UI-05Z 已验收 done，母卡（0g 占位）归档 done。"
       ]
     },
     {
@@ -1769,12 +1766,12 @@
       ],
       "prompt": "聚合收口卡（依赖 UI-05A..H 全 done）。① pc_client/probes/ui/run.py 增 --panels all：逐个真实执行 UI-01 默认 + UI-02(A) + UI-03(B) + lt_a..lt_h 八组探针并汇总各组项数（A26/B36/C39/D27 + E/F/G/H 实际项数），默认无参分支保持 UI-01 原检查不动；② panels/__init__.py 导出全部新 panel 与分组常量；③ run_tests.py TESTS 增加 ui_panels_all（27→28 项，超时给足），更新 test_report.md；④ QA 审计 1200 P2②：修 probes/ui/lt_a_cultivation.py 的恒真 [辅助]（ActiveSkillPracticeModel ~=nil、realm>=0）与 lt_d_challenge.py getRoom 的 ok and r~=nil 弱断言，改为真实字段校验或 aux() 不计失败（不得削弱原有真实主断言）；⑤ QA 审计 1200 P2①：重跑 pc_client/build_exe.py 重建 dist（当前 dist 建于 10:20，含 INT-05 已删的硬编码路径），smoke.py 10 项 PASS，确认 dist 内 bootstrap.lua:19 与 _internal/shims/00_env.lua:114 不再含 E:/PythonProject；可在 build_exe.py 输出 source commit hash 标记。只改 owned_paths 内文件。 ⑥ 文档收口：把 pc_client/README.md、pc_client/shims/README.md 同步到终态（回归 27→28 项含 ui_panels_all、done 50/51、UI-05Z done、UI-05 母卡收尾、0 PENDING），避免再次漂移（R25）。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05z",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 13:03",
+      "submitted_at": "2026-12-20 13:25",
+      "closed_at": "2026-12-20 13:30",
       "notes": [
         "2026-12-20 11:25 总头：UI-05 聚合收口卡（pm/plans/UI-05-split.md），依赖 A–H 全部 done；改 run.py/__init__.py/run_tests.py 的共享面只由本卡负责。",
         "2026-12-20 12:20 QA 审计（1200）硬要求：--panels all 必须逐个真实执行 lt_a..h 八探针（非仅检查面板可打开）；run_tests 28 项；顺带修 P2② 弱断言 + P2① dist 重建；不碰他人面板内部逻辑。",
@@ -1817,5 +1814,5 @@
       ]
     }
   ],
-  "updated": "2026-12-20 13:00"
+  "updated": "2026-12-20 13:35"
 }

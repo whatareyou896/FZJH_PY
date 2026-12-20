@@ -2,11 +2,11 @@
 
 > 目标：验证并实现"用 Python 跑原版游戏逻辑"——**不重写 Lua**，用 lupa 内嵌 **Lua 5.2** 直接执行解密的原版模块（Lua 5.1 专有 API 由 `shims/00_env.lua` 第 0 节垫片补齐；`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
 >
-> 文档快照：2026-12-20 12:20（DOC-04 同步）。框架/看板/坑清单以 `pm/HANDOFF.md`、`pm/README.md`、`pm/board.json` 为准；本文件只描述 `pc_client/` 的当前形态。
+> 文档快照：2026-12-20 13:35（终态：UI-05Z 收口 + UI-05 母卡归档）。框架/看板/坑清单以 `pm/HANDOFF.md`、`pm/README.md`、`pm/board.json` 为准；本文件只描述 `pc_client/` 的当前形态。
 
 ## 状态总览
 
-> 看板数字（12:20 快照，DOC-04 文档卡另计 0.3g）：**50 卡盘 / done 44 / review 0 / claimed 0 / 136.7 人日（91%）**；剩余 **14.0 人日**：UI-05E / UI-05F / UI-05G / UI-05H **ready**，UI-05Z 等待 A–H 完成；UI-05 母卡估时 0（已拆为 A–H + Z，见 `pm/plans/UI-05-split.md`）。
+> 看板数字（终态）：**51 卡盘 / done 51 / 151.0 人日（100%）**；全部卡片 done（UI-05 已拆为 A–H + Z 并全部验收，母卡 0g 归档 done，见 `pm/plans/UI-05-split.md`）；`pm.py shims` **0 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；dist 已于 UI-05Z 重打包（含 commit 标记）。
 
 | 层 | 状态 | 内容 |
 |---|---|---|
@@ -17,9 +17,9 @@
 | 模块层 MOD-01..10 | ✅ done | 见下表，全部 headless 自检 PASS（官方解剖资产 `apk_official_decrypted/assets` 为主） |
 | UI-01 / UI-02 | ✅ done | UI-01：`ui/main_window.py`（暗色 QSS）、`ui/theme.py`、`ui/widgets/`（虚拟列表/背包格/属性条/富文本/Toast/自绘弹窗队列/BindManager）、`core/ui_bridge.py`（UI 线程派发），`probes/ui/run.py` 默认 32 项；UI-02：`ui/panels/` 核心面板 A（Login/MainHUD/Attr/Bag/Skill/Meridian），`--panels A` 26 项 |
 | UI-03 / UI-03H / UI-04 | ✅ done | UI-03：核心界面组 B 7 面板（Task/Map/Store/Activity/Settings/Mail/CommonDialog）+ `asset_icon.py`（读 `assets/index.json`，缺资源纯文本降级），`--panels B` **52 项**（原 46 条行为断言保留 + 6 条收尾断言）；UI-03H 改 `TemporaryDirectory`、删自设 PopText 兜底、B3 `QSignalSpy` 真等、B4 公开 `Store:initStore` 链；UI-04：`ui/fight_view.py` + `ui/fight_panel.py` + `probes/ui/fight_demo.py` 24 条断言 |
-| UI-05 长尾 | A–D ✅ done；E–H ready | 已拆 **UI-05A..H + UI-05Z**（`pm/plans/UI-05-split.md`，30.0g 守恒）：**A** 武学养成（4 面板，`probes/ui/lt_a_cultivation.py` **26 项**）、**B** 家园生活（3 面板，`lt_b_homeland.py` **36 项**）、**C** 比武 PVP（3 面板，`lt_c_pvp.py` **39 项**）、**D** 挑战/梦境/传承/师门/科举（5 面板，`lt_d_challenge.py` **27 项**）均 done；**E** 图鉴棋牌（3.5g）/ **F** 经济长尾（3.0g）/ **G** 社交系统（3.5g）/ **H** 扫尾（3.0g）为 **ready**；**Z** 聚合收口（1.0g）等 A–H |
-| 回归 INT-02..02J | ✅ done | `run_tests.py` 一条命令串行全量自检 **27 项 PASS**（报告覆盖写 `tests/test_report.md`）：INT-02 基线 → **INT-02H** 补 `biwu/challenge/activity` + `preserve_state` → **INT-02I** 补 `homeland`/`ui_panels_b` + `.fzjh_suite.lock`/端口门禁/`no_role_baseline` → **INT-02J** 补 `e2e`/`assets_extract` + 整树状态快照 + assets 快照保护；共 **27 项** |
-| 资源/打包/联调/收敛 | ✅ done | **INT-04/04H**：`assets_extract/run.py` 只读 APK 解包 → `pc_client/assets/`（icons/avatars/maps/audio + `index.json`，1.9MB；`.tmp_build` + `os.replace` 原子提交，10 项）；**INT-01**：`core/e2e.py` 真实私服全链路 21 项；**INT-03**：`packaging/build_exe.py` + `main.py --smoke` + `smoke.py` 10 项（PyInstaller onedir，产物 277.9MB，gitignore；dist 早于 INT-05 去硬编码，见 R26/UI-05Z 重打包）；**INT-05**：`probes/_common.py` 收敛 6 探针 LocalServer/chk + 去 4 处硬编码默认路径；**CORE-08**：合并最后 3 条 shim，`pm.py shims` **0 PENDING（10/10 done）**；**DOC-01..03** 已同步，**DOC-04** 本次同步 |
+| UI-05 长尾 | A–H ✅ done；Z ✅ done | 已拆 **UI-05A..H + UI-05Z**（`pm/plans/UI-05-split.md`，30.0g 守恒）：**A** 武学养成 26 / **B** 家园 36 / **C** 比武 39 / **D** 挑战 27 / **E** 图鉴棋牌 23 / **F** 经济 51 / **G** 社交 24 / **H** 扫尾 34 项（各自 `lt_*.py`）；**Z** 聚合收口：`probes/ui/run.py --panels all` 逐个真实执行 11 组（UI-01/A/B + A–H）累计 **370 项** PASS；`panels/__init__.py` 导出全部 35 个新 panel + 分组常量。UI-05 母卡估时 0 收尾 |
+| 回归 INT-02..02J / UI-05Z | ✅ done | `run_tests.py` 一条命令串行全量自检 **28 项 PASS**（报告覆盖写 `tests/test_report.md`）：INT-02 基线 → **INT-02H** 补 `biwu/challenge/activity` + `preserve_state` → **INT-02I** 补 `homeland`/`ui_panels_b` + `.fzjh_suite.lock`/端口门禁/`no_role_baseline` → **INT-02J** 补 `e2e`/`assets_extract` + 整树状态快照 + assets 快照保护 → **UI-05Z** 补 `ui_panels_all`（600s）；共 **28 项** |
+| 资源/打包/联调/收敛 | ✅ done | **INT-04/04H**：`assets_extract/run.py` 只读 APK 解包 → `pc_client/assets/`（icons/avatars/maps/audio + `index.json`，1.9MB；`.tmp_build` + `os.replace` 原子提交，10 项）；**INT-01**：`core/e2e.py` 真实私服全链路 21 项；**INT-03**：`packaging/build_exe.py` + `main.py --smoke` + `smoke.py` 10 项（PyInstaller onedir，产物 277.9MB，gitignore；dist 已由 UI-05Z 重打包（覆盖式合入，无旧硬编码，BUILD_INFO 带 commit））；**INT-05**：`probes/_common.py` 收敛 6 探针 LocalServer/chk + 去 4 处硬编码默认路径；**CORE-08**：合并最后 3 条 shim，`pm.py shims` **0 PENDING（10/10 done）**；**DOC-01..04** 已同步（UI-05Z 收口终态） |
 
 ### 模块探针（MOD-01..10）
 
@@ -36,7 +36,7 @@
 | MOD-09 | 活动 / 商城 / 钱包 / 邮件 | `probes/activity/run.py` | 27 项核心 + 11 项辅助（私服 7900：`buy_black_goods` 元宝实扣 + 入包 + 幂等、`get_login_reward` state 1→2、元旦 2→5；grep 断言降为 `[辅助]`） |
 | MOD-10 | 挑战地图 / 梦境 / 传承 / 师门 / 杂项 | `probes/challenge/run.py` | 26 项（hdfb0505 86 房、梦境 7 房、传承 `nextRole`、师门建设字段、科举/图鉴/挂机产出） |
 
-> UI 探针：`probes/ui/run.py`（无参 = UI-01 32 项；`--panels A` = UI-02 26 项；`--panels B` = UI-03 52 项）、`probes/ui/fight_demo.py`（UI-04 24 条）；UI-05 分组探针 `probes/ui/lt_a_cultivation.py`（A 26 项）/ `lt_b_homeland.py`（B 36 项）/ `lt_c_pvp.py`（C 39 项）/ `lt_d_challenge.py`（D 27 项），全部 offscreen + `BootRuntime`，主断言为真实模型/真实往返，grep 类仅 `[辅助]`。
+> UI 探针：`probes/ui/run.py`（无参 = UI-01 32 项；`--panels A` = UI-02 26 项；`--panels B` = UI-03 52 项）、`probes/ui/fight_demo.py`（UI-04 24 条）；UI-05 分组探针 `probes/ui/lt_a_cultivation.py`（A 26）/ `lt_b_homeland.py`（B 36）/ `lt_c_pvp.py`（C 39）/ `lt_d_challenge.py`（D 27）/ `lt_e_collection.py`（E 23）/ `lt_f_economy.py`（F 51）/ `lt_g_misc.py`（G 24）/ `lt_h_sweep.py`（H 34）；`run.py --panels all` 逐个真实执行 11 组；全部 offscreen + `BootRuntime`，主断言为真实模型/真实往返，grep 类仅 `[辅助]`。
 
 ## 自检与回归
 
@@ -47,13 +47,13 @@ P=D:/software/python/python
 $P pc_client/core/loader.py            # 基座自检：7/7 shim、14/14 全局、Lua 5.2（RESULT: PASS）
 $P pc_client/lua_host.py               # 公式 / 技能曲线宿主冒烟
 $P pc_client/role_host.py              # Role 属性链 9/9 对拍
-$P pc_client/run_tests.py              # 全量回归（27 项，串行，约 4 分钟；rc=0 全绿）
-$P pc_client/run_tests.py --list       # 列出 27 项
+$P pc_client/run_tests.py              # 全量回归（28 项，串行，约 5 分钟；rc=0 全绿）
+$P pc_client/run_tests.py --list       # 列出 28 项
 $P pc_client/run_tests.py --only biwu challenge activity   # 只跑子集（调试）
 $P pc_client/run_tests.py --only net,boot                  # 支持逗号或空格分隔
 ```
 
-全量 **27 项**（`run_tests.py` 顺序）：`storage → cc → bus → net → third → role → skill → boot → fight → replay → meridian → task → map → biwu → challenge → activity → homeland → e2e → assets_extract → ui → ui_panels_a → ui_panels_b → ui_fight_demo → core_loader → lua_host → role_host → core_loop`。每项退出码 0 且无 `RESULT: FAIL` 才 PASS，任一失败整体 rc=1；报告覆盖写入 `tests/test_report.md`。
+全量 **28 项**（`run_tests.py` 顺序）：`storage → cc → bus → net → third → role → skill → boot → fight → replay → meridian → task → map → biwu → challenge → activity → homeland → e2e → assets_extract → ui → ui_panels_a → ui_panels_b → ui_panels_all → ui_fight_demo → core_loader → lua_host → role_host → core_loop`。每项退出码 0 且无 `RESULT: FAIL` 才 PASS，任一失败整体 rc=1；报告覆盖写入 `tests/test_report.md`。
 
 套件护栏（R17/R20）：
 - **互斥锁**：启动创建 `.fzjh_suite.lock`（JSON pid/started/argv）；存活锁占用或 7900/7917 被外部会话占用 → 直接 rc=2 不抢占；过期锁自动清理；结束时（含异常）释放自己的锁。
@@ -92,13 +92,13 @@ $P pc_client/run_tests.py --only net,boot                  # 支持逗号或空�
 | `shims/requests/` | 10 份缺口请求文件（`mod_activity/biwu/challenge/fight/homeland/meridian/map/role/skill/task`），已全部 done（0 PENDING） |
 | `shims/README.md` | shim 所有权表 + 加载顺序 + 缺口提交流程（改 shim 前先读） |
 | `probes/_common.py` | 探针公共 harness（INT-05）：唯一 `LocalServer` / `chk` / `sec` / `read_contract` / `port_open` 实现，被 `activity/biwu/boot/homeland/net/replay` 复用 |
-| `probes/<mod>/run.py` | 各卡自检探针（见上表）；`probes/ui/` 含 `run.py`、`fight_demo.py` 与 UI-05 的 `lt_a_cultivation.py` / `lt_b_homeland.py` / `lt_c_pvp.py` / `lt_d_challenge.py` |
+| `probes/<mod>/run.py` | 各卡自检探针（见上表）；`probes/ui/` 含 `run.py`（`--panels all` 聚合）、`fight_demo.py` 与 UI-05 的 `lt_a_cultivation.py` / `lt_b_homeland.py` / `lt_c_pvp.py` / `lt_d_challenge.py` / `lt_e_collection.py` / `lt_f_economy.py` / `lt_g_misc.py` / `lt_h_sweep.py` |
 | `assets/` | INT-04 资源解包产物（icons 160 / avatars 40 / maps 11 / audio 8 + `index.json`，`assets_extract/run.py` 10 项；`asset_icon.py` 读取，缺资源纯文本降级） |
 | `assets_extract/run.py` | INT-04/04H：只读 APK zip → `assets/`，`.tmp_build` 暂存 → `os.replace` 原子提交 + 陈旧差集精确删 |
-| `packaging/` | INT-03：`build_exe.py`（PyInstaller onedir 6.22.3）+ `main.py`（13 面板入口 `--smoke`）+ `smoke.py`（10 项）；`dist/` 产物 277.9MB 被 `.gitignore` 忽略；R26：dist 需在 UI-05Z 收口时重打包 |
+| `packaging/` | INT-03/UI-05Z：`build_exe.py`（PyInstaller onedir 6.22.3，stage 覆盖式合入 + BUILD_INFO commit 标记）+ `main.py`（13 面板入口 `--smoke`）+ `smoke.py`（10 项）；`dist/` 产物 278MB 被 `.gitignore` 忽略；dist 已由 UI-05Z 重打包、无旧硬编码路径 |
 | `fixtures/` | 启动链录制 fixture 6 条（`01_exchange_publickey` … `06_download_user_file_2`）+ README |
-| `run_tests.py` + `tests/test_report.md` | 全量回归套件与最近一次报告（**27 项**） |
-| `ui/` | 44 个 py 文件：`main_window.py`、`theme.py`、`widgets/`、`panels/`（30 文件：UI-02/03/03H 13 面板 + `asset_icon.py` + UI-05A–D 15 新面板 + `__init__.py`）、`fight_view.py`、`fight_panel.py` |
+| `run_tests.py` + `tests/test_report.md` | 全量回归套件与最近一次报告（**28 项**） |
+| `ui/` | `main_window.py`、`theme.py`、`widgets/`、`panels/`（UI-02/03/03H 13 面板 + `asset_icon.py` + UI-05A–D 15 面板 + UI-05E–H 12 面板 + `misc_dialogs.py` 8 弹窗 + `__init__.py` 导出 35 新 panel）、`fight_view.py`、`fight_panel.py` |
 
 ## 关键设计 / 踩坑
 
@@ -136,12 +136,12 @@ $P pc_client/run_tests.py --only net,boot                  # 支持逗号或空�
 
 ## 待办（剩余工作）
 
-- **UI-05E** 图鉴/棋牌小游戏（3.5g，ready）：`tujian_panel.py`、`chessboard_panel.py`、`gambling_panel.py`、`minigame_panel.py` + `lt_e_collection.py`；复用 `_common.chk`，禁止恒真断言，`TemporaryDirectory` 隔离 saves、不写 `jhserver/data/**`。
-- **UI-05F** 经济长尾（3.0g，ready）：黑市/充值/兑换/物品详情 4 面板 + `lt_f_economy.py`；黑市购买必须走真实 7900 网关（钱包实扣 + 入包 + 幂等重放），socket 守卫白名单仅本机并正面测拦截，状态快照 + finally 还原。
-- **UI-05G** 社交/系统（3.5g，ready）：排行/社区/引导/称号外观 4 面板 + `lt_g_misc.py`；排行/社区若走私服端点须 HTTP 200 + errcode 0 + 可观测状态变化，称号外观写回读回验证。
-- **UI-05H** 扫尾（3.0g，ready）：`misc_dialogs.py` + `lt_h_sweep.py`；≥8 屏/弹窗各有打开 + 数据 + 真实动作断言，禁止恒真断言。
-- **UI-05Z** 聚合收口（1.0g，等 A–H）：`--panels all` 逐个真实执行 `lt_a..h` 并汇总项数；`run_tests.py` 27→28 项（+`ui_panels_all`）全量 PASS；`panels/__init__.py` 导出全部新 panel；顺手修 P2①（重跑 `build_exe.py` 使 dist 不含旧硬编码路径）与 P2②（lt_a/lt_d 弱辅助断言）并随提交 `test_report.md`。
-- **DOC-04**（本次文档同步卡 0.3g）：README/shims README/risks 快照同步至 12:20 现状；建议后续 `gate --full` 加文档数字校验（R25）。
+- **UI-05E** 图鉴/棋牌小游戏（done）：`tujian_panel.py`、`chessboard_panel.py`、`gambling_panel.py`、`minigame_panel.py` + `lt_e_collection.py`；复用 `_common.chk`，禁止恒真断言，`TemporaryDirectory` 隔离 saves、不写 `jhserver/data/**`。
+- **UI-05F** 经济长尾（done）：黑市/充值/兑换/物品详情 4 面板 + `lt_f_economy.py`；黑市购买必须走真实 7900 网关（钱包实扣 + 入包 + 幂等重放），socket 守卫白名单仅本机并正面测拦截，状态快照 + finally 还原。
+- **UI-05G** 社交/系统（done）：排行/社区/引导/称号外观 4 面板 + `lt_g_misc.py`；排行/社区若走私服端点须 HTTP 200 + errcode 0 + 可观测状态变化，称号外观写回读回验证。
+- **UI-05H** 扫尾（done）：`misc_dialogs.py` + `lt_h_sweep.py`；≥8 屏/弹窗各有打开 + 数据 + 真实动作断言，禁止恒真断言。
+- **UI-05Z** 聚合收口（done）：`--panels all` 逐个真实执行 `lt_a..h` 并汇总项数；`run_tests.py` 27→28 项（+`ui_panels_all`）全量 PASS；`panels/__init__.py` 导出全部新 panel；已修 P2①（重跑 `build_exe.py` 使 dist 不含旧硬编码路径）与 P2②（lt_a/lt_d 弱辅助断言）并随提交 `test_report.md`。
+- **DOC-04**（done）：README/shims README/risks 快照同步至 12:20 现状；建议后续 `gate --full` 加文档数字校验（R25）。
 - 真实客户端导出的存档 zip 样本到位后给 `Storage.import_zip` 加分支（当前仅合成样本）。
 - 进度与验收记录见 `pm/progress/`、`pm/HANDOFF.md`、`pm/risks.md`。
 

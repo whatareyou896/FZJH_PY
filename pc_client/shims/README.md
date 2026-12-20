@@ -2,7 +2,7 @@
 
 > 由 `pc_client/core/loader.py`（`SHIM_ORDER`）按序 dofile；`bootstrap.lua` 仅为兼容转发入口。
 > **全部公共 shim 文件归 core agent 独占**；其他 agent 只读，发现缺口写 `pc_client/shims/requests/<module>.lua`（见 `pm/templates/shim_request-template.lua`）。
-> 文档快照：2026-12-20 12:20（DOC-04 同步：CORE-00..08 + CORE-06H/06I、MOD-01..10、UI-01/02/03/03H/04、UI-05A–D、INT-01/02/02H/02I/02J/03/04/04H/05、DOC-01..03 已完成；`pm.py shims` **0 条 PENDING（10/10 done）**；UI-05E–H ready、UI-05Z 等 A–H；回归 `run_tests.py` **27 项 PASS**）。
+> 文档快照：2026-12-20 13:35 终态（51/51 done · 151/151 人日）（CORE-00..08 + CORE-06H/06I、MOD-01..10、UI-01/02/03/03H/04、UI-05A–H + Z、INT-01/02/02H/02I/02J/03/04/04H/05、DOC-01..04 全部 done；`pm.py shims` **0 条 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；`--panels all` 11 组 370 项；dist 已重打包）。
 
 ## 加载顺序与职责（顺序不可随意调：后层可依赖前层）
 
@@ -37,14 +37,14 @@ $P pc_client/core/loader.py            # 装配自检：7/7 shim、14/14 全局�
 $P pc_client/core/loader.py --list     # 查看 shim 列表/大小/owner
 $P pc_client/lua_host.py               # 第一步：公式 + 技能曲线
 $P pc_client/role_host.py              # 第二步：Role 属性链 9/9
-$P pc_client/run_tests.py              # 全量回归 27 项（约 4 分钟；rc=0 全绿）
+$P pc_client/run_tests.py              # 全量回归 28 项（约 5 分钟；rc=0 全绿）
 $P pc_client/probes/<mod>/run.py       # 单模块探针（probes/net boot replay biwu activity 会自启/复用 7900）
 ```
 
 ## 待合并 shim 缺口请求（当前 0 条 PENDING，10/10 done）
 
 > 请求原文在 `pc_client/shims/requests/<module>.lua`（并同步到 `pm/shim_requests/`）。`pm.py shims` 读的是 `pm/shim_requests/`。
-> 当前 **0 条 PENDING**（2026-12-20 12:20）：全部 10 条 `.done`。CORE-08 已合并最后 3 条（`mod_biwu`/`mod_fight`/`mod_meridian`）；其余 `mod_role`/`mod_skill`/`mod_map`/`mod_activity`/`mod_challenge`/`mod_task`/`mod_homeland` 此前已 done（CORE-06/06H/boot 静默层）。
+> 当前 **0 条 PENDING**（UI-05Z 收口终态）：全部 10 条 `.done`。CORE-08 已合并最后 3 条（`mod_biwu`/`mod_fight`/`mod_meridian`）；其余 `mod_role`/`mod_skill`/`mod_map`/`mod_activity`/`mod_challenge`/`mod_task`/`mod_homeland` 此前已 done（CORE-06/06H/boot 静默层）。
 > CORE-08 合并落点：`10_cc.lua` 末尾 `package.preload` 注入 `Layer/PartUI/PartUI.lua` 哑层 + `AnimResManager` 无头桩；`50_net.lua` `bind_json` 幂等包装 `json.encode`（mixed-key 清洗）；`core/boot.py` `load_loader_globals` 补 `Audio`/`XingZhenEffects` 静默表、`DataBase:getLuaTable/setLuaTable` 内存桩、`HttpManagerEx:addRecordCount`、`Game`/`HttpManager.isNeedNewEncript` 桩。探针本地兜底保留但公共层已独立生效。
 
 | 请求文件 | 来源卡 | 缺口符号 / 触发点 | 期望行为与建议落点 | 探针内临时绕过 | 状态 |
@@ -62,10 +62,10 @@ $P pc_client/probes/<mod>/run.py       # 单模块探针（probes/net boot repla
 
 > `reports/shim_gaps.md` 另记 2 条 UI/视图层不阻塞缺口：`FubenClient.lua:74 getIdfv`（iOS 设备标识，headless 无）、`app.Resource` 的 `Layer/PartUI/PartUI.lua`（原 `mod_biwu` 缺口，已由 CORE-08 在 `10_cc.lua` 提供哑层）。
 
-## 当前状态（2026-12-20 12:20）
+## 当前状态（UI-05Z 收口终态）
 
-- 已完成：CORE-00..08 + CORE-06H/06I；模块层 **MOD-01..10 全 done**；UI-01/02/03/03H/04；**UI-05A–D**（武学养成 26 项 / 家园生活 36 项 / 比武 PVP 39 项 / 挑战梦境 27 项）；**INT-01**（e2e 21 项）/ **INT-02..02J**（回归 27 项）/ **INT-03**（打包 smoke 10 项）/ **INT-04/04H**（资源解包 10 项）/ **INT-05**（`_common.py` 收敛）；DOC-01..03；DOC-04（本次文档同步）。
-- 剩余：**UI-05E / UI-05F / UI-05G / UI-05H ready**（3.5/3.0/3.5/3.0g），**UI-05Z 等 A–H**（1.0g）；UI-05 母卡估时 0（已拆卡）。看板 **50 卡盘 / done 44 / review 0 / claimed 0 / 136.7 人日（91%）**（DOC-04 另计 0.3g）。
-- 回归：`pc_client/run_tests.py` 全量 **27 项 PASS**（约 4 分钟，rc=0；报告 `pc_client/tests/test_report.md`；含 `e2e`/`assets_extract`/`ui_panels_b`/`homeland`；`.fzjh_suite.lock` + 端口门禁 + 整树状态还原 + assets/fixtures 保护）；单探针：`probes/net`（47）、`probes/boot`（13）、`probes/replay`（25）、`probes/cc`（41）、`probes/bus`（67）、`probes/storage`（29）、`probes/role`（装备/属性 6 + 物品 8 例）、`probes/skill`（18）、`probes/meridian`（34）、`probes/task`（34）、`probes/map`（23）、`probes/fight`（公式 7/7 + 1851 帧 / 4526 事件）、`probes/homeland`（26，端口 7917）、`probes/biwu`（29）、`probes/activity`（27+11 辅助）、`probes/challenge`（26）、`probes/ui`（32；`--panels A` 26 = UI-02；`--panels B` 52 = UI-03）、`probes/ui/fight_demo.py`（24 条 = UI-04）、`probes/ui/lt_a_cultivation.py`（26）、`lt_b_homeland.py`（36）、`lt_c_pvp.py`（39）、`lt_d_challenge.py`（27）、`core/loop.py`。
+- 已完成：CORE-00..08 + CORE-06H/06I；模块层 **MOD-01..10 全 done**；UI-01/02/03/03H/04；**UI-05A–H + Z**（26/36/39/27/23/51/24/34 项 + `--panels all` 370 项）；**INT-01**（e2e 21 项）/ **INT-02..02J**（回归 27 项）/ **UI-05Z**（回归 28 项 + dist 重打包）/ **INT-03**（打包 smoke 10 项）/ **INT-04/04H**（资源解包 10 项）/ **INT-05**（`_common.py` 收敛）；DOC-01..04。
+- 剩余：无（UI-05 母卡 0g 已归档 done）。看板 **51 卡盘 / done 51 / 151.0 人日（100%）**；UI-05A–H 与 Z 全 done，`pm.py shims` 0 PENDING。
+- 回归：`pc_client/run_tests.py` 全量 **28 项 PASS**（约 5 分钟，rc=0；报告 `pc_client/tests/test_report.md`；含 `e2e`/`assets_extract`/`ui_panels_b`/`ui_panels_all`/`homeland`；`.fzjh_suite.lock` + 端口门禁 + 整树状态还原 + assets/fixtures 保护）；单探针：`probes/net`（47）、`probes/boot`（13）、`probes/replay`（25）、`probes/cc`（41）、`probes/bus`（67）、`probes/storage`（29）、`probes/role`（装备/属性 6 + 物品 8 例）、`probes/skill`（18）、`probes/meridian`（34）、`probes/task`（34）、`probes/map`（23）、`probes/fight`（公式 7/7 + 1851 帧 / 4526 事件）、`probes/homeland`（26，端口 7917）、`probes/biwu`（29）、`probes/activity`（27+11 辅助）、`probes/challenge`（26）、`probes/ui`（32；`--panels A` 26 = UI-02；`--panels B` 52 = UI-03）、`probes/ui/fight_demo.py`（24 条 = UI-04）、`probes/ui/lt_a_cultivation.py`（26）、`lt_b_homeland.py`（36）、`lt_c_pvp.py`（39）、`lt_d_challenge.py`（27）、`lt_e_collection.py`（23）、`lt_f_economy.py`（51）、`lt_g_misc.py`（24）、`lt_h_sweep.py`（34）、`run.py --panels all`（370，11 组）、`core/loop.py`。
 - 待合并 shim：**0 条 PENDING**（CORE-08 已合并 `mod_biwu` / `mod_fight` / `mod_meridian`）；全部 10 条 done：`mod_role` / `mod_skill` / `mod_map` / `mod_activity` / `mod_challenge` / `mod_task` / `mod_homeland` / `mod_biwu` / `mod_fight` / `mod_meridian`。
 - 非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 `SetTime`）、`Definition.lua:666` 覆盖 `PopText`、领悟状态机只在私服 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（UI-04 改用逐帧 snapshot）、scopes mixed 状态（`misc_extra_state.json` 账号键写 `jhserver` 根级）需探针/套件同时快照根级与角色 state。

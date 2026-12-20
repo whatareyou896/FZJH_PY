@@ -1,0 +1,15 @@
+== UI-05Z 聚合收口：--panels all（逐个真实执行 11 组）==
+  [OK] UI-01 默认         rc=0 PASS 29 项（2.8s）
+  [OK] UI-02 A          rc=0 PASS 29 项（2.8s）
+  [OK] UI-03 B          rc=0 PASS 52 项（9.8s）
+  [OK] UI-05A 武学养成      rc=0 PASS 26 项（4.5s）
+  [OK] UI-05B 家园生活      rc=0 PASS 36 项（4.5s）
+  [OK] UI-05C 比武PVP     rc=0 PASS 39 项（10.7s）
+  [OK] UI-05D 挑战梦境      rc=0 PASS 27 项（4.6s）
+  [OK] UI-05E 图鉴棋牌      rc=0 PASS 23 项（4.5s）
+  [OK] UI-05F 经济长尾      rc=0 PASS 51 项（11.0s）
+  [OK] UI-05G 社交系统      rc=0 PASS 24 项（4.6s）
+  [OK] UI-05H 扫尾弹窗      rc=0 PASS 34 项（4.2s）
+
+汇总: 11 组执行，11 组 PASS，0 组 FAIL，累计 370 项自检
+RESULT: PASS

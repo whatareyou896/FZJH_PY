@@ -1,46 +1,47 @@
 # 回归测试报告（INT-02 / INT-02H / INT-02I / INT-02J）
 
-- 时间: 2026-12-20 11:54:57
+- 时间: 2026-12-20 13:30:38
 - 解释器: `D:\software\python\python.exe`（Python 3.12.7）
 - 工作目录: `E:/PythonProject/fzjh_re`
 - 命令: `D:\software\python\python.exe pc_client/run_tests.py`
-- 套件: 全量 27 项（本次执行 27 项；INT-02H 补 biwu/challenge/activity，INT-02I 补 homeland/ui_panels_b，INT-02J 补 e2e/assets_extract）
-- 互斥锁: 已获取套件互斥锁 .fzjh_suite.lock（pid=51052）
+- 套件: 全量 28 项（本次执行 28 项；INT-02H 补 biwu/challenge/activity，INT-02I 补 homeland/ui_panels_b，INT-02J 补 e2e/assets_extract）
+- 互斥锁: 已获取套件互斥锁 .fzjh_suite.lock（pid=41328）
 - 判定: 每项退出码为 0 且输出无 `RESULT: FAIL` 行才算 PASS
-- 结果: **PASS** — 通过 27 / 失败 0，总耗时 250.56s
+- 结果: **PASS** — 通过 28 / 失败 0，总耗时 332.39s
 - 环境清理: storage 清理临时项 1 个；replay 还原 pc_client/fixtures（写回 6 / 删除 0）；task 清理临时项 1 个；activity 还原 jhserver 状态文件（写回 1 / 清理新建 0）；homeland 还原 jhserver 状态文件（写回 1 / 清理新建 0）；e2e 还原 jhserver 状态文件（写回 2 / 清理新建 3）；assets_extract 还原 pc_client/assets（写回 224 / 删除 0）
 
 ## 汇总
 
 | # | 名称 | 说明 | 结果 | 耗时 | 命令 |
 |---|---|---|---|---|---|
-| 1 | `storage` | CORE-01 存档持久化 / DataBase 真实化 | PASS | 8.28s | `D:\software\python\python.exe pc_client/probes/storage/run.py` |
-| 2 | `cc` | CORE-02 cc.* 无头核心桩 + 调度器 | PASS | 23.26s | `D:\software\python\python.exe pc_client/probes/cc/run.py` |
-| 3 | `bus` | CORE-04 事件/协程底座（MainCoroutinePool/MessageCenter） | PASS | 24.75s | `D:\software\python\python.exe pc_client/probes/bus/run.py` |
-| 4 | `net` | CORE-05 网络传输 + 加解密 + 签名 + 握手（自启私服） | PASS | 5.02s | `D:\software\python\python.exe pc_client/probes/net/run.py` |
-| 5 | `third` | CORE-03 third.* 库 shim | PASS | 0.74s | `D:\software\python\python.exe pc_client/probes/third/run.py` |
-| 6 | `role` | MOD-01 角色 / 装备 / 背包 / 物品 | PASS | 3.73s | `D:\software\python\python.exe pc_client/probes/role/run.py` |
-| 7 | `skill` | MOD-02 武学 / 技能 | PASS | 1.67s | `D:\software\python\python.exe pc_client/probes/skill/run.py` |
-| 8 | `boot` | CORE-06 启动/登录链（本地档 + 私服网络闸门） | PASS | 31.00s | `D:\software\python\python.exe pc_client/probes/boot/run.py` |
-| 9 | `fight` | MOD-06 战斗系统（固定种子无头战斗） | PASS | 6.49s | `D:\software\python\python.exe pc_client/probes/fight/run.py` |
-| 10 | `replay` | CORE-07 录制 / 回放 / 日志 / 未定义全局守卫 | PASS | 20.68s | `D:\software\python\python.exe pc_client/probes/replay/run.py` |
-| 11 | `meridian` | MOD-03 经脉 / 神兵 / 拳脚 / 自创武学 / 领悟 | PASS | 1.91s | `D:\software\python\python.exe pc_client/probes/meridian/run.py` |
-| 12 | `task` | MOD-04 任务系统（主线 / 师门 / 师门建设 / 日常） | PASS | 5.72s | `D:\software\python\python.exe pc_client/probes/task/run.py` |
-| 13 | `map` | MOD-05 地图 / 行动 / 移动 / 挂机 | PASS | 5.66s | `D:\software\python\python.exe pc_client/probes/map/run.py` |
-| 14 | `biwu` | MOD-08 比武 / PVP 匹配 / 战报 / 领奖（自启私服） | PASS | 12.36s | `D:\software\python\python.exe pc_client/probes/biwu/run.py` |
-| 15 | `challenge` | MOD-10 挑战地图 / 梦境 / 传承 / 师门 / 杂项 | PASS | 5.59s | `D:\software\python\python.exe pc_client/probes/challenge/run.py` |
-| 16 | `activity` | MOD-09 活动 / 商城 / 钱包 / 邮件（真实购买/签到/元旦，自启私服） | PASS | 10.75s | `D:\software\python\python.exe pc_client/probes/activity/run.py` |
-| 17 | `homeland` | MOD-07 家园 / 买地 / 摆家具 / 派仆人（专属端口 7917 自启私服） | PASS | 15.27s | `D:\software\python\python.exe pc_client/probes/homeland/run.py` |
-| 18 | `e2e` | INT-01 端到端联调（真实私服全链路 + 连续两次重启一致；e2e 自管 7900 起停） | PASS | 21.76s | `D:\software\python\python.exe pc_client/core/e2e.py` |
-| 19 | `assets_extract` | INT-04 资源解包（只读 APK → pc_client/assets，原子幂等） | PASS | 5.17s | `D:\software\python\python.exe pc_client/assets_extract/run.py` |
-| 20 | `ui` | UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen） | PASS | 3.05s | `D:\software\python\python.exe pc_client/probes/ui/run.py` |
-| 21 | `ui_panels_a` | UI-02 核心界面组 A（--panels A） | PASS | 2.84s | `D:\software\python\python.exe pc_client/probes/ui/run.py --panels A` |
-| 22 | `ui_panels_b` | UI-03 核心界面组 B（--panels B，46 项） | PASS | 11.14s | `D:\software\python\python.exe pc_client/probes/ui/run.py --panels B` |
-| 23 | `ui_fight_demo` | UI-04 战斗演出（offscreen 事件驱动） | PASS | 12.72s | `D:\software\python\python.exe pc_client/probes/ui/fight_demo.py` |
-| 24 | `core_loader` | CORE-00 shim 装配 + 全局检查 | PASS | 0.75s | `D:\software\python\python.exe pc_client/core/loader.py` |
-| 25 | `lua_host` | lua_host 公式/属性宿主冒烟 | PASS | 1.29s | `D:\software\python\python.exe pc_client/lua_host.py` |
-| 26 | `role_host` | role_host 属性链 9 项对拍 | PASS | 1.76s | `D:\software\python\python.exe pc_client/role_host.py` |
-| 27 | `core_loop` | CORE-04 主循环冒烟（MainLoop） | PASS | 0.75s | `D:\software\python\python.exe pc_client/core/loop.py` |
+| 1 | `storage` | CORE-01 存档持久化 / DataBase 真实化 | PASS | 8.64s | `D:\software\python\python.exe pc_client/probes/storage/run.py` |
+| 2 | `cc` | CORE-02 cc.* 无头核心桩 + 调度器 | PASS | 24.55s | `D:\software\python\python.exe pc_client/probes/cc/run.py` |
+| 3 | `bus` | CORE-04 事件/协程底座（MainCoroutinePool/MessageCenter） | PASS | 28.98s | `D:\software\python\python.exe pc_client/probes/bus/run.py` |
+| 4 | `net` | CORE-05 网络传输 + 加解密 + 签名 + 握手（自启私服） | PASS | 5.57s | `D:\software\python\python.exe pc_client/probes/net/run.py` |
+| 5 | `third` | CORE-03 third.* 库 shim | PASS | 0.81s | `D:\software\python\python.exe pc_client/probes/third/run.py` |
+| 6 | `role` | MOD-01 角色 / 装备 / 背包 / 物品 | PASS | 4.60s | `D:\software\python\python.exe pc_client/probes/role/run.py` |
+| 7 | `skill` | MOD-02 武学 / 技能 | PASS | 1.89s | `D:\software\python\python.exe pc_client/probes/skill/run.py` |
+| 8 | `boot` | CORE-06 启动/登录链（本地档 + 私服网络闸门） | PASS | 28.37s | `D:\software\python\python.exe pc_client/probes/boot/run.py` |
+| 9 | `fight` | MOD-06 战斗系统（固定种子无头战斗） | PASS | 7.16s | `D:\software\python\python.exe pc_client/probes/fight/run.py` |
+| 10 | `replay` | CORE-07 录制 / 回放 / 日志 / 未定义全局守卫 | PASS | 23.00s | `D:\software\python\python.exe pc_client/probes/replay/run.py` |
+| 11 | `meridian` | MOD-03 经脉 / 神兵 / 拳脚 / 自创武学 / 领悟 | PASS | 2.21s | `D:\software\python\python.exe pc_client/probes/meridian/run.py` |
+| 12 | `task` | MOD-04 任务系统（主线 / 师门 / 师门建设 / 日常） | PASS | 5.64s | `D:\software\python\python.exe pc_client/probes/task/run.py` |
+| 13 | `map` | MOD-05 地图 / 行动 / 移动 / 挂机 | PASS | 5.32s | `D:\software\python\python.exe pc_client/probes/map/run.py` |
+| 14 | `biwu` | MOD-08 比武 / PVP 匹配 / 战报 / 领奖（自启私服） | PASS | 10.65s | `D:\software\python\python.exe pc_client/probes/biwu/run.py` |
+| 15 | `challenge` | MOD-10 挑战地图 / 梦境 / 传承 / 师门 / 杂项 | PASS | 5.68s | `D:\software\python\python.exe pc_client/probes/challenge/run.py` |
+| 16 | `activity` | MOD-09 活动 / 商城 / 钱包 / 邮件（真实购买/签到/元旦，自启私服） | PASS | 9.90s | `D:\software\python\python.exe pc_client/probes/activity/run.py` |
+| 17 | `homeland` | MOD-07 家园 / 买地 / 摆家具 / 派仆人（专属端口 7917 自启私服） | PASS | 15.14s | `D:\software\python\python.exe pc_client/probes/homeland/run.py` |
+| 18 | `e2e` | INT-01 端到端联调（真实私服全链路 + 连续两次重启一致；e2e 自管 7900 起停） | PASS | 21.07s | `D:\software\python\python.exe pc_client/core/e2e.py` |
+| 19 | `assets_extract` | INT-04 资源解包（只读 APK → pc_client/assets，原子幂等） | PASS | 7.19s | `D:\software\python\python.exe pc_client/assets_extract/run.py` |
+| 20 | `ui` | UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen） | PASS | 3.62s | `D:\software\python\python.exe pc_client/probes/ui/run.py` |
+| 21 | `ui_panels_a` | UI-02 核心界面组 A（--panels A） | PASS | 3.80s | `D:\software\python\python.exe pc_client/probes/ui/run.py --panels A` |
+| 22 | `ui_panels_b` | UI-03 核心界面组 B（--panels B，46 项） | PASS | 11.49s | `D:\software\python\python.exe pc_client/probes/ui/run.py --panels B` |
+| 23 | `ui_panels_all` | UI-05Z 聚合收口（--panels all：UI-01/A/B + lt_a..h 共 11 组 370 项） | PASS | 73.45s | `D:\software\python\python.exe pc_client/probes/ui/run.py --panels all` |
+| 24 | `ui_fight_demo` | UI-04 战斗演出（offscreen 事件驱动） | PASS | 11.61s | `D:\software\python\python.exe pc_client/probes/ui/fight_demo.py` |
+| 25 | `core_loader` | CORE-00 shim 装配 + 全局检查 | PASS | 0.74s | `D:\software\python\python.exe pc_client/core/loader.py` |
+| 26 | `lua_host` | lua_host 公式/属性宿主冒烟 | PASS | 1.32s | `D:\software\python\python.exe pc_client/lua_host.py` |
+| 27 | `role_host` | role_host 属性链 9 项对拍 | PASS | 1.77s | `D:\software\python\python.exe pc_client/role_host.py` |
+| 28 | `core_loop` | CORE-04 主循环冒烟（MainLoop） | PASS | 1.19s | `D:\software\python\python.exe pc_client/core/loop.py` |
 
 ## 详情
 
@@ -49,7 +50,7 @@
 - 说明: CORE-01 存档持久化 / DataBase 真实化
 - 命令: `D:\software\python\python.exe pc_client/probes/storage/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 8.28s（开始 11:54:57）
+- 耗时: 8.64s（开始 13:30:38）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -72,7 +73,7 @@ RESULT: PASS
 - 说明: CORE-02 cc.* 无头核心桩 + 调度器
 - 命令: `D:\software\python\python.exe pc_client/probes/cc/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 23.26s（开始 11:55:06）
+- 耗时: 24.55s（开始 13:30:47）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -95,7 +96,7 @@ RESULT: PASS
 - 说明: CORE-04 事件/协程底座（MainCoroutinePool/MessageCenter）
 - 命令: `D:\software\python\python.exe pc_client/probes/bus/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 24.75s（开始 11:55:29）
+- 耗时: 28.98s（开始 13:31:12）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -106,7 +107,7 @@ RESULT: PASS
   [OK] 阻塞协程占用帧时逻辑循环被跳过（4 帧占用→hits=0，第 5 帧恢复→1）
   [OK] stats 字段完整（frame/clock/block_frames/logic_frames/errors）
 --- 8. Helper 并入后的 models require 覆盖率 ---
-  抽样 30 个 app.models.* → 通过 30/30（20.5s）
+  抽样 30 个 app.models.* → 通过 30/30（23.5s）
   [OK] 抽样 30 个 models require ≥29 通过
 == CORE-04 自检汇总 ==
 通过 67 项，失败 0 项
@@ -118,7 +119,7 @@ RESULT: PASS
 - 说明: CORE-05 网络传输 + 加解密 + 签名 + 握手（自启私服）
 - 命令: `D:\software\python\python.exe pc_client/probes/net/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 5.02s（开始 11:55:54）
+- 耗时: 5.57s（开始 13:31:41）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -141,7 +142,7 @@ RESULT: PASS
 - 说明: CORE-03 third.* 库 shim
 - 命令: `D:\software\python\python.exe pc_client/probes/third/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 0.74s（开始 11:55:59）
+- 耗时: 0.81s（开始 13:31:47）
 - 尾部关键输出（最后 6 行）:
 
 ~~~text
@@ -158,7 +159,7 @@ RESULT: PASS
 - 说明: MOD-01 角色 / 装备 / 背包 / 物品
 - 命令: `D:\software\python\python.exe pc_client/probes/role/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 3.73s（开始 11:56:00）
+- 耗时: 4.60s（开始 13:31:48）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -181,7 +182,7 @@ RESULT: PASS
 - 说明: MOD-02 武学 / 技能
 - 命令: `D:\software\python\python.exe pc_client/probes/skill/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 1.67s（开始 11:56:04）
+- 耗时: 1.89s（开始 13:31:52）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -204,7 +205,7 @@ RESULT: PASS
 - 说明: CORE-06 启动/登录链（本地档 + 私服网络闸门）
 - 命令: `D:\software\python\python.exe pc_client/probes/boot/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 31.00s（开始 11:56:06）
+- 耗时: 28.37s（开始 13:31:54）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -227,7 +228,7 @@ RESULT: PASS
 - 说明: MOD-06 战斗系统（固定种子无头战斗）
 - 命令: `D:\software\python\python.exe pc_client/probes/fight/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 6.49s（开始 11:56:37）
+- 耗时: 7.16s（开始 13:32:23）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -250,7 +251,7 @@ RESULT: PASS
 - 说明: CORE-07 录制 / 回放 / 日志 / 未定义全局守卫
 - 命令: `D:\software\python\python.exe pc_client/probes/replay/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 20.68s（开始 11:56:44）
+- 耗时: 23.00s（开始 13:32:31）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -273,7 +274,7 @@ RESULT: PASS
 - 说明: MOD-03 经脉 / 神兵 / 拳脚 / 自创武学 / 领悟
 - 命令: `D:\software\python\python.exe pc_client/probes/meridian/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 1.91s（开始 11:57:05）
+- 耗时: 2.21s（开始 13:32:54）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -296,7 +297,7 @@ RESULT: PASS（34 项通过 / 0 项失败）
 - 说明: MOD-04 任务系统（主线 / 师门 / 师门建设 / 日常）
 - 命令: `D:\software\python\python.exe pc_client/probes/task/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 5.72s（开始 11:57:07）
+- 耗时: 5.64s（开始 13:32:56）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -319,7 +320,7 @@ RESULT: PASS
 - 说明: MOD-05 地图 / 行动 / 移动 / 挂机
 - 命令: `D:\software\python\python.exe pc_client/probes/map/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 5.66s（开始 11:57:12）
+- 耗时: 5.32s（开始 13:33:02）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -342,7 +343,7 @@ RESULT: PASS（23 项通过 / 0 项失败）
 - 说明: MOD-08 比武 / PVP 匹配 / 战报 / 领奖（自启私服）
 - 命令: `D:\software\python\python.exe pc_client/probes/biwu/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 12.36s（开始 11:57:18）
+- 耗时: 10.65s（开始 13:33:07）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -365,7 +366,7 @@ RESULT: PASS (29 OK, 0 FAIL)
 - 说明: MOD-10 挑战地图 / 梦境 / 传承 / 师门 / 杂项
 - 命令: `D:\software\python\python.exe pc_client/probes/challenge/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 5.59s（开始 11:57:31）
+- 耗时: 5.68s（开始 13:33:18）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -388,7 +389,7 @@ RESULT: PASS（26 项通过 / 0 项失败）
 - 说明: MOD-09 活动 / 商城 / 钱包 / 邮件（真实购买/签到/元旦，自启私服）
 - 命令: `D:\software\python\python.exe pc_client/probes/activity/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 10.75s（开始 11:57:37）
+- 耗时: 9.90s（开始 13:33:24）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -411,7 +412,7 @@ RESULT: PASS（27 项核心断言通过 / 0 失败；辅助 11 项）
 - 说明: MOD-07 家园 / 买地 / 摆家具 / 派仆人（专属端口 7917 自启私服）
 - 命令: `D:\software\python\python.exe pc_client/probes/homeland/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 15.27s（开始 11:57:49）
+- 耗时: 15.14s（开始 13:33:35）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -434,13 +435,13 @@ RESULT: PASS（26 项通过 / 0 项失败）
 - 说明: INT-01 端到端联调（真实私服全链路 + 连续两次重启一致；e2e 自管 7900 起停）
 - 命令: `D:\software\python\python.exe pc_client/core/e2e.py`
 - 结果: PASS（rc=0）
-- 耗时: 21.76s（开始 11:58:05）
+- 耗时: 21.07s（开始 13:33:51）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
   [OK] 重启后 money 一致（首轮=77777）
   [OK] 重启后 items 一致（首轮={}）
-  [OK] 重启后 skills 一致（首轮={'haotianzhang': {'id': 'haoti）
+  [OK] 重启后 skills 一致（首轮={'jibenquanjiao': {'id': 'jibe）
   [OK] 重启后再次上传存档成功
 --- 3. 第二次重启：连续两次进入后数据一致 ---
   [OK] 二次重启后握手成功
@@ -457,7 +458,7 @@ RESULT: PASS（21 项通过 / 0 项失败）
 - 说明: INT-04 资源解包（只读 APK → pc_client/assets，原子幂等）
 - 命令: `D:\software\python\python.exe pc_client/assets_extract/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 5.17s（开始 11:58:27）
+- 耗时: 7.19s（开始 13:34:13）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -480,7 +481,7 @@ RESULT: PASS（10 项通过 / 0 项失败）
 - 说明: UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen）
 - 命令: `D:\software\python\python.exe pc_client/probes/ui/run.py`
 - 结果: PASS（rc=0）
-- 耗时: 3.05s（开始 11:58:33）
+- 耗时: 3.62s（开始 13:34:21）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -503,7 +504,7 @@ RESULT: PASS
 - 说明: UI-02 核心界面组 A（--panels A）
 - 命令: `D:\software\python\python.exe pc_client/probes/ui/run.py --panels A`
 - 结果: PASS（rc=0）
-- 耗时: 2.84s（开始 11:58:36）
+- 耗时: 3.80s（开始 13:34:25）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -526,7 +527,7 @@ RESULT: PASS
 - 说明: UI-03 核心界面组 B（--panels B，46 项）
 - 命令: `D:\software\python\python.exe pc_client/probes/ui/run.py --panels B`
 - 结果: PASS（rc=0）
-- 耗时: 11.14s（开始 11:58:39）
+- 耗时: 11.49s（开始 13:34:29）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -544,12 +545,35 @@ RESULT: PASS
 RESULT: PASS
 ~~~
 
-### 23. ui_fight_demo —— PASS
+### 23. ui_panels_all —— PASS
+
+- 说明: UI-05Z 聚合收口（--panels all：UI-01/A/B + lt_a..h 共 11 组 370 项）
+- 命令: `D:\software\python\python.exe pc_client/probes/ui/run.py --panels all`
+- 结果: PASS（rc=0）
+- 耗时: 73.45s（开始 13:34:40）
+- 尾部关键输出（最后 12 行）:
+
+~~~text
+  [OK] UI-02 A          rc=0 PASS 29 项（3.6s）
+  [OK] UI-03 B          rc=0 PASS 52 项（11.3s）
+  [OK] UI-05A 武学养成      rc=0 PASS 26 项（5.1s）
+  [OK] UI-05B 家园生活      rc=0 PASS 36 项（5.5s）
+  [OK] UI-05C 比武PVP     rc=0 PASS 39 项（11.3s）
+  [OK] UI-05D 挑战梦境      rc=0 PASS 27 项（5.3s）
+  [OK] UI-05E 图鉴棋牌      rc=0 PASS 23 项（5.3s）
+  [OK] UI-05F 经济长尾      rc=0 PASS 51 项（11.7s）
+  [OK] UI-05G 社交系统      rc=0 PASS 24 项（5.4s）
+  [OK] UI-05H 扫尾弹窗      rc=0 PASS 34 项（5.0s）
+汇总: 11 组执行，11 组 PASS，0 组 FAIL，累计 370 项自检
+RESULT: PASS
+~~~
+
+### 24. ui_fight_demo —— PASS
 
 - 说明: UI-04 战斗演出（offscreen 事件驱动）
 - 命令: `D:\software\python\python.exe pc_client/probes/ui/fight_demo.py`
 - 结果: PASS（rc=0）
-- 耗时: 12.72s（开始 11:58:50）
+- 耗时: 11.61s（开始 13:35:53）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -567,12 +591,12 @@ RESULT: PASS
 RESULT: PASS
 ~~~
 
-### 24. core_loader —— PASS
+### 25. core_loader —— PASS
 
 - 说明: CORE-00 shim 装配 + 全局检查
 - 命令: `D:\software\python\python.exe pc_client/core/loader.py`
 - 结果: PASS（rc=0）
-- 耗时: 0.75s（开始 11:59:03）
+- 耗时: 0.74s（开始 13:36:05）
 - 尾部关键输出（最后 7 行）:
 
 ~~~text
@@ -585,12 +609,12 @@ SKILL_METHOD_TYPE_QUANJIAO = 1
 RESULT: PASS
 ~~~
 
-### 25. lua_host —— PASS
+### 26. lua_host —— PASS
 
 - 说明: lua_host 公式/属性宿主冒烟
 - 命令: `D:\software\python\python.exe pc_client/lua_host.py`
 - 结果: PASS（rc=0）
-- 耗时: 1.29s（开始 11:59:03）
+- 耗时: 1.32s（开始 13:36:06）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -608,12 +632,12 @@ RESULT: PASS
   neiLiLimit   {'neigongLv': 100, 'effectCon': 20, 'effectStr': 20, 'effectDex': 20} -> OK 2320.0000000000005
 ~~~
 
-### 26. role_host —— PASS
+### 27. role_host —— PASS
 
 - 说明: role_host 属性链 9 项对拍
 - 命令: `D:\software\python\python.exe pc_client/role_host.py`
 - 结果: PASS（rc=0）
-- 耗时: 1.76s（开始 11:59:05）
+- 耗时: 1.77s（开始 13:36:07）
 - 尾部关键输出（最后 12 行）:
 
 ~~~text
@@ -631,20 +655,20 @@ RESULT: PASS
 RESULT: PASS
 ~~~
 
-### 27. core_loop —— PASS
+### 28. core_loop —— PASS
 
 - 说明: CORE-04 主循环冒烟（MainLoop）
 - 命令: `D:\software\python\python.exe pc_client/core/loop.py`
 - 结果: PASS（rc=0）
-- 耗时: 0.75s（开始 11:59:06）
+- 耗时: 1.19s（开始 13:36:09）
 - 尾部关键输出（最后 6 行）:
 
 ~~~text
 协程执行开始：	smoke
 协程执行完成：	smoke	耗时:	0
-bus runtime stats: {'frame': 0, 'errors': 0, 'block_frames': 0, 'block_pool_count': 0, 'cs_count': 0, 'logic_frames': 0, 'pool_count': 0, 'clock': 0}
+bus runtime stats: {'block_frames': 0, 'frame': 0, 'clock': 0, 'logic_frames': 0, 'block_pool_count': 0, 'cs_count': 0, 'pool_count': 0, 'errors': 0}
 drained frames = 5 hits = 3 done = True
-stats: {'frame': 5, 'errors': 0, 'block_frames': 5, 'block_pool_count': 0, 'cs_count': 0, 'logic_frames': 0, 'pool_count': 0, 'clock': 0.08333333333333333}
+stats: {'block_frames': 5, 'frame': 5, 'clock': 0.08333333333333333, 'logic_frames': 0, 'block_pool_count': 0, 'cs_count': 0, 'pool_count': 0, 'errors': 0}
 RESULT: PASS
 ~~~
 

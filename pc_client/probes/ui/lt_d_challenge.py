@@ -90,13 +90,19 @@ table.sort(t); return t
     p._on_select(p.list.item(0))
     p._on_room()
     chk('查房间按钮发信号（room_id）', len(got) == 1 and got[0] == p.selected_room(), got)
-    room_ok = L.execute('''
+    # QA P2②：getRoom 不只用 ok and r ~= nil，校验返回房间 id/name 与入口一致（非恒真）
+    room_info = L.execute('''
 local ok, r = pcall(function() return __cm:getRoom(__cm.entryRoom1) end)
-return ok and r ~= nil
-''') is True
-    p.set_result('getRoom=%s' % room_ok)
-    chk('原版 getRoom 入口房间可查（真实行为）', room_ok)
-    chk('[辅助] entryRoom1 存在', L.eval('__cm.entryRoom1 ~= nil') is True)
+if not ok or type(r) ~= "table" then return "" end
+return tostring(r.id) .. "|" .. tostring(r.name)
+''')
+    room_ok = (isinstance(room_info, str) and '|' in room_info
+               and room_info.split('|', 1)[0] == str(L.eval('__cm.entryRoom1'))
+               and len(room_info.split('|', 1)[1]) > 0)
+    p.set_result('getRoom=%s' % room_info)
+    chk('原版 getRoom 返回房间 id/name 与入口一致（真实行为）', room_ok, room_info)
+    chk('[辅助] entryRoom1 为具体房间 id',
+        str(L.eval('__cm.entryRoom1')).startswith('hdroom'), L.eval('__cm.entryRoom1'))
     p.close()
 
     # ============================================================

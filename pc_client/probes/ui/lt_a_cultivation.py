@@ -241,9 +241,19 @@ local ok, t = pcall(function() return require("script.skill.activeZhaoMeditateLe
 if not ok or type(t) ~= "table" then return 0 end
 local n=0; for _ in pairs(t) do n=n+1 end; return n
 ''')
-    chk('[辅助] 领悟境界表（官方 APK 无，私服专属）', int(realm) >= 0, realm)
-    chk('[辅助] ActiveSkillPracticeModel 可 require',
-        L.execute('return require("app.models.ActiveSkillPractice.ActiveSkillPracticeModel") ~= nil') is True)
+    # QA P2②：辅助断言改真实校验（非恒真）——官方 APK 无境界表，但解剖版源码存在（私服专属事实）
+    apk_src = os.path.join(ROOT, 'apk_decrypted', 'assets', 'res', 'script', 'skill',
+                           'activeZhaoMeditateLevel.lua')
+    chk('[辅助] 领悟境界表官方 APK 无 / 解剖版有（私服专属）',
+        int(realm) == 0 and os.path.isfile(apk_src), (realm, os.path.isfile(apk_src)))
+    # QA P2②：改校验模型的具体方法数量（非 ~= nil 恒真）
+    asp_methods = L.execute('''
+local ok, m = pcall(function() return require("app.models.ActiveSkillPractice.ActiveSkillPracticeModel") end)
+if not ok or type(m) ~= "table" then return 0 end
+local n=0; for k,v in pairs(m) do if type(v)=="function" then n=n+1 end end; return n
+''')
+    chk('[辅助] ActiveSkillPracticeModel 方法数=20（真实读表）',
+        int(asp_methods) == 20, asp_methods)
     p4.close()
 
     # ---- 收尾 ----

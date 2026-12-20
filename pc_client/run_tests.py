@@ -161,6 +161,8 @@ TESTS = [
              ['pc_client/probes/ui/run.py', '--panels', 'A']),
     TestItem('ui_panels_b', 'UI-03 核心界面组 B（--panels B，46 项）',
              ['pc_client/probes/ui/run.py', '--panels', 'B']),
+    TestItem('ui_panels_all', 'UI-05Z 聚合收口（--panels all：UI-01/A/B + lt_a..h 共 11 组 370 项）',
+             ['pc_client/probes/ui/run.py', '--panels', 'all'], timeout=600.0),
     TestItem('ui_fight_demo', 'UI-04 战斗演出（offscreen 事件驱动）',
              ['pc_client/probes/ui/fight_demo.py']),
     TestItem('core_loader', 'CORE-00 shim 装配 + 全局检查',
