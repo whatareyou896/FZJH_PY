@@ -1,0 +1,22 @@
+repairUserData repairUserData repairUserData
+=== MOD-07 家园（地皮/家具/仆人/门客/生活产出）headless 自检 ===
+  [server] reuse 127.0.0.1:7900
+
+--- 1. 私服 7900 + 网络守卫（绝不拨官方） ---
+  [OK] DOMAIN 指向私服 127.0.0.1:7900
+  [OK] PC_NET_ROOT 指向私服
+
+[stderr]
+Traceback (most recent call last):
+  File "E:\PythonProject\fzjh_re\pc_client\probes\homeland\run.py", line 444, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\probes\homeland\run.py", line 259, in main
+    hk = b.handshake()
+         ^^^^^^^^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\boot.py", line 180, in handshake
+    r = self.net.handshake()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\net.py", line 379, in handshake
+    raise RuntimeError('exchange_publickey 请求失败: %s' % err)
+RuntimeError: exchange_publickey 请求失败: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=7900): Max retries exceeded with url: /api/service/exchange_publickey (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000002593EE96DE0>: Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。'))

@@ -22,12 +22,12 @@
     "pc_client/core/storage.py": "19796:1797678215131940400",
     "pc_client/core/ui_bridge.py": "6945:1797685363433056500",
     "pc_client/core/__init__.py": "137:1797677983598886200",
-    "pc_client/fixtures/01_exchange_publickey.json": "1029:1797691557171840400",
-    "pc_client/fixtures/02_get_token.json": "676:1797691557261550500",
-    "pc_client/fixtures/03_get_time.json": "641:1797691557285061000",
-    "pc_client/fixtures/04_getWebConfig.json": "11471:1797691557308141800",
-    "pc_client/fixtures/05_get_partition_list2.json": "1724:1797691557332292400",
-    "pc_client/fixtures/06_download_user_file_2.json": "3156:1797691557359947100",
+    "pc_client/fixtures/01_exchange_publickey.json": "1029:1797687842665715300",
+    "pc_client/fixtures/02_get_token.json": "676:1797687842749458600",
+    "pc_client/fixtures/03_get_time.json": "641:1797687842767467200",
+    "pc_client/fixtures/04_getWebConfig.json": "11471:1797687842785636900",
+    "pc_client/fixtures/05_get_partition_list2.json": "1724:1797687842804525000",
+    "pc_client/fixtures/06_download_user_file_2.json": "3156:1797687842826099600",
     "pc_client/fixtures/README.md": "1057:1797687675272495700",
     "pc_client/probes/boot/run.py": "7446:1797686181380120200",
     "pc_client/probes/bus/run.py": "27325:1797681175300673500",
@@ -79,7 +79,13 @@
     "pc_client/ui/widgets/rich_text.py": "1447:1797685229032808800",
     "pc_client/ui/widgets/toast.py": "1655:1797685242904038100",
     "pc_client/ui/widgets/virtual_list.py": "2518:1797685218341935400",
-    "pc_client/ui/widgets/__init__.py": "618:1797685251070873600"
+    "pc_client/ui/widgets/__init__.py": "618:1797685251070873600",
+    "pc_client/probes/biwu/run.py": "17853:1797693905738405300",
+    "pc_client/probes/challenge/run.py": "7911:1797692281727743600",
+    "pc_client/run_tests.py": "24145:1797691938599842300",
+    "pc_client/shims/requests/mod_biwu.lua": "4035:1797693817827164500",
+    "pc_client/shims/requests/mod_challenge.lua": "1726:1797692308997939800",
+    "pc_client/tests/test_report.md": "19877:1797725254739384800"
   },
   "notes": [
     "2026-12-19 baseline-advance 6 CORE-07 fixtures changed by INT-02 lane after my claim, not by MOD-09"

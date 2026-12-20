@@ -1,26 +1,35 @@
-# MOD-09 进度 · mod-09
+# MOD-09 进度 · mod-09（2026-12-20 返工后）
 
-## 做了什么
-- 新增 `pc_client/probes/activity/run.py`：BootRuntime 全全局装配 + Lua 5.2，6 目标各 ≥1 例共 **27 项 PASS**：
-  - **商城购买**：商品表 300519 小灯笼可查、`GoodsHelper:fromClientGrantGoods` 发奖入包（+3）、Store 货币账扣减 100、buyGoods/sellGoods 接口齐备
-  - **邮件附件**：`MailBoxModel:receiveReward` 领附件入包（+5 大补丸）+ 货币（+200）、getEmails/getEmailReward 接口齐备
-  - **签到领奖**：私服 action_festival 契约（get_login_reward/get_login_yuandan_info/REWARD_STATE 1·2·3·5）+ 客户端 BaiDuanGe 的 getRewardState/getRewardList/doReward 方法
-  - **月卡/活动领奖**：私服 shop_store 契约（get_jhms_desc/get_jhms_reward/get_reward_2 + title_status/title_receive_per_day）+ activities 契约（get_daily_task_reward）
-  - **次数/红点**：Store:getRoleItemLimit + 契约 limitBoughtCount/buyLimit/lottery_times/state/is_get
-  - **钱包**：role:addAttr 碎银+500 / 元宝+10-5 + wallet 契约（currencies/不透支）+ items_currency 币种
-- 新增 `pc_client/shims/requests/mod_activity.lua`（同步 pm/shim_requests/），登记 4 项缺口/记录。
+## 返工说明（针对 08:07 reject）
+总头打回：旧版签到/购买只做「私服契约源码 grep + 客户端方法存在性」检查，未在 headless 跑真实行为；
+商城购买还是 GoodsHelper 直接发奖 + 手调私有 `__updateCurrency(-100)`，无法证明「货币实扣+入包」。
+本版按要求改为 **起私服 7900（复用 `probes/biwu/run.py` 的 LocalServer 模式）跑真实端点往返**：
+
+- **真实购买 1 例**：GM 充值 → `black_market_store` 取真商品 → `buy_black_goods`（Net.request 真实 HTTP +
+  签名 + FZJH03 加密往返，唯一 `client_trans_id`）→ 断言服务端钱包元宝实扣（wallet.json 前后差 == 商品价）
+  + 按响应 `goodsList` 走客户端原版 `GoodsHelper:fromNetworkGrantGoods` 真入包（背包 +1）+ 重复交易回放不重复扣款。
+- **真实签到 1 例**：`get_login_reward_list` 选可领档 → `get_login_reward` 端点往返 → 响应 `reward` 经
+  `fromNetworkGrantGoods` 真入账 + 二次列表断言 state **1→2**。
+- **元旦登录 2→5**：`get_login_yuandan_info` → `set_login_yuandan_reward` 端点往返 → `key/value` 真入账 +
+  状态 **2→5**（REWARD_STATE 1未开始/2未领取/3补领/5已领取）。
+- **grep 类降为辅助**：契约 grep / 方法存在性改走 `aux()`（前缀 `[辅助]`，不计失败、不影响 rc），
+  退出码只由真实行为断言决定。
+- 邮件附件 `receiveReward`、钱包 `addAttr` 保留原版模型真实断言。
+- 网络守卫（同 biwu）：白名单仅 127.0.0.1/::1/localhost，运行期 0 次官方连接。
+- 状态文件 `wallet.json` / `items_state.json` / `action_festival_state.json` / `shop_store_state.json` 跑前快照、
+  跑后恢复（`snapshot_states`/`restore_states`），可重复、不污染共享账。
 
 ## 怎么跑
-- `D:/software/python/python pc_client/probes/activity/run.py` → **RESULT: PASS（27/0），rc=0，两轮稳定**
-- 回归 loader / role_host / probes/role / probes/task 全 rc=0
+- `D:/software/python/python pc_client/probes/activity/run.py`
+  → **RESULT: PASS（27 项核心断言通过 / 0 失败；辅助 11 项），rc=0，两轮连跑均 PASS**
+- 关键实测输出：
+  - 购买：元宝 3300→3180（-120），背包 qiannengdan 0→1，重复交易不重复扣；
+  - 签到：rid=101 mianju1173×2，背包 0→2，state 1→2；
+  - 元旦：qiannengdan 背包 1→2，state 2→5；
+  - 连接目标仅 ['127.0.0.1']（共 13 次 connect）。
 
-## 未决 shim 缺口（PENDING，探针内兜底不阻塞）
-- LogSystem 全局（商城发奖 → ServerActionSystem.setDataVersion 需要；建议 CORE-06 boot 补）
-- PopText 被 Definition.lua:666 覆盖成 UI 版（MOD-04 已登记同类，建议统一静默层）
-- WEB_TIME 需显式 SetTime（HANDOFF §5，探针已调 SetTime(1700000000)）
-- 官方 APK 无签到配置表 → 按私服契约 + 客户端方法验证，未在 headless 跑真实签到领奖（需私服 7900）
-
-## 说明
-- 商城购买用 GoodsHelper 发奖 + Store 货币账验证（完整 Store:buyGoods 需服务端回包，本卡不拉私服）；邮件附件走原版 receiveReward 纯本地写回。符合"不重写业务逻辑、走原版模型"。
-- 未改公共 shim / 其他卡产物；6 卡并行下只写自己的两个 owned_paths。
-- `gate --full` 本轮 **FAIL（18/20）**：仅 `boot`（私服 7900 被并行卡进程占用导致握手失败）与 `replay`（replay.log 内容断言，另一卡在改日志）失败，均非本卡产物；本卡 verify 与其余 18 项全 PASS。submit 已单列 INT-02 的 fixtures 改动为 others，推进自己的 claim 快照基线后通过。
+## 交付物（owns）
+- 改 `pc_client/probes/activity/run.py`（返工版，真实端点往返）。
+- `pc_client/shims/requests/mod_activity.lua` 未改（4 项缺口仍是运行时兜底，探针内 LogSystem/PopText/SetTime 已处理）。
+- 未改公共 shim / 其他卡产物；只写自己的 owned path `probes/activity/**`。
+- 辅助 grep 项均 OK；核心行为断言全部由真实私服往返驱动，不再依赖源码字符串。

@@ -13,10 +13,10 @@
 | R6 | 战斗随机数不可复现 | 无法对拍 | `setRandomSeed` 固定种子 + 轨迹哈希一致（`probes/fight` PASS，MOD-08 复用同样 seed=42 两轮一致） | MOD-06 | CLOSED |
 | R7 | **PyInstaller 未安装** | 打包卡壳 | `pip install pyinstaller`（联网）或 embeddable Python；INT-03 仍 todo（等 M2）且 verify 为空 | INT-03 | WATCH |
 | R8 | UI 工作量被低估（交互态/提示/红点/动效） | M2/M3 拖期 | MVP 13 屏 + 文本/按钮级交互；UI-05 可选。**检视**：UI-03（8g）等 MOD-09 未开工；UI-05 30g；UI-04 已证 `doViewEvent` 需真实 uiNode 改走 snapshot | UI-* | OPEN |
-| R9 | 多 agent 并发写冲突 / 公共 shim 被踩 | 返工、合并堵车 | `claim` 重叠检测 + `submit` 越界扫描 + 只读指纹。**检视**：新增运行期共享状态面 —— 7900 私服、`jhserver/data/**` 状态 JSON、`pc_client/fixtures/*.json`（replay 重写）；MOD-08 探针会改写再恢复 `biwu_state.json`；`run_tests.py` 已清理/还原，但探针并行仍有竞态 | 总头 | OPEN |
+| R9 | 多 agent 并发写冲突 / 公共 shim 被踩 | 返工、合并堵车 | `claim` 重叠检测 + `submit` 越界扫描 + 只读指纹。**检视**：新增运行期共享状态面 —— 7900 私服、`jhserver/data/**` 状态 JSON、`pc_client/fixtures/*.json`（replay 重写）；MOD-08 探针会改写再恢复 `biwu_state.json`；MOD-07 改用专属端口 7917 规避 7900 争用；`run_tests.py` 已清理/还原，但探针并行仍有竞态 | 总头 | OPEN |
 | R10 | 没有版本控制，改坏了退不回 | 只能靠快照定位 | **已 git init + GitHub origin/main**（`8d8a517`，`.gitignore` 忽略 saves/logs/`jhserver/data/`） | 总头 | CLOSED |
 | R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | OPEN |
-| R12 | **探针"通过"含金量不均**：MOD-09 用 grep 契约 + 手调私有 `__updateCurrency` 被拒；MOD-08 领奖断言「成功或幂等拒绝」恒真、战斗用本地角色非匹配对手；MOD-10 多处 grep 契约 + `ok1 or ok2` 弱断言 | "headless 通过"≠业务跑通；假绿 | MOD-09 打回补真实购买/签到往返；后续卡（MOD-07/UI-03/INT-01）任务卡写明：主断言必须是真实模型调用或私服 7900 往返，grep 只能做辅助并标注 | 各卡 | OPEN |
+| R12 | **探针"通过"含金量不均**：MOD-09 用 grep 契约 + 手调私有 `__updateCurrency` 被拒；MOD-08 领奖断言「成功或幂等拒绝」恒真、战斗用本地角色非匹配对手；MOD-10 多处 grep 契约 + `ok1 or ok2` 弱断言 | "headless 通过"≠业务跑通；假绿 | MOD-09 返工后已通过真实购买/签到/元旦 2→5 往返；MOD-07 同样真实往返通过（R12 收窄）；UI-03/INT-01 任务卡继续要求真实操作断言，grep 仅辅助 | 各卡 | WATCH |
 | R13 | **文档/看板漂移**：`pc_client/README.md` 停在 CORE-04 之后（仍把 CORE-06 列待办，无 run_tests/MOD-08/10）；`HANDOFF §2` 旧备注"3 条 PENDING"未随 6 条更新；`shims/README.md` 缺口区未含新 3 条 | 新 agent 误判现状 | 新开文档卡 **DOC-03** 统一同步（HANDOFF 本次已修） | core | OPEN |
 | R14 | **公共缺口长期 PENDING（6 条）**：`LogSystem`/`AchievementSystem` 全局注入、`PopText` 静默层、`Layer/PartUI/PartUI.lua` 哑层；每个探针各写一套本地兜底（lambda / `package.preload` / 手工注入） | 行为分叉、新探针重复踩坑、真机与无头差异被掩盖 | 待 core 合并：boot 全局 + `10_cc` Definition 加载后重设静默层；合并后 `pm.py shim-done` | core | OPEN |
 | R15 | **git 追踪范围失控**：已跟踪 15427 文件，其中 `apk_decrypted` 4307 + `apk_official_decrypted` 4292 + `jhserver/client_fz/client_ink` 6420，与 R10 原建议（只追踪 `pc_client/ pm/ reports/`）相反；`.git` 27MB；PAT 曾出现在命令行 | 仓库膨胀、只读区 diff 噪声、误提交只读产物 | 建议后续 `git rm -r --cached apk_* jhserver/client_*` 并补 `.gitignore`（工作区文件不动）；PAT 改 credential helper 并轮换 | 总头 | OPEN |
@@ -27,4 +27,4 @@
 - `python -m compileall` pc_client 全量语法 OK；PT 源码无 `TODO/FIXME/XXX/HACK` 遗留标记；无密钥硬编码（`github_pat/ghp_/password=` 0 命中）。
 - `except Exception`/裸 except 86 处（集中在 probes 与清理逻辑，接受但新代码应限定异常类型）；`print()` 在 `pc_client/core` 仅 `__main__` 自检块。
 - 规模：`pc_client/core` 10 文件 / `shims` 7+9 文件 / `ui` 21 文件；最大 `replay.py` 782 行、`net.py` 573 行、`10_cc.lua` 882 行（可接受，继续观察 `replay.py` 膨胀）。
-- 分发去向：R11→INT-02H；R12→MOD-09（返工）/MOD-07/UI-03/INT-01；R13→DOC-03；R14→core（PENDING shim）；R15/R16→总头/INT-01；运行期状态竞态（R9）→MOD-07/INT-04/INT-02H。
+- 分发去向：R11→INT-02H；R12→MOD-09（返工已通过）/MOD-07（已通过）/UI-03/INT-01（待检视）；R13→DOC-03；R14→core（PENDING shim）；R15/R16→总头/INT-01；运行期状态竞态（R9）→MOD-07/INT-04/INT-02H。

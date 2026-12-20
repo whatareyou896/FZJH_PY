@@ -1,0 +1,62 @@
+repairUserData repairUserData repairUserData
+=== MOD-09 活动/商城/钱包/邮件 headless 自检（返工版·真实端点往返） ===
+  [server] started jhserver 127.0.0.1:7900 (0.5s)
+
+--- 1. 私服 7900 + 网络守卫（绝不拨官方） ---
+  [OK] DOMAIN 指向私服 127.0.0.1:7900
+  [OK] PC_NET_ROOT 指向私服
+  [OK] exchange_publickey 握手（会话钥登记）
+
+--- 2. 真实购买 1 例（buy_black_goods 端点往返 → 货币实扣 + 入包） ---
+  [OK] GM 充值端点可达（test_chongzhi/4）
+  [OK] 黑市货架端点可达（black_market_store）
+  [OK] 货架返回可购真商品（id/itemId/price）
+  商品 id=300004 itemId=qiannengdan price=120
+  [OK] buy_black_goods 端点往返（HTTP 200 + errcode 0）
+  [OK] 响应含真实发货清单 goodsList（≥1）
+  [OK] 货币实扣：服务端钱包元宝减少 == 商品价
+  [OK] 真实入包：响应 goodsList 经 fromNetworkGrantGoods → 背包 +1
+  [OK] 重复交易回放：不再扣款
+  购买：元宝 3300→3180（-120），背包 0→1
+
+--- 3. 真实签到 1 例（get_login_reward 端点往返 → 奖励入账 + state 1→2） ---
+  [OK] get_login_reward_list 端点可达
+  [OK] 列表存在可领取档（state==1，含 rid）
+  [OK] get_login_reward 端点往返（HTTP 200 + errcode 0）
+  [OK] 奖励入账：响应 reward 经 fromNetworkGrantGoods → 背包 +2
+  [OK] 签到状态落盘：列表 state 1→2
+  签到：rid=101 mianju1173×2，背包 0→2，state 1→2
+
+--- 4. 元旦登录 2→5（set_login_yuandan_reward 端点往返 → 奖励入账 + state 2→5） ---
+  [OK] get_login_yuandan_info 端点可达
+  [OK] set_login_yuandan_reward 端点往返（HTTP 200 + errcode 0）
+  [OK] 元旦奖励入账：响应 key/value → 背包 +1
+  [OK] 元旦状态落盘：state 2→5
+  元旦：qiannengdan 背包 1→2，state 2→5
+
+--- 5. 邮件附件 + 钱包（本地原版模型真实行为） ---
+  [OK] 领邮件附件入包（+5 大补丸）
+  [OK] 领邮件附件货币（+200）
+  [OK] 钱包碎银 +500
+
+--- 6. 辅助断言（契约 grep / 方法存在性 —— 不计失败、不影响 rc） ---
+  [辅助] OK get_login_reward 契约存在
+  [辅助] OK 签到 REWARD_STATE 1/2/3/5 契约
+  [辅助] OK 商城端点 get_jhms_desc 契约存在
+  [辅助] OK 商城端点 get_jhms_reward 契约存在
+  [辅助] OK 商城端点 buy_goods_3 契约存在
+  [辅助] OK 月卡字段 title_status/title_receive_per_day 契约
+  [辅助] OK 活动 get_daily_task_reward 契约
+  [辅助] OK 商城限购字段 limitBoughtCount/buyLimit 契约
+  [辅助] OK wallet 单一真源 currencies 契约
+  [辅助] OK items_currency 币种定义 yuanbao/money 契约
+  [辅助] OK 客户端 BaiDuanGe 模型可 require + doReward 方法
+
+--- 7. 全程仅 127.0.0.1:7900（守卫汇总） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫拦截非本机连接 == 0（运行期）
+  [OK] 所有连接目标均为本机
+  [OK] 未连接官方 119.23.215.99:9529
+  连接目标: ['127.0.0.1']（共 13 次 connect）
+
+RESULT: PASS（27 项核心断言通过 / 0 失败；辅助 11 项）

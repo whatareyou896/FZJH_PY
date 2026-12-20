@@ -1,0 +1,48 @@
+repairUserData repairUserData repairUserData
+=== MOD-07 家园（地皮/家具/仆人/门客/生活产出）headless 自检 ===
+  [server] started jhserver 127.0.0.1:7900 (0.5s)
+
+--- 1. 私服 7900 + 网络守卫（绝不拨官方） ---
+  [OK] DOMAIN 指向私服 127.0.0.1:7900
+  [OK] PC_NET_ROOT 指向私服
+  [OK] exchange_publickey 握手（会话钥登记）
+
+--- 2. 买地 1 例（bidding_land 往返 → 银票实扣 → DiQiModel 地契入包） ---
+  [OK] 售地表端点往返（HTTP 200 + errcode 0）
+  [OK] 售地表返回可购地皮（dpId + 基准价）
+  [OK] bidding_land 端点往返（HTTP 200 + errcode 0）
+  [OK] 竞价成功返回真实扣票数（remove_point > 0）
+  [OK] 银票实扣：服务端钱包减少 == 扣票数
+  [OK] 真实模型 DiQiModel:getDiQi → 地契入包（+1）
+  [OK] 地契登记进 HomelandAttr.dq（模型写回）
+  买地：yangzhou057 @ 27000 银票，钱包 444286→417286，地契 dq_yangzhou057 入包
+
+--- 3. 摆家具 1 例（get_user_map → putin_furniture → 服务端账本新增） ---
+  [OK] get_user_map 端点往返（HTTP 200 + errcode 0）
+  [OK] get_user_map 返回卧室 fb319_04（可放家具）
+  [OK] putin_furniture 端点往返（HTTP 200 + errcode 0）
+  [OK] 响应 furn_info 含真实 fid/jjId/itype（模型回调体）
+  [OK] 服务端账本新增家具记录（回读 jjId=zhuozi001）
+  摆家具：zhuozi001 → fb319_04（fid=4，账本回读 2 件）
+
+--- 4. 派仆人 1 例（add_employee 管家+仆人 → update_employee_extra → 回读） ---
+  [OK] 雇佣管家 add_employee（端点往返 + errcode 0）
+  [OK] 雇佣仆人 add_employee（端点往返 + errcode 0）
+  [OK] 下发真实 rwId（服务端落盘人物）
+  [OK] 派仆人 update_employee_extra（端点往返 + errcode 0）
+  [OK] 派工状态落盘：get_employee_data 回读 stay_room_time
+  派仆人：pr_1004 派工 stay_room_time=1700003600（回读一致）
+
+--- 5. 门客/生活产出（模型接口 + 私服契约，辅助） ---
+  [OK] 门客/生活/派遣模型可 require
+  [OK] 生活产出 FurnitureModel:dinner 真实方法存在
+  [辅助] 私服契约 homeland_land 买地端点齐备 — OK
+  [辅助] 私服契约 homeland_furniture 摆家具端点齐备 — OK
+  [辅助] 私服契约 homeland_person 派仆端点齐备 — OK
+
+--- 6. 全程仅 127.0.0.1:7900（守卫汇总） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫拦截非本机连接 == 0（运行期）
+  [OK] 所有连接目标均为本机
+
+RESULT: PASS（25 项通过 / 0 项失败）
