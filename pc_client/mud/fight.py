@@ -42,26 +42,24 @@ local ok, h = pcall(function()
 end)
 if not ok then
     __fight_err = tostring(h)
-    __frames, __result, __events, __snaps, __marks = 0, "ERROR", 0, {}, {}
+    __frames, __result, __events, __snaps, __event_log = 0, "ERROR", 0, {}, {}
 else
     __fight_err = nil
     __snaps = {}
-    __marks = {}
+    __frame_ev = {}
     __frames = HF:runUntilFinish(h, 6000, function(f)
         local snap = HF:snapshot(h)
         local row = {}
         for _, v in ipairs(snap) do
             table.insert(row, {id = v.id, name = v.name, qi = v.qi, qiMax = v.qiMax,
-                               neili = v.neili, tili = v.tili})
+                               neili = v.neili, neiliMax = v.neiliMax, tili = v.tili})
         end
         __snaps[f] = row
-        if _pc_fight_mark > 0 and f % _pc_fight_mark == 0 then
-            table.insert(__marks, {frame = f, snap = row})
-        end
+        __frame_ev[f] = h.sink.eventCount
     end)
     __result = HF:resultText(h)
     __events = h.sink.eventCount
-    -- 战报文字（Lua 侧生成）
+    -- 战报文字（Lua 侧生成，兼容旧摘要）
     __report_lines = {}
     local function put(s) table.insert(__report_lines, tostring(s)) end
     put("你与「" .. _pc_fight_enemy .. "」展开了一场激战。")
@@ -91,26 +89,43 @@ else
                 NO_WINNER="不分胜负。", ERROR="战斗异常。"}
     put(string.format("战斗结束（共 %d 逻辑帧，%d 事件）：%s",
         __frames, __events, zh[__result] or __result))
-    -- 演出用：每 20 帧采样一帧，Lua 侧生成 {frame, players={{name,qi,qiMax,neili,neiliMax}}}
+    -- 逐帧演出数据（每帧一条：{frame, players={{name,id,qi,qiMax,neili,neiliMax,tili}}}
     __frames_data = {}
-    local step = 20
-    for f = 1, __frames, step do
-        local kf = keys[1]
-        for _, k in ipairs(keys) do if k <= f then kf = k end end
+    for f = 1, __frames do
         local players = {}
-        for _, v in ipairs(__snaps[kf] or {}) do
+        for _, v in ipairs(__snaps[f] or {}) do
             table.insert(players, {name = v.name or "?", id = v.id,
                 qi = v.qi or 0, qiMax = v.qiMax or 1,
-                neili = v.neili or 0, neiliMax = v.neiliMax or 1})
+                neili = v.neili or 0, neiliMax = v.neiliMax or 1,
+                tili = v.tili or 0})
         end
         table.insert(__frames_data, {frame = f, players = players})
+    end
+    -- 逐事件演出流（带帧号）：原版打印文字 __msg + 冲刺/回位 __jump*
+    -- 注意 sink.events 只保留前 2000 条，帧号用每帧事件累计数反查
+    __event_log = {}
+    local evs = h.sink.events
+    local nf = #__frame_ev
+    local fi = 1
+    for i, ev in ipairs(evs) do
+        while fi <= nf and __frame_ev[fi] < i do fi = fi + 1 end
+        local fr = math.min(fi, nf)
+        if ev.__msg ~= nil then
+            table.insert(__event_log, {f = fr, k = "msg", s = tostring(ev.__msg)})
+        elseif ev.__jumpDuration ~= nil then
+            local tgt = ev.__targetId
+            table.insert(__event_log, {f = fr, k = tgt and "jump" or "back",
+                id = tostring(ev.__jumperId or ""),
+                tgt = tgt and tostring(tgt) or ""})
+        end
     end
 end
 ''')
     err = L.eval('__fight_err')
     if err:
         return {'frames': 0, 'result': 'ERROR', 'events': 0,
-                'report': ['原版战斗启动失败：%s' % err], 'snapshots': [], 'error': str(err)}
+                'report': ['原版战斗启动失败：%s' % err], 'snapshots': [],
+                'frames_data': [], 'event_log': [], 'error': str(err)}
 
     frames = int(L.eval('__frames'))
     result = str(L.eval('__result'))
@@ -120,8 +135,14 @@ end
     report = [str(_rep[i]) for i in range(1, len(_rep) + 1)] if _rep else []
     # 演出帧数据（Lua table → Python list of dict）
     frames_data = _frames_to_py(L)
+    event_log = _event_log_to_py(L)
+    ids = []
+    if frames_data and frames_data[0].get('players'):
+        ids = [p['id'] for p in frames_data[0]['players']]
     return {'frames': frames, 'result': result, 'events': events,
-            'report': report, 'frames_data': frames_data}
+            'report': report, 'frames_data': frames_data,
+            'event_log': event_log, 'ids': ids,
+            'enemy_name': enemy_name}
 
 
 def _frames_to_py(L):
@@ -139,8 +160,28 @@ def _frames_to_py(L):
                 'name': str(p['name']), 'id': str(p['id']),
                 'qi': float(p['qi']), 'qiMax': float(p['qiMax']),
                 'neili': float(p['neili']), 'neiliMax': float(p['neiliMax']),
+                'tili': float(p['tili']) if p['tili'] is not None else 0.0,
             })
         out.append({'frame': int(row['frame']), 'players': players})
+    return out
+
+
+def _event_log_to_py(L):
+    """逐事件演出流：[{frame, k: 'msg'|'jump'|'back', ...}]。"""
+    out = []
+    el = L.eval('__event_log')
+    if not el:
+        return out
+    for i in range(1, len(el) + 1):
+        row = el[i]
+        k = str(row['k'])
+        item = {'frame': int(row['f']), 'k': k}
+        if k == 'msg':
+            item['s'] = str(row['s'])
+        else:
+            item['id'] = str(row['id'])
+            item['tgt'] = str(row['tgt'])
+        out.append(item)
     return out
 
 

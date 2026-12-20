@@ -121,6 +121,14 @@ class MudEngine:
                     fv = _tv(v, f)
                     if fv is not None and ent.get(f) in (None, ''):
                         ent[f] = fv
+        # 地点 NPC 只有 baseId，用 mapRoleBase 里的基类条目补描述等
+        for ent in npcs.values():
+            bid = ent.get('baseId')
+            base = npcs.get(bid) if bid else None
+            if base:
+                for f in ('dsc', 'lv', 'qi', 'neili', 'sex'):
+                    if ent.get(f) in (None, '') and base.get(f) not in (None, ''):
+                        ent[f] = base[f]
         return npcs
 
     def _load_texts(self):
@@ -185,12 +193,49 @@ class MudEngine:
             s['lv'] = self.rh.get_lv()
         except Exception:
             s['lv'] = None
-        for key in ('qi', 'neili', 'jing'):
+        for key in ('qi', 'qiMax', 'neili', 'neiliMax', 'jing', 'jingMax', 'exp', 'pot'):
             try:
                 s[key] = self.rh.final_attr(key)
             except Exception:
                 s[key] = None
         return s
+
+    def _can_fight(self, nid):
+        """NPC 是否可切磋：原版 canKill=1，或是当前任务目标。"""
+        ent = self.npcs.get(nid, {})
+        try:
+            if int(ent.get('canKill') or 0) == 1:
+                return True
+        except Exception:
+            pass
+        if self.quest:
+            nm = str(ent.get('name', ''))
+            tgt = str(self.quest[0].get('target', ''))
+            if nm and (nm in tgt or tgt in nm):
+                return True
+        return False
+
+    def room_view(self):
+        """当前房间的结构化视图（给原版风格 UI 用）。"""
+        r = self.rooms[self.room_id]
+        self.visited.add(self.room_id)
+        exits = []
+        for d, nid in r['exits'].items():
+            nb = self.rooms.get(nid, {})
+            exits.append({'dir': d, 'id': nid, 'name': nb.get('name', nid)})
+        npcs = []
+        for nid in r['roles']:
+            if nid in self.npcs:
+                ent = self.npcs[nid]
+                npcs.append({'id': nid, 'name': ent.get('name', nid),
+                             'desc': str(ent.get('dsc') or ''),
+                             'can_fight': self._can_fight(nid)})
+        quest = None
+        if self.quest:
+            quest = {'name': self.quest[0]['name'], 'target': self.quest[0]['target'],
+                     'state': self.quest_state, 'reward': self.quest[0]['reward']}
+        return {'id': self.room_id, 'name': r['name'], 'dsc': r['dsc'] or '',
+                'exits': exits, 'npcs': npcs, 'quest': quest}
 
     # ---------- 游戏循环 ----------
     def look(self):
@@ -212,13 +257,13 @@ class MudEngine:
             return list(self.dialog['options'])
         r = self.rooms[self.room_id]
         opts = []
-        for k in r['exits']:
-            opts.append(('go:' + k, '往%s走（%s）' % (DIR_NAME[k], r['exits'][k])))
+        for k, nid in r['exits'].items():
+            nb = self.rooms.get(nid, {})
+            opts.append(('go:' + k, nb.get('name', nid)))
         for nid in r['roles']:
             if nid in self.npcs:
                 nm = self.npcs[nid]['name']
-                opts.append(('talk:' + nid, '与「%s」交谈' % nm))
-                opts.append(('fight:' + nid, '向「%s」发起挑战' % nm))
+                opts.append(('talk:' + nid, nm))
         if self.quest and self.quest_state is None:
             opts.append(('quest:accept', '接取任务：' + self.quest[0]['name']))
         if self.quest and self.quest_state == 'done':
@@ -246,7 +291,8 @@ class MudEngine:
             else:
                 self.room_id = nxt
                 self.steps += 1
-                out = ['你往%s走了几步……' % DIR_NAME[d]] + self.look()
+                out = ['你往%s走了几步……' % DIR_NAME[d],
+                       '你进入了【%s】。' % self.rooms[nxt]['name']]
         elif key.startswith('talk:'):
             out = self._talk(key[5:])
         elif key.startswith('fight:'):
@@ -279,8 +325,14 @@ class MudEngine:
         ent = self.npcs.get(nid, {})
         nm = ent.get('name', nid)
         lines = self._npc_lines(nid)
-        self.dialog = {'npc': nid, 'lines': lines,
-                       'options': [('dlg:leave', '告辞')]}
+        opts = []
+        if self._can_fight(nid):
+            opts.append(('fight:' + nid, '切磋'))
+        opts.append(('dlg:leave', '告辞'))
+        self.dialog = {'npc': nid, 'name': nm,
+                       'desc': str(ent.get('dsc') or ''),
+                       'can_fight': self._can_fight(nid),
+                       'lines': lines, 'options': opts}
         # 任务推进：对话目标 NPC
         if self.quest_state == 'accepted' and self.quest:
             if nm in self.quest[0]['target'] or self.quest[0]['target'] in nm:
@@ -292,6 +344,10 @@ class MudEngine:
         if key.startswith('dlg:leave'):
             self.dialog = None
             return ['你离开了对话。']
+        if key.startswith('fight:'):
+            nid = key[6:]
+            self.dialog = None
+            return self._fight(nid, self.npcs.get(nid, {}).get('name', nid))
         return ['（对话选项尚未接入）']
 
     def _fight(self, nid, name=None):

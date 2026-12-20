@@ -114,7 +114,8 @@ end
 
 function EventSink:addViewEvent(event)
     self.eventCount = self.eventCount + 1
-    if #self.events < 2000 then
+    -- mud 演出需要全量事件流（原版 2000 上限会让后半场战报缺失）
+    if #self.events < 20000 then
         table.insert(self.events, event)
     end
 end
