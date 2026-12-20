@@ -1,4 +1,4 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 11:50，UI-05A–D 验收 done；余 E/F/G/H ready + Z 收口）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 12:25，按 QA 二次审计 1200 下发 DOC-04 + E–H/Z 硬要求；余 E/F/G/H ready + Z 收口）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
@@ -95,6 +95,7 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 1. **当前在途**：无（UI-05A–D 已验收 done）。
 2. **下一步派发（ready 4 张，互不重叠可并行）**：**UI-05E** 图鉴棋牌(3.5g)、**UI-05F** 经济长尾(3.0g)、**UI-05G** 社交系统(3.5g)、**UI-05H** 扫尾(3.0g)；派发口令见 `pm/templates/dispatch/UI-05{E,F,G,H}.md`。四组全 done 后派 **UI-05Z**（1.0g，`--panels all` + `panels/__init__.py` + `run_tests` 28 项）。
 3. **状态收口**：`pm.py shims` 0 PENDING；风险表 R14/R18/R21/R24 已 CLOSED；残余仅 R15（git 跟踪 1.57 万文件/29MB，总头收尾）与 R16 残余（`core/e2e.py` 仍自带一份 LocalServer）+ R19（运行期残留已 gitignore 且套件整树还原）。
+4. **QA 二次审计（`pm/audit/2026-12-20_1200.md`，PASS 黄/无 P0）**：P1① 文档漂移复发 → 新开 **DOC-04**（0.3g，ready）；P1② 「14 提交未推」为本地 `origin/main` ref 未 fetch 的误报（ls-remote 实测远端已到 8493b75，已 fetch 同步；今后 push 后 `git fetch origin main` 再校验）；P2① dist 陈旧 → UI-05Z 收口时重跑 build_exe.py；P2② lt_a/lt_d 弱断言 → UI-05Z 一并修；P2③ R16 残余、P2④ R19 backups 留收尾。风险表：R13 重开 OPEN，新增 R25/R26。E/F/G/H 已写入审计硬要求（E：_common+禁恒真；F：黑市真 7900 往返+守卫+状态还原；G：端点 200+errcode0 或真实写回读回；H：≥8 屏各打开+数据+动作、禁恒真）。
 
 ## 5. 坑清单（血泪，别再踩）
 
