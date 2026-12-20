@@ -1,0 +1,236 @@
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+冲穴成功
+baseTask updateCount	task16	nil	50	nil
+--------------------------------------------------------------
+[1] = {
+    ["value"] = function: 000001C3CAB4F760,
+    ["name"] = "exp",
+    ["type"] = "属性",
+},
+[2] = {
+    ["value"] = function: 000001C3CAB4FEB0,
+    ["name"] = "pot",
+    ["type"] = "属性",
+},
+[3] = {
+    ["value"] = 5,
+    ["name"] = "yueli",
+    ["type"] = "属性",
+},
+[4] = {
+    ["value"] = 1,
+    ["name"] = "tie115",
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["dayFlagValue"] = 1,
+    ["type"] = "物品",
+},
+role:getBuffAttr(buffName) = 	0
+buffName = 	addFeizeiExp	rewardBuff = 	2	finalBuff = 	2
+baseTask updateCount	task16	nil	50	50
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+冲穴成功
+baseTask updateCount	task16	nil	50	nil
+--------------------------------------------------------------
+[1] = {
+    ["value"] = function: 000001C38032E6F0,
+    ["type"] = "属性",
+    ["name"] = "exp",
+},
+[2] = {
+    ["value"] = function: 000001C38032E690,
+    ["type"] = "属性",
+    ["name"] = "pot",
+},
+[3] = {
+    ["value"] = 5,
+    ["type"] = "属性",
+    ["name"] = "yueli",
+},
+[4] = {
+    ["value"] = 1,
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["type"] = "物品",
+    ["name"] = "tie115",
+    ["dayFlagValue"] = 1,
+},
+role:getBuffAttr(buffName) = 	0
+buffName = 	addFeizeiExp	rewardBuff = 	2	finalBuff = 	2
+baseTask updateCount	task16	nil	50	50
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+== UI-06B 分组导航 + 51 面板 + 13 核心面板真实动作接线（offscreen）==
+
+--- 0. socket 守卫（白名单仅 127.0.0.1） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫放行本机 7900
+
+--- 第 1 轮：主窗口装配 + 51 面板注册 ---
+  [OK] 51 面板注册
+  [OK] 分组数 11
+  [OK] 清单与注册一致
+  [OK] 核心 13 面板齐备
+  [OK] 逐个 show_panel 不崩（51）
+  [OK] wire_all 首屏回填（HUD 货币）
+  [OK] login 进入读真实角色并回填
+  [OK] login 状态栏回填真实角色
+  [OK] hud 导航切面板
+  [OK] attr 加点触发 atk 上升
+  [OK] attr 面板回填 secStr=15
+  [OK] bag 原版入包 count 0→1
+  [OK] bag 面板回填物品（格子>0）
+  [OK] skill 准备位写回原版
+  [OK] skill 面板回填准备位
+  [OK] meridian 冲穴 state 1→2
+  [OK] meridian 面板回填状态
+  [OK] task 接取 state=6
+  [OK] task 提交 state 6→5
+  [OK] task 面板回填追踪
+  [OK] map 移动 step=1 inroom
+  [OK] map 挂机产出 pot/exp>0
+  [OK] map 面板位置/产出回填
+  [OK] store 购买银票实扣
+  [OK] store 购买入包
+  [OK] store 面板结果回填
+  [OK] activity 签到显式 [展示]（不假装）
+  [OK] activity 面板结果回填
+  [OK] settings 导出 zip（RoleData+userdefault）
+  [OK] settings 导入 zip（pc_save_zip）
+  [OK] settings 面板结果回填
+  [OK] mail 领附件货币 +200
+  [OK] mail 面板结果回填
+  [OK] dialog 弹窗队列真实应答
+  [OK] dialog 显式 [展示] 标注
+  [OK] 13 面板均有动作记录
+  [OK] GameHost 只连本机（无官方连接）
+
+--- 第 2 轮：主窗口装配 + 51 面板注册 ---
+  [OK] 51 面板注册
+  [OK] 分组数 11
+  [OK] 清单与注册一致
+  [OK] 核心 13 面板齐备
+  [OK] 逐个 show_panel 不崩（51）
+  [OK] wire_all 首屏回填（HUD 货币）
+  [OK] login 进入读真实角色并回填
+  [OK] login 状态栏回填真实角色
+  [OK] hud 导航切面板
+  [OK] attr 加点触发 atk 上升
+  [OK] attr 面板回填 secStr=15
+  [OK] bag 原版入包 count 0→1
+  [OK] bag 面板回填物品（格子>0）
+  [OK] skill 准备位写回原版
+  [OK] skill 面板回填准备位
+  [OK] meridian 冲穴 state 1→2
+  [OK] meridian 面板回填状态
+  [OK] task 接取 state=6
+  [OK] task 提交 state 6→5
+  [OK] task 面板回填追踪
+  [OK] map 移动 step=1 inroom
+  [OK] map 挂机产出 pot/exp>0
+  [OK] map 面板位置/产出回填
+  [OK] store 购买银票实扣
+  [OK] store 购买入包
+  [OK] store 面板结果回填
+  [OK] activity 签到显式 [展示]（不假装）
+  [OK] activity 面板结果回填
+  [OK] settings 导出 zip（RoleData+userdefault）
+  [OK] settings 导入 zip（pc_save_zip）
+  [OK] settings 面板结果回填
+  [OK] mail 领附件货币 +200
+  [OK] mail 面板结果回填
+  [OK] dialog 弹窗队列真实应答
+  [OK] dialog 显式 [展示] 标注
+  [OK] 13 面板均有动作记录
+  [OK] GameHost 只连本机（无官方连接）
+
+--- 两轮一致性 ---
+  [OK] 两轮 13 面板动作结果完全一致
+
+RESULT: PASS（77 项通过 / 0 项失败）

@@ -1880,12 +1880,12 @@
       ],
       "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_panels.py",
       "prompt": "阶段 1 第二张卡（依赖 UI-06A 验收后）。在 E:/PythonProject/fzjh_re/pc_client：① ui/main_window.py 扩分组导航（保持旧 add_panel/show_panel/panel/panel_names 兼容，新增分组 API 如 add_group(title, [(name,title,widget),...]) 或 add_panel(..., group=)）；② ui/panels/__init__.py 定义 PANEL_GROUPS / ALL_PANELS：核心A（login/hud/attr/bag/skill/meridian 6）、核心B（task/map/store/activity/settings/mail/dialog 7）、战斗演出入口（FightPanel/FightView）、长尾 A–H 的 35 面板（shenbing/self_created/fistfoot/practice、homeland/house_skin/homeland_life、biwu/lunjian/pvp_match、challenge_map/dream/inherit/teacher_build/exam、tujian/chessboard/gambling/minigame、black_store/pay/exchange/goods_info、ranking/community/guide/title_skin、misc_dialogs 8 个弹窗按需入口），全部已可 import；③ 新增 ui/panel_wiring.py：wire_all(win, host) 把核心 13 面板的信号接到 host（host 由 UI-06A 提供：GameHost；面板已有信号名参考各 panel 与对应 probes/ui/run.py、probes/ui/lt_*.py 的宿主写法），真实动作走原版模型/host 网络并回填面板、刷新 HUD/货币/背包；不能接的按钮/面板显式标 [展示] 不假装；末尾 try: from ui.panel_wiring_lt import wire_longtail; wire_longtail(win, host) except ImportError: pass；④ 新增 probes/ui/lt_gui_panels.py（offscreen：用 GameHost / 本地档，验证 51 面板注册+逐个 show 不崩，核心 13 面板每面板≥1 真实动作断言，两轮一致 RESULT: PASS）。只改 4 个 owned 文件；不改 main.py（UI-06A 已预留 wire_all 调用）与各 panel 内部文件。自检 D:/software/python/python pc_client/probes/ui/lt_gui_panels.py。",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-06b",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 15:27",
+      "submitted_at": "2026-12-20 15:48",
+      "closed_at": "2026-12-20 15:50",
       "notes": [
         "2026-12-20 14:30 总头拆阶段1卡：全量 51 面板注册进主窗口 + 核心 13 面板信号→模型真实接线（P0-2）。"
       ]
@@ -2028,5 +2028,5 @@
       ]
     }
   ],
-  "updated": "2026-12-20 15:30"
+  "updated": "2026-12-20 15:50"
 }
