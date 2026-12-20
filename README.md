@@ -23,15 +23,17 @@
 
 | 指标 | 状态 |
 |---|---|
-| 完成卡片 | 44 / 50 张 |
-| 完成人日 | 136.7 / 150.7 |
-| 回归套件 | 27 / 27 项通过 |
+| 完成卡片 | 51 / 51 张（全部完成） |
+| 完成人日 | 151.0 / 151.0 |
+| 回归套件 | 28 / 28 项通过 |
+| UI 聚合探针 | 11 组、370 项通过 |
+| Shim 缺口 | 0 项待合并（10 / 10 已完成） |
 | Lua 运行时 | Lua 5.2（兼容 5.1 API 垫片） |
 | 桌面框架 | PyQt5 offscreen / Windows 打包 |
 | 私服默认端口 | `127.0.0.1:7900` |
 | 家园专用探针端口 | `127.0.0.1:7917` |
 
-已完成角色、装备、武学、经脉、任务、地图挂机、战斗、录制回放、存档、比武、家园、活动、挑战/梦境/传承，以及 PyQt5 长尾界面的第一批实现。实时状态以 `pm/board.json` 和 `pm/HANDOFF.md` 为准，回归结果以 `pc_client/tests/test_report.md` 为准。
+角色、装备、武学、经脉、任务、地图挂机、战斗、录制回放、存档、比武、家园、活动、挑战/梦境/传承和 UI 长尾界面均已完成。项目看板为 **51/51 卡片完成**；验收与最新回归记录见 `pm/HANDOFF.md`、`pm/board.json` 和 `pc_client/tests/test_report.md`。
 
 > 本仓库包含逆向和资源研究产物，只用于本地研究、兼容和离线运行。不要用私服访问官方账号、官方服务器或其他人的存档。
 
@@ -139,8 +141,8 @@ Role:getData()
 │  ├─ ui/                     PyQt5 主窗口、面板、控件与战斗演出
 │  ├─ fixtures/               启动链录制与回放数据
 │  ├─ assets/                 从 APK 解包出的图标、头像、地图与音频
-│  ├─ packaging/              PyInstaller 构建入口和产物配置
-│  ├─ run_tests.py            27 项串行回归套件
+│  ├─ packaging/              PyInstaller 构建入口、冒烟测试和产物配置
+│  ├─ run_tests.py            28 项串行回归套件
 │  └─ README.md               PC 客户端实现细节
 ├─ jhserver/                  本机私服、账号、存档和功能模块
 │  ├─ fz_boot_server.py       私服入口和启动接口
@@ -150,7 +152,6 @@ Role:getData()
 │  └─ 安装说明.md             手机 Termux 部署说明
 ├─ pm/                        任务看板、所有权、验收和进度管理
 ├─ reports/                   游戏系统逆向报告和差异清单
-├─ pc_client/packaging/       桌面可执行文件打包
 └─ README.md                  本文档
 ```
 
@@ -256,7 +257,7 @@ python pc_client/probes/boot/run.py
 
 ### 运行桌面客户端
 
-入口和具体面板以 `pc_client/packaging/main.py` 为准。源码模式可运行：
+`pc_client/packaging/main.py` 装配真实角色和 13 个核心入口面板。源码模式可运行：
 
 ```bash
 python pc_client/packaging/main.py
@@ -282,6 +283,12 @@ python pc_client/build_exe.py --check
 python pc_client/build_exe.py --clean
 ```
 
+验证打包产物（必要时会先自动构建）：
+
+```bash
+python pc_client/packaging/smoke.py
+```
+
 产物位于：
 
 ```text
@@ -298,6 +305,7 @@ assets/         # 解包后的 UI 资源
 ```
 
 不要把 `dist/`、`build/` 或 `.spec` 临时文件提交到仓库。
+当前构建采用 PyInstaller `onedir`；构建脚本通过 stage 目录覆盖式合入，并在 `BUILD_INFO.txt` 记录源提交，避免重建时先删除旧产物。
 
 ## 四、验证与回归
 
@@ -315,20 +323,26 @@ python pc_client/run_tests.py
 python pc_client/run_tests.py --list
 ```
 
+查看所有 UI 面板组：
+
+```bash
+python pc_client/probes/ui/run.py --panels all
+```
+
 只运行指定探针：
 
 ```bash
 python pc_client/run_tests.py --only net boot
-python pc_client/run_tests.py --only ui ui_panels_a ui_fight_demo
+python pc_client/run_tests.py --only ui ui_panels_a ui_panels_b ui_panels_all
 ```
 
-套件当前包含 27 项：
+套件当前包含 28 项：
 
 ```text
 storage → cc → bus → net → third → role → skill → boot
 → fight → replay → meridian → task → map → biwu
 → challenge → activity → homeland → e2e → assets_extract
-→ ui → ui_panels_a → ui_panels_b → ui_fight_demo
+→ ui → ui_panels_a → ui_panels_b → ui_panels_all → ui_fight_demo
 → core_loader → lua_host → role_host → core_loop
 ```
 
@@ -347,7 +361,7 @@ storage → cc → bus → net → third → role → skill → boot
 pc_client/tests/test_report.md
 ```
 
-最近一次记录：**27 项通过，0 项失败**。
+最近一次记录：**28 项通过，0 项失败**。该记录包含 UI 聚合项 `ui_panels_all`，逐组执行 UI-01、A/B 和 UI-05A–H，共 11 组、370 项断言；套件总项数是 28，不是 370。
 
 ### 单项探针
 
@@ -372,7 +386,10 @@ pc_client/tests/test_report.md
 | UI 框架 | `python pc_client/probes/ui/run.py` |
 | UI 组 A | `python pc_client/probes/ui/run.py --panels A` |
 | UI 组 B | `python pc_client/probes/ui/run.py --panels B` |
+| UI 全部面板组（11 组） | `python pc_client/probes/ui/run.py --panels all` |
 | 战斗演出 | `python pc_client/probes/ui/fight_demo.py` |
+
+UI-05 长尾探针也可单独运行：`lt_a_cultivation.py`（武学养成）、`lt_b_homeland.py`（家园）、`lt_c_pvp.py`（比武）、`lt_d_challenge.py`（挑战梦境）、`lt_e_collection.py`（图鉴棋牌）、`lt_f_economy.py`（经济）、`lt_g_misc.py`（社交杂项）、`lt_h_sweep.py`（弹窗扫尾）。`--panels all` 会将这些探针与 UI-01、A、B 合计执行 11 组。
 
 需要私服的探针会监听本机端口；不要同时并行运行多个相同端口的探针。
 
@@ -388,8 +405,9 @@ pc_client/tests/test_report.md
 | 地图任务挂机 | `models/map/`、`HangUpTask/`、任务表 | `challenge_map.py`、`misc_daily.py` |
 | 比武论剑 | `BiWu/`、PVP 回放 | `biwu.py` |
 | 家园生活 | 家园、家具、地皮、仆人模型 | `homeland_*.py` |
-| 活动商城 | 活动表、商店、钱包、邮件 | `activities.py`、`action_festival.py`、`shop_store.py` |
+| 活动商城 | 活动表、商店、钱包、邮件 | `activities.py`、`action_festival.py`、`shop_store.py`、`wallet.py` |
 | 梦境传承挑战 | 梦境、传承、挑战地图模型 | `dream_world.py`、`challenge_map.py` |
+| UI 长尾 | 图鉴、棋牌、经济、社交、称号皮肤和通用弹窗 | `ui/panels/`、`probes/ui/lt_*.py` |
 
 系统逻辑报告位于 `reports/`：
 
@@ -425,6 +443,8 @@ python pm/pm.py show CORE-04
 python pm/pm.py verify MOD-06
 python pm/pm.py gate --full
 ```
+
+当前看板 **51/51 卡片已完成**。任务卡和验收流程留作项目记录及后续维护的参考。
 
 任务约束：
 
