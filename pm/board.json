@@ -878,12 +878,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 与 MOD-04/05/09 的探针接口写 7 个面板（pc_client/ui/panels/）：任务列表/追踪、地图与挂机（节点、行动按钮、计时、产出提示）、商店、活动/签到、设置（存档导出为 fzjh_save_*.zip 并支持导入）、邮件、通用弹窗。布局参考 res/Layer 下 TaskUI/MapUI/StoreUI/ActivityUI 的功能点，用 Qt 重排。验收 pc_client/probes/ui/run.py 串联：接任务->移动->挂机 60s->商店购买->导出存档->导入。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels B",
-      "state": "claimed",
+      "state": "done",
       "owner": "ui-03",
       "blocked": null,
       "claimed_at": "2026-12-20 08:42",
-      "submitted_at": null,
-      "closed_at": null,
+      "submitted_at": "2026-12-20 09:22",
+      "closed_at": "2026-12-20 09:23",
       "notes": [
         "2026-12-19 22:25 总头补所有权 +pc_client/probes/ui/run.py（verify --panels B 需扩展自检入口，同 UI-02 先例）",
         "2026-12-20 08:25 总头检视（R8/R12/R16）：① MOD-09 验收通过后才可 claim；② 复用 UI-01 widgets 与 UI-04 snapshot 模式，图标优先读 pc_client/assets/index.json（INT-04），无则纯文本降级；③ --panels B 必须真实操作断言（接任务/移动/挂机计时 60s 推进/商店购买/zip 导出再导入成功），默认无参分支保持 UI-01/02 全 PASS；④ 不做动效，控制范围。"
@@ -977,7 +977,7 @@
         "连续两次重启进入后角色数据一致（金钱/背包/技能）"
       ],
       "prompt": "联调 E:/PythonProject/fzjh_re/jhserver（私服 127.0.0.1:7900，启动：fz_boot_server.py --port 7900 --no-relay）与 pc_client：写 core/e2e.py 跑完整闭环 登录->主界面->改属性/买物品->upload_user_file_3->重启客户端->download_user_file_2->核对数据一致。把遇到的接口差异记入 reports/pc_client_progress.md。",
-      "verify": "",
+      "verify": "D:/software/python/python pc_client/core/e2e.py",
       "state": "todo",
       "owner": null,
       "blocked": null,
@@ -985,7 +985,8 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 08:25 总头检视（R12/R11/R16）：① 当前 verify 为空，派发前总头须先补自检命令（pc_client/core/e2e.py 冒烟 rc=0）；② 联调必须真实走私服 7900 全链路（启动/登录→任务→移动→挂机→商店→存档→比武），不得 grep/桩替代；③ 抽公共探针 harness（LocalServer/chk/pump）供复用；④ 依赖 UI-03 验收。"
+        "2026-12-20 08:25 总头检视（R12/R11/R16）：① 当前 verify 为空，派发前总头须先补自检命令（pc_client/core/e2e.py 冒烟 rc=0）；② 联调必须真实走私服 7900 全链路（启动/登录→任务→移动→挂机→商店→存档→比武），不得 grep/桩替代；③ 抽公共探针 harness（LocalServer/chk/pump）供复用；④ 依赖 UI-03 验收。",
+        "2026-12-20 09:28 总头：verify 已配置为 pc_client/core/e2e.py（需产出该脚本，退出码 0 冒烟/联调）；派发前无需再改。"
       ]
     },
     {
@@ -1053,8 +1054,8 @@
     {
       "id": "INT-02I",
       "wave": "W5",
-      "title": "回归套件补项：纳入 homeland（热修）",
-      "estimate_days": 0.2,
+      "title": "回归套件补项：纳入 homeland + ui --panels B（热修）",
+      "estimate_days": 0.3,
       "optional": false,
       "depends_on": [],
       "owned_paths": [
@@ -1062,14 +1063,14 @@
         "pc_client/tests/**"
       ],
       "deliverables": [
-        "pc_client/run_tests.py TESTS 补入 homeland（MOD-07，专属端口 7917，自启私服，preserve_state）→ 24 项",
-        "pc_client/tests/test_report.md 更新为 24 项"
+        "pc_client/run_tests.py TESTS 补入 homeland（MOD-07，专属端口 7917，自启私服，preserve_state）与 ui_panels_b（UI-03，pc_client/probes/ui/run.py --panels B）→ 25 项",
+        "pc_client/tests/test_report.md 更新为 25 项"
       ],
       "acceptance": [
-        "run_tests.py 全量 24/24 PASS rc=0",
-        "跑完 7917/7900 均无残留、状态文件还原"
+        "run_tests.py 全量 25/25 PASS rc=0",
+        "跑完 7917/7900 均无残留、状态文件还原、默认 ui / ui_panels_a 不回归"
       ],
-      "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补入 homeland 项：pc_client/probes/homeland/run.py（MOD-07；自启私服 127.0.0.1:7917，非 7900 —— 注意 needs_server 清理逻辑只匹配 7900 fz_boot_server，需确认 7917 进程由探针自身退出时关闭，并跑后校验端口已释放；preserve_state=True 保护 jhserver/data 状态）。重跑全量 24 项必须 PASS rc=0、更新 test_report.md、无残留私服/临时项/状态漂移。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补入两项：① homeland：pc_client/probes/homeland/run.py（MOD-07；自启私服 127.0.0.1:7917，非 7900 —— needs_server 清理逻辑只匹配 7900 fz_boot_server，需确认 7917 进程由探针退出关闭并校验端口释放；preserve_state=True）；② ui_panels_b：pc_client/probes/ui/run.py --panels B（UI-03，46 项，offscreen，无需私服）。重跑全量 25 项必须 PASS rc=0、更新 pc_client/tests/test_report.md、无残留私服/临时项/状态漂移，默认 ui 与 ui_panels_a 不回归。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
       "state": "todo",
       "owner": null,
@@ -1078,7 +1079,8 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 09:10 总头检视开卡（R11）：INT-02H 补了 biwu/challenge/activity 后，MOD-07 homeland 又被验收但仍在 run_tests 之外（20→23 项，无 homeland）。"
+        "2026-12-20 09:10 总头检视开卡（R11）：INT-02H 补了 biwu/challenge/activity 后，MOD-07 homeland 又被验收但仍在 run_tests 之外（20→23 项，无 homeland）。",
+        "2026-12-20 09:28 总头：UI-03 验收后补充 —— --panels B（46 项）同样不在 run_tests，纳入本卡；估时 0.2→0.3g。"
       ]
     },
     {
@@ -1232,5 +1234,5 @@
       ]
     }
   ],
-  "updated": "2026-12-20 09:10"
+  "updated": "2026-12-20 09:28"
 }

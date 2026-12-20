@@ -54,6 +54,9 @@ class MapPanel(QWidget):
         root.addLayout(left, 2)
 
         right = QVBoxLayout()
+        self.map_lbl = QLabel('', self)   # 世界地图缩略图（无 assets 时纯文本降级）
+        self.map_lbl.setFixedHeight(120)
+        right.addWidget(self.map_lbl)
         self.hangup_lbl = QLabel('挂机：未开始', self)
         right.addWidget(self.hangup_lbl)
         row = QHBoxLayout()
@@ -97,6 +100,13 @@ class MapPanel(QWidget):
 
     def hangup_result(self):
         return dict(self._hangup_result or {})
+
+    def set_map_pixmap(self, pixmap):
+        """宿主注入世界地图缩略图（INT-04）；None → 纯文本降级。"""
+        if pixmap is not None:
+            self.map_lbl.setPixmap(pixmap)
+        else:
+            self.map_lbl.clear()
 
     # ---- 挂机计时（真实 QTimer 推进）----
     def start_hangup(self, seconds):

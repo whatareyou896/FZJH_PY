@@ -533,6 +533,35 @@ def main_panels_b():
         check('切换到 %s 不崩' % name, win.show_panel(name) is True)
     pump(0.1)
 
+    # ---- [B0] 资源图标（INT-04 assets/index.json 优先，无则纯文本降级）----
+    print('\n[B0] 资源图标：优先读 pc_client/assets/index.json')
+    from ui.panels.asset_icon import AssetIcons
+    icons = AssetIcons()   # 默认指向 pc_client/assets
+    check('assets/index.json 可用（INT-04 产物）', icons.available() is True,
+          icons.summary())
+    summary = icons.summary()
+    check('图标/地图索引有条目', summary.get('icons', 0) >= 10 and summary.get('maps', 0) >= 10,
+          summary)
+    # 注入图标到面板：有资源显示 pixmap，无资源保持空（纯文本降级）
+    task_p.set_icon_pixmap(icons.icon())
+    store_p.set_icon_pixmap(icons.icon())
+    act_p.set_icon_pixmap(icons.icon())
+    map_p.set_map_pixmap(icons.map_thumb())
+    check('任务/商店/活动面板显示图标 pixmap',
+          not task_p.icon_lbl.pixmap().isNull()
+          and not store_p.icon_lbl.pixmap().isNull()
+          and not act_p.icon_lbl.pixmap().isNull())
+    check('地图面板显示世界地图缩略图', not map_p.map_lbl.pixmap().isNull())
+    # 降级路径：指向空目录 → available=False，pixmap=None，面板清空
+    empty = AssetIcons(assets_dir=tempfile.mkdtemp(prefix='fz_ui03_noassets_'))
+    check('无 assets 时 available=False（纯文本降级）', empty.available() is False)
+    check('无 assets 时 icon()/map_thumb() 返回 None',
+          empty.icon() is None and empty.map_thumb() is None)
+    store_p.set_icon_pixmap(empty.icon())
+    _pm = store_p.icon_lbl.pixmap()
+    check('降级后图标位清空（pixmap 为空）', _pm is None or _pm.isNull())
+    store_p.set_icon_pixmap(icons.icon())  # 恢复真图标
+
     # ---- [B1] 接任务（面板信号 → 宿主调原版 Task）----
     print('\n[B1] 任务面板：接任务（真实模型）')
     r = _b_runlua(L, r'''

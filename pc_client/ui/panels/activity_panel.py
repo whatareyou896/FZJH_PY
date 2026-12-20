@@ -37,6 +37,9 @@ class ActivityPanel(QWidget):
         root.addLayout(left, 2)
 
         right = QVBoxLayout()
+        self.icon_lbl = QLabel('', self)   # 资源图标预览（无 assets 时纯文本降级）
+        self.icon_lbl.setFixedHeight(72)
+        right.addWidget(self.icon_lbl)
         self.detail = RichText(self)
         right.addWidget(self.detail, 1)
         self.btn_claim = QPushButton('领取奖励', self)
@@ -62,6 +65,13 @@ class ActivityPanel(QWidget):
 
     def set_result(self, text):
         self.result_lbl.setText(str(text or ''))
+
+    def set_icon_pixmap(self, pixmap):
+        """宿主注入资源图标（INT-04）；None → 纯文本降级。"""
+        if pixmap is not None:
+            self.icon_lbl.setPixmap(pixmap)
+        else:
+            self.icon_lbl.clear()
 
     @staticmethod
     def _row(a):

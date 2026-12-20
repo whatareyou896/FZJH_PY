@@ -13,6 +13,7 @@ from ui.panels.activity_panel import ActivityPanel      # noqa: F401
 from ui.panels.settings_panel import SettingsPanel      # noqa: F401
 from ui.panels.mail_panel import MailPanel              # noqa: F401
 from ui.panels.common_dialog import CommonDialogPanel   # noqa: F401
+from ui.panels.asset_icon import AssetIcons             # noqa: F401
 
 PANEL_ORDER = ['login', 'hud', 'attr', 'bag', 'skill', 'meridian']
 PANEL_ORDER_B = ['task', 'map', 'store', 'activity', 'settings', 'mail', 'dialog']
