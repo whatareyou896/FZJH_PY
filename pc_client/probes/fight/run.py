@@ -40,7 +40,8 @@ def main():
 
     # 静默 FightLog（海量）；战报（__fightReport 走 Helper:print_lua_table）保留
     L.execute('local LS = require("app.models.LogSystem.LogSystem"); LS.enabled = false')
-    L.execute('package.path = package.path .. ";" .. "E:/PythonProject/fzjh_re/pc_client/probes/?.lua"')
+    probes_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')
+    L.execute('package.path = package.path .. ";" .. %r' % (probes_dir + '/?.lua'))
 
     print('== MOD-06 战斗 headless 自检（demo）==')
 

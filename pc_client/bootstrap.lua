@@ -16,7 +16,10 @@ local dir = nil
 if src:sub(1, 1) == "@" then
     dir = src:sub(2):match("^(.*)[/\\][^/\\]+$")
 end
-dir = dir and dir:gsub("\\", "/") or rawget(_G, "PC_CLIENT_DIR") or "E:/PythonProject/fzjh_re/pc_client"
+dir = dir and dir:gsub("\\", "/") or rawget(_G, "PC_CLIENT_DIR")
+if not dir then
+    error("bootstrap.lua: 无法定位 pc_client 目录（请设置全局 PC_CLIENT_DIR，或以 dofile(文件路径) 加载本文件）")
+end
 
 local shimdir = rawget(_G, "PC_SHIMS_DIR") or (dir .. "/shims")
 

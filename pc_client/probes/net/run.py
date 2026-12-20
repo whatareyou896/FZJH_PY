@@ -43,27 +43,22 @@ if CLIENT_DIR not in sys.path:
     sys.path.insert(0, CLIENT_DIR)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+PROBES_DIR = os.path.dirname(HERE)
+if PROBES_DIR not in sys.path:
+    sys.path.insert(0, PROBES_DIR)
+
+from _common import (  # noqa: E402  INT-05: 探针公共 harness（LocalServer/chk/sec/port_open）
+    FAILS, OKS, LocalServer, chk, sec, port_open as _port_open)
 
 from core.loader import create_runtime  # noqa: E402
 from core.loop import MainLoop  # noqa: E402
 from core.net import NetRuntime  # noqa: E402
 
 PORT = 7900
-FAILS = []
-OKS = [0]
 
 
-def chk(label, cond, detail=''):
-    if cond:
-        OKS[0] += 1
-        print('  [OK] ' + label)
-    else:
-        FAILS.append(label)
-        print('  [FAIL] %s%s' % (label, (' — ' + str(detail)) if detail != '' else ''))
 
 
-def sec(t):
-    print('\n--- ' + t + ' ---')
 
 
 def lua_to_py(v, depth=0):
@@ -80,73 +75,8 @@ def lua_to_py(v, depth=0):
     return v
 
 
-def _port_open(port=PORT, timeout=0.25):
-    s = socket.socket()
-    s.settimeout(timeout)
-    try:
-        s.connect(('127.0.0.1', int(port)))
-        return True
-    except OSError:
-        return False
-    finally:
-        s.close()
 
 
-class LocalServer:
-    """127.0.0.1:PORT 私服：已开着就复用；没开就临时拉起并跑完关闭。"""
-
-    def __init__(self, port=PORT):
-        self.port = port
-        self.proc = None
-        self.log = None
-
-    def __enter__(self):
-        if _port_open(self.port):
-            print('  [server] reuse 127.0.0.1:%d (already running)' % self.port)
-            return self
-        jh = os.path.join(ROOT, 'jhserver')
-        script = os.path.join(jh, 'fz_boot_server.py')
-        if not os.path.isfile(script):
-            raise RuntimeError('找不到私服脚本: %s' % script)
-        self.log = tempfile.TemporaryFile(mode='w+', encoding='utf-8', errors='replace')
-        cmd = [sys.executable, 'fz_boot_server.py', '--port', str(self.port), '--no-relay']
-        self.proc = subprocess.Popen(cmd, cwd=jh, stdout=self.log, stderr=subprocess.STDOUT)
-        t0 = time.time()
-        while time.time() - t0 < 30:
-            if _port_open(self.port):
-                print('  [server] started jhserver 127.0.0.1:%d（%.1fs）' % (self.port, time.time() - t0))
-                return self
-            if self.proc.poll() is not None:
-                break
-            time.sleep(0.1)
-        out = ''
-        try:
-            self.log.seek(0)
-            out = self.log.read()[-2000:]
-        except Exception:  # noqa: BLE001
-            pass
-        self.__exit__(None, None, None)
-        raise RuntimeError('私服启动失败（127.0.0.1:%d）:\n%s' % (self.port, out))
-
-    def __exit__(self, *exc):
-        if self.proc is not None:
-            try:
-                self.proc.terminate()
-                self.proc.wait(timeout=5)
-            except Exception:  # noqa: BLE001
-                try:
-                    self.proc.kill()
-                    self.proc.wait(timeout=3)
-                except Exception:  # noqa: BLE001
-                    pass
-            self.proc = None
-        if self.log is not None:
-            try:
-                self.log.close()
-            except Exception:  # noqa: BLE001
-                pass
-            self.log = None
-        return False
 
 
 def pump_until(loop, pred, timeout=15.0, dt=1.0 / 60, sleep=0.004):
@@ -534,7 +464,7 @@ def main(argv=None):
         pass
     print('CORE-05 网络传输 + 加解密 + 签名 + 握手 自检')
     random.seed(5)
-    with LocalServer(PORT):
+    with LocalServer(PORT, no_snapshot=False, reuse_suffix=' (already running)', fullwidth_secs=True, log_tail_on_fail=True):
         L = create_runtime()
         net = None
         try:

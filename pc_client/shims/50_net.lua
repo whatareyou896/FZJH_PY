@@ -49,11 +49,44 @@ DOMAIN = rawget(_G, "DOMAIN") or (PC_NET_ROOT .. "api/v5/")
 if rawget(_G, "T_TOKEN") == nil then T_TOKEN = "" end
 
 -- ===== 2. 全局 json：把 40_storage 的空桩换成原版 third.json.json =====
+-- CORE-08：[mod_biwu] BaseHttp.lua:236 json.encode(sendData) 遇 mixed-key table
+--   （含 function/userdata 键或值）会报 invalid table。这里对 encode 做一次幂等包装：
+--   编码前递归浅拷贝、剔除不可编码的键/值；正常数据完全不变。
+local function clean_for_json(v, depth)
+    if type(v) ~= "table" then
+        if type(v) == "function" or type(v) == "userdata" or type(v) == "thread" then
+            return nil
+        end
+        return v
+    end
+    if depth > 32 then return nil end
+    local out = {}
+    for k, val in pairs(v) do
+        local kt = type(k)
+        if kt ~= "function" and kt ~= "userdata" and kt ~= "thread" then
+            local cleaned = clean_for_json(val, depth + 1)
+            if cleaned ~= nil then out[k] = cleaned end
+        end
+    end
+    return out
+end
+
 local function bind_json()
     local cur = rawget(_G, "json")
     if type(cur) == "table" and rawget(cur, "_version") ~= nil then return end
     local ok, mod = pcall(require, "third.json.json")
-    if ok and type(mod) == "table" then rawset(_G, "json", mod) end
+    if ok and type(mod) == "table" then
+        if rawget(mod, "_pc_encode_cleaned") ~= true and type(mod.encode) == "function" then
+            local raw_encode = mod.encode
+            -- 全项目调用约定均为点号 json.encode(val)，故签名只收 value
+            mod.encode = function(value)
+                if type(value) == "table" then value = clean_for_json(value, 0) end
+                return raw_encode(value)
+            end
+            mod._pc_encode_cleaned = true
+        end
+        rawset(_G, "json", mod)
+    end
 end
 M.bind_json = bind_json
 bind_json()

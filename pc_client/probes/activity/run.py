@@ -37,11 +37,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CLIENT = os.path.dirname(os.path.dirname(HERE))
 ROOT = os.path.dirname(CLIENT)
 sys.path.insert(0, CLIENT)
+PROBES_DIR = os.path.dirname(HERE)
+if PROBES_DIR not in sys.path:
+    sys.path.insert(0, PROBES_DIR)
+
+from _common import (  # noqa: E402  INT-05: 探针公共 harness（LocalServer/chk/sec/port_open）
+    FAILS, OKS, LocalServer, chk, sec, port_open as _port_open, read_contract)
 
 PORT = 7900
 OFFICIAL = ('119.23.215.99', 9529)
-FAILS = []
-OKS = [0]
 AUX = [0]
 _CONN_LOG = []        # 所有 connect 目标（证明只连本机）
 BLOCKED = []          # 守卫拦截的非本机连接
@@ -74,79 +78,11 @@ socket.socket.connect = _guarded_connect
 socket.create_connection = _guarded_create
 
 
-def _port_open(port, timeout=1.0):
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.settimeout(timeout)
-    try:
-        s.connect(('127.0.0.1', port))
-        return True
-    except OSError:
-        return False
-    finally:
-        s.close()
 
 
-class LocalServer:
-    """127.0.0.1:PORT 私服：已开就复用，没开临时拉起并跑完关闭（biwu 同款）。"""
-
-    def __init__(self, port=PORT):
-        self.port = port
-        self.proc = None
-        self.log = None
-
-    def __enter__(self):
-        if _port_open(self.port):
-            print('  [server] reuse 127.0.0.1:%d' % self.port)
-            return self
-        jh = os.path.join(ROOT, 'jhserver')
-        script = os.path.join(jh, 'fz_boot_server.py')
-        if not os.path.isfile(script):
-            raise RuntimeError('找不到私服脚本: %s' % script)
-        self.log = tempfile.TemporaryFile(mode='w+', encoding='utf-8', errors='replace')
-        cmd = [sys.executable, 'fz_boot_server.py', '--port', str(self.port),
-               '--no-relay', '--no-snapshot']
-        self.proc = subprocess.Popen(cmd, cwd=jh, stdout=self.log, stderr=subprocess.STDOUT)
-        t0 = time.time()
-        while time.time() - t0 < 30:
-            if _port_open(self.port):
-                print('  [server] started jhserver 127.0.0.1:%d (%.1fs)'
-                      % (self.port, time.time() - t0))
-                return self
-            if self.proc.poll() is not None:
-                break
-            time.sleep(0.1)
-        self.__exit__(None, None, None)
-        raise RuntimeError('私服启动失败 127.0.0.1:%d' % self.port)
-
-    def __exit__(self, *exc):
-        if self.proc is not None:
-            try:
-                self.proc.terminate()
-                self.proc.wait(timeout=5)
-            except Exception:  # noqa: BLE001
-                try:
-                    self.proc.kill()
-                    self.proc.wait(timeout=3)
-                except Exception:  # noqa: BLE001
-                    pass
-            self.proc = None
-        if self.log is not None:
-            try:
-                self.log.close()
-            except Exception:  # noqa: BLE001
-                pass
-            self.log = None
-        return False
 
 
 # -------------------------------------------------------------------- 断言 --
-def chk(label, cond, detail=''):
-    if cond:
-        OKS[0] += 1
-        print('  [OK] ' + label)
-    else:
-        FAILS.append(label)
-        print('  [FAIL] %s%s' % (label, (' — ' + str(detail)) if detail != '' else ''))
 
 
 def aux(label, cond, detail=''):
@@ -156,8 +92,6 @@ def aux(label, cond, detail=''):
                                 (' — ' + str(detail)) if (detail != '' and not cond) else ''))
 
 
-def sec(t):
-    print('\n--- ' + t + ' ---')
 
 
 # -------------------------------------------------------------- 状态快照 --
@@ -232,9 +166,6 @@ def wallet_yuanbao():
     return None
 
 
-def read_contract(name):
-    p = os.path.join(ROOT, 'jhserver', 'fz_api', name + '.py')
-    return open(p, encoding='utf-8').read() if os.path.isfile(p) else ''
 
 
 # ------------------------------------------------------------------ 运行时 --

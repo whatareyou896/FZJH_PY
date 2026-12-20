@@ -928,7 +928,7 @@
       "id": "UI-05",
       "wave": "W6+",
       "title": "长尾界面（可选，M3/M4，按屏切块）",
-      "estimate_days": 30,
+      "estimate_days": 0,
       "optional": true,
       "depends_on": [
         "M3"
@@ -946,12 +946,17 @@
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
       "state": "todo",
       "owner": null,
-      "blocked": null,
+      "blocked": {
+        "reason": "已拆分为 UI-05A..H + UI-05Z（见 pm/plans/UI-05-split.md）；母卡估时 0（30.0g 守恒在子卡），不再直接领取",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 08:25 总头检视（R8/R16）：M3 后按屏拆卡再派（30g 不可整卡交单会话）；与 UI-03 共用 pc_client/ui/panels/** 禁止并行；复用 UI-01 widgets/INT-04 index.json；每屏验收为真实交互断言。"
+        "2026-12-20 08:25 总头检视（R8/R16）：M3 后按屏拆卡再派（30g 不可整卡交单会话）；与 UI-03 共用 pc_client/ui/panels/** 禁止并行；复用 UI-01 widgets/INT-04 index.json；每屏验收为真实交互断言。",
+        "2026-12-20 11:25 总头：按 pm/plans/UI-05-split.md 拆卡（A–H 8 组 + Z 聚合，30.0g 守恒）；子卡等 M3 后 unblock 派发。"
       ]
     },
     {
@@ -1386,12 +1391,12 @@
       ],
       "prompt": "依据 QA 审计 P1④/R16：在 E:/PythonProject/fzjh_re/pc_client 新增 probes/_common.py（提供 LocalServer/port_open/chk/sec/read_contract 等公共件，路径由 __file__ 推导），然后把 probes/{activity,biwu,boot,homeland,net,replay}/run.py 中的重复 LocalServer 与重复 chk/sec 定义迁移复用（输出文案与断言数保持不变，只允许等价重构；不得改断言语义/减少断言）；同时去掉硬编码 E:/PythonProject/fzjh_re 默认路径（bootstrap.lua:19、shims/00_env.lua:114、probes/fight/run.py:43、probes/ui/fight_demo.py:52），统一走模块位置/环境变量推导。注意 probes/ui/run.py 归 UI-03H 已修，不要改它。验收：run_tests.py 全量 PASS rc=0 + 上述 grep 断言 + 换 cwd 运行 loader PASS。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
-      "state": "claimed",
+      "state": "done",
       "owner": "int-05",
       "blocked": null,
       "claimed_at": "2026-12-20 10:32",
-      "submitted_at": null,
-      "closed_at": null,
+      "submitted_at": "2026-12-20 11:10",
+      "closed_at": "2026-12-20 11:21",
       "notes": [
         "2026-12-20 10:15 总头依据 QA 审计 P1④/R16 开卡（R21）：复制劣化实测 LocalServer 7 份、chk 17 文件、except Exception 109 处。依赖 UI-03H（均触及 probes 树避免所有权重叠）。"
       ]
@@ -1422,6 +1427,366 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 把剩下 3 条 PENDING shim 合并进公共层（10_cc.lua / boot.py 等，按各请求文件 pc_client/shims/requests/mod_{biwu,meridian,fight}.lua 的「期望行为/建议落点」实现）：① mod_biwu：Resource.lua:397 需要的 Layer/PartUI/PartUI.lua 哑层（create()[\"root\"] 返回可被 convertUI 的哑节点）、HttpManagerEx/HttpManager.isNeedNewEncript 返回 false 桩、BaseHttp.lua:236 上报前清洗 function/userdata 键；② mod_meridian：全局 Audio 静默表（stopAllEffects/playEffect 空函数）、XingZhenEffects:removeZouxueEffectByKey 桩、Record.lua:13 所需 DataBase:getLuaTable/setLuaTable 内存实现、HttpManagerEx:addRecordCount 桩；③ mod_fight：AnimResManager:initAnimResInfo 无头分支（spine38==nil 时用 script.newbattle.demo.animRes[\"动画资源\"] 建索引，时长 0.5s / 单 Hurt 事件 CHEST / 位移 100）。合并后 pm.py shim-done mod_biwu mod_meridian mod_fight，更新 pc_client/shims/README.md 缺口区；各探针原先的本地兜底删除或保留但加「注入生效」断言。改动仅限 pc_client/shims/*.lua 与 pc_client/core/boot.py（归 CORE-* 公共层，不占模块 shims/requests）。验收 run_tests.py 全量 PASS rc=0。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
+      "state": "done",
+      "owner": "core-shims",
+      "blocked": null,
+      "claimed_at": "2026-12-20 10:38",
+      "submitted_at": "2026-12-20 11:01",
+      "closed_at": "2026-12-20 11:16",
+      "notes": [
+        "2026-12-20 10:15 总头依据 QA 审计 R14/§6 开卡：剩余 3 条 PENDING shim 合并（R24）。依赖 CORE-06I（同改 boot.py）。",
+        "2026-12-20 10:38 claim --force by core-shims"
+      ]
+    },
+    {
+      "id": "UI-05A",
+      "wave": "W6+",
+      "title": "UI-05A 长尾界面·武学养成（神兵/自创/拳脚/练功打坐）",
+      "estimate_days": 5.0,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/shenbing_panel.py",
+        "pc_client/ui/panels/self_created_panel.py",
+        "pc_client/ui/panels/fistfoot_panel.py",
+        "pc_client/ui/panels/practice_panel.py",
+        "pc_client/probes/ui/lt_a_cultivation.py"
+      ],
+      "deliverables": [
+        "shenbing_panel.py / self_created_panel.py / fistfoot_panel.py / practice_panel.py",
+        "pc_client/probes/ui/lt_a_cultivation.py（4 屏、每屏 ≥3 断言）"
+      ],
+      "acceptance": [
+        "lt_a_cultivation.py rc=0 RESULT: PASS，两轮一致",
+        "神兵装备后 final_attr(\"atk\") 有可观测变化；其余屏各有 1 个真实模型行为断言"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① shenbing_panel.py 神兵（ShenBing/ShenBingEffct 特效表 84 条、装备写入 _shenbingCache、final_attr(\"atk\") 变化）；② self_created_panel.py 自创武学（ZhaoCreator/SkillCreator）；③ fistfoot_panel.py 拳脚天赋（FistFootSystem 字段/分支）；④ practice_panel.py 练功/打坐/领悟入口（ActiveZhaoPractice/ActiveSkillPractice 可 require + 读表/状态）。全部走 MOD-03 已验证模型。只改本卡 owned_paths 5 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_a_cultivation.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05B",
+      "wave": "W6+",
+      "title": "UI-05B 长尾界面·家园生活（家园/装修/生活产出）",
+      "estimate_days": 3.5,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/homeland_panel.py",
+        "pc_client/ui/panels/house_skin_panel.py",
+        "pc_client/ui/panels/homeland_life_panel.py",
+        "pc_client/probes/ui/lt_b_homeland.py"
+      ],
+      "deliverables": [
+        "homeland_panel.py / house_skin_panel.py / homeland_life_panel.py",
+        "pc_client/probes/ui/lt_b_homeland.py"
+      ],
+      "acceptance": [
+        "lt_b_homeland.py rc=0 RESULT: PASS，两轮一致",
+        "每屏 ≥3 断言；涉及服务端状态时跑后还原"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 3 屏：① homeland_panel.py 家园（地皮/家具/仆人/门客 多 tab；HomelandAttr、FurnitureModel:dinner、get_user_map/putin_furniture/add_employee 模型或私服 7917 契约，模型可用性自判并在进度卡注明）；② house_skin_panel.py 装修/皮肤（ChangeHouseSkin）；③ homeland_life_panel.py 生活产出/派遣（管家/门客/派遣字段）。注意 jhserver 状态需快照+finally 还原（若真打 7917 私服）；只改本卡 4 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_b_homeland.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05C",
+      "wave": "W6+",
+      "title": "UI-05C 长尾界面·比武 PVP（比武/论剑/匹配战报）",
+      "estimate_days": 3.0,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/biwu_panel.py",
+        "pc_client/ui/panels/lunjian_panel.py",
+        "pc_client/ui/panels/pvp_match_panel.py",
+        "pc_client/probes/ui/lt_c_pvp.py"
+      ],
+      "deliverables": [
+        "biwu_panel.py / lunjian_panel.py / pvp_match_panel.py",
+        "pc_client/probes/ui/lt_c_pvp.py"
+      ],
+      "acceptance": [
+        "lt_c_pvp.py rc=0 RESULT: PASS，两轮一致",
+        "连接目标仅 127.0.0.1；比武至少 1 条真实往返或真实模型断言；每屏 ≥3 断言"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 3 屏：① biwu_panel.py 比武（上台/发起挑战/上报结果/领奖，离线模式 _force_offline_pvp，端到端建议走 Net.request → 127.0.0.1:7900 或复用 MOD-08 端点，socket 守卫仅白名单本机、绝不拨 119.23.215.99:9529）；② lunjian_panel.py 论剑；③ pvp_match_panel.py 匹配/战报列表。模型：BiWu、ReplayPVPBattleRunner、PVP pvp1。只改本卡 4 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_c_pvp.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05D",
+      "wave": "W6+",
+      "title": "UI-05D 长尾界面·挑战/梦境/传承/师门/科举",
+      "estimate_days": 4.5,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/challenge_map_panel.py",
+        "pc_client/ui/panels/dream_panel.py",
+        "pc_client/ui/panels/inherit_panel.py",
+        "pc_client/ui/panels/teacher_build_panel.py",
+        "pc_client/ui/panels/exam_panel.py",
+        "pc_client/probes/ui/lt_d_challenge.py"
+      ],
+      "deliverables": [
+        "challenge_map_panel.py / dream_panel.py / inherit_panel.py / teacher_build_panel.py / exam_panel.py",
+        "pc_client/probes/ui/lt_d_challenge.py"
+      ],
+      "acceptance": [
+        "lt_d_challenge.py rc=0 RESULT: PASS，两轮一致",
+        "每屏 ≥3 断言：挑战建图/梦境建层/nextRole 写回/gbpoint 写回各至少 1 条真实行为断言"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 5 屏：① challenge_map_panel.py 挑战图（ChallengeMapBuilder(\"hdfb0505\") 86 房、entryRoom1/getRoom）；② dream_panel.py 梦境（DreamSystem:createMap(1) 7 房、MAX_FLOOR/楼层经验表）；③ inherit_panel.py 传承（Inherit、nextRole 字段写回）；④ teacher_build_panel.py 师门建设（TeacherBuildSystem:create、familyId=youxia、gbpoint/reputation 读写）；⑤ exam_panel.py 科举（Exam 模型/读表，无模型合法空态标注 [辅助]）。全部走 MOD-10 已验证模型。只改本卡 6 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_d_challenge.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05E",
+      "wave": "W6+",
+      "title": "UI-05E 长尾界面·图鉴与棋牌小游戏",
+      "estimate_days": 3.5,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/tujian_panel.py",
+        "pc_client/ui/panels/chessboard_panel.py",
+        "pc_client/ui/panels/gambling_panel.py",
+        "pc_client/ui/panels/minigame_panel.py",
+        "pc_client/probes/ui/lt_e_collection.py"
+      ],
+      "deliverables": [
+        "tujian_panel.py / chessboard_panel.py / gambling_panel.py / minigame_panel.py",
+        "pc_client/probes/ui/lt_e_collection.py"
+      ],
+      "acceptance": [
+        "lt_e_collection.py rc=0 RESULT: PASS，两轮一致",
+        "每屏 ≥3 断言；无模型为空态降级并注明"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① tujian_panel.py 图鉴/成就（TuJianUtil/AchievementSystem 读表/解锁点）；② chessboard_panel.py 象棋（Chessboard 模型可 require + 读配置）；③ gambling_panel.py 赌坊（GamblingHouse）；④ minigame_panel.py 小游戏入口（MiniGame）。无可运行模型时按「可打开+合法空态」降级并在进度卡标注 [辅助]，不得 grep 冒充主断言。只改本卡 5 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_e_collection.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05F",
+      "wave": "W6+",
+      "title": "UI-05F 长尾界面·经济长尾（黑市/充值/兑换/物品详情）",
+      "estimate_days": 3.0,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/black_store_panel.py",
+        "pc_client/ui/panels/pay_panel.py",
+        "pc_client/ui/panels/exchange_panel.py",
+        "pc_client/ui/panels/goods_info_panel.py",
+        "pc_client/probes/ui/lt_f_economy.py"
+      ],
+      "deliverables": [
+        "black_store_panel.py / pay_panel.py / exchange_panel.py / goods_info_panel.py",
+        "pc_client/probes/ui/lt_f_economy.py"
+      ],
+      "acceptance": [
+        "lt_f_economy.py rc=0 RESULT: PASS，两轮一致",
+        "每屏 ≥3 断言；黑市购买至少 1 条真实行为断言；涉及状态快照还原"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① black_store_panel.py 黑市货架/购买（MOD-09：black_market_store 货架字段，或本地 Store/Bag 模型；真实路径优先 127.0.0.1:7900 往返并快照还原 jhserver 状态）；② pay_panel.py 充值/钱包（wallet 字段/条目标签，模型读数据）；③ exchange_panel.py 活动兑换（ChongGuangDuiHuan/Anniversary/SpringFestival 契约/模型，真实解析可用优先）；④ goods_info_panel.py 物品详情弹窗（GoodsInfo/ItemDescInfo）。只改本卡 5 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_f_economy.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05G",
+      "wave": "W6+",
+      "title": "UI-05G 长尾界面·社交与系统（排行/社区/引导/称号外观）",
+      "estimate_days": 3.5,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/ranking_panel.py",
+        "pc_client/ui/panels/community_panel.py",
+        "pc_client/ui/panels/guide_panel.py",
+        "pc_client/ui/panels/title_skin_panel.py",
+        "pc_client/probes/ui/lt_g_misc.py"
+      ],
+      "deliverables": [
+        "ranking_panel.py / community_panel.py / guide_panel.py / title_skin_panel.py",
+        "pc_client/probes/ui/lt_g_misc.py"
+      ],
+      "acceptance": [
+        "lt_g_misc.py rc=0 RESULT: PASS，两轮一致",
+        "每屏 ≥3 断言；空态降级在进度卡标注"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① ranking_panel.py 排行（RankingUI 对应模型/读表，或合法空态）；② community_panel.py 社区/聊天（CommunityUI）；③ guide_panel.py 引导（GuideSystem/GuideSystemUI）；④ title_skin_panel.py 称号/外观（TitleUI/SkinNewUI）。无运行模型按可打开+合法空态降级并标注 [辅助]。只改本卡 5 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_g_misc.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05H",
+      "wave": "W6+",
+      "title": "UI-05H 长尾界面·扫尾（次要弹窗/零星屏）",
+      "estimate_days": 3.0,
+      "optional": true,
+      "depends_on": [
+        "INT-05"
+      ],
+      "owned_paths": [
+        "pc_client/ui/panels/misc_dialogs.py",
+        "pc_client/probes/ui/lt_h_sweep.py"
+      ],
+      "deliverables": [
+        "misc_dialogs.py（≥8 个次要屏/弹窗）",
+        "pc_client/probes/ui/lt_h_sweep.py"
+      ],
+      "acceptance": [
+        "lt_h_sweep.py rc=0 RESULT: PASS，两轮一致",
+        "逐屏 offscreen 打开不崩 + 对象非空；清单写入进度卡"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组做扫尾：在 misc_dialogs.py 内按 res/Layer 清单逐屏补次要弹窗/零星屏（候选：BindingMailUI/BindingShiMingInfoUI/ArchiveUI/UpdateUI/AgreementUI/RetrieveArchiveUI/SetNameUI/SwitchServerUI/QALayer/Other 等，覆盖 ≥8 个屏），每个提供 create(parent=None)/show 入口；探针逐个 offscreen 实例化+show 不崩、返回对象非空，能读数据的读表；每屏只做「可打开+合法空态」级断言并逐屏列出；不得碰他人 panel 文件。只改本卡 2 个文件。",
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_h_sweep.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": {
+        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
+        "at": "2026-12-20 11:25",
+        "by": "lead"
+      },
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。"
+      ]
+    },
+    {
+      "id": "UI-05Z",
+      "wave": "W6+",
+      "title": "UI-05Z 长尾聚合收口（--panels all + 导出 + 回归 28 项）",
+      "estimate_days": 1.0,
+      "optional": true,
+      "depends_on": [
+        "UI-05A",
+        "UI-05B",
+        "UI-05C",
+        "UI-05D",
+        "UI-05E",
+        "UI-05F",
+        "UI-05G",
+        "UI-05H"
+      ],
+      "owned_paths": [
+        "pc_client/probes/ui/run.py",
+        "pc_client/ui/panels/__init__.py",
+        "pc_client/run_tests.py",
+        "pc_client/tests/**"
+      ],
+      "deliverables": [
+        "--panels all 汇总全部组 PASS（默认无参不回归）",
+        "panels/__init__.py 导出全部新 panel",
+        "run_tests.py 28 项（+ui_panels_all）"
+      ],
+      "acceptance": [
+        "probes/ui/run.py --panels all rc=0 RESULT: PASS",
+        "run_tests.py 全量 28/28 PASS rc=0"
+      ],
+      "prompt": "聚合卡：待 UI-05A..H 全部 done 后，改 pc_client/probes/ui/run.py 新增 --panels all 分支：依次跑 UI-01 默认检查 + UI-02(A) + UI-03(B) + 逐个调用/导入各 lt_*.py（或对应 panels 检查）汇总为一份报告，默认无参分支保持 UI-01 原检查不动；在 pc_client/ui/panels/__init__.py 导出全部新 panel 与分组常量；在 pc_client/run_tests.py TESTS 增加 ui_panels_all 项（27→28 项，超时给足），更新 tests/test_report.md；不修改他人面板内部逻辑，仅聚合与导出。verify=D:/software/python/python pc_client/probes/ui/run.py --panels all。",
+      "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
       "state": "todo",
       "owner": null,
       "blocked": null,
@@ -1429,9 +1794,10 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 10:15 总头依据 QA 审计 R14/§6 开卡：剩余 3 条 PENDING shim 合并（R24）。依赖 CORE-06I（同改 boot.py）。"
-      ]
+        "2026-12-20 11:25 总头：UI-05 聚合收口卡（pm/plans/UI-05-split.md），依赖 A–H 全部 done；改 run.py/__init__.py/run_tests.py 的共享面只由本卡负责。"
+      ],
+      "verified": null
     }
   ],
-  "updated": "2026-12-20 10:36"
+  "updated": "2026-12-20 11:28"
 }

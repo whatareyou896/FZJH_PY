@@ -149,6 +149,46 @@ class BootRuntime:
         # loadCustom 的 requireTab
         for name, mod, hook in LOADER_GLOBALS:
             _try(name, mod, hook)
+        # ---- CORE-08：合并 mod_meridian / mod_biwu 剩余公共缺口（headless 静默/桩）----
+        # 用 L.execute 而非 g 赋值：确保写在 Lua 全局表（探针此前用 g.X=... 本地兜底的同一位置）。
+        L.execute('''
+        -- [mod_meridian] 冲穴随机事件：Audio / XingZhenEffects 静默哑对象
+        if type(rawget(_G, "Audio")) ~= "table" then
+            Audio = { stopAllEffects = function() end, playEffect = function() end }
+        else
+            if Audio.stopAllEffects == nil then Audio.stopAllEffects = function() end end
+            if Audio.playEffect == nil then Audio.playEffect = function() end end
+        end
+        if type(rawget(_G, "XingZhenEffects")) ~= "table" then
+            XingZhenEffects = { removeZouxueEffectByKey = function() end }
+        elseif XingZhenEffects.removeZouxueEffectByKey == nil then
+            XingZhenEffects.removeZouxueEffectByKey = function() end
+        end
+        -- [mod_meridian] Record 写档链：DataBase:getLuaTable/setLuaTable 内存实现
+        --   原版 DataBase 已有真实实现（CORE-01）；仅在缺失时补内存桩，不覆盖。
+        if type(rawget(_G, "DataBase")) == "table" then
+            if DataBase.getLuaTable == nil then
+                DataBase.__pc_lua_tables = DataBase.__pc_lua_tables or {}
+                function DataBase:getLuaTable(key) return self.__pc_lua_tables[key] end
+            end
+            if DataBase.setLuaTable == nil then
+                DataBase.__pc_lua_tables = DataBase.__pc_lua_tables or {}
+                function DataBase:setLuaTable(key, tb) self.__pc_lua_tables[key] = tb end
+            end
+        end
+        -- [mod_meridian] HttpManagerEx:addRecordCount 上报桩（原版已有则不覆盖）
+        if type(rawget(_G, "HttpManagerEx")) == "table" and HttpManagerEx.addRecordCount == nil then
+            function HttpManagerEx:addRecordCount() end
+        end
+        -- [mod_biwu] BaseHttp.lua:200 Game:isNeedNewEncript() / HttpManager.isNeedNewEncript
+        --   无头统一返回 false → 走原有 JMForLua 默认加密路径。
+        if type(rawget(_G, "Game")) == "table" and Game.isNeedNewEncript == nil then
+            function Game:isNeedNewEncript() return false end
+        end
+        if type(rawget(_G, "HttpManager")) == "table" and HttpManager.isNeedNewEncript == nil then
+            function HttpManager:isNeedNewEncript() return false end
+        end
+        ''')
 
     def assemble(self):
         """装配运行时 + 真实存储 + 注入 Loader 全局。"""

@@ -111,7 +111,11 @@ do
         if not rawget(_G, "PC_ROOT") then PC_ROOT = root end
     end
     if not rawget(_G, "PC_CLIENT_DIR") then
-        PC_CLIENT_DIR = (rawget(_G, "PC_ROOT") or "E:/PythonProject/fzjh_re") .. "/pc_client"
+        if rawget(_G, "PC_ROOT") then
+            PC_CLIENT_DIR = PC_ROOT .. "/pc_client"
+        else
+            error("00_env.lua: 无法定位 PC_CLIENT_DIR/PC_ROOT（请从文件路径加载 shim 或预先设置 PC_CLIENT_DIR）")
+        end
     end
     if not rawget(_G, "PC_ROOT") then
         PC_ROOT = PC_CLIENT_DIR:gsub("[/\\]pc_client$", "")

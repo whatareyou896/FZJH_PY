@@ -879,4 +879,82 @@ cc._rt = M
 -- device 全局（cocos2d-x 平台对象；原版 Definition.lua:695 等读 device.platform）
 _G.device = _G.device or { platform = "windows", language = "zh" }
 
+-- ============================================================
+-- CORE-08 公共缺口（合并 mod_biwu / mod_fight，原探针本地兜底上收）
+-- 均在 10_cc 加载阶段注入 package.preload，早于任何业务模块 require。
+-- ============================================================
+
+-- [mod_biwu] Resource.lua:397 require("Layer/PartUI/PartUI.lua").create()['root']
+--   该 Layer 不在解密资产里；提供 create()['root'] 返回可被 Helper:convertUI 的哑 cc.Node。
+do
+    local key = "Layer/PartUI/PartUI.lua"
+    if package.preload[key] == nil then
+        local function create()
+            local ok, node = pcall(function()
+                return cc.Node:create()
+            end)
+            local root = (ok and node) or new_node("cc.Node")
+            return { root = root }
+        end
+        package.preload[key] = function()
+            return { create = create }
+        end
+    end
+end
+
+-- [mod_fight] AnimResManager 无头桩（原 probes/fight/headless_fight.lua installAnimResStub）
+--   原版 initAnimResInfo 依赖 spine38（无头为 nil）直接 return → 动画表全空。
+--   这里用 script.newbattle.demo.animRes["动画资源"] 直查建三张索引，表现数据用固定值合成：
+--   时长 0.5s / 单条 Hurt 事件 stringValue=HIT_POS.CHEST / 位移 100。伤害/命中仍走数据表。
+do
+    local key = "app.FightSystem.ResourceManager.AnimResManager"
+    if package.preload[key] == nil and package.loaded[key] == nil then
+        package.preload[key] = function()
+            local animResMap = require("script.newbattle.demo.animRes")["动画资源"]
+            local FightCommons = require("app.FightSystem.FightCommons")
+            local attack_anim, other_anim, other_weapon_anim = {}, {}, {}
+            for _, res in pairs(animResMap) do
+                if res.animType == 1 then
+                    attack_anim[tostring(res.animResId) .. "|" .. res.weaponModule] = res
+                elseif res.animType == 0 then
+                    other_anim[tostring(res.animResId)] = res
+                elseif res.animType == 2 then
+                    other_weapon_anim[tostring(res.animResId) .. "|" .. res.weaponModule] = res
+                end
+            end
+            local DEFAULT_TIME, DEFAULT_OFFSET = 0.5, 100
+            local stub = {}
+            local function hurtEvent()
+                return { name = "Hurt", stringValue = FightCommons.HIT_POS.CHEST,
+                         time = 0.25, floatValue = 0, intValue = 0 }
+            end
+            function stub:getAttackAnimName(animResId, weaponModule)
+                local r = attack_anim[tostring(animResId) .. "|" .. weaponModule]
+                assert(r, "AnimResStub: attack anim 未找到 " .. tostring(animResId) .. "|" .. tostring(weaponModule))
+                return r.anim
+            end
+            function stub:getOtherAnimName(animResId)
+                local r = other_anim[tostring(animResId)]
+                assert(r, "AnimResStub: other anim 未找到 " .. tostring(animResId))
+                return r.anim
+            end
+            function stub:getOtherAnimNameByWeapon(animResId, weaponModule)
+                local r = other_weapon_anim[tostring(animResId) .. "|" .. weaponModule]
+                assert(r, "AnimResStub: other weapon anim 未找到 " .. tostring(animResId))
+                return r.anim
+            end
+            function stub:getAnimTime() return DEFAULT_TIME end
+            function stub:getAnimEvents() return { hurtEvent() } end
+            function stub:getAnimHurtEvents() return { hurtEvent() } end
+            function stub:getAttackAnimOffset() return DEFAULT_OFFSET end
+            function stub:getAnimResInfo()
+                return { attack_anim = attack_anim, other_anim = other_anim,
+                         other_weapon_anim = other_weapon_anim,
+                         anim_event_info = {}, anim_time = {}, atk_offset = {} }
+            end
+            return stub
+        end
+    end
+end
+
 return true

@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 10:35，QA 修复批验收：UI-03H/INT-04H/INT-02J/INT-03 done；回归 27 项；剩 CORE-06I/INT-05/CORE-08）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 11:30，INT-05/CORE-08 验收；全部历史卡 done，shim 0 PENDING；UI-05 已拆 A–H+Z 等 M3）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **27/27 PASS**（e2e + assets_extract 已纳入，套件互斥锁 + 整树状态还原）。当前：**done 38 卡 / 118.9 人日（79%）** —— CORE-00..07 + CORE-06H；模块层 MOD-01..10 全 done；UI-01..04 全 done；DOC-01..03；INT-01/02/02H/02I/02J/03/04；UI-03H/INT-04H/CORE-06I 完成。**claimed 1 = INT-05**（1.0g 探针 harness `_common.py` 收敛+去硬编码，进行中）；review 0。**ready 2 张**：CORE-08（0.8g 合并剩余 3 条 shim，CORE-06I 已解锁）、UI-05（30g 可选长尾，按屏拆卡，不建议整卡派）。剩余 3 张 / 31.8 人日。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **27/27 PASS**（e2e + assets_extract 已纳入，套件互斥锁 + 整树状态还原）。当前：**done 40 卡 / 120.7 人日（80%）** —— CORE-00..07 + CORE-06H/06I；模块层 MOD-01..10 全 done；UI-01..04 全 done + UI-03H；DOC-01..03；INT-01/02/02H/02I/02J/03/04/05；**全部历史卡片验收完毕（review 0 / claimed 0）**；`pm.py shims` **0 条 PENDING**（CORE-08 合并完 mod_biwu/mod_meridian/mod_fight，10/10 done）；全量回归 **27/27 PASS**。剩余仅 **UI-05 长尾**（可选，30.0g）：已拆为 **UI-05A..H（8 组，29.0g）+ UI-05Z 聚合（1.0g）**，母卡 UI-05 估时 0 / blocked；子卡 A–H 设 `blocked=等 M3`、`depends_on=[INT-05]`，**M3 宣布后 `pm.py unblock UI-05A … UI-05H` 按 P1(A/D/C/B) 先派 4 路**，E/F/G 次之、H 扫尾、Z 收口（详见 `pm/plans/UI-05-split.md`）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -37,6 +37,8 @@
 | MOD-10 | 5 | `probes/challenge/run.py`：挑战图 hdfb0505(86 房)/梦境 createMap(1) 7 房/传承 nextRole 持久化/TeacherBuildSystem 字段与资源/挂机 60s 2 条 + 科举图鉴 require；缺口 `mod_challenge.lua` | `pc_client/probes/challenge/run.py`（26 项 PASS）|
 | INT-02 | 2 | `pc_client/run_tests.py`：一条命令串行 20 项全量回归（含 ui --panels A / fight_demo / lua_host 等），逐项 PASS/FAIL+耗时，任一失败 rc=1；自启私服前后清残留、replay 前快照还原 fixtures；写 `pc_client/tests/test_report.md` | `pc_client/run_tests.py`（20/20 PASS，~162s）|
 
+| INT-05 | 1.0 | 新增 `probes/_common.py`（LocalServer/chk/sec/port_open/read_contract 唯一实现）；6 探针 activity/biwu/boot/homeland/net/replay 迁移复用；去硬编码默认路径（bootstrap.lua:19、00_env.lua:114、fight/run.py:43、fight_demo.py:52）；`class LocalServer` 仅剩 _common(1)+core/e2e(1 未越界)；换 cwd 跑 loader PASS；27/27 PASS（232s）| `pc_client/run_tests.py` |
+| CORE-08 | 0.8 | 合并最后 3 条 PENDING shim：10_cc `package.preload` PartUI 哑层 + AnimResManager 无头桩；50_net `bind_json` 清洗 mixed-key encode；boot 注入 Audio/XingZhenEffects 静默表、DataBase getLuaTable/setLuaTable、HttpManagerEx:addRecordCount、Game/HttpManager.isNeedNewEncript=false；`pm.py shims` 0 PENDING；27/27 PASS | `pc_client/run_tests.py` |
 | CORE-06I | 0.2 | `core/boot.py:download_role()`：`doc['data']` 为 str 且以 `465a4a483033`（hex "FZJH03"）开头时先 `net.decrypt` 再 `json.loads`，明文/list 兼容；probes/boot 13 项 + e2e 21 项 PASS | `pc_client/probes/boot/run.py` |
 | UI-03H | 0.3 | `probes/ui/run.py`：TemporaryDirectory 收尾（2 轮 0 `fz_ui03_*` 残留）、删自设 PopText/__POP 改断言 boot 静默注入、B3 QSignalSpy+真等 3s、B4 改公开 `Store:create()+setStore()+initStore`；`--panels B` 46→52 项 PASS | `pc_client/probes/ui/run.py --panels B` |
 | INT-04H | 0.3 | `assets_extract/run.py`：`.tmp_build` 暂存 → 校验后 `os.replace` 原子提交 + 陈旧差集精确删（0 陈旧），不再全目录删；10 项 PASS、sha1 一致 | `pc_client/assets_extract/run.py` |
@@ -51,7 +53,7 @@
 | MOD-07 | 3.5 | `probes/homeland/run.py`（26 项 PASS，专属端口 7917）：买地 get_land_store_list→bidding_land（银票实扣 remove_point + DiQiModel 地契入包 + HomelandAttr.dq）、摆家具 get_user_map→putin_furniture（账本回读 jjId）、派仆人 add_employee(管家+仆人)→update_employee_extra→get_employee_data 回读；state 快照+finally 还原、socket 守卫；缺口 `mod_homeland.lua` | `pc_client/probes/homeland/run.py` |
 | MOD-09 | 6 | `probes/activity/run.py` 返工（27 项核心 PASS + 11 辅助）：私服 7900 真实购买 buy_black_goods（钱包元宝实扣 120 + fromNetworkGrantGoods 入包 + 幂等重放不重复扣）、真实签到 get_login_reward（奖励入包 + state 1→2）、元旦 set_login_yuandan_reward（2→5）；邮件/钱包保留原版模型断言；grep 降为 `[辅助]` 不计失败；状态快照还原 | `pc_client/probes/activity/run.py` |
 
-累计 **118.9 人日 / 38 张卡（41 卡盘 / 150.7 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+累计 **120.7 人日 / 40 张卡（50 卡盘 / 150.7 人日；UI-05 已拆为 A–H+Z 30.0g）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
 备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
@@ -86,18 +88,9 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **当前在途**：无。
-2. **当前在途**：INT-05（claimed by int-05，1.0g 探针 harness 收敛）。**下一步派发（ready）**：**CORE-08**（0.8g，合并剩余 3 条 shim biwu/meridian/fight，verify `run_tests.py`）；UI-05 为可选长尾（30g，需按屏拆卡后再派，勿整卡开）。
-3. **QA 审计对账**（`pm/audit/2026-12-20_0919.md`）：P1③→INT-04H done；P1④→INT-05 ready；P2①–④→UI-03H done；R20（assets/e2e 入回归）INT-02J done；R7（PyInstaller）INT-03 done；仍未清：R15/R16 部分（INT-05 处理 R21）、R14/R24（CORE-08 等 CORE-06I）、R19 运行期残留（已 gitignore + 每次还原）。
-3. **QA 审计对账**（`pm/audit/2026-12-20_0919.md`）：P1③→INT-04H done；P1④→INT-05 ready；P2①–④→UI-03H done；R20（assets/e2e 入回归）INT-02J done；R7（PyInstaller）INT-03 done；仍未清：R15/R16 部分（INT-05 处理 R21）、R14/R24（CORE-08 等 CORE-06I）、R19 运行期残留（已 gitignore + 每次还原）。
-4. **未决 shim 关注（`pm.py shims`：3 条 PENDING = mod_biwu / mod_meridian / mod_fight，已开卡 CORE-08 合并）**：已合并 done 7 条（mod_role / mod_skill / mod_map / mod_activity / mod_challenge / mod_task / mod_homeland）。历史请求摘要：
-   - `mod_fight.lua`：`AnimResManager` spine38 无头桩（探针 `package.preload` 闭环）→ 可随后续战斗任务或 `10_cc` 静默层合入，合后 `shim-done mod_fight`；
-   - `mod_meridian.lua`：`Audio/PopText/XingZhenEffects` 静默哑对象（建议 `10_cc.lua` 静默层）；`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 桩（建议 boot/CORE-01）；`ShenBingEffct` 已由 boot 覆盖；
-   - `mod_task.lua`：**仅剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版**（→ `Resource` 缺 `Layer/PartUI/PartUI.lua`）导致任务链崩 → 建议 `10_cc.lua` 静默层或 boot 加载 Definition 后按 headless 重设 `PopText/RichPrint`；`Observable` 已由 CORE-06H 解决；
-   - `mod_map.lua` 已 closed（`Observable` 已解决；`getStep` 死循环 / `getRewards` 首次 nil 属原版 bug，供下游调用方注意）；`mod_role`/`mod_skill` 已 done。合并后 `pm.py shim-done <name>` 并更新 `shims/README.md`。
-3. **CORE-07 回放/日志**：`core/replay.py` 的 `ReplayNet` 可离线回放启动链（无需私服进程）；新探针可复用 `ReplayNet`/`UndefinedGlobalGuard`；`pc_client/logs/` 已 gitignore、`fixtures/` 已入库。
-4. **UI 后续**：UI-03（核心界面组 B 7 面板）等 **MOD-09** 落地（已有 UI-01、MOD-04/05 ✓）；UI-05 长尾按屏切块后置（M3）；INT-03 打包（PyInstaller 未装，需 pip 或 embeddable Python）；INT-01 等 UI-03。
-5. **流程不变**：每卡 `claim → 干活 + 自检 → 写 pm/progress/<ID>.md → submit`；总头 `accept/reject`；日终 `pm.py daily`；里程碑 `pm.py gate --full`。**新对话务必用不同 `--agent` 名**（mod-07 / mod-08 / mod-09 / mod-10 / int-02）。
+1. **当前在途**：无（INT-05、CORE-08 已验收；所有历史卡片 done）。
+2. **下一步派发（等 M3 解锁）**：**UI-05A..H** 先 `pm.py unblock UI-05A … UI-05H`，按 P1 并行 **A 武学养成(5.0g) / D 挑战·梦境·传承·师门(4.5g) / C 比武 PVP(3.0g) / B 家园(3.5g)**，随后 E 图鉴棋牌(3.5g) / F 经济(3.0g) / G 社交系统(3.5g) / H 扫尾(3.0g)；**UI-05Z**(1.0g) 等 A–H 全 done 后收口（`--panels all` + `run_tests` 28 项）。每卡 owned 精确到文件、自带 lt_*.py 探针，可并行。
+3. **状态收口**：`pm.py shims` 0 PENDING；风险表 R14/R18/R21/R24 已 CLOSED；残余仅 R15（git 跟踪 1.57 万文件/29MB，总头收尾）与 R16 残余（`core/e2e.py` 仍自带一份 LocalServer）+ R19（运行期残留已 gitignore 且套件整树还原）。
 
 ## 5. 坑清单（血泪，别再踩）
 

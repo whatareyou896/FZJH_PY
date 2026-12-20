@@ -16,6 +16,7 @@ os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _PC = os.path.dirname(os.path.dirname(_HERE))  # pc_client/
+_PROBES_DIR = os.path.dirname(_HERE).replace('\\', '/')  # pc_client/probes/
 sys.path.insert(0, _PC)
 
 from PyQt5.QtWidgets import QApplication  # noqa: E402
@@ -49,7 +50,7 @@ def run_battle_in_thread(bridge, on_frame, seed=42, max_frames=6000):
             host = RoleHost()
             L = host.L
             L.execute('local LS=require("app.models.LogSystem.LogSystem"); LS.enabled=false')
-            L.execute('package.path = package.path .. ";E:/PythonProject/fzjh_re/pc_client/probes/?.lua"')
+            L.execute('package.path = package.path .. ";" .. %r' % (_PROBES_DIR + '/?.lua'))
             role = host.create_role().role
             L.globals()._pc_role = role
             L.execute('''

@@ -1,0 +1,36 @@
+==============================================================================
+INT-02 回归测试套件 · 共 27 项 · 串行执行 · 解释器 D:\software\python\python.exe
+==============================================================================
+[lock] 已获取套件互斥锁 .fzjh_suite.lock（pid=39824）
+[ 1/27] storage        PASS   10.07s
+[ 2/27] cc             PASS   25.27s
+[ 3/27] bus            PASS   24.44s
+[ 4/27] net            PASS    5.25s
+[ 5/27] third          PASS    0.90s
+[ 6/27] role           PASS    4.17s
+[ 7/27] skill          PASS    1.91s
+[ 8/27] boot           PASS   26.63s
+[ 9/27] fight          PASS    6.80s
+[10/27] replay         PASS   21.11s
+[11/27] meridian       PASS    2.00s
+[12/27] task           PASS    5.22s
+[13/27] map            PASS    4.92s
+[14/27] biwu           PASS   10.05s
+[15/27] challenge      PASS    5.22s
+[16/27] activity       PASS    9.15s
+[17/27] homeland       PASS   12.99s
+[18/27] e2e            PASS   19.14s
+[19/27] assets_extract PASS    5.69s
+[20/27] ui             PASS    3.50s
+[21/27] ui_panels_a    PASS    3.26s
+[22/27] ui_panels_b    PASS   10.48s
+[23/27] ui_fight_demo  PASS   10.92s
+[24/27] core_loader    PASS    0.84s
+[25/27] lua_host       PASS    1.45s
+[26/27] role_host      PASS    1.93s
+[27/27] core_loop      PASS    0.84s
+------------------------------------------------------------------------------
+汇总: 通过 27 / 失败 0 / 共 27，总耗时 240.50s
+环境清理: storage 清理临时项 1 个；replay 还原 pc_client/fixtures（写回 6 / 删除 0）；task 清理临时项 1 个；activity 还原 jhserver 状态文件（写回 1 / 清理新建 0）；homeland 还原 jhserver 状态文件（写回 1 / 清理新建 0）；e2e 还原 jhserver 状态文件（写回 1 / 清理新建 3） …
+报告: E:/PythonProject/fzjh_re/pc_client/tests/test_report.md
+RESULT: PASS
