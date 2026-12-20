@@ -153,4 +153,5 @@ saves/               运行期存档目录（ignored：userdefault.json、luaTab
 
 - 任务板：`pm/board.json`（`pm.py status / ready / show <ID> / claim <ID> --agent <name> / submit / accept / reject / gate --full / daily`）。
 - 进度卡：`pm/progress/<ID>.md`；决策记录：`pm/decisions/0001-framework.md`、`0002-lua52-runtime.md`；日报：`pm/daily/<date>.md`。
+- 复用清单：`pm/templates/review_checklist.md`（验收/反假绿/风险对账/派发/环境坑）；QA 开场白：`pm/templates/qa_audit_brief.md`。
 - 项目工作日志：`E:/PythonProject/.workbuddy/memory/2026-12-19.md`（追加）。
