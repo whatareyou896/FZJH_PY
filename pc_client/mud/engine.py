@@ -88,6 +88,7 @@ class MudEngine:
                           if _tv(r, k) and str(r[k]) in ids},
                 'roles': [str(_tv(r, k)) for k in ('role1', 'role2', 'role3', 'role4')
                           if _tv(r, k)],
+                'fightBackground': str(_tv(r, 'fightBackground') or '城镇室外'),
             }
         return rooms
 
@@ -312,6 +313,10 @@ class MudEngine:
         import hashlib
         seed = int(hashlib.md5((self.room_id + name).encode()).hexdigest()[:8], 16) % 99999 + 1
         r = run_fight(self.L, role, enemy_name=name, seed=seed)
+        # 保存完整结果（含逐帧演出数据）供画面窗口消费
+        self.last_fight = r
+        self.last_fight['scene'] = str(_tv(self.rooms[self.room_id], 'fightBackground', '')
+                                       or '城镇室外')
         out = ['你向「%s」发起挑战！' % name] + r['report']
         if r['result'] == 'WIN':
             self.kills += 1

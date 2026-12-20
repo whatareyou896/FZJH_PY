@@ -298,6 +298,7 @@ function M:snapshot(h)
             qi = c:getAttr("qi"),
             qiMax = c:getAttr("qiMax"),
             neili = c:getAttr("neili"),
+            neiliMax = c:getAttr("neiliMax"),
             tili = c:getAttr("tili")
         })
     end

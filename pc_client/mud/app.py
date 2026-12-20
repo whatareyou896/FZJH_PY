@@ -104,8 +104,18 @@ class MudWindow(QWidget):
             self.opts_layout.addWidget(btn)
 
     def on_action(self, key):
+        is_fight = key.startswith('fight:') and not SMOKE
         lines = self.engine.act(key)
         self.refresh(lines)
+        if is_fight and getattr(self.engine, 'last_fight', None):
+            # 弹出战斗画面窗口：原版场景图 + 头像 + 血条 + 飘字 + 战报
+            from mud.fight_view import FightWindow
+            fwin = FightWindow(self.engine.last_fight,
+                               scene=self.engine.last_fight.get('scene', '城镇室外'),
+                               parent=self)
+            self._fight_window = fwin   # 保持引用，防 GC
+            fwin.show()
+            fwin.start()
 
 
 def smoke():
@@ -158,6 +168,14 @@ def smoke():
     out = eng.act('fight:fb01r02_1b')  # 赵教头
     dur = _t.time() - t0
     chk('原版战斗有战报', any('战斗结束' in x or '逻辑帧' in x for x in out), str(out[:1]))
+    fd = (getattr(eng, 'last_fight', {}) or {}).get('frames_data') or []
+    chk('战斗逐帧演出数据可用', len(fd) > 10, str(len(fd)))
+    from mud.fight_view import FightWindow
+    fwin = FightWindow(eng.last_fight, scene=eng.last_fight.get('scene', '城镇室外'))
+    chk('战斗画面窗口构建', not fwin.bg.pixmap().isNull() and not fwin.p1.head.pixmap().isNull())
+    fwin.skip()
+    chk('战斗画面播完有战报', '战斗结束' in fwin.report.toPlainText())
+    fwin.close()
     print('    (原版战斗耗时 %.1fs)' % dur)
     eng.act('status')
     chk('状态输出含角色名', any('Lv' in x for x in eng.log[-4:]), str(eng.log[-4:]))

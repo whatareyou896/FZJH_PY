@@ -91,6 +91,20 @@ else
                 NO_WINNER="不分胜负。", ERROR="战斗异常。"}
     put(string.format("战斗结束（共 %d 逻辑帧，%d 事件）：%s",
         __frames, __events, zh[__result] or __result))
+    -- 演出用：每 20 帧采样一帧，Lua 侧生成 {frame, players={{name,qi,qiMax,neili,neiliMax}}}
+    __frames_data = {}
+    local step = 20
+    for f = 1, __frames, step do
+        local kf = keys[1]
+        for _, k in ipairs(keys) do if k <= f then kf = k end end
+        local players = {}
+        for _, v in ipairs(__snaps[kf] or {}) do
+            table.insert(players, {name = v.name or "?", id = v.id,
+                qi = v.qi or 0, qiMax = v.qiMax or 1,
+                neili = v.neili or 0, neiliMax = v.neiliMax or 1})
+        end
+        table.insert(__frames_data, {frame = f, players = players})
+    end
 end
 ''')
     err = L.eval('__fight_err')
@@ -104,7 +118,30 @@ end
     # 战报在 Lua 侧生成（避免 lupa 嵌套 table 转换的坑）
     _rep = L.execute('return __report_lines')
     report = [str(_rep[i]) for i in range(1, len(_rep) + 1)] if _rep else []
-    return {'frames': frames, 'result': result, 'events': events, 'report': report}
+    # 演出帧数据（Lua table → Python list of dict）
+    frames_data = _frames_to_py(L)
+    return {'frames': frames, 'result': result, 'events': events,
+            'report': report, 'frames_data': frames_data}
+
+
+def _frames_to_py(L):
+    out = []
+    fd = L.eval('__frames_data')
+    if not fd:
+        return out
+    for i in range(1, len(fd) + 1):
+        row = fd[i]
+        players = []
+        pl = row['players']
+        for j in range(1, len(pl) + 1):
+            p = pl[j]
+            players.append({
+                'name': str(p['name']), 'id': str(p['id']),
+                'qi': float(p['qi']), 'qiMax': float(p['qiMax']),
+                'neili': float(p['neili']), 'neiliMax': float(p['neiliMax']),
+            })
+        out.append({'frame': int(row['frame']), 'players': players})
+    return out
 
 
 def _build_report(L, snaps, frames, result, events, enemy_name):
