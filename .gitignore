@@ -13,6 +13,9 @@ jhserver/boot_log.txt
 jhserver/session_token.txt
 jhserver/boot_capture/
 
+# suite mutex lock (INT-02I; only exists while run_tests.py runs)
+.fzjh_suite.lock
+
 # runtime logs produced by CORE-07 replay logger
 pc_client/logs/
 

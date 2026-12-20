@@ -472,21 +472,22 @@ def _b_role_save():
 
 
 def _b_boot():
-    """BootRuntime 全全局装配 + 装角色 + PopText 捕获 + 固定时间。"""
+    """BootRuntime 全全局装配 + 装角色 + 固定时间。
+
+    PopText/RichPrint 静默（含 PopYuanBaoBuyItemLayer）由 CORE-06 boot 注入，探针不再本地兜底；
+    返回 (b, L, g, tmpdir)：调用方持有并清理 TemporaryDirectory（UI-03H：mkdtemp 改 TemporaryDirectory）。
+    """
     from core.boot import BootRuntime
     from core.storage import py_to_lua
-    tmp = tempfile.mkdtemp(prefix='fz_ui03_')
-    b = BootRuntime(saves_dir=tmp)
+    tmpdir = tempfile.TemporaryDirectory(prefix='fz_ui03_')
+    b = BootRuntime(saves_dir=tmpdir.name)
     b.assemble()
     L = b.L
     g = L.globals()
     g.DataBase['setRoleData'](g.DataBase, py_to_lua(L, _b_role_save()))
     g.User.loadRole(g.User)
-    g.PopText = lambda *a: None
-    L.execute('''__POP = {}
-function PopText(t, ...) __POP[#__POP + 1] = tostring(t) end
-SetTime(%d)''' % BOOT_TIME)
-    return b, L, g
+    L.execute('SetTime(%d)' % BOOT_TIME)
+    return b, L, g, tmpdir
 
 
 def _b_runlua(L, code):
@@ -512,7 +513,17 @@ def main_panels_b():
     apply_theme(app)
     print('== UI-03 核心界面组 B 自检（offscreen，--panels B）==')
 
-    b, L, g = _b_boot()
+    b, L, g, _b_tmp = _b_boot()
+    # CORE-06H 先例：断言 boot 注入已生效（PopText/RichPrint 为静默函数、PopYuanBaoBuyItemLayer 为函数）
+    check('boot 已注入 PopText 静默函数（调用返回 nil）',
+          L.eval('type(PopText)') == 'function' and L.eval('PopText("ui03_probe")') is None,
+          (L.eval('type(PopText)'), L.eval('PopText("ui03_probe")')))
+    check('boot 已注入 RichPrint 静默函数（调用返回 nil）',
+          L.eval('type(RichPrint)') == 'function' and L.eval('RichPrint("ui03_probe")') is None,
+          (L.eval('type(RichPrint)'), L.eval('RichPrint("ui03_probe")')))
+    check('boot 已注入 PopYuanBaoBuyItemLayer 为函数',
+          L.eval('type(PopYuanBaoBuyItemLayer)') == 'function',
+          L.eval('type(PopYuanBaoBuyItemLayer)'))
     role = g.User.getRole(g.User)
     bridge = UiBridge()
     win = MainWindow(bridge)
@@ -553,13 +564,14 @@ def main_panels_b():
           and not act_p.icon_lbl.pixmap().isNull())
     check('地图面板显示世界地图缩略图', not map_p.map_lbl.pixmap().isNull())
     # 降级路径：指向空目录 → available=False，pixmap=None，面板清空
-    empty = AssetIcons(assets_dir=tempfile.mkdtemp(prefix='fz_ui03_noassets_'))
-    check('无 assets 时 available=False（纯文本降级）', empty.available() is False)
-    check('无 assets 时 icon()/map_thumb() 返回 None',
-          empty.icon() is None and empty.map_thumb() is None)
-    store_p.set_icon_pixmap(empty.icon())
-    _pm = store_p.icon_lbl.pixmap()
-    check('降级后图标位清空（pixmap 为空）', _pm is None or _pm.isNull())
+    with tempfile.TemporaryDirectory(prefix='fz_ui03_noassets_') as _td_noassets:
+        empty = AssetIcons(assets_dir=_td_noassets)
+        check('无 assets 时 available=False（纯文本降级）', empty.available() is False)
+        check('无 assets 时 icon()/map_thumb() 返回 None',
+              empty.icon() is None and empty.map_thumb() is None)
+        store_p.set_icon_pixmap(empty.icon())
+        _pm = store_p.icon_lbl.pixmap()
+        check('降级后图标位清空（pixmap 为空）', _pm is None or _pm.isNull())
     store_p.set_icon_pixmap(icons.icon())  # 恢复真图标
 
     # ---- [B1] 接任务（面板信号 → 宿主调原版 Task）----
@@ -658,10 +670,13 @@ __RET.inroom=(r==true) or (type(r)=="table" and r[0]==true)
           moved[0] if moved else None)
     check('地图面板位置回填 fb01_01c', map_p.position() == 'fb01_01c', map_p.position())
 
-    # ---- [B3] 挂机计时 60s（QTimer 真实推进 + 原版结算）----
+    # ---- [B3] 挂机计时（QTimer 真实推进 + QSignalSpy + 原版结算）----
     print('\n[B3] 地图面板：挂机 60s（QTimer 真实推进 + 原版产出）')
+    from PyQt5.QtTest import QSignalSpy
     hung = []
+    requested_secs = []
     def _do_hangup(seconds):
+        requested_secs.append(seconds)
         rr = _b_runlua(L, r'''
 local C=require("app.models.Task2.HangUpReward.CalHangUpTaskRewards")
 __c=C:create(); __c:setRewardClassId(100101); __c:setKongfu(100); __c:setLuck(10)
@@ -676,40 +691,76 @@ for _,v in ipairs(rw) do __RET[v:getAttrName()]=(v:getValue() or 0) end
                                  'pot': rr.get('pot'), 'exp': rr.get('exp'),
                                  'lines': ['潜能 %s' % rr.get('pot'), '经验 %s' % rr.get('exp')]})
     map_p.hangup_requested.connect(_do_hangup)
-    map_p.hangup_finished.connect(lambda: check('挂机 QTimer 到点触发 hangup_finished', True))
+    fin_spy = QSignalSpy(map_p.hangup_finished)
+    tick_spy = QSignalSpy(map_p.hangup_tick)
     map_p._on_hangup60()
-    check('挂机按钮发出 60s 请求', len(hung) == 1)
-    # 真实推进计时：用 QTimer 逐秒递减（1s/tick），offscreen 下 pump 驱动事件循环
+    check('挂机按钮发出 60s 请求', requested_secs == [60] and len(hung) == 1,
+          (requested_secs, len(hung)))
+    # 真实 QTimer 计时：先验证 60s 起点，再用 3s 短计时真实等待到点（不再调私有 _on_tick 快进）
     map_p.start_hangup(60)
     check('挂机计时已启动（60s）', map_p.hangup_running() is True and map_p.hangup_remaining() == 60,
           map_p.hangup_remaining())
-    # 快进：直接触发 timeout 60 次（等价于 60 个真实 1s tick，验证计时逻辑真实推进）
-    for _ in range(60):
-        map_p._on_tick()
+    map_p.stop_hangup()
+    check('stop_hangup 可停止计时', map_p.hangup_running() is False)
+    SHORT_HANGUP = 3
+    map_p.start_hangup(SHORT_HANGUP)
+    ok_fin = pump_until(lambda: len(fin_spy) > 0, SHORT_HANGUP + 4.0)
     pump(0.1)
-    check('挂机计时推进到 0 并停止', map_p.hangup_remaining() == 0 and map_p.hangup_running() is False)
+    check('QTimer 真实推进：hangup_finished 仅发 1 次（QSignalSpy 计数==1）',
+          ok_fin and len(fin_spy) == 1,
+          'fin=%d ticks=%d' % (len(fin_spy), len(tick_spy)))
+    ticks = [tick_spy[i][0] for i in range(len(tick_spy))]
+    check('hangup_tick 逐秒发出（%d→0）' % SHORT_HANGUP,
+          ticks == list(range(SHORT_HANGUP - 1, -1, -1)), ticks)
+    check('挂机计时推进到 0 并停止', map_p.hangup_remaining() == 0 and map_p.hangup_running() is False,
+          (map_p.hangup_remaining(), map_p.hangup_running()))
     check('原版挂机产出 pot/exp > 0', hung and hung[0].get('n') == 2
           and (hung[0].get('pot') or 0) > 0 and (hung[0].get('exp') or 0) > 0,
           hung[0] if hung else None)
-    check('挂机产出回填面板', 'pot' in map_p.hangup_result(), str(map_p.hangup_result()))
+    check('挂机产出回填面板（60s 结算快照）',
+          'pot' in map_p.hangup_result() and map_p.hangup_result().get('seconds') == 60,
+          str(map_p.hangup_result()))
 
-    # ---- [B4] 商店购买（面板信号 → 宿主调原版 Store:buyGoods）----
-    print('\n[B4] 商店面板：真实购买（原版 Store:buyGoods）')
+    # ---- [B4] 商店购买（界面信号 → 宿主走公开入口 Store:initStore/buyGoods）----
+    print('\n[B4] 商店面板：真实购买（原版 Store:initStore 公开入口 + buyGoods）')
     r = _b_runlua(L, r'''
 local Store=require("app.models.Store.Store")
-local SellBag=require("app.models.Store.StoreBag.StoreSellBag")
 local role=User:getRole()
 __store=Store:create(); __store:setRole(role)
-__store._store={id="ui03_store", roleCanSellItem=1, roleSoldItems={}}
-local gl={{storeId="s1", goodsId="100165", price=10, priceUnit="yinpiao",
-  unitCount=1, discount=0, limitType=0, limitCount=99, limitBoughtCount=0, count=5}}
-__store._storeBag=SellBag:create(gl)
-__store:__initCurrencyList({{unit="yinpiao", name="银票", num=5000, limit=0}})
-__RET.itemid=__store:getStoreBagItem(1):getItemId()
-__RET.cur0=__store:getCurrencyNum("yinpiao")
-__RET.bag0=__store._bagRole:getItemCount(__RET.itemid)
+__store:setStore({id="ui03_store", roleSoldItems={}})
+-- 仅替换网络获取函数（HttpManagerEx:getMerchantStoreList）喂入服务器数据；
+-- 商店状态由原版公开入口 initStore 的回调建立（不手写 _storeBag/_currencyList/_bagRole）
+local __orig_getList = HttpManagerEx.getMerchantStoreList
+__stub_calls = 0
+HttpManagerEx.getMerchantStoreList = function(self, storeId, isRefresh, curVer, dataVer, cb, showWaiting)
+  __stub_calls = __stub_calls + 1
+  local data = {
+    goodsList = {{storeId="s1", goodsId="100165", price=10, priceUnit="yinpiao",
+      unitCount=1, discount=0, limitType=0, limitCount=99, limitBoughtCount=0, count=5}},
+    currencyList = {{unit="yinpiao", name="银票", num=5000, limit=0}},
+    currencyShowList = {}, refreshTime=0, refreshCost=0, refreshState=0,
+    refreshCurrencyName="yinpiao",
+  }
+  cb(200, 0, "", data, true)
+end
+__init_done = false
+local okInit, errInit = pcall(function()
+  __store:initStore(0, function() __init_done = true end)
+end)
+HttpManagerEx.getMerchantStoreList = __orig_getList
+__RET.init_ok = tostring(okInit); __RET.init_err = tostring(errInit or "")
+__RET.init_done = __init_done; __RET.stub_calls = __stub_calls
+local it = __store:getStoreBagItem(1)
+__RET.itemid = it and it:getItemId() or nil
+__RET.cur0 = __store:getCurrencyNum("yinpiao")
+__RET.bag0 = __store:getRoleItemNum()
+__RET.bought0 = #(__store:getRoleBoughtItems() or {})
 ''')
-    store_p.set_goods([{'id': 's1', 'itemId': r.get('itemid'), 'name': '面具',
+    check('公开入口 initStore 构建商店（货架/币种就绪）',
+          r.get('init_ok') == 'true' and r.get('init_done') is True
+          and r.get('stub_calls') == 1 and r.get('itemid') == 'mianju1242'
+          and r.get('cur0') == 5000, r)
+    store_p.set_goods([{'id': 's1', 'itemId': r.get('itemid'), 'name': '判官',
                         'price': 10, 'unit': '银票', 'count': 5}])
     check('商店面板载入货架', len(store_p.goods()) == 1)
     bought = []
@@ -718,8 +769,11 @@ __RET.bag0=__store._bagRole:getItemCount(__RET.itemid)
 local ok=__store:buyGoods({index=1, type=2, count=1})
 __RET.ok=tostring(ok)
 __RET.cur1=__store:getCurrencyNum("yinpiao")
-__RET.bag1=__store._bagRole:getItemCount("%s")
-''' % str(r.get('itemid')))
+__RET.bag1=__store:getRoleItemNum()
+local bl=__store:getRoleBoughtItems() or {}
+__RET.bought1=#bl
+__RET.bought_name=bl[1] and bl[1].name or ""
+''')
         bought.append(rr)
         store_p.set_result('购买成功：银票 %s→%s' % (r.get('cur0'), rr.get('cur1')))
     store_p.buy_requested.connect(_do_buy)
@@ -732,8 +786,11 @@ __RET.bag1=__store._bagRole:getItemCount("%s")
           bought and bought[0].get('cur1') == (r.get('cur0') - 10),
           (r.get('cur0'), bought[0].get('cur1') if bought else None))
     check('原版购买：背包物品 +1（0→1）',
-          bought and bought[0].get('bag1') == (r.get('bag0') + 1),
-          (r.get('bag0'), bought[0].get('bag1') if bought else None))
+          bought and bought[0].get('bag1') == (r.get('bag0') + 1)
+          and bought[0].get('bought1') == (r.get('bought0') + 1)
+          and 'X 1' in (bought[0].get('bought_name') or ''),
+          (r.get('bag0'), bought[0].get('bag1') if bought else None,
+           bought[0].get('bought_name') if bought else None))
     check('商店面板结果回填', '4990' in store_p.result_lbl.text(), store_p.result_lbl.text())
 
     # ---- [B5] 存档 zip 导出再导入（SettingsPanel 信号 → 宿主调 Storage）----
@@ -741,47 +798,49 @@ __RET.bag1=__store._bagRole:getItemCount("%s")
     set_p.set_info(['原版存档：User:saveRole() → DataBase（trimRoleData）',
                     '导出：Storage.export_zip（fzjh_save_*.zip）',
                     '导入：Storage.import_zip → apply_role_data'])
-    td = tempfile.mkdtemp(prefix='fz_ui03_save_')
-    zpath = _os.path.join(td, SettingsPanel.default_zip_name(1700000000))
-    set_p.set_path(zpath)
-    exported, imported = [], []
-    def _do_export(path):
-        L.execute('User:saveRole()')
-        b.st.flush()
-        zp, files = b.st.export_zip(path)
-        exported.append({'path': zp, 'files': files})
-        set_p.set_last_export(zp)
-        set_p.set_result('导出：%s' % _os.path.basename(zp))
-    def _do_import(path):
-        L2, st2 = open_runtime(saves_dir=tempfile.mkdtemp(prefix='fz_ui03_imp_'))
-        res = st2.import_zip(path)
-        st2.apply_role_data(L2, res['role_data'])
-        data2 = norm_json(lua_to_py(st2.get_role_data(L2)))
-        imported.append({'format': res['format'], 'data': data2})
-        set_p.set_result('导入：%s（userid=%s）' % (
-            res['format'], (res['role_data'] or {}).get('userid')))
-    set_p.export_requested.connect(_do_export)
-    set_p.import_requested.connect(_do_import)
-    set_p._on_export()
-    pump(0.1)
-    check('导出信号触发 Storage.export_zip', len(exported) == 1)
-    check('导出 zip 含 RoleData.lua + userdefault.json',
-          exported and 'RoleData.lua' in exported[0]['files']
-          and 'userdefault.json' in exported[0]['files'],
-          exported[0]['files'] if exported else None)
-    check('导出文件名 fzjh_save_*.zip',
-          _os.path.basename(zpath).startswith('fzjh_save_') and zpath.endswith('.zip'))
-    data_before = norm_json(lua_to_py(b.st.get_role_data(L)))
-    set_p._on_import()
-    pump(0.1)
-    check('导入信号触发 Storage.import_zip（pc_save_zip）',
-          len(imported) == 1 and imported[0]['format'] == 'pc_save_zip',
-          imported[0]['format'] if imported else None)
-    check('zip 导出再导入：RoleData 全字段相等',
-          imported and imported[0]['data'] == data_before,
-          'before=%d after=%d' % (len(data_before), len(imported[0]['data']) if imported else -1))
-    check('设置面板导出/导入结果回填', 'pc_save_zip' in set_p.result_lbl.text(),
-          set_p.result_lbl.text())
+    with tempfile.TemporaryDirectory(prefix='fz_ui03_save_') as td_save:
+        zpath = _os.path.join(td_save, SettingsPanel.default_zip_name(1700000000))
+        set_p.set_path(zpath)
+        exported, imported = [], []
+        def _do_export(path):
+            L.execute('User:saveRole()')
+            b.st.flush()
+            zp, files = b.st.export_zip(path)
+            exported.append({'path': zp, 'files': files})
+            set_p.set_last_export(zp)
+            set_p.set_result('导出：%s' % _os.path.basename(zp))
+        def _do_import(path):
+            with tempfile.TemporaryDirectory(prefix='fz_ui03_imp_') as td_imp:
+                L2, st2 = open_runtime(saves_dir=td_imp)
+                res = st2.import_zip(path)
+                st2.apply_role_data(L2, res['role_data'])
+                data2 = norm_json(lua_to_py(st2.get_role_data(L2)))
+                del L2, st2
+            imported.append({'format': res['format'], 'data': data2})
+            set_p.set_result('导入：%s（userid=%s）' % (
+                res['format'], (res['role_data'] or {}).get('userid')))
+        set_p.export_requested.connect(_do_export)
+        set_p.import_requested.connect(_do_import)
+        set_p._on_export()
+        pump(0.1)
+        check('导出信号触发 Storage.export_zip', len(exported) == 1)
+        check('导出 zip 含 RoleData.lua + userdefault.json',
+              exported and 'RoleData.lua' in exported[0]['files']
+              and 'userdefault.json' in exported[0]['files'],
+              exported[0]['files'] if exported else None)
+        check('导出文件名 fzjh_save_*.zip',
+              _os.path.basename(zpath).startswith('fzjh_save_') and zpath.endswith('.zip'))
+        data_before = norm_json(lua_to_py(b.st.get_role_data(L)))
+        set_p._on_import()
+        pump(0.1)
+        check('导入信号触发 Storage.import_zip（pc_save_zip）',
+              len(imported) == 1 and imported[0]['format'] == 'pc_save_zip',
+              imported[0]['format'] if imported else None)
+        check('zip 导出再导入：RoleData 全字段相等',
+              imported and imported[0]['data'] == data_before,
+              'before=%d after=%d' % (len(data_before), len(imported[0]['data']) if imported else -1))
+        check('设置面板导出/导入结果回填', 'pc_save_zip' in set_p.result_lbl.text(),
+              set_p.result_lbl.text())
 
     # ---- [B6] 活动/邮件/通用弹窗（展示 + 信号自检）----
     print('\n[B6] 活动/邮件/弹窗面板')
@@ -810,6 +869,10 @@ __RET.bag1=__store._bagRole:getItemCount("%s")
 
     win.close()
     pump(0.1)
+    try:
+        _b_tmp.cleanup()
+    except OSError:
+        pass
     print('\nRESULT:', 'PASS' if not FAILURES else 'FAIL')
     return 0 if not FAILURES else 1
 

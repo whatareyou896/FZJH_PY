@@ -1104,12 +1104,12 @@
       ],
       "prompt": "把 E:/PythonProject/fzjh_re/pc_client 打包为 Windows 可运行分发：优先 PyInstaller（若未装先 pip install pyinstaller，需联网）；离线则用 python.org embeddable zip + 目录分发 + bat 启动。带上 lupa 的 _lupa.pyd 与 lua51.dll、pc_client 下 lua 源与 shims、apk_official_decrypted/assets 里需要的表（可裁剪为只读子集）、Qt 必要插件（platforms/qwindows.dll 等）。写 packaging/README.md 与 build 脚本，验收：打包目录双击运行到主界面。",
       "verify": "D:/software/python/python pc_client/packaging/smoke.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-03",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 10:12",
+      "submitted_at": "2026-12-20 10:22",
+      "closed_at": "2026-12-20 10:25",
       "notes": [
         "2026-12-20 08:25 总头检视（R7）：① verify 为空，派发前须补（打包产物启动冒烟 rc=0）；② PyInstaller 未装：pip install pyinstaller（联网）或 embeddable Python 目录分发；③ .gitignore 排除 dist/build 体积产物。",
         "2026-12-20 10:05 总头：verify 已配置为 pc_client/packaging/smoke.py（需产出该冒烟脚本：校验打包产物存在+可启动到主界面/关键模块可导入，退出码 0；可在无 GUI 环境用 offscreen/烟测参数）。"
@@ -1288,12 +1288,12 @@
       ],
       "prompt": "审计报告 pm/audit/2026-12-20_0919.md P2①–④ 与 §6 UI-03 返工清单：在 E:/PythonProject/fzjh_re/pc_client/probes/ui/run.py 修探针遗留问题（只改该文件）：① 4 处 tempfile.mkdtemp(prefix=fz_ui03_*) 改为 contextlib/ TemporaryDirectory 或 try/finally 清理，保证连跑两轮 Temp 无残留；② _b_boot 里 g.PopText = lambda... 与 L.execute 里的自定义 PopText 捕获（__POP 未被断言使用）删除，改断言 boot 已注入静默 PopText/RichPrint（main_panels_b 在 assemble 后检查 type(PopText)==function 且调用返回 nil）与 PopYuanBaoBuyItemLayer 为函数；③ B3 中 map_p.hangup_finished.connect(lambda: check(..., True)) 弱断言改 QSignalSpy（PyQt5.QtTest）或缩短计时真等，断言 signal 计数==1，去掉直接循环调 map_p._on_tick() 的私有快进；④ B4 中 __store._store/_storeBag/__initCurrencyList/_bagRole 私有构造：优先改公开入口（Store:create()/公开 setter）；确实没有就标注 [辅助] 并保留公开结果断言。不得削弱现有 46 项行为断言。自检 D:/software/python/python pc_client/probes/ui/run.py --panels B 与默认无参、--panels A 均 rc=0。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels B",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-03h",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 10:05",
+      "submitted_at": "2026-12-20 10:10",
+      "closed_at": "2026-12-20 10:25",
       "notes": [
         "2026-12-20 10:15 总头依据 QA 审计 2026-12-20_0919 P2①②③④ 开卡（R23）。"
       ]
@@ -1319,12 +1319,12 @@
       ],
       "prompt": "审计报告 pm/audit/2026-12-20_0919.md P1③：pc_client/assets_extract/run.py:158-173 每次先遍历删除 4 个分类目录内全部旧产物（os.remove，50+ 文件）再重新生成——被环境 bulk-delete 守卫拦截导致 09:00 accept 重验失败一次。改成：先把新产物生成到临时目录（如 pc_client/assets/.tmp_build），校验通过后用 os.replace 逐文件原子替换/覆盖同名；陈旧文件按「旧 index.json 条目差集」精确清理，绝不 listdir+全删。不改产物 schema/10 项断言；APK 只读；路径仍由 __file__ 推导。自检 D:/software/python/python pc_client/assets_extract/run.py（rc=0），连跑两轮产物 sha1 一致。",
       "verify": "D:/software/python/python pc_client/assets_extract/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-04h",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 10:06",
+      "submitted_at": "2026-12-20 10:09",
+      "closed_at": "2026-12-20 10:25",
       "notes": [
         "2026-12-20 10:15 总头依据 QA 审计 P1③ 开卡（R22）。"
       ]
@@ -1350,12 +1350,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补两项：① assets_extract：pc_client/assets_extract/run.py（INT-04，无服务，10 项，产物在 pc_client/assets/，注意跑完不产生 git 脏改/或与 INT-04H 幂等兼容）；② e2e：pc_client/core/e2e.py（INT-01，21 项，真实私服 7900：注意 e2e 自身会 refetch+起停 7900，而套件 needs_server 项会预起私服 —— 接入前读 core/e2e.py main()：使其复用套件已启动的 7900（端口已开则不重复起，也不在结束时杀外部私服），preserve_state 保护 jhserver 状态；或让 run_tests 对 e2e 不进 needs_server 由 e2e 自管并确保串行无冲突。必须实测全量 27/27 PASS rc=0、更新 test_report.md、无残留进程/临时项/状态字节还原。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-02j",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 10:11",
+      "submitted_at": "2026-12-20 10:22",
+      "closed_at": "2026-12-20 10:29",
       "notes": [
         "2026-12-20 10:15 总头依据 QA 审计 §1/§6 与 R11 残留盲区开卡：INT-02I 已补 homeland+ui_panels_b（25 项），但 assets_extract 与 e2e 仍未入回归。"
       ]
@@ -1433,5 +1433,5 @@
       ]
     }
   ],
-  "updated": "2026-12-20 10:15"
+  "updated": "2026-12-20 10:29"
 }

@@ -9,10 +9,11 @@
 
 行为：
   * 串行执行 TESTS 列表（storage → cc → bus → net → third → role → skill → boot → fight
-    → replay → meridian → task → map → biwu → challenge → activity → homeland → ui(UI-01)
-    → ui --panels A(UI-02) → ui --panels B(UI-03) → ui/fight_demo(UI-04) → core/loader.py
-    → lua_host.py → role_host.py → core/loop.py；INT-02H 补 biwu/challenge/activity，
-    INT-02I 补 homeland/ui_panels_b 后共 25 项）。
+    → replay → meridian → task → map → biwu → challenge → activity → homeland → e2e →
+    assets_extract → ui(UI-01) → ui --panels A(UI-02) → ui --panels B(UI-03) →
+    ui/fight_demo(UI-04) → core/loader.py → lua_host.py → role_host.py → core/loop.py；
+    INT-02H 补 biwu/challenge/activity，INT-02I 补 homeland/ui_panels_b，
+    INT-02J 补 e2e/assets_extract 后共 27 项）。
   * 每一项的 PASS 判定：退出码 == 0（且输出中不得出现 `RESULT: FAIL` 行）；超时/异常 ⇒ FAIL。
   * 任一失败 ⇒ 整体退出码 1；全绿 ⇒ 退出码 0；套件互斥锁被占用 ⇒ 退出码 2。
   * 套件级互斥锁（R17）：套件启动时创建 `.fzjh_suite.lock`（JSON：pid/started/argv），
@@ -24,14 +25,21 @@
   * 私服残留处理：net/boot/replay/biwu/activity 探针自启 127.0.0.1:7900，homeland 探针自启
     专属 127.0.0.1:7917；每个起私服项退出后校验其端口已释放（7917/7900 未释放判 FAIL 并
     清掉残留 fz_boot_server，只杀命令行含 fz_boot_server 的进程）。
-  * 共享状态保护（INT-02H/INT-02I）：biwu/challenge/activity/homeland 标记 preserve_state，
-    执行前按字节快照 jhserver/data 下角色状态（wallet / items_state / action_festival_state /
-    shop_store_state / biwu_state / homeland* 状态，含 jhserver 根级 legacy 候选），执行后
-    按字节原样还原并清理运行期新建残留——即使探针中途超时/异常也会恢复。
+  * 共享状态保护（INT-02H/INT-02I/INT-02J）：biwu/challenge/activity/homeland/e2e 标记
+    preserve_state，执行前按字节快照 jhserver 运行期状态（STATE_NAMES 指定的角色状态 +
+    jhserver 根级 *.json + 整棵 jhserver/data、saves、backups、work 树，含文件与目录结构），
+    执行后按字节原样还原、删除运行期新建文件/目录并清理运行期新建根级残留——即使探针
+    中途超时/异常也会恢复；e2e 自管的建号/上传/三次重启产生的 active_role、新 role 目录、
+    saves、backups 等均被还原，跑后 jhserver 状态字节一致。
   * 账号基线隔离（INT-02I）：boot/replay 标记 no_role_baseline——共享账号被 e2e 建号后
     download_user_file_2 会下发角色档，两项的「无档 errcode=1 / seeded=True」前置失效；
     套件在其运行期临时还原「account_archive_state active=0 + 无 active_role.json」基线，
     结束后按字节原样还原（含删除基线期新建的 active_role.json）。
+  * e2e（INT-02J）：core/e2e.py 自身 refetch + 启停 7900 三轮；套件不预起私服，只做
+    起跑端口空闲校验与跑后端口释放校验（needs_server=True 沿用端口门禁语义），不双重启动。
+  * 资产保护（INT-02J）：assets_extract 标记 preserve_assets——执行前快照 pc_client/assets
+    （内容 + atime/mtime ns），执行后原样还原并清理 .tmp_build 空目录，避免 os.replace
+    原子替换造成 mtime 变化把 assets 指纹弄脏（不依赖脚本自身幂等覆盖 mtime）。
   * 临时目录清理：套件开始/每项结束后清理探针产生的临时目录/文件
     （前缀 fz_task_ / fz_replay_ / fzjh_storage_probe_ / fzjh_zip_import_ / fzjh_v2_ / fz_ui03_）。
   * fixture 保护：replay 探针会重新录制并覆盖 `pc_client/fixtures/*.json`（内容是带时间戳的
@@ -62,6 +70,7 @@ PORT = 7900
 HOMELAND_PORT = 7917
 DEFAULT_REPORT = os.path.join(HERE, 'tests', 'test_report.md')
 FIXTURE_DIR = os.path.join(HERE, 'fixtures')               # replay 探针会重写，跑完还原
+ASSETS_DIR = os.path.join(HERE, 'assets')                 # assets_extract 原子替换改 mtime，跑完还原
 LOCK_PATH = os.path.join(ROOT, '.fzjh_suite.lock')         # 套件级互斥锁（R17）
 
 # 探针自启私服的端口（LocalServer / BootRuntime 网络模式）
@@ -71,7 +80,7 @@ SERVER_PORTS = (PORT, HOMELAND_PORT)
 TEMP_PREFIXES = ('fz_task_', 'fz_replay_', 'fzjh_storage_probe_', 'fzjh_zip_import_',
                  'fzjh_v2_', 'fz_ui03_')
 # 会自启 / 复用私服的探针（7900 默认端口；homeland 用专属 7917）
-SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity', 'homeland')
+SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity', 'homeland', 'e2e')
 # 共享运行期状态文件名（INT-02H：biwu/challenge/activity 跑前快照、跑后按字节还原；
 # INT-02I 增补 homeland 的 5 个状态文件）
 JH_ROOT = os.path.join(ROOT, 'jhserver')
@@ -80,6 +89,13 @@ STATE_NAMES = ('wallet.json', 'items_state.json', 'action_festival_state.json',
                'shop_store_state.json', 'biwu_state.json',
                'homeland_land_state.json', 'homeland_home_state.json',
                'homeland_person_state.json', 'homeland_state.json', 'homeland.json')
+# INT-02J：e2e/私服会新建 role 目录、saves、backups 等运行期文件 → 整树快照（文件 + 目录结构）
+STATE_TREE_ROOTS = (
+    os.path.join(JH_ROOT, 'data'),
+    os.path.join(JH_ROOT, 'saves'),
+    os.path.join(JH_ROOT, 'backups'),
+    os.path.join(JH_ROOT, 'work'),
+)
 
 
 @dataclass
@@ -91,7 +107,8 @@ class TestItem:
     needs_server: bool = False
     server_port: int = 0              # 0=默认 7900；homeland 专属 7917
     preserve_fixtures: bool = False   # 跑完把 pc_client/fixtures/ 还原成跑前快照
-    preserve_state: bool = False      # 跑完把 jhserver 共享状态文件还原成跑前快照
+    preserve_state: bool = False      # 跑完把 jhserver 共享状态文件/状态树还原成跑前快照
+    preserve_assets: bool = False     # 跑完把 pc_client/assets/ 还原成跑前快照（内容 + mtime ns）
     no_role_baseline: bool = False    # 运行期临时隔离「账号无活跃角色」基线（boot/replay 前置）
 
 
@@ -133,6 +150,11 @@ TESTS = [
     TestItem('homeland', 'MOD-07 家园 / 买地 / 摆家具 / 派仆人（专属端口 7917 自启私服）',
              ['pc_client/probes/homeland/run.py'], needs_server=True,
              server_port=HOMELAND_PORT, preserve_state=True),
+    TestItem('e2e', 'INT-01 端到端联调（真实私服全链路 + 连续两次重启一致；e2e 自管 7900 起停）',
+             ['pc_client/core/e2e.py'], timeout=300.0,
+             needs_server=True, preserve_state=True),
+    TestItem('assets_extract', 'INT-04 资源解包（只读 APK → pc_client/assets，原子幂等）',
+             ['pc_client/assets_extract/run.py'], timeout=300.0, preserve_assets=True),
     TestItem('ui', 'UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen）',
              ['pc_client/probes/ui/run.py']),
     TestItem('ui_panels_a', 'UI-02 核心界面组 A（--panels A）',
@@ -381,25 +403,47 @@ def state_paths():
     for n in STATE_NAMES:
         # 根级 legacy 候选（含不存在项，便于识别并清理运行期新建的残留）
         files.append(os.path.join(JH_ROOT, n))
+    files += glob.glob(os.path.join(JH_ROOT, '*.json'))
+    for root in STATE_TREE_ROOTS:
+        for dirpath, _dirs, filenames in os.walk(root):
+            for fn in filenames:
+                files.append(os.path.join(dirpath, fn))
     return sorted(set(os.path.normpath(p) for p in files))
 
 
 def snapshot_states():
+    """整树状态快照：files(path->bytes|None) + dirs(已存在目录集合)。"""
     snap = {}
     for p in state_paths():
         try:
-            with open(p, 'rb') as f:
-                snap[p] = f.read()
+            if os.path.isfile(p):
+                with open(p, 'rb') as f:
+                    snap[p] = f.read()
+            else:
+                snap[p] = None
         except OSError:
             snap[p] = None
-    return snap
+    dirs = set()
+    for root in STATE_TREE_ROOTS:
+        rn = os.path.normpath(root)
+        if os.path.isdir(rn):
+            dirs.add(rn)
+            for dp, dns, _fns in os.walk(rn):
+                for d in dns:
+                    dirs.add(os.path.normpath(os.path.join(dp, d)))
+    return {'files': snap, 'dirs': dirs}
 
 
 def restore_states(saved):
-    """按字节还原状态文件；跑前不存在的根级候选若被新建则删除。返回 (写回数, 清理数)。"""
+    """按字节还原状态文件/整树，清理运行期新建文件与目录。返回 (写回数, 清理数)。"""
+    tree_mode = isinstance(saved, dict) and 'files' in saved
+    if tree_mode:
+        files, saved_dirs = saved['files'], saved.get('dirs', set())
+    else:
+        files, saved_dirs = saved, set()
     written = 0
     removed = 0
-    for p, data in saved.items():
+    for p, data in files.items():
         try:
             if data is None:
                 if os.path.isfile(p):
@@ -417,7 +461,45 @@ def restore_states(saved):
                 written += 1
         except OSError:
             pass
+    # 整树：删除运行期新建文件（不在快照 files 内）、清理新建目录（不在快照 dirs 内）
+    if tree_mode:
+        for root in STATE_TREE_ROOTS:
+            rn = os.path.normpath(root)
+            if not os.path.isdir(rn):
+                continue
+            for dp, dns, fns in os.walk(rn, topdown=False):
+                for fn in fns:
+                    p = os.path.normpath(os.path.join(dp, fn))
+                    if p not in files:
+                        try:
+                            os.remove(p)
+                            removed += 1
+                        except OSError:
+                            pass
+                for d in dns:
+                    dp2 = os.path.normpath(os.path.join(dp, d))
+                    if dp2 not in saved_dirs:
+                        try:
+                            os.rmdir(dp2)
+                        except OSError:
+                            pass
+            if rn not in saved_dirs:
+                try:
+                    os.rmdir(rn)
+                except OSError:
+                    pass
     return written, removed
+
+
+def _prune_empty_under(base):
+    """自底向上删除 base 下的空目录（只 rmdir 空目录，不删文件）。"""
+    if not os.path.isdir(base):
+        return
+    for dp, _dns, _fns in os.walk(base, topdown=False):
+        try:
+            os.rmdir(dp)
+        except OSError:
+            pass
 
 
 # ---------------------------------------------------------------------------
@@ -700,15 +782,16 @@ def build_report(results, total_elapsed, started_at, argv, cleanup_notes, lock_m
     passed = sum(1 for r in results if r['ok'])
     failed = len(results) - passed
     lines = []
-    lines.append('# 回归测试报告（INT-02 / INT-02H / INT-02I）')
+    lines.append('# 回归测试报告（INT-02 / INT-02H / INT-02I / INT-02J）')
     lines.append('')
     lines.append('- 时间: %s' % started_at)
     lines.append('- 解释器: `%s`（Python %s）' % (PY, sys.version.split()[0]))
     lines.append('- 工作目录: `%s`' % ROOT.replace('\\', '/'))
     lines.append('- 命令: `%s`' % ' '.join(
         ['"' + PY + '"' if ' ' in PY else PY, 'pc_client/run_tests.py'] + list(argv)))
-    lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补 biwu/challenge/activity，INT-02I 补 homeland/ui_panels_b）' % (
-        len(TESTS), len(results)))
+    lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补 biwu/challenge/activity，'
+                 'INT-02I 补 homeland/ui_panels_b，INT-02J 补 e2e/assets_extract）' % (
+                     len(TESTS), len(results)))
     lines.append('- 互斥锁: %s' % (lock_msg or '未使用'))
     lines.append('- 判定: 每项退出码为 0 且输出无 `RESULT: FAIL` 行才算 PASS')
     lines.append('- 结果: **%s** — 通过 %d / 失败 %d，总耗时 %s' % (
@@ -836,12 +919,13 @@ def main(argv=None):
                 return 2
             before_temp = _temp_entries()
             fx_saved = snapshot_files(FIXTURE_DIR) if item.preserve_fixtures else None
+            assets_saved = snapshot_files(ASSETS_DIR) if item.preserve_assets else None
             st_saved = snapshot_states() if item.preserve_state else None
             acct_saved = isolate_no_role_baseline() if item.no_role_baseline else None
             res = run_item(item, timeout=args.timeout)
             if acct_saved is not None:
                 restore_no_role_baseline(acct_saved)
-            # 执行后：共享状态按字节原样还原（biwu_state.json / homeland*.json 等；超时/异常也会还原）
+            # 执行后：共享状态按字节原样还原（状态文件 + data/saves/backups/work 整树；超时/异常也会还原）
             if st_saved is not None:
                 st_written, st_removed = restore_states(st_saved)
                 if st_written or st_removed:
@@ -853,6 +937,13 @@ def main(argv=None):
                 if fx_touched or fx_removed:
                     cleanup_notes.append('%s 还原 pc_client/fixtures（写回 %d / 删除 %d）' % (
                         item.name, fx_touched, fx_removed))
+            # 执行后：还原 pc_client/assets（内容 + mtime ns）并清理 .tmp_build 空目录
+            if assets_saved is not None:
+                as_touched, as_removed = restore_files(ASSETS_DIR, assets_saved)
+                _prune_empty_under(os.path.join(ASSETS_DIR, '.tmp_build'))
+                if as_touched or as_removed:
+                    cleanup_notes.append('%s 还原 pc_client/assets（写回 %d / 删除 %d）' % (
+                        item.name, as_touched, as_removed))
             # 执行后：校验自启私服已随探针退出（端口释放）；未释放判 FAIL 并强制清理残留
             if item.needs_server:
                 if not _wait_port_free(sport, timeout=1.5):

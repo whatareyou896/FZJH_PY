@@ -1,0 +1,13 @@
+== INT-03 打包验收 smoke ==
+  [OK] PyInstaller 可导入 6.22.3
+  [OK] 打包产物存在（FZJHClient.exe） 1.8 MB
+  [OK] _internal 运行时目录 
+  [OK] shims 随包（≥7 个 .lua） 7 个
+  [OK] lupa lua52.pyd 随包 ['lua52.cp312-win_amd64.pyd']
+  [OK] PyQt5 QtWidgets 随包 
+  [OK] 原版 Lua 源码树随包（apk_decrypted/assets） 
+  [OK] assets/index.json 随包（可选） 
+  [OK] 冻结 exe offscreen 启动到主界面（--smoke） rc=0 2.34s
+  [OK] 启动耗时 <5s 2.34s
+
+RESULT: PASS（10/10）

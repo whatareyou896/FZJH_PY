@@ -29,7 +29,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PC_CLIENT = os.path.dirname(HERE)          # pc_client/
 ROOT = os.path.dirname(PC_CLIENT)          # 工作区根（fzjh_re/）
 ASSETS = os.path.join(PC_CLIENT, 'assets')
+BUILD = os.path.join(ASSETS, '.tmp_build') # 暂存目录：先生成校验，再原子替换
 PARENT = os.path.dirname(ROOT)             # E:/PythonProject（APK 所在）
+CATEGORIES = ('icons', 'avatars', 'maps', 'audio')
 
 ICON_SIZE = 64
 MAP_SIZE = 320
@@ -138,6 +140,72 @@ def build_index(cat, entries):
     }
 
 
+def write_json_atomic(path, obj):
+    """写 JSON 到 BUILD 内暂存（最终由 commit 原子搬入）。"""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def old_keys(cat):
+    """读旧 index.json 的文件名集合（用于精确清理陈旧文件，绝不 listdir 全删）。"""
+    p = os.path.join(ASSETS, cat, 'index.json')
+    try:
+        with open(p, encoding='utf-8') as f:
+            idx = json.load(f)
+        return {os.path.basename(it['path']) for it in idx.get('items', []) if 'path' in it}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def commit_category(cat, new_keys):
+    """把 BUILD/<cat> 的新产物原子替换进 ASSETS/<cat>，并精确删除陈旧文件。
+
+    - 同名文件：os.replace（原子，非 delete，不触发 bulk-delete 守卫）。
+    - index.json：os.replace 原子替换。
+    - 陈旧文件：仅「旧 index 有、新 index 无」的差集，逐个 os.remove（数量小）。
+    """
+    src_dir = os.path.join(BUILD, cat)
+    dst_dir = os.path.join(ASSETS, cat)
+    os.makedirs(dst_dir, exist_ok=True)
+    moved = 0
+    for fn in sorted(new_keys):
+        src = os.path.join(src_dir, fn)
+        dst = os.path.join(dst_dir, fn)
+        if os.path.isfile(src):
+            os.replace(src, dst)   # 同盘原子替换/覆盖同名，不是删除
+            moved += 1
+    # 精确清理：旧索引里存在、本轮不再产出的文件（差集），绝不遍历整个目录删
+    stale = sorted(old_keys(cat) - set(new_keys))
+    removed = 0
+    for fn in stale:
+        p = os.path.join(dst_dir, fn)
+        if os.path.isfile(p):
+            os.remove(p)
+            removed += 1
+    # index.json 原子替换
+    idx_src = os.path.join(src_dir, 'index.json')
+    idx_dst = os.path.join(dst_dir, 'index.json')
+    if os.path.isfile(idx_src):
+        os.replace(idx_src, idx_dst)
+    return moved, removed
+
+
+def cleanup_build():
+    """清空 BUILD 内的空目录（文件都已 os.replace 搬走）；不批量删文件。"""
+    for cat in CATEGORIES:
+        d = os.path.join(BUILD, cat)
+        if os.path.isdir(d):
+            try:
+                os.rmdir(d)   # 仅当空目录成功；残留文件则不删（避免批量删）
+            except OSError:
+                pass
+    try:
+        os.rmdir(BUILD)
+    except OSError:
+        pass
+
+
 def main():
     from PIL import Image  # noqa: F401  提前触发依赖检查
     print('=== INT-04 资源解包（只读 APK → pc_client/assets）===')
@@ -145,11 +213,19 @@ def main():
     apk = find_apk()
     chk('找到官方 APK（父目录，只读）', bool(apk), apk)
     if not apk:
-        # 无 APK：纯文本降级——建空但有效的 index.json，rc 仍 0
-        for cat in ('icons', 'avatars', 'maps', 'audio'):
-            os.makedirs(os.path.join(ASSETS, cat), exist_ok=True)
-            with open(os.path.join(ASSETS, cat, 'index.json'), 'w', encoding='utf-8') as f:
-                json.dump(build_index(cat, []), f, ensure_ascii=False, indent=1)
+        # 无 APK：纯文本降级——建空但有效的 index.json（原子替换），rc 仍 0
+        for cat in CATEGORIES:
+            os.makedirs(os.path.join(BUILD, cat), exist_ok=True)
+            write_json_atomic(os.path.join(BUILD, cat, 'index.json'), build_index(cat, []))
+            commit_category(cat, set())
+        write_json_atomic(os.path.join(BUILD, 'index.json'), {
+            'schema': 'fzjh-assets-v1', 'source': '',
+            'categories': {c: '%s/index.json' % c for c in CATEGORIES},
+            'summary': {c: 0 for c in CATEGORIES},
+            'note': '无 APK：空索引，UI 纯文本降级。',
+        })
+        os.replace(os.path.join(BUILD, 'index.json'), os.path.join(ASSETS, 'index.json'))
+        cleanup_build()
         print('  [降级] 无 APK，输出空索引（UI 纯文本降级），rc=0')
         return 0
 
@@ -158,14 +234,9 @@ def main():
     all_names = [n for n in zf.namelist()
                  if n.lower().endswith(('.png', '.jpg', '.jpeg', '.mp3'))]
 
-    # 清空同名产物目录（幂等：只清我自己的分类目录，不碰其他文件）
-    for cat in ('icons', 'avatars', 'maps', 'audio'):
-        d = os.path.join(ASSETS, cat)
-        os.makedirs(d, exist_ok=True)
-        for fn in os.listdir(d):
-            fp = os.path.join(d, fn)
-            if os.path.isfile(fp):
-                os.remove(fp)
+    # 原子幂等：先生成到 BUILD 暂存目录，校验后逐文件 os.replace 覆盖同名；
+    # 陈旧文件按「旧 index 差集」精确清理，绝不 listdir 全删（避免 bulk-delete 守卫）。
+    os.makedirs(BUILD, exist_ok=True)
 
     summary = {}
 
@@ -176,14 +247,14 @@ def main():
             zf=zf, shape=(0.6, 1.7, 40))):
         key = '%s_%03d' % (kind, i)
         rel = 'icons/%s.png' % key
-        out = os.path.join(ASSETS, rel)
+        out = os.path.join(BUILD, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         try:
             w, h, nb = save_thumb(zf, src, out, (ICON_SIZE, ICON_SIZE))
         except Exception:  # noqa: BLE001  跳过坏图
             continue
         icons.append((key, rel, src, w, h, nb, kind))
-    with open(os.path.join(ASSETS, 'icons', 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump(build_index('icons', icons), f, ensure_ascii=False, indent=1)
+    write_json_atomic(os.path.join(BUILD, 'icons', 'index.json'), build_index('icons', icons))
     summary['icons'] = len(icons)
     chk('图标解包 ≥10 张（64px，近方形武学/Buff 图标）', len(icons) >= 10 and all(
         e[3] <= ICON_SIZE and e[4] <= ICON_SIZE
@@ -194,14 +265,14 @@ def main():
     for i, (src, kind) in enumerate(pick_names(all_names, AVATAR_SOURCES, MAX_PER_CATEGORY['avatars'])):
         key = '%s_%03d' % (kind, i)
         rel = 'avatars/%s.png' % key
-        out = os.path.join(ASSETS, rel)
+        out = os.path.join(BUILD, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         try:
             w, h, nb = save_thumb(zf, src, out, (ICON_SIZE, ICON_SIZE))
         except Exception:  # noqa: BLE001
             continue
         avatars.append((key, rel, src, w, h, nb, kind))
-    with open(os.path.join(ASSETS, 'avatars', 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump(build_index('avatars', avatars), f, ensure_ascii=False, indent=1)
+    write_json_atomic(os.path.join(BUILD, 'avatars', 'index.json'), build_index('avatars', avatars))
     summary['avatars'] = len(avatars)
     chk('头像解包（64px，允许 0=纯文本降级）', all(
         e[3] <= ICON_SIZE and e[4] <= ICON_SIZE for e in avatars), len(avatars))
@@ -220,14 +291,14 @@ def main():
     for i, (src, kind) in enumerate(map_candidates[:MAX_PER_CATEGORY['maps']]):
         key = '%s_%03d' % (kind, i)
         rel = 'maps/%s.png' % key
-        out = os.path.join(ASSETS, rel)
+        out = os.path.join(BUILD, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         try:
             w, h, nb = save_thumb(zf, src, out, (MAP_SIZE, MAP_SIZE))
         except Exception:  # noqa: BLE001
             continue
         maps.append((key, rel, src, w, h, nb, kind))
-    with open(os.path.join(ASSETS, 'maps', 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump(build_index('maps', maps), f, ensure_ascii=False, indent=1)
+    write_json_atomic(os.path.join(BUILD, 'maps', 'index.json'), build_index('maps', maps))
     summary['maps'] = len(maps)
     chk('世界地图缩略图 ≥10 张（长边 ≤320px）', len(maps) >= 10 and all(
         max(e[3], e[4]) <= MAP_SIZE for e in maps), len(maps))
@@ -244,12 +315,12 @@ def main():
             continue
         key = 'music_%03d' % i
         rel = 'audio/%s.mp3' % key
-        out = os.path.join(ASSETS, rel)
+        out = os.path.join(BUILD, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'wb') as f:
             f.write(zf.read(src))
         audio.append((key, rel, src, 0, 0, os.path.getsize(out), 'music'))
-    with open(os.path.join(ASSETS, 'audio', 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump(build_index('audio', audio), f, ensure_ascii=False, indent=1)
+    write_json_atomic(os.path.join(BUILD, 'audio', 'index.json'), build_index('audio', audio))
     summary['audio'] = len(audio)
     chk('音频解包（限量 ≤%d，体积可控）' % MAX_PER_CATEGORY['audio'],
         len(audio) <= MAX_PER_CATEGORY['audio']
@@ -257,7 +328,7 @@ def main():
 
     zf.close()
 
-    # ---- 顶层 index.json（UI 消费入口）----
+    # ---- 顶层 index.json（UI 消费入口）→ 先写 BUILD ----
     top = {
         'schema': 'fzjh-assets-v1',
         'source': os.path.basename(apk),
@@ -268,20 +339,19 @@ def main():
         'summary': summary,
         'note': 'key/path 均为相对 pc_client/assets；无资源时各 index 为空，UI 纯文本降级。',
     }
-    with open(os.path.join(ASSETS, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump(top, f, ensure_ascii=False, indent=1)
+    write_json_atomic(os.path.join(BUILD, 'index.json'), top)
 
-    # ---- 校验索引有效 + 体积 ----
-    top2 = json.load(open(os.path.join(ASSETS, 'index.json'), encoding='utf-8'))
+    # ---- 校验（对 BUILD 暂存产物，校验通过才原子提交）----
+    top2 = json.load(open(os.path.join(BUILD, 'index.json'), encoding='utf-8'))
     chk('顶层 index.json 有效（schema + 4 分类）',
         top2.get('schema') == 'fzjh-assets-v1' and len(top2.get('categories', {})) == 4)
-    ic = json.load(open(os.path.join(ASSETS, 'icons', 'index.json'), encoding='utf-8'))
-    mc = json.load(open(os.path.join(ASSETS, 'maps', 'index.json'), encoding='utf-8'))
+    ic = json.load(open(os.path.join(BUILD, 'icons', 'index.json'), encoding='utf-8'))
+    mc = json.load(open(os.path.join(BUILD, 'maps', 'index.json'), encoding='utf-8'))
     chk('icons/index.json 条目数 == 实际文件数',
-        ic['count'] == len([f for f in os.listdir(os.path.join(ASSETS, 'icons'))
+        ic['count'] == len([f for f in os.listdir(os.path.join(BUILD, 'icons'))
                             if f.endswith('.png')]))
     chk('maps/index.json 条目数 == 实际文件数',
-        mc['count'] == len([f for f in os.listdir(os.path.join(ASSETS, 'maps'))
+        mc['count'] == len([f for f in os.listdir(os.path.join(BUILD, 'maps'))
                             if f.endswith('.png')]))
     total_bytes = sum(e[5] for e in icons + avatars + maps + audio)
     chk('产物总体积 < 8MB（入库体积可控）', total_bytes < 8 * 1024 * 1024,
@@ -289,7 +359,17 @@ def main():
     # 只读区未被写回（APK mtime/大小稳定由 pm.py gate 统一校验，这里仅确认没在 APK 旁落地图片）
     chk('未写回 APK（产物仅在 assets/）', all(
         os.path.abspath(p).startswith(os.path.abspath(ASSETS)) for p in
-        [os.path.join(ASSETS, 'icons', 'index.json'), os.path.join(ASSETS, 'index.json')]))
+        [os.path.join(BUILD, 'icons', 'index.json'), os.path.join(BUILD, 'index.json')]))
+
+    # ---- 校验通过 → 原子提交（os.replace 逐文件覆盖同名；陈旧文件按差集精确清理）----
+    commit_report = {}
+    for cat in CATEGORIES:
+        new_keys = {os.path.basename(e[1]) for e in
+                    {'icons': icons, 'avatars': avatars, 'maps': maps, 'audio': audio}[cat]}
+        commit_report[cat] = commit_category(cat, new_keys)
+    os.replace(os.path.join(BUILD, 'index.json'), os.path.join(ASSETS, 'index.json'))
+    cleanup_build()
+    print('  [commit] 原子替换/陈旧清理: %s' % commit_report)
 
     print('\n  summary: %s' % summary)
     print('\nRESULT: %s（%d 项通过 / %d 项失败）' % (

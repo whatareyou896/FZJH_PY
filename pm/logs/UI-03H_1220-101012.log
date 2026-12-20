@@ -1,0 +1,142 @@
+repairUserData repairUserData repairUserData
+baseTask updateCount	task16	nil	50	nil
+--------------------------------------------------------------
+[1] = {
+    ["type"] = "属性",
+    ["name"] = "exp",
+    ["value"] = function: 00000213035CF8F0,
+},
+[2] = {
+    ["type"] = "属性",
+    ["name"] = "pot",
+    ["value"] = function: 00000213035CF9B0,
+},
+[3] = {
+    ["type"] = "属性",
+    ["name"] = "yueli",
+    ["value"] = 5,
+},
+[4] = {
+    ["name"] = "tie115",
+    ["dayFlagValue"] = 1,
+    ["type"] = "物品",
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["value"] = 1,
+},
+role:getBuffAttr(buffName) = 	0
+buffName = 	addFeizeiExp	rewardBuff = 	2	finalBuff = 	2
+baseTask updateCount	task16	nil	50	50
+MapFactory:	createMap	1
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+== UI-03 核心界面组 B 自检（offscreen，--panels B）==
+  [PASS] boot 已注入 PopText 静默函数（调用返回 nil）
+  [PASS] boot 已注入 RichPrint 静默函数（调用返回 nil）
+  [PASS] boot 已注入 PopYuanBaoBuyItemLayer 为函数
+  [PASS] 7 面板注册
+  [PASS] 切换到 task 不崩
+  [PASS] 切换到 map 不崩
+  [PASS] 切换到 store 不崩
+  [PASS] 切换到 activity 不崩
+  [PASS] 切换到 settings 不崩
+  [PASS] 切换到 mail 不崩
+  [PASS] 切换到 dialog 不崩
+
+[B0] 资源图标：优先读 pc_client/assets/index.json
+  [PASS] assets/index.json 可用（INT-04 产物）
+  [PASS] 图标/地图索引有条目
+  [PASS] 任务/商店/活动面板显示图标 pixmap
+  [PASS] 地图面板显示世界地图缩略图
+  [PASS] 无 assets 时 available=False（纯文本降级）
+  [PASS] 无 assets 时 icon()/map_thumb() 返回 None
+  [PASS] 降级后图标位清空（pixmap 为空）
+
+[B1] 任务面板：接任务（真实模型）
+  [PASS] 任务面板载入原版任务表
+  [PASS] 接任务信号触发原版 acceptTask
+  [PASS] 接取后 state=6(ACCEPT) / currTaskId=task16
+  [PASS] 任务面板追踪显示已接取任务
+  [PASS] 提交任务信号触发原版 submitTask
+
+[B2] 地图面板：移动（真实模型）
+  [PASS] 地图面板载入房间节点
+  [PASS] 移动信号触发原版 getStep/addRoomRole
+  [PASS] 相邻节点 getStep=1 且玩家入房间
+  [PASS] 地图面板位置回填 fb01_01c
+
+[B3] 地图面板：挂机 60s（QTimer 真实推进 + 原版产出）
+  [PASS] 挂机按钮发出 60s 请求
+  [PASS] 挂机计时已启动（60s）
+  [PASS] stop_hangup 可停止计时
+  [PASS] QTimer 真实推进：hangup_finished 仅发 1 次（QSignalSpy 计数==1）
+  [PASS] hangup_tick 逐秒发出（3→0）
+  [PASS] 挂机计时推进到 0 并停止
+  [PASS] 原版挂机产出 pot/exp > 0
+  [PASS] 挂机产出回填面板（60s 结算快照）
+
+[B4] 商店面板：真实购买（原版 Store:initStore 公开入口 + buyGoods）
+  [PASS] 公开入口 initStore 构建商店（货架/币种就绪）
+  [PASS] 商店面板载入货架
+  [PASS] 购买信号触发原版 buyGoods
+  [PASS] 原版购买：银票实扣 10（5000→4990）
+  [PASS] 原版购买：背包物品 +1（0→1）
+  [PASS] 商店面板结果回填
+
+[B5] 设置面板：存档 zip 导出再导入
+  [PASS] 导出信号触发 Storage.export_zip
+  [PASS] 导出 zip 含 RoleData.lua + userdefault.json
+  [PASS] 导出文件名 fzjh_save_*.zip
+  [PASS] 导入信号触发 Storage.import_zip（pc_save_zip）
+  [PASS] zip 导出再导入：RoleData 全字段相等
+  [PASS] 设置面板导出/导入结果回填
+
+[B6] 活动/邮件/弹窗面板
+  [PASS] 活动面板载入签到/月卡
+  [PASS] 活动领取信号（签到）
+  [PASS] 邮件面板载入邮件
+  [PASS] 邮件读取信号
+  [PASS] 通用弹窗队列 2 连弹（auto 应答）
+
+RESULT: PASS
