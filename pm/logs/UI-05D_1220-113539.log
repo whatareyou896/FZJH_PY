@@ -1,0 +1,49 @@
+repairUserData repairUserData repairUserData
+解锁点id	2001	缺少	1	个记录点
+解锁点id	151	缺少	1	个记录点
+解锁点id	101	缺少	1	个记录点
+解锁点id	2002	缺少	1	个记录点
+解锁点id	2002	缺少	1	个记录点
+解锁点id	2001	缺少	1	个记录点
+解锁点id	151	缺少	1	个记录点
+解锁点id	101	缺少	1	个记录点
+== UI-05D 挑战/梦境/传承/师门/科举 5 屏自检（offscreen）==
+
+--- 1. challenge_map_panel 挑战图（建图 86 房 + getRoom） ---
+  [OK] 挑战图面板可打开（offscreen）
+  [OK] 读原版挑战图数据（86 房）注入面板
+  [OK] 查房间按钮发信号（room_id）
+  [OK] 原版 getRoom 入口房间可查（真实行为）
+  [OK] [辅助] entryRoom1 存在
+
+--- 2. dream_panel 梦境（createMap(1) 7 房 + MAX_FLOOR） ---
+  [OK] 梦境面板可打开（offscreen）
+  [OK] 读原版梦境层数据（7 房）注入面板
+  [OK] DreamConst.MAX_FLOOR 可读
+  [OK] 下一层按钮发信号
+  [OK] 原版 createMap(2) 第二层可建（真实行为）
+  [OK] 楼层经验表可读（3 sheet）
+
+--- 3. inherit_panel 传承（createSeniorRole + nextRole 写回） ---
+  [OK] 传承面板可打开（offscreen）
+  [OK] 读原版 Inherit 方法（合法态）
+  [OK] 创建传承角色按钮发信号
+  [OK] 原版 Inherit:createSeniorRole 可调用
+  [OK] nextRole 字段写回可读（真实行为）
+  [OK] 面板回填 nextRole
+
+--- 4. teacher_build_panel 师门（create + familyId + gbpoint 写回） ---
+  [OK] 师门面板可打开（offscreen）
+  [OK] 读原版师门数据（familyId=youxia）注入面板
+  [OK] 建设按钮发信号
+  [OK] 原版 setGbpoint 写回可读（真实行为）
+  [OK] 面板回填建设点
+
+--- 5. exam_panel 科举（Exam 配置表 + getExamStyle 读表） ---
+  [OK] 科举面板可打开（offscreen）
+  [OK] 读原版科举配置表（5 sheet）注入面板
+  [OK] 原版 Exam:getExamStyle 读表（真实行为）
+  [OK] 开始答题按钮发信号
+  [OK] [辅助] 科举模型方法齐备
+
+RESULT: PASS（27 项通过 / 0 项失败）

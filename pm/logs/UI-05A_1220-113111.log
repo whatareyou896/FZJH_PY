@@ -1,0 +1,38 @@
+repairUserData repairUserData repairUserData
+== UI-05A 武学养成 4 屏自检（offscreen）==
+
+--- 1. shenbing_panel 神兵（84 特效 + 装备写 _shenbingCache → atk 变化） ---
+  [OK] 神兵面板可打开（offscreen）
+  [OK] 读原版特效表（84 条）注入面板
+  [OK] 装备按钮发信号（item_id）
+  [OK] 装备后 final_attr(atk) 可观测上升
+  [OK] 面板回填已装备神兵
+  [OK] [辅助] SBE:getEffectAttr 可反查
+
+--- 2. self_created_panel 自创武学（ZhaoCreator setters → 读回） ---
+  [OK] 自创武学面板可打开（offscreen）
+  [OK] 读自创武学类型（≥2）注入面板
+  [OK] 创建招式按钮发信号
+  [OK] ZhaoCreator 原版 setters → 招式名读回
+  [OK] 面板回填招式名
+  [OK] [辅助] SkillCreator 模板 id 可设读
+
+--- 3. fistfoot_panel 拳脚天赋（initData → setAccpoint 变化） ---
+  [OK] 拳脚天赋面板可打开（offscreen）
+  [OK] 读原版 FistFootSystem 字段注入面板
+  [OK] 分支资源表注入面板（5 类）
+  [OK] 加点按钮发信号
+  [OK] 原版 setAccpoint 状态变化可读回
+  [OK] 面板回填加点后数值
+
+--- 4. practice_panel 练功/打坐/领悟（LianGong/XiuLian 真实状态变化） ---
+  [OK] 练功面板可打开（offscreen）
+  [OK] 读三入口模式列表注入面板
+  [OK] 开始练功按钮发信号
+  [OK] 原版 LianGongSystem setSelectLv/isLianGonging 状态变化
+  [OK] 面板回填练功状态
+  [OK] 读原版练功/主动招式配置表（非空）
+  [OK] [辅助] 领悟境界表（官方 APK 无，私服专属）
+  [OK] [辅助] ActiveSkillPracticeModel 可 require
+
+RESULT: PASS（26 项通过 / 0 项失败）

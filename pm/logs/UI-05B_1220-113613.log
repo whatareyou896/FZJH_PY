@@ -1,0 +1,51 @@
+== UI-05B 家园生活 3 屏自检（offscreen）==
+repairUserData repairUserData repairUserData
+
+--- 1. homeland_panel 家园（地皮/家具/仆人/门客 多 tab + 真实模型） ---
+  [OK] 家园面板可打开（offscreen）
+  [OK] 4 个 tab：地皮/家具/仆人/门客
+  [OK] 4 个 tab 切换全部生效（current_tab 同步）
+  [OK] AssetIcons 可用并注入图标 pixmap
+  [OK] 无 assets 目录时纯文本降级（图标位清空）
+  [OK] 读 HomelandAttr（fq mid=451/status=1）注入面板摘要
+  [OK] 地皮 tab 载入原版地皮配置（3 条，含 changan129）
+  [OK] 家具 tab 读原版 FurnitureModel:getItypeCN(1)="床" 并注入
+  [OK] 仆人 tab 读 GuanJiaModel 候选（jobType=guanjia001 + 非空 name）
+  [OK] 门客 tab 读 MenKeModel 本地候选（3 条非空 name）
+  [OK] 地皮行可选中且详情回填（changan129）
+  [OK] 「领取地契」按钮发信号并调原版 DiQiModel:getDiQi
+  [OK] 地契入包 +1（dq_changan129 0→1）
+  [OK] HomelandAttr.dq 新增地契记录（模型写回）
+  [OK] 面板回填领取结果
+
+--- 2. house_skin_panel 装修/皮肤（ChangeHouseSkin / HouseSkin 真实模型） ---
+  [OK] ChangeHouseSkin:fetchSkinThemeData 处理 2 套皮肤（1 已购 / 1 在售）
+  [OK] 读当前皮肤/货币字段（default / 苍黄令 888）
+  [OK] 皮肤面板可打开（offscreen）
+  [OK] 皮肤列表/当前皮肤/货币注入面板
+  [OK] 已购皮肤可选中并在详情展示（苍黄翻复 / 使用）
+  [OK] 「使用」按钮发信号 → 原版 ChangeHouseSkin:useUI 回调完成
+  [OK] HouseSkin 当前皮肤写回 default→uijiemian1
+  [OK] 面板回填当前皮肤与结果
+  [OK] HouseSkin 背景层配置可读（MainLayer）
+  [OK] 「购买」按钮发信号 → 原版 ChangeHouseSkin:buyUI 生效（在售 1→0 / 已购 1→2）
+  [OK] 购买实扣货币 888→688 并回填面板（列表两次快照均 purchased）
+
+--- 3. homeland_life_panel 生活产出/派遣（FurnitureModel:dinner + 派遣/管家/门客） ---
+  [OK] 生活面板可打开（offscreen）
+  [OK] 食盒 HomelandAttr 字段（rate=65/lv=10/times=2）注入面板
+  [OK] DispatchTaskManager:initTaskData 真实字段（renwu007/count≥1/est>0）
+  [OK] 派遣任务行可选中并回填详情（renwu007）
+  [OK] 管家模型字段（jobType=guanjia001 / price>0）注入面板
+  [OK] 门客候选（MenKeModel 本地 3 条）注入面板
+  [OK] 生活产出按钮 → 原版 FurnitureModel:dinner 返回「精力增加」
+  [OK] 食盒产出改变角色 jing 属性可观测（增量 == value）
+  [OK] 食盒次数扣减 2→1 并回填面板结果
+  [OK] 派遣按钮发信号（renwu007）
+  [辅助] RoleLife:getLifeTitle("shenshi001") 可读 — OK
+  [辅助] 私服契约 homeland_land 端点存在（grep） — OK
+  [辅助] 私服契约 homeland_furniture 端点存在（grep） — OK
+  [辅助] 私服契约 homeland_person 端点存在（grep） — OK
+  [辅助] 私服契约 inherit_skin 皮肤端点存在（grep） — OK
+
+RESULT: PASS（36 项通过 / 0 项失败）
