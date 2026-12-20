@@ -6,9 +6,14 @@ UI-06A：入口从 role_host.RoleHost（固定最小档）切到 ui.game_host.Ga
 真实角色回填 HUD/属性/背包；私服由 packaging.launcher 管理（7900 已开复用，
 否则自起；无网络 GameHost 本地档降级 status='local'）。
 
+UI-06F：主窗口从硬编码 13 面板改为 ui.panels.build_all_panels + PANEL_GROUPS
+按分组挂载全部 51 面板（核心 A 6 + 核心 B 7 + 战斗演出 3 + 长尾 A–H 35），
+wire_all 接核心 + 长尾真实动作；真实双击 exe 与探针看到同一套面板/接线。
+
 职责：
-  - 正常模式：Qt 应用 + UiBridge + GameHost + 主窗口（13 面板）→ show() → 事件循环。
-  - --smoke 模式：offscreen 装配到主界面，断言 GameHost/登录/HUD 真实角色/13 面板，打印 SMOKE PASS/FAIL 退出。
+  - 正常模式：Qt 应用 + UiBridge + GameHost + 主窗口（51 面板 / 11 分组）→ show() → 事件循环。
+  - --smoke 模式：offscreen 装配到主界面，断言 GameHost/登录/HUD 真实角色/51 面板/
+    分组/长尾面板可 show/wiring 生效，打印 SMOKE PASS/FAIL 退出。
 
 资源定位：源码运行由 __file__ 推导；冻结后 core.loader.ROOT=exe 同级，assets 放 exe 同级。
 """
@@ -26,6 +31,10 @@ if _HERE not in sys.path:
 
 SMOKE = '--smoke' in sys.argv
 
+EXPECTED_PANELS = 51
+EXPECTED_GROUPS = 11
+LONGTAIL_PROBE = 'shenbing'                   # 抽查长尾面板（UI-05A 神兵）
+
 
 def _build_window(game_host=None, use_server=True):
     """装配并返回 (app, win, host, checks)。game_host 可外部注入（探针用）。"""
@@ -33,10 +42,7 @@ def _build_window(game_host=None, use_server=True):
     from core.ui_bridge import UiBridge
     from ui.theme import apply_theme
     from ui.main_window import MainWindow
-    from ui.panels import (LoginPanel, MainHUDPanel, AttrPanel, BagPanel,
-                           SkillPanel, MeridianPanel, TaskPanel, MapPanel,
-                           StorePanel, ActivityPanel, SettingsPanel,
-                           MailPanel, CommonDialogPanel)
+    from ui.panels import build_all_panels, PANEL_GROUPS
 
     checks = []
 
@@ -47,7 +53,7 @@ def _build_window(game_host=None, use_server=True):
     apply_theme(app)
     chk('QApplication 就绪', app is not None)
 
-    # 私服生命周期（可选；已开则复用，失败交给 GameHost 本地降级）
+    # 私服生命周期（可选；已开则复用，失败交给 GameHost 本地档降级）
     srv_proc = None
     if game_host is None and use_server:
         try:
@@ -72,27 +78,27 @@ def _build_window(game_host=None, use_server=True):
         snap.get('atk', 0) > 0 and bool(snap.get('name')),
         'atk=%s name=%s' % (snap.get('atk'), snap.get('name')))
 
-    # 主窗口 + 13 面板注册
+    # 主窗口 + 全量 51 面板：先建空窗口（dialog_core 需要 parent），再由统一工厂构造
     bridge = UiBridge()
     win = MainWindow(bridge)
-    panels = [
-        ('login', '登录', LoginPanel()),
-        ('hud', '主界面', MainHUDPanel()),
-        ('attr', '属性', AttrPanel()),
-        ('bag', '背包', BagPanel()),
-        ('skill', '武学', SkillPanel()),
-        ('meridian', '经脉', MeridianPanel()),
-        ('task', '任务', TaskPanel()),
-        ('map', '地图挂机', MapPanel()),
-        ('store', '商店', StorePanel()),
-        ('activity', '活动', ActivityPanel()),
-        ('settings', '设置存档', SettingsPanel()),
-        ('mail', '邮件', MailPanel()),
-        ('dialog', '弹窗', CommonDialogPanel(win)),
-    ]
-    for name, title, w in panels:
-        win.add_panel(name, title, w)
-    chk('面板注册（13）', len(win.panel_names()) == len(panels), str(len(win.panel_names())))
+    specs = build_all_panels(host=host, win=win)
+    by_name = {name: (title, widget) for name, title, widget in specs}
+    for group, group_specs in PANEL_GROUPS.items():   # dict 保序 = 分组出现顺序
+        widgets = []
+        for name, _title, _cls, _kind in group_specs:
+            title, widget = by_name[name]
+            widgets.append((name, title, widget))
+        win.add_group(group, widgets)
+    names = win.panel_names()
+    chk('面板注册（%d）' % EXPECTED_PANELS, len(names) == EXPECTED_PANELS, str(len(names)))
+    chk('分组导航（%d）' % EXPECTED_GROUPS, len(win.groups()) == EXPECTED_GROUPS,
+        str(len(win.groups())))
+    chk('清单与注册一致', names == [n for n, _t, _w in specs],
+        '%d/%d' % (len(names), len(specs)))
+    chk('长尾面板存在（%s）' % LONGTAIL_PROBE, LONGTAIL_PROBE in names)
+    chk('长尾面板 show 不崩（%s）' % LONGTAIL_PROBE,
+        bool(win.show_panel(LONGTAIL_PROBE)) and win.panel(LONGTAIL_PROBE) is not None)
+    win.show_panel('hud')                       # 回到主界面首屏
 
     # 真实角色回填 HUD（GameHost refresh_all）
     hud = win.panel('hud')
@@ -103,15 +109,24 @@ def _build_window(game_host=None, use_server=True):
     login.set_status('状态：%s' % host.status)
     chk('登录面板状态回填', host.status in login.status.text(), login.status.text())
 
-    # 预留 UI-06B 接线（模块暂缺则跳过）
+    # 面板接线：核心 13 + 长尾 A–H（wire_all 末尾 hook 自动调 wire_longtail）
+    # 只验证接线已建立 + 一个只读的 hud 导航动作；会改存档的测试信号留给探针（临时档）
     try:
-        from ui.panel_wiring import wire_all  # noqa: F401
+        from ui.panel_wiring import wire_all
         wire_all(win, host)
-        chk('panel_wiring 接线', True)
-    except ImportError:
-        chk('panel_wiring 未就绪（跳过）', True)
+        chk('panel_wiring 接线（核心）', isinstance(getattr(host, 'wiring_actions', None), list))
+        chk('panel_wiring hook 调起长尾',
+            getattr(host, 'wiring_lt_loaded', False) is True,
+            str(getattr(host, 'wiring_lt_loaded', None)))
+        win.panel('hud').navigate_requested.emit('bag')     # 只读导航，不改角色
+        acts = getattr(host, 'wiring_actions', [])
+        chk('wiring 动作可用（hud 导航）',
+            any(a.get('panel') == 'hud' for a in acts), 'actions=%d' % len(acts))
+        win.show_panel('hud')
+    except ImportError as exc:  # noqa: BLE001
+        chk('panel_wiring 接线（核心）', False, 'ImportError: %s' % exc)
     except Exception as exc:  # noqa: BLE001
-        chk('panel_wiring 接线', False, str(exc)[:100])
+        chk('panel_wiring 接线（核心）', False, str(exc)[:100])
 
     win.show()
     app.processEvents()
@@ -152,8 +167,8 @@ def main():
         return 0 if not bad else 1
 
     app, win, host, checks = _build_window()
-    print('主界面就绪（%d 项自检通过，状态 %s），进入事件循环…' % (
-        sum(1 for c in checks if c[1]), host.status))
+    print('主界面就绪（%d 项自检通过，%d 面板，状态 %s），进入事件循环…' % (
+        sum(1 for c in checks if c[1]), len(win.panel_names()), host.status))
     try:
         return app.exec_()
     finally:

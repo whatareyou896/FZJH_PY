@@ -4,7 +4,8 @@
 校验内容：
   1. 打包产物存在：dist/FZJHClient/FZJHClient.exe + _internal/ + apk_decrypted/assets/
   2. 关键模块/依赖随包：lupa lua52 pyd、PyQt5 QtWidgets、shims、assets 源码树
-  3. offscreen 启动到主界面：以 QT_QPA_PLATFORM=offscreen 运行冻结 exe --smoke，断言 6 项全过
+  3. offscreen 启动到主界面：以 QT_QPA_PLATFORM=offscreen 运行冻结 exe --smoke，断言全过
+     （UI-06F 起含 51 面板 / 11 分组 / 长尾面板 / wiring，冻结 exe 输出须含「面板注册（51）」）
   4. 启动耗时 <5s
 
 设计：产物缺失时自动调用 build_exe.py 构建（仅首次慢，后续 verify 只跑冒烟）；
@@ -98,6 +99,9 @@ def main():
         smoke_pass = 'SMOKE PASS' in out and r.returncode == 0
         chk('冻结 exe offscreen 启动到主界面（--smoke）', smoke_pass,
             'rc=%d %.2fs' % (r.returncode, elapsed))
+        chk('冻结 exe 挂载 51 面板（UI-06F）',
+            '面板注册（51）' in out and 'SMOKE PASS' in out,
+            '51=%s' % ('面板注册（51）' in out))
         chk('启动耗时 <5s', elapsed < 5.0, '%.2fs' % elapsed)
         if not smoke_pass:
             print('  --- exe 输出尾部 ---')

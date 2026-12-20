@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 16:45，阶段1 收口：UI-06C/D/05J/06E 验收 done，57/58 done，gate --full 29/29 PASS；仅剩 UI-06F 0.2g 集成补卡）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 17:10，🎉 全项目收官：58/58 卡 / 155.9 人日 done，gate --full 29/29 PASS，shim 10/10 done，ready 0）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **27/27 PASS**（e2e + assets_extract 已纳入，套件互斥锁 + 整树状态还原）。当前：**🎉 全部收官：done 51/51 卡 / 151.0/151.0 人日（100%）**，todo/claimed/review 均 0，`pm.py shims` 0 PENDING（10/10 done）。UI-05Z 已验收（`--panels all` 11 组 / 370 项 PASS；`run_tests.py` 28 项；`gate --full` PASS；dist 已由 build_exe 重建 source_commit=bd5cce6，dist 内 *.lua 无 E:/PythonProject；lt_a/lt_d 弱断言已修）；UI-05 母卡（0g）已归档 done；risks R8/R25/R26 CLOSED。最终交付：`pc_client/`（51 面板 + 7 公共 shim + core + 28 项回归）+ `pc_client/packaging/dist/FZJHClient/FZJHClient.exe`。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **29/29 PASS**（e2e + e2e_gui + assets_extract + ui_panels_all 已纳入，套件互斥锁 + 整树状态还原）。当前：**🎉 全部收官：done 58/58 卡 / 155.9/155.9 人日（100%）**，todo/claimed/review 均 0，`pm.py shims` 0 PENDING（10/10 done）。最后一卡 **UI-06F** 已验收：真实入口 `packaging/main.py` 用 `build_all_panels` + `PANEL_GROUPS` 挂载全量 **51 面板 / 11 分组**（源码入口与双击 exe 一致），`lt_gui_realapp.py` 25 项 PASS、源码 `--smoke` 16/16、冻结 exe `--smoke` 16/16（含「面板注册（51）」断言），dist 已由 build_exe 重建（source_commit=186876f）。`gate --full` 29/29 PASS。最终交付：`pc_client/`（51 面板 + 7 公共 shim + core + 29 项回归）+ `pc_client/packaging/dist/FZJHClient/FZJHClient.exe`（双击运行，自动拉起 `server/FZJHServer.exe`）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -63,8 +63,10 @@
 | UI-05H | 3.0 | `misc_dialogs.py` 8 个 QDialog + `lt_h_sweep.py` 34 项逐屏打开/字段校验/文案/确定动作 | `pc_client/probes/ui/lt_h_sweep.py` |
 | DOC-04 | 0.3 | README + shims README + risks 快照同步到 12:20（27 项/0 PENDING/44 done/UI-05 A–D done E–H ready）；旧串 grep 0 命中 | `pc_client/core/loader.py` |
 | UI-05Z | 1.0 | `--panels all` 11 组 / 370 项 PASS（UI-01 29 + A29 + B52 + lt_a26/b36/c39/d27/e23/f51/g24/h34）；`panels/__init__.py` 导出全量；`run_tests.py` 28 项（+ui_panels_all）；修 lt_a/lt_d 弱断言；`build_exe.py` stage 覆盖式 + BUILD_INFO(source_commit) 重建 dist（无 E:/PythonProject lua）；README/shims README 终态 | `pc_client/probes/ui/run.py --panels all` |
-累计 **151.0 人日 / 51 张卡（51 卡盘 / 151 人日，100%）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
-备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
+| UI-06F | 0.2 | 真实入口 `packaging/main.py`：`build_all_panels(host,win)` + `PANEL_GROUPS` 按分组挂载全量 51 面板/11 分组（替换硬编码 13 面板），`--smoke` 51 面板+长尾 show+wiring 断言；新增 `lt_gui_realapp.py`（直接调真实入口，临时档，两轮 25 项 PASS）；`smoke.py` 冻结 exe 新增「面板注册（51）」断言；重打包 dist（source_commit=186876f） | `pc_client/probes/ui/lt_gui_realapp.py`（25 项 PASS）+ 源码/冻结 exe `--smoke` 16/16 |
+
+累计 **155.9 人日 / 58 张卡（58 卡盘 / 155.9 人日，100%）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+备注（**未决 shim 关注**）：`pm.py shims` **0 PENDING（10/10 done）**——CORE-08 已把最后 3 条（mod_biwu/mod_meridian/mod_fight）合并落地（10_cc 哑层 PartUI/AnimResManager、50_net json 清洗、boot 补 Audio/Record/HttpManagerEx），本卡未引入新缺口—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区已标注 10/10 done；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md`、`shims/README.md` 与根 `README.md` 已同步到最终状态；项目计划书 §0.1 已更新到 58 卡 / 155.9 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
 ## 3. 必跑回归（改任何 shim 后）
@@ -92,21 +94,22 @@ $P pc_client/probes/ui/run.py --panels A        # UI-02：26 项 PASS（默认�
 $P pc_client/probes/ui/fight_demo.py            # UI-04：24 项 PASS（3 场后台线程+快照演出/跳过）
 $P pc_client/core/boot.py            # 单条启动到 Role 摘要（atk / lv / name）
 $P pc_client/core/loop.py            # 主循环冒烟 RESULT: PASS
-$P pm/pm.py gate --full              # 只读区 + 回归
+$P pc_client/probes/ui/lt_gui_realapp.py  # UI-06F：真实入口 51 面板/11 分组/wiring（25 项 PASS，两轮）
+QT_QPA_PLATFORM=offscreen $P pc_client/packaging/main.py --smoke   # 真实入口源码 16/16（online）
+$P pc_client/packaging/smoke.py           # 冻结 exe --smoke（含 51 面板断言）
+$P pc_client/run_tests.py                 # 全量 29/29 PASS（串行，约 5.5 分钟）
+$P pm/pm.py gate --full              # 只读区 + 回归（29/29 GATE PASS）
 ```
 **解释器必须用 `D:/software/python/python`**（有 cryptography/lupa 2.9；默认 `python` 缺依赖）。
 
-## 4. 下一步建议（W1→W2 关键路径）
+## 4. 下一步建议（🎉 项目已收官，无待领任务）
 
-> **最终目标收口 · 阶段 1（PC 端真正可玩）新卡 UI-06A–D（4.0 人日，W7）**：现打包 exe 仅 13 面板 + role_host 固定测试侠客（0 接线、无网络登录、dist 不含私服）。拆卡：**UI-06A**(1.0g, ready) GameHost 宿主 + `packaging/main.py` 切 BootRuntime/登录链 + `packaging/launcher.py` 私服启停 + build_exe 随包私服；**UI-06B**(1.2g, 依赖A) `MainWindow` 分组 + 51 面板全量注册 + `ui/panel_wiring.py` 核心 13 面板信号→真实模型；**UI-06C**(0.8g, 依赖A+B) `core/e2e_gui.py` GUI 点击流 E2E + run_tests 29 项；**UI-06D**(1.0g, 依赖B) `ui/panel_wiring_lt.py` 长尾 35 面板动作接线。口令文件 `pm/templates/dispatch/UI-06A..D.md`；全部验收后 55/55 卡、155/155 人日。
-> **2026-12-20 15:30 更新**：UI-06A ✅ done（`lt_gui_boot.py` 12/12、`main.py --smoke` 10/10 status=online，GameHost 登录建角真实角色回填 HUD）；**UI-06B 已解锁 ready**；新增补卡 **UI-05J**（0.2g：`lt_c_pvp` 适配 active role 状态路径——UI-06A 验收暴露 create_role 后 38/39，还原基线后 39/39）与 **UI-06E**（0.5g：冻结 exe 自带私服 FZJHServer.exe + launcher frozen 模式 + lt_gui_frozen）；看板 57 卡/155.7 人日，done 52。
-> **2026-12-20 15:55 更新**：**UI-06B ✅ done**（`lt_gui_panels.py` 77 项 PASS：51 面板分组注册 + 逐个 show 不崩 + 13 核心面板真实动作接线并经 host.wiring_actions 断言；`main.py --smoke` 10/10 且 `panel_wiring 接线` OK）→ 解锁 **UI-06C**(0.8g GUI E2E+29 项)、**UI-06D**(1.0g 长尾35面板接线)、**UI-05J**(0.2g lt_c_pvp active-role)、**UI-06E**(0.5g frozen exe 私服) 全 ready。看板 57 卡/155.7 人日，done 53 / 153.2 人日；口令 `pm/templates/dispatch/UI-06{C,D}.md`、`UI-05J.md`、`UI-06E.md`。
-> **2026-12-20 16:45 阶段1 收口**：**UI-06C** ✅（`core/e2e_gui.py` 16 项 PASS：GUI 点击流 + 重启核对；`run_tests` 29 项）、**UI-06D** ✅（`panel_wiring_lt.py` + `lt_gui_longtail` 128 项，35 长尾面板 wired/11 display 标注）、**UI-05J** ✅（`lt_c_pvp` 适配 active role，39/39）、**UI-06E** ✅（`FZJHServer.exe` 随 dist + launcher frozen + `lt_gui_frozen` 22 项两轮 PASS）。**`pm.py gate --full`：29/29 PASS（352.6s，只读区未动）**；看板 **57/58 done，155.7/155.9 人日**；`pm.py shims` **0 PENDING**。复盘发现真实入口 `main.py` 仍只挂 13 面板（探针/e2e 自建 51 窗口）→ 开 **UI-06F**（0.2g ready）修 `main.py` 挂载 51 面板+重打包验证。
+> **2026-12-20 17:10 终态**：**58/58 卡 / 155.9/155.9 人日 done**，todo/claimed/review/ready 均 0；`pm.py shims` 0 PENDING（10/10）；`run_tests.py` **29/29 PASS**、`gate --full` **GATE PASS**；只读区未动。最后一卡 **UI-06F**（0.2g）已验收——真实入口挂载 51 面板/11 分组与双击 exe 完全一致，`lt_gui_realapp.py` 25 项 PASS、源码与冻结 exe `--smoke` 各 16/16，dist 已重打包（source_commit=186876f）。「阶段 1 · PC 端真正可玩」达成。
 
-1. **项目收官**：51/51 卡、151/151 人日全部 done；`run_tests.py` 28/28 PASS；`gate --full` PASS；无剩余任务。
-2. **后续可选（非任务板）**：R15 仓库瘦身（`git rm -r --cached apk_* jhserver/client_*`，需总头确认）、R16 except 过宽、R19 backups/stage 清理（`jhserver/backups` 361K、`packaging/dist/_stage_*` 已被 gitignore）。
-3. **状态收口**：`pm.py shims` 0 PENDING；风险表 R14/R18/R21/R24 已 CLOSED；残余仅 R15（git 跟踪 1.57 万文件/29MB，总头收尾）与 R16 残余（`core/e2e.py` 仍自带一份 LocalServer）+ R19（运行期残留已 gitignore 且套件整树还原）。
-4. **QA 二次审计（`pm/audit/2026-12-20_1200.md`，PASS 黄/无 P0）**：P1① 文档漂移复发 → 新开 **DOC-04**（0.3g，ready）；P1② 「14 提交未推」为本地 `origin/main` ref 未 fetch 的误报（ls-remote 实测远端已到 8493b75，已 fetch 同步；今后 push 后 `git fetch origin main` 再校验）；P2① dist 陈旧 → UI-05Z 收口时重跑 build_exe.py；P2② lt_a/lt_d 弱断言 → UI-05Z 一并修；P2③ R16 残余、P2④ R19 backups 留收尾。风险表：R13 重开 OPEN，新增 R25/R26。E/F/G/H 已写入审计硬要求（E：_common+禁恒真；F：黑市真 7900 往返+守卫+状态还原；G：端点 200+errcode0 或真实写回读回；H：≥8 屏各打开+数据+动作、禁恒真）。
+1. **项目收官**：58/58 卡、155.9/155.9 人日全部 done；`run_tests.py` 29/29 PASS；`gate --full` PASS；无剩余任务、无 ready。
+2. **交付物**：`pc_client/`（PyQt5 51 面板/11 分组 + 7 公共 shim + core 引擎 + 29 项回归）+ `pc_client/packaging/dist/FZJHClient/FZJHClient.exe`（双击启动，自动拉起 `server/FZJHServer.exe`，退出只停自有私服）+ 全套报告 `reports/`。
+3. **后续可选（非任务板）**：R15 仓库瘦身（`git rm -r --cached apk_* jhserver/client_*`，需总头确认）、R16 except 过宽、R19 backups/stage 清理（均已 gitignore）。
+4. **复核提示**：跑全量回归前确保无其它探针占用 7900；`ui_panels_all` / `biwu` 依赖私服角色 state 干净（`get_anniversary_login_reward` 等一次性领取端点会在 state 留痕，套件结束会复原；若中途中断导致 `login_got` 残留，需清 `jhserver/data/users/*/roles/*/state/action_festival_state.json` 的 `anniv.login_got`，否则 UI-05F 稳定失败）。
 
 ## 5. 坑清单（血泪，别再踩）
 
@@ -131,7 +134,8 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 - **回放/日志（CORE-07）**：`core/replay.py` 的 `RecordingNet`/`ReplayNet` 继承 `NetRuntime`，fixtures 在 `pc_client/fixtures/<seq>_<endpoint>.json`（6 条启动链）；`StartupChainRunner` 同一段 Lua 跑录制/回放（回放时 `request_sync/handshake/_do_request` 抛错，确保零网络调用）；`UndefinedGlobalGuard` 用 `_G.__index` 收集未定义全局；`pc_client/logs/` 运行期生成、已 gitignore。`probes/replay/run.py` 会自动拉起私服录制再停服断网回放。
 - **经脉/神兵/拳脚/自创/领悟（MOD-03）**：经脉印记 `dukangyin` 与神兵特效都能在 `final_attr('atk')` 观测（神兵本体走 `_shenbingCache`→`RoleModule.getBuffAttr`，非普通背包实例）；神兵 84 条特效表、冲穴成功 state 1→2；拳脚 `FistFootSystem` 天赋字段/分支 id；自创 ZhaoCreator/SkillCreator 模板；领悟状态机 `ActiveZhaoMeditateSystem` 只在私服 `client_fz`（官方 APK 无），探针按配置表（境界 1..9/残页 657）+ 私服 6 端点契约核对；缺口见 `mod_meridian.lua`。
 - **headless 全局/原版坑（MOD-04/05/UI-04 新增）**：`Definition.lua:666` 会把 `00_env` 的 no-op `PopText` 覆盖成 UI 实现（→ `Resource` 缺 `Layer/PartUI/PartUI.lua`）导致任务链崩；`Definition.lua:260` 把 `WEB_TIME` 重置 0，无网络时需显式 `SetTime(ts)`；`BaseMap:ctor` 需全局 `Observable`（CORE-06H 已由 boot 注入）；`BaseMap.lua:3071 getStep` 目标不可达会死循环（只测可达节点/UI 寻路加循环上限）；`CalHangUpTaskRewards:getRewards` 首次返回 nil（连调两次）；UI-04 证明 MOD-06 的 EventSink `doViewEvent` 1939 次需真实 uiNode（不能用事件对象做稳定数据源）→ 演出改用逐帧 `snapshot`（qi/neili/eventCount），事件流细化留后续。
-- **只读区**：`apk_decrypted/**`、`apk_official_decrypted/**`、`jhserver/**`（`pm.py submit` 会校验；跑私服只写 `boot_log.txt`/`session_key.txt`/`backups/` 等非 `.py/.sh/.bat`，不触指纹）。
+- **只读区**：`apk_decrypted/**`、`apk_official_decrypted/**`、`jhserver/**`（`pm.py submit` 会校验；跑私服只写 `boot_log.txt`/`session_key.txt`/`backups/` 等非 `.py/.sh/.bat`，不触指纹）。若跑探针/门禁后 `git status` 出现 `M jhserver/account_archive_state.json`，是私服运行时状态，收尾前 `git checkout -- jhserver/account_archive_state.json` 恢复。
+- **私服一次性领取状态污染**：`get_anniversary_login_reward` 写在 `jhserver/data/users/*/roles/*/state/action_festival_state.json` 的 `anniv.login_got`（gitignore 运行期数据，套件会复原）。若 UI-05F 稳定失败「选中登录有礼/领取登录奖励」且响应 `errcode=1 该奖励已领取`，清该字段为 `{}` 即可（本轮 17:00 实际发生：清理后 51/51 PASS、29/29 门禁 PASS）。
 - **提交被“越界”拦住**：说明你改了别的卡/shims 的文件。正确做法是让总头登记热修卡（参考 `CORE-00H/CORE-00I`）或扩权后重新 `claim`（CORE-04 就扩过 `30_helper.lua/loader.py/00_env.lua`）。
 
 ## 6. 文件地图（pc_client/）

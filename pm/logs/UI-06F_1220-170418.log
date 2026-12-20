@@ -1,0 +1,38 @@
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+== UI-06F 真实入口 main.py 挂载 51 面板（offscreen）==
+
+--- 第 1 轮：packaging.main._build_window（真实入口） ---
+  [OK] 真实入口自检全过（15/15）
+  [OK] 51 面板注册
+  [OK] 11 分组导航
+  [OK] 清单与注册一致
+  [OK] 核心 13 齐备
+  [OK] 长尾面板逐个 show 不崩（38）
+  [OK] 切回主界面 hud
+  [OK] wire_all 建立 actions 列表
+  [OK] wire_all hook 调起长尾
+  [OK] wire_all 含核心动作
+  [OK] wire_all 含长尾动作（wired>0）
+  [OK] 11 分组均有面板
+
+--- 第 2 轮：packaging.main._build_window（真实入口） ---
+  [OK] 真实入口自检全过（15/15）
+  [OK] 51 面板注册
+  [OK] 11 分组导航
+  [OK] 清单与注册一致
+  [OK] 核心 13 齐备
+  [OK] 长尾面板逐个 show 不崩（38）
+  [OK] 切回主界面 hud
+  [OK] wire_all 建立 actions 列表
+  [OK] wire_all hook 调起长尾
+  [OK] wire_all 含核心动作
+  [OK] wire_all 含长尾动作（wired>0）
+  [OK] 11 分组均有面板
+
+--- 两轮一致性 ---
+  [OK] 两轮装配结果一致
+
+RESULT: PASS（25/25）
