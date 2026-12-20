@@ -4,7 +4,7 @@
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 25 卡 / 93.7 人日（64%）** —— CORE-00..07 + CORE-06H 全部完成；模块层 MOD-01..08/10；UI-01/02/04；DOC-01/02；INT-02；**claimed 1 张** = MOD-09（review 被打回补测：缺真实购买/签到行为断言，见 §4）；**review 0**；**ready 2 张** = MOD-07（家园 3.5g）、INT-04（资源解包 2g，可选）。M1 无头核心（CORE-00..07 + MOD-01/02/04/05/06）已齐；剩余 todo 5 卡 / 49.0 人日：MOD-07 + INT-04 ready，UI-03（等 MOD-09 验收）、UI-05（M3 后）、INT-01（等 UI-03）、INT-03（等 M2）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 25 卡 / 93.7 人日（64%）** —— CORE-00..07 + CORE-06H 全部完成；模块层 MOD-01..08/10；UI-01/02/04；DOC-01/02；INT-02；**claimed 1 张** = MOD-09（review 被打回补测：缺真实购买/签到行为断言，见 §4）；**review 0**；**ready 4 张** = MOD-07（家园 3.5g）、INT-04（资源解包 2g，可选）、INT-02H（回归套件补项热修 0.5g）、DOC-03（文档同步 0.3g）。M1 无头核心（CORE-00..07 + MOD-01/02/04/05/06）已齐；剩余 9 张 / 53.8 人日（todo 8 + claimed 1）：ready 4 张（MOD-07、INT-04、INT-02H、DOC-03）；MOD-09 返工中；UI-03（等 MOD-09）、INT-01（等 UI-03）、INT-03（等 M2）、UI-05（M3 后）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -37,8 +37,8 @@
 | MOD-10 | 5 | `probes/challenge/run.py`：挑战图 hdfb0505(86 房)/梦境 createMap(1) 7 房/传承 nextRole 持久化/TeacherBuildSystem 字段与资源/挂机 60s 2 条 + 科举图鉴 require；缺口 `mod_challenge.lua` | `pc_client/probes/challenge/run.py`（26 项 PASS）|
 | INT-02 | 2 | `pc_client/run_tests.py`：一条命令串行 20 项全量回归（含 ui --panels A / fight_demo / lua_host 等），逐项 PASS/FAIL+耗时，任一失败 rc=1；自启私服前后清残留、replay 前快照还原 fixtures；写 `pc_client/tests/test_report.md` | `pc_client/run_tests.py`（20/20 PASS，~162s）|
 
-累计 **93.7 人日 / 25 张卡（32 卡盘 / 146.7 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
-备注（**未决 shim 关注**）：`pm.py shims` 3 条 PENDING —— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（可开 DOC 卡）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
+累计 **93.7 人日 / 25 张卡（34 卡盘 / 147.5 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
 ## 3. 必跑回归（改任何 shim 后）
@@ -141,6 +141,10 @@ probes/ui/fight_demo.py（UI-04）  已验收自检脚本
 logs/                 运行期日志目录（CORE-07 ReplayLogger 写入；gitignore）
 saves/               运行期存档目录（ignored：userdefault.json、luaTablePath/）
 ```
+
+## 6.1 风险检视（2026-12-20）
+
+`pm/risks.md` 已按代码/进度检视刷新：R2/R3/R6/R10 CLOSED，R5/R7 WATCH，R1/R4/R8/R9 OPEN；新增 R11（run_tests 未含 biwu/challenge/activity→INT-02H）、R12（探针断言含金量→MOD-09 返工 + 后续卡硬要求）、R13（文档漂移→DOC-03）、R14（6 条 PENDING 公共缺口）、R15（git 追踪 apk_*/client_* 过多）、R16（探针重复代码/硬编码路径）。详细分发见各卡「## 总头检视备注」。
 
 ## 7. 看板与记录
 

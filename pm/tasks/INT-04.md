@@ -26,6 +26,10 @@
 
 在 E:/PythonProject/fzjh_re/pc_client 写 assets_extract 工具：遍历 apk_official_decrypted/assets/res 下图片/音频（png/jpg/mp3），按用途归类到 pc_client/assets/icons|avatars|maps|audio，Pillow 缩放图标到 64px，输出索引 JSON 供 UI 使用。自检入口为 pc_client/assets_extract/run.py（退出码 0：提取并校验 icons/maps 各 >=10 张、index.json 有效）；产物写入 pc_client/assets/（icons|avatars|maps|audio + index.json）。不做任何写回 APK 的操作。
 
+## 总头检视备注
+
+- 2026-12-20 08:25 总头检视（R15/R16）：产物落 pc_client/assets/**，index.json 必需（供 UI-03/UI-05 消费）；png/mp3 注意入库体积（过大由总头定 .gitignore/裁剪）；不写回 APK；脚本不写死绝对路径。
+
 ## 收尾（照做）
 
 1. `python pm/pm.py claim INT-04 --agent <你的名字>`

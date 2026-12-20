@@ -25,6 +25,10 @@
 
 把 E:/PythonProject/fzjh_re/pc_client 打包为 Windows 可运行分发：优先 PyInstaller（若未装先 pip install pyinstaller，需联网）；离线则用 python.org embeddable zip + 目录分发 + bat 启动。带上 lupa 的 _lupa.pyd 与 lua51.dll、pc_client 下 lua 源与 shims、apk_official_decrypted/assets 里需要的表（可裁剪为只读子集）、Qt 必要插件（platforms/qwindows.dll 等）。写 packaging/README.md 与 build 脚本，验收：打包目录双击运行到主界面。
 
+## 总头检视备注
+
+- 2026-12-20 08:25 总头检视（R7）：① verify 为空，派发前须补（打包产物启动冒烟 rc=0）；② PyInstaller 未装：pip install pyinstaller（联网）或 embeddable Python 目录分发；③ .gitignore 排除 dist/build 体积产物。
+
 ## 收尾（照做）
 
 1. `python pm/pm.py claim INT-03 --agent <你的名字>`

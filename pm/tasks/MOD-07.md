@@ -27,6 +27,10 @@
 
 在 E:/PythonProject/fzjh_re/pc_client 做家园探针：范围 apk_official_decrypted/assets/src/app/models/HomelandModel/(17.1k行,36文件) 及 related presenters，接口契约看 jhserver/fz_api/homeland_land.py、homeland_furniture.py、homeland_person.py、homeland_life.py。目标 headless 验证地皮/家具/仆人/门客/生活产出核心操作。缺的公共 shim 写 pc_client/shims/requests/mod_homeland.lua。验收 pc_client/probes/homeland/run.py 退出码 0。
 
+## 总头检视备注
+
+- 2026-12-20 08:25 总头检视（R12/R9/R16）：① 买地/摆家具/派仆人各 1 例须为真实模型调用行为断言（grep 契约仅辅助）；② 勿改 jhserver/data/**（必须改写须 finally 还原）；勿拷 LocalServer/chk，不写死 E:/ 绝对路径（用 PC_CLIENT_DIR）；③ 缺口只写 pc_client/shims/requests/mod_homeland.lua；④ 验收后由总头开 INT-02H 把 probes/homeland 纳入 run_tests.py。
+
 ## 收尾（照做）
 
 1. `python pm/pm.py claim MOD-07 --agent <你的名字>`
