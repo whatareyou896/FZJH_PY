@@ -7,6 +7,7 @@
 ## 所有权（只能改这些路径）
 
 - `pc_client/assets_extract/**`
+- `pc_client/assets/**`
 
 > 只读：`apk_official_decrypted/**`、`jhserver/**`、`reports/*.md`；非 core 不得改公共 shim（缺口写 `pc_client/shims/requests/<module>.lua`）。
 
@@ -19,11 +20,11 @@
 
 - 至少提取出图标集与世界地图缩略图各 10 张并可在 UI 中使用
 
-- 自检命令（可复跑，退出码 0）：``
+- 自检命令（可复跑，退出码 0）：`D:/software/python/python pc_client/assets_extract/run.py`
 
 ## 给这个 agent 的指令
 
-在 E:/PythonProject/fzjh_re/pc_client 写 assets_extract 工具：遍历 apk_official_decrypted/assets/res 下图片/音频（png/jpg/mp3），按用途归类到 pc_client/assets/icons|avatars|maps|audio，Pillow 缩放图标到 64px，输出索引 JSON 供 UI 使用。不做任何写回 APK 的操作。
+在 E:/PythonProject/fzjh_re/pc_client 写 assets_extract 工具：遍历 apk_official_decrypted/assets/res 下图片/音频（png/jpg/mp3），按用途归类到 pc_client/assets/icons|avatars|maps|audio，Pillow 缩放图标到 64px，输出索引 JSON 供 UI 使用。自检入口为 pc_client/assets_extract/run.py（退出码 0：提取并校验 icons/maps 各 >=10 张、index.json 有效）；产物写入 pc_client/assets/（icons|avatars|maps|audio + index.json）。不做任何写回 APK 的操作。
 
 ## 收尾（照做）
 

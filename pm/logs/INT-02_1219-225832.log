@@ -1,0 +1,28 @@
+==============================================================================
+INT-02 回归测试套件 · 共 20 项 · 串行执行 · 解释器 D:\software\python\python.exe
+==============================================================================
+[ 1/20] storage        PASS    7.93s
+[ 2/20] cc             PASS   20.87s
+[ 3/20] bus            PASS   24.28s
+[ 4/20] net            PASS    4.70s
+[ 5/20] third          PASS    0.87s
+[ 6/20] role           PASS    4.32s
+[ 7/20] skill          PASS    1.95s
+[ 8/20] boot           PASS   25.89s
+[ 9/20] fight          PASS    7.19s
+[10/20] replay         PASS   21.59s
+[11/20] meridian       PASS    2.09s
+[12/20] task           PASS    5.20s
+[13/20] map            PASS    4.94s
+[14/20] ui             PASS    3.17s
+[15/20] ui_panels_a    PASS    3.26s
+[16/20] ui_fight_demo  PASS   11.13s
+[17/20] core_loader    PASS    0.78s
+[18/20] lua_host       PASS    1.62s
+[19/20] role_host      PASS    2.10s
+[20/20] core_loop      PASS    0.86s
+------------------------------------------------------------------------------
+汇总: 通过 20 / 失败 0 / 共 20，总耗时 162.21s
+环境清理: storage 清理临时项 1 个；replay 还原 pc_client/fixtures（写回 6 / 删除 0）；task 清理临时项 1 个
+报告: E:/PythonProject/fzjh_re/pc_client/tests/test_report.md
+RESULT: PASS

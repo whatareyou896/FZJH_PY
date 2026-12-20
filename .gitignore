@@ -15,3 +15,6 @@ jhserver/boot_capture/
 
 # runtime logs produced by CORE-07 replay logger
 pc_client/logs/
+
+# local boot server runtime user data
+jhserver/data/

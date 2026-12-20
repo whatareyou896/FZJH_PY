@@ -1,0 +1,88 @@
+repairUserData repairUserData repairUserData
+解锁点id	2002	缺少	1	个记录点
+解锁点id	101	缺少	1	个记录点
+解锁点id	2001	缺少	1	个记录点
+解锁点id	151	缺少	1	个记录点
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+== MOD-10 挑战地图/梦境/传承/师门/杂项 自检 ==
+
+--- 1. 挑战地图（ChallengeMapBuilder 建图 + 房间） ---
+  [OK] ChallengeMap 建图成功（hdfb0505）
+  [OK] 地图 id = hdfb0505
+  [OK] 房间数 = 86
+  [OK] entryRoom1 存在
+  [OK] 入口房间可查（getRoom）
+
+--- 2. 梦境（DreamSystem:createMap 建层） ---
+  [OK] 梦境第 1 层建图成功
+  [OK] 梦境层房间数 = 7
+  [OK] DreamConst.MAX_FLOOR 可读
+  [OK] 楼层经验表可读（3 sheet）
+  [OK] 私服契约 dream_floor_complete 存在
+  [OK] 私服契约 dreamworld_complete 存在
+
+--- 3. 传承（Inherit + nextRole 档案契约） ---
+  [OK] Inherit 方法齐备（createSeniorRole/doInherit/testInherit）
+  [OK] createSeniorRole 可调用
+  [OK] 私服契约 nextRole 字段（新角色存档）
+  [OK] 私服契约 inheritCount +1 / heir 清空
+  [OK] role_data 可持久化 nextRole
+
+--- 4. 师门建设（TeacherBuildSystem，补 MOD-04 未覆盖部分） ---
+  [OK] TeacherBuildSystem:create 成功
+  [OK] familyId = youxia
+  [OK] gbpoint / reputation / taskNumDay 可查
+  [OK] setGbpoint 写回
+  [OK] 建设方法齐备（Donate/Promote/Effect 资源）
+  [OK] 私服契约 teacher_build 端点齐备
+
+--- 5. 杂项（科举/图鉴/挂机收益） ---
+  [OK] 私服契约 challengemap_enter / finish 存在
+  [OK] 私服契约轶闻值字段 anecdote 存在
+  [OK] 挂机 60s 产出 2 条（pot/exp）
+  [OK] 科举/图鉴模块可 require
+
+RESULT: PASS（26 项通过 / 0 项失败）

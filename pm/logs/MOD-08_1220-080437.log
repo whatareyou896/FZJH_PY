@@ -1,0 +1,118 @@
+repairUserData repairUserData repairUserData
+未准备武器
+未准备武器
+{}
+{}
+["playersStatus"] = {
+    [1] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+    },
+    [2] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 160,
+        ["uid"] = "test_2",
+    },
+},
+["winner"] = "team_2",
+["frame"] = 954,
+未准备武器
+未准备武器
+{}
+{}
+["playersStatus"] = {
+    [1] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+    },
+    [2] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 160,
+        ["uid"] = "test_2",
+    },
+},
+["winner"] = "team_2",
+["frame"] = 954,
+未准备武器
+未准备武器
+{}
+{}
+["playersStatus"] = {
+    [1] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 0,
+        ["uid"] = "10001",
+    },
+    [2] = {
+        ["qiMax"] = 2310,
+        ["neili"] = 100,
+        ["qi"] = 160,
+        ["uid"] = "test_2",
+    },
+},
+["winner"] = "team_2",
+["frame"] = 954,
+=== MOD-08 比武/PVP/论剑 headless 自检 ===
+  [server] started jhserver 127.0.0.1:7900 (0.5s)
+
+--- 1. 离线模式 + 网络守卫（绝不拨官方） ---
+  [OK] DOMAIN 指向私服 127.0.0.1:7900
+  [OK] PC_NET_ROOT 指向私服
+  [OK] exchange_publickey 握手（会话钥登记）
+  PVP战斗状态 flag='0'
+  [OK] 官方 IP 未出现在任何连接目标
+
+--- 2. join_fight2 上台（签名/加密走 50_net） ---
+  [OK] join_fight2 回调到达
+  [OK] join_fight2 HTTP 200 + errcode==0
+  [OK] 下发 fid（>0）
+  join_fight2 -> status=200 errcode=0 fid=500006 renqi=0 cnt=0
+
+--- 3. fight2/4 发起挑战 → 匹配对手整档 ---
+  [OK] fight2/4 回调到达
+  [OK] fight2/4 HTTP 200 + errcode==0
+  [OK] 返回对手整档 data
+  [OK] 对手有 name/lv/skills/items/equips
+  [OK] 下发 fight id（>0）
+  对手: 弓箭手 lv=100 | fight_id=995005 win_points=26
+
+--- 4. 复用 MOD-06 headless_fight 跑完一轮 ---
+  [OK] 战斗跑完（有帧数）
+  [OK] 产生事件流
+  [OK] 有结算结果
+  战斗: 954 帧, 2313 事件, result=LOSE
+
+--- 5. report_fight_result2 上报结果 ---
+  [OK] report_fight_result2 回调到达
+  [OK] 上报 HTTP 200 + errcode==0
+  [OK] 上报返回 renqi/current_cnt 字段
+  report(lose) -> status=200 errcode=0 renqi=0 cnt=0
+  [OK] 重复上报幂等（errcode==0 + renqi 不变）
+
+--- 6. 领奖（get_fight_reward_list / get_fight_reward） ---
+  [OK] 领奖列表端点可达
+  [OK] 领奖列表返回合法响应（未领/已领）
+  reward_list -> errcode=0 is_get=N current_renqi=0
+  [OK] 领奖端点返回合法响应（成功或幂等拒绝）
+  reward_list: errcode=0 errmsg=
+
+--- 7. ReplayBattle 回放桩 ---
+  [OK] ReplayPVPBattleRunner require 成功
+  [OK] 有 create / runReplayBattle 方法
+  [OK] 同 seed 回放轨迹逐帧一致
+
+--- 8. 全程仅 127.0.0.1:7900（守卫汇总） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫拦截非本机连接 == 0（运行期）
+  [OK] 所有连接目标均为本机
+  [OK] 未连接官方 119.23.215.99:9529
+  连接目标: ['127.0.0.1']（共 9 次 connect）
+
+RESULT: PASS (29 OK, 0 FAIL)

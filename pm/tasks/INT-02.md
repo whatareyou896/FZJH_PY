@@ -19,11 +19,11 @@
 
 - run_tests.py 全绿退出码 0；单测失败时非 0
 
-- 自检命令（可复跑，退出码 0）：``
+- 自检命令（可复跑，退出码 0）：`D:/software/python/python pc_client/run_tests.py`
 
 ## 给这个 agent 的指令
 
-在 E:/PythonProject/fzjh_re/pc_client 建回归套件：收集 probes/*/run.py 与 role_host/lua_host 自检，统一 pc_client/run_tests.py 一条命令跑完并汇总 PASS/FAIL，失败退出码非 0。输出 reports/test_report.md。
+在 E:/PythonProject/fzjh_re/pc_client 建回归套件：收集 probes/*/run.py 与 role_host/lua_host 自检，统一 pc_client/run_tests.py 一条命令跑完并汇总 PASS/FAIL，失败退出码非 0。输出 pc_client/tests/test_report.md（reports/ 只读，勿写入）。
 
 ## 收尾（照做）
 

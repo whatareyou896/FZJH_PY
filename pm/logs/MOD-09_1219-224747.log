@@ -1,0 +1,43 @@
+repairUserData repairUserData repairUserData
+== MOD-09 活动/商城/钱包/邮件 自检 ==
+
+--- 1. 商城购买（商品表 → 发奖入包 + 货币账扣减） ---
+  [OK] 商品表可查 300519（小灯笼）
+  [OK] 购买发奖入包（+3 小灯笼）
+  [OK] 商城货币账扣减 100
+  [OK] Store 买卖接口存在（buyGoods/sellGoods）
+
+--- 2. 邮件附件领取（MailBoxModel:receiveReward） ---
+  [OK] 领邮件附件入包（+5 大补丸）
+  [OK] 领邮件附件货币（+200）
+  [OK] 邮件模型接口齐备（getEmails/getEmailReward）
+
+--- 3. 签到领奖（私服契约 + 客户端模型） ---
+  [OK] 签到接口契约 get_login_reward 存在
+  [OK] 签到元宝接口 get_login_yuandan_info 存在
+  [OK] 签到状态字段 REWARD_STATE 1/2/3/5 记录
+  [OK] 客户端 BaiDuanGe 模型可 require
+  [OK] BaiDuanGe 签到领奖方法存在
+
+--- 4. 月卡/活动领奖（私服契约 + 客户端引用） ---
+  [OK] 月卡接口 get_jhms_desc 契约存在
+  [OK] 月卡接口 get_jhms_reward 契约存在
+  [OK] 月卡接口 get_reward_2 契约存在
+  [OK] 月卡状态字段 title_status/title_receive_per_day 契约
+  [OK] 活动领奖接口 get_daily_task_reward 存在
+  [OK] 活动红点/次数字段 buyLimit/lottery_times 契约
+
+--- 5. 次数限制 / 红点字段（商城 Store + 活动契约） ---
+  [OK] Store:getRoleItemLimit 可调用
+  [OK] 商城限购字段 limitBoughtCount 契约
+  [OK] 活动红点字段 state 契约（1未开始/2未领取/3补领/5已领）
+  [OK] 邮件附件 state/is_get 红点契约
+
+--- 6. 钱包货币（role 属性链 + 私服 wallet 契约） ---
+  [OK] 钱包碎银 +500
+  [OK] 元宝增减链 +10-5
+  [OK] wallet 单一真源契约（currencies）
+  [OK] wallet 不透支契约（spend 返回 None）
+  [OK] items_currency 币种定义契约（yuanbao/money）
+
+RESULT: PASS（27 项通过 / 0 项失败）
