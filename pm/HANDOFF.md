@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 10:05，INT-01/INT-02I 验收；开 CORE-06I 修 boot 二次解密）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 10:20，按 QA 审计下发 5 张修复/后续卡：UI-03H/INT-04H/INT-02J/INT-05/CORE-08）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 33 卡 / 116.3 人日（79%）** —— CORE-00..07 + CORE-06H 及 CORE-06I 待修；**模块层 MOD-01..10 全部完成**；**UI-01..04 全部完成**；DOC-01..03；INT-01/02/02H/02I/04；**claimed 0 / review 0**；**ready 2 张** = INT-03（打包发布 1.5g，verify 已配 `pc_client/packaging/smoke.py`）、CORE-06I（boot 热修：download_role 二次解密 JHHU02，0.2g）。剩余 3 张 / 31.7 人日：INT-03 + CORE-06I ready，UI-05（M3 后按屏拆卡）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 33 卡 / 116.3 人日（79%）** —— CORE-00..07 + CORE-06H 及 CORE-06I 待修；**模块层 MOD-01..10 全部完成**；**UI-01..04 全部完成**；DOC-01..03；INT-01/02/02H/02I/04；**claimed 0 / review 0**；**ready 5 张**（QA 审计 `pm/audit/2026-12-20_0919.md` 下发修复/后续卡）= INT-03（1.5g 打包）、CORE-06I（0.2g boot 二次解密）、UI-03H（0.3g UI 探针收尾）、INT-04H（0.3g assets 原子幂等）、INT-02J（0.3g 回归补 assets_extract+e2e→27 项）；另 2 张依赖解锁：INT-05（1.0g 探针 harness 收敛，等 UI-03H）、CORE-08（0.8g 合并剩余 3 条 shim，等 CORE-06I）、UI-05（30g，M3 后）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -46,7 +46,7 @@
 | MOD-07 | 3.5 | `probes/homeland/run.py`（26 项 PASS，专属端口 7917）：买地 get_land_store_list→bidding_land（银票实扣 remove_point + DiQiModel 地契入包 + HomelandAttr.dq）、摆家具 get_user_map→putin_furniture（账本回读 jjId）、派仆人 add_employee(管家+仆人)→update_employee_extra→get_employee_data 回读；state 快照+finally 还原、socket 守卫；缺口 `mod_homeland.lua` | `pc_client/probes/homeland/run.py` |
 | MOD-09 | 6 | `probes/activity/run.py` 返工（27 项核心 PASS + 11 辅助）：私服 7900 真实购买 buy_black_goods（钱包元宝实扣 120 + fromNetworkGrantGoods 入包 + 幂等重放不重复扣）、真实签到 get_login_reward（奖励入包 + state 1→2）、元旦 set_login_yuandan_reward（2→5）；邮件/钱包保留原版模型断言；grep 降为 `[辅助]` 不计失败；状态快照还原 | `pc_client/probes/activity/run.py` |
 
-累计 **116.3 人日 / 33 张卡（36 卡盘 / 148.0 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+累计 **116.3 人日 / 33 张卡（41 卡盘 / 150.7 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
 备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
@@ -82,7 +82,8 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 ## 4. 下一步建议（W1→W2 关键路径）
 
 1. **当前在途**：无。
-2. **下一步派发（ready 2 张，互不重叠）**：**INT-03**（打包发布 1.5g，owner `int-03`，verify 已配 `pc_client/packaging/smoke.py`，需先 pip 装 PyInstaller 或走 embeddable+目录分发）、**CORE-06I**（boot 热修 0.2g，owner `core-hotfix`，修 `download_role()` 对 JHHU02 二次加密 data 再解密，verify `probes/boot/run.py`）。UI-05 M3 后按屏拆卡。
+2. **下一步派发（ready 5 张，互不重叠可并行）**：**INT-03**（1.5g 打包，verify `pc_client/packaging/smoke.py`，先装 PyInstaller）、**CORE-06I**（0.2g boot `download_role` JHHU02 二次解密）、**UI-03H**（0.3g UI 探针 P2 收尾：mkdtemp/冗余 PopText/B3 弱断言/B4 私有构造）、**INT-04H**（0.3g assets_extract 原子幂等替换）、**INT-02J**（0.3g run_tests 补 assets_extract+e2e→27 项）。解锁后：UI-03H→**INT-05**（1.0g 探针 `_common.py` 收敛+去硬编码，R16/R21）；CORE-06I→**CORE-08**（0.8g 合并剩余 3 条 shim，R14/R24）；UI-05 M3 后按屏拆卡。
+3. **QA 审计对账**（`pm/audit/2026-12-20_0919.md`，PASS 黄/无 P0）：P1①并发互斥→INT-02I 已上锁（R17）；P1②panels B→INT-02I 已入回归（R11 CLOSED）；P1③→INT-04H；P1④→INT-05；P2①–④→UI-03H；P2⑤ test_report 随验收提交；P2⑥/R15+gits 瘦身属总头收尾（跟踪 15711 文件/29MB，已推 origin）；风险表新增 R20–R24。
 3. QA 审计（`pm/audit/2026-12-20_0919.md`，PASS（黄），无 P0）：P1 四条的处置 —— ①套件互斥锁/端口占用 rc=2 已由 INT-02I 落地（R17）；②`ui --panels B` 已入 run_tests（R11）；③INT-04 幂等清空重生成触发 bulk-delete 守卫已记录；④R16 重复代码保留观察。
 3. **未决 shim 关注（`pm.py shims`：3 条 PENDING，09:15 已合并 4 条）**：lead 已把公共缺口并入 `core/boot.py`（`LogSystem` 全局、`AchievementSystem` 全局、Definition 加载后重设 `PopText/RichPrint/PopYuanBaoBuyItemLayer` 静默）→ `mod_activity`/`mod_challenge`/`mod_task`/`mod_homeland` 标 done，全量 23/23 PASS。剩余 PENDING（部分合并）：`mod_biwu`（缺 `Layer/PartUI/PartUI.lua` 哑层、`HttpManager.isNeedNewEncript` 桩）、`mod_meridian`（缺 `Audio`/`XingZhenEffects` 静默、`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 桩）、`mod_fight`（`AnimResManager` spine38 无头桩）；`mod_map` 已 done。旧记录（保留参考）：`mod_activity` / `mod_biwu` / `mod_challenge`（本批新增）+ 旧的 `mod_fight` / `mod_meridian` / `mod_task`。共性诉求：`LogSystem` 全局、`AchievementSystem` 全局（建议 boot 注入）、`PopText`/UI 静默层（建议 10_cc 在 Definition 加载后重设）、`Layer/PartUI/PartUI.lua` 哑层。合并后 `pm.py shim-done <name>`。
    - `mod_fight.lua`：`AnimResManager` spine38 无头桩（探针 `package.preload` 闭环）→ 可随后续战斗任务或 `10_cc` 静默层合入，合后 `shim-done mod_fight`；
