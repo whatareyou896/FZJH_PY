@@ -2,11 +2,11 @@
 
 > 目标：验证并实现"用 Python 跑原版游戏逻辑"——**不重写 Lua**，用 lupa 内嵌 **Lua 5.2** 直接执行解密的原版模块（Lua 5.1 专有 API 由 `shims/00_env.lua` 第 0 节垫片补齐；`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
 >
-> 文档快照：2026-12-20 13:35（终态：UI-05Z 收口 + UI-05 母卡归档）。框架/看板/坑清单以 `pm/HANDOFF.md`、`pm/README.md`、`pm/board.json` 为准；本文件只描述 `pc_client/` 的当前形态。
+> 文档快照：2026-12-20 16:45（阶段1 验收：GameHost/BootRuntime 登录链、51 面板 wiring、GUI E2E、冻结 exe 自带私服）。框架/看板/坑清单以 `pm/HANDOFF.md`、`pm/README.md`、`pm/board.json` 为准；本文件只描述 `pc_client/` 的当前形态。
 
 ## 状态总览
 
-> 看板数字（终态）：**51 卡盘 / done 51 / 151.0 人日（100%）**；全部卡片 done（UI-05 已拆为 A–H + Z 并全部验收，母卡 0g 归档 done，见 `pm/plans/UI-05-split.md`）；`pm.py shims` **0 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；dist 已于 UI-05Z 重打包（含 commit 标记）。
+> 看板数字（2026-12-20 16:45）：**58 卡盘 / done 57 / 155.7 人日**；UI-05 长尾 A–H+Z 全 done；阶段 1（UI-06A–E + UI-05J）已验收，剩 **UI-06F**（0.2g，main.py 挂载 51 面板）待做；`run_tests.py` **29 项**；`pm.py shims` **0 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；dist 已于 UI-05Z 重打包（含 commit 标记）。
 
 | 层 | 状态 | 内容 |
 |---|---|---|

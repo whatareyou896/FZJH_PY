@@ -23,9 +23,9 @@
 
 | 指标 | 状态 |
 |---|---|
-| 完成卡片 | 51 / 51 张（全部完成） |
-| 完成人日 | 151.0 / 151.0 |
-| 回归套件 | 28 / 28 项通过 |
+| 完成卡片 | 57 / 58 张（阶段1 已完成；UI-06F 0.2g 集成补卡待做） |
+| 完成人日 | 155.7 / 155.9 |
+| 回归套件 | 29 / 29 项通过 |
 | UI 聚合探针 | 11 组、370 项通过 |
 | Shim 缺口 | 0 项待合并（10 / 10 已完成） |
 | Lua 运行时 | Lua 5.2（兼容 5.1 API 垫片） |
@@ -33,7 +33,7 @@
 | 私服默认端口 | `127.0.0.1:7900` |
 | 家园专用探针端口 | `127.0.0.1:7917` |
 
-角色、装备、武学、经脉、任务、地图挂机、战斗、录制回放、存档、比武、家园、活动、挑战/梦境/传承和 UI 长尾界面均已完成。项目看板为 **51/51 卡片完成**；验收与最新回归记录见 `pm/HANDOFF.md`、`pm/board.json` 和 `pc_client/tests/test_report.md`。
+角色、装备、武学、经脉、任务、地图挂机、战斗、录制回放、存档、比武、家园、活动、挑战/梦境/传承、UI 长尾界面与**阶段 1（GameHost 真实登录链/51 面板控制器接线/GUI 点击流 E2E/冻结 exe 自带私服）**均已完成；剩余 1 张集成补卡 UI-06F（0.2g：真实入口 main.py 挂载 51 面板分组导航）。验收与最新回归记录见 `pm/HANDOFF.md`、`pm/board.json` 和 `pc_client/tests/test_report.md`。
 
 > 本仓库包含逆向和资源研究产物，只用于本地研究、兼容和离线运行。不要用私服访问官方账号、官方服务器或其他人的存档。
 
@@ -257,7 +257,7 @@ python pc_client/probes/boot/run.py
 
 ### 运行桌面客户端
 
-`pc_client/packaging/main.py` 装配真实角色和 13 个核心入口面板。源码模式可运行：
+`pc_client/packaging/main.py` 通过 `ui.game_host.GameHost`（BootRuntime 装配→握手→启动闸门→create_role→下载存档→loadRole）登录/建角并回填真实角色，`packaging/launcher.py` 自动拉起/复用本机私服 7900（已开复用、退出只停自有；冻结 exe 用同目录 `server/FZJHServer.exe`），入口面板经 `ui/panel_wiring.py` 接真实模型。当前源码入口挂 13 核心面板（UI-06F 将补齐 51 面板分组导航）。源码模式可运行：
 
 ```bash
 python pc_client/packaging/main.py

@@ -1,0 +1,7 @@
+﻿坯子,specialid,名称,解锁,官方specialnumber,官方formula,官方formula2,工具kind,工具expr,说明
+重剑,special020,无锋,100,DAMAGE,math.floor(0.6*CN+23),math.floor(0.6*CN+23),wdmg,q*0.6+23,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致
+长刀,special021,重伤,100,DAMAGE,math.floor(0.8*CN+36),math.floor(0.8*CN+36),wdmg,q*0.8+36,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致
+长棍,special025,力沉,100,DAMAGE,math.floor(currStr*0.1+CN*1.1+5),math.floor(currStr*0.1+CN*1.1+5),wdmg,str*0.1+q*1.1+5,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致
+三节棍,special027,断脊,100,DAMAGE,math.floor(currStr*0.1+CN*0.8+26),math.floor(currStr*0.1+CN*0.8+26),wdmg,str*0.1+q*0.8+26,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致
+长枪,special028,捅刺,100,DAMAGE,math.floor(currStr*0.1+CN*1.1+5),math.floor(currStr*0.1+CN*1.1+5),wdmg,str*0.1+q*1.1+5,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致
+古琴,special072,万籁,200,DAMAGE,math.floor(currStr*0.1+CN*0.8+30),math.floor(currStr*0.1+CN*0.8+30),wdmg,str*0.1+q*0.8+30,DAMAGE 官方=伤害，工具部分映射为 wdmg(6条)/dmg(2条) 不一致

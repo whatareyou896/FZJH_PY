@@ -1,0 +1,191 @@
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+解锁点id	2002	缺少	1	个记录点
+解锁点id	101	缺少	1	个记录点
+解锁点id	2001	缺少	1	个记录点
+解锁点id	151	缺少	1	个记录点
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+解锁点id	2002	缺少	1	个记录点
+解锁点id	101	缺少	1	个记录点
+解锁点id	2001	缺少	1	个记录点
+解锁点id	151	缺少	1	个记录点
+== UI-06D 长尾 35 面板核心动作接线（offscreen，本地档，两轮一致）==
+
+--- 0. socket 守卫（白名单仅 127.0.0.1） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫放行本机 7900
+  [OK] 35 长尾面板清单去重且计数正确
+
+--- 第 1 轮：GameHost 本地档装配 + 51 面板注册 + 35 长尾面板接线 ---
+  [OK] GameHost 本地档 status=local
+  [OK] 51 面板注册
+  [OK] 35 长尾面板齐备
+  [OK] 35 长尾面板逐个 show_panel 不崩
+  [OK] wire_all hook 调起 wire_longtail（未被 ImportError 吞掉）
+
+--- A 武学养成（神兵/自创/拳脚/练功） ---
+  [OK] A 神兵装备→final_attr(atk) 变化
+  [OK] A 神兵面板回填已装备
+  [OK] A 自创招式 ZhaoCreator setters→读回
+  [OK] A 自创面板回填招式名
+  [OK] A 拳脚 setAccpoint→getAccpoint 变化
+  [OK] A 拳脚面板回填加点数值
+  [OK] A 练功 LianGong/XiuLian 状态变化
+  [OK] A 练功面板回填状态
+
+--- B 家园生活（买地/装修/产出） ---
+  [OK] B 家园买地→DiQiModel:getDiQi 入包
+  [OK] B 家园面板回填领取结果
+  [OK] B 装修皮肤→HouseSkin 写回读回
+  [OK] B 装修面板回填当前皮肤
+  [OK] B 食盒产出→FurnitureModel:dinner jing 变化
+  [OK] B 生活面板回填产出结果
+
+--- C 比武 PVP（本地等价 + [展示-网络]，真实往返由 lt_c_pvp 覆盖） ---
+  [OK] C 比武上台→本地模型等价 fid 写回
+  [OK] C 比武面板回填台上状态
+  [OK] C 论剑榜→本地模型等价声望写回
+  [OK] C 论剑面板回填榜单结果
+  [OK] C PVP 校验→本地模型等价写回
+
+--- D 挑战梦境（建图/梦境/传承/师门/科举） ---
+  [OK] D 挑战图建图→原版 86 房
+  [OK] D 挑战图面板回填房间数
+  [OK] D 梦境 createMap→原版 7 房
+  [OK] D 梦境面板回填楼层
+  [OK] D 传承 nextRole 写回读回
+  [OK] D 传承面板回填继承人
+  [OK] D 师门 setGbpoint 写回读回
+  [OK] D 师门面板回填建设点
+  [OK] D 科举 getExamStyle 读表
+
+--- E 图鉴棋牌小游戏 ---
+  [OK] E 图鉴 TuJianUtil 18 类+成就
+  [OK] E 图鉴面板回填成就
+  [OK] E 棋盘 getChessInfo(1000) 读表
+  [OK] E 赌坊押注→角色货币真实变化
+  [OK] E 赌坊面板回填货币
+  [OK] E 小游戏配置表读回（钓鱼7/拼图6）
+
+--- F 经济长尾（本地等价 + [展示-网络]，真实往返由 lt_f_economy 覆盖） ---
+  [OK] F 黑市购买→本地等价实扣+入包
+  [OK] F 黑市面板回填余额
+  [OK] F 充值→本地等价元宝写回
+  [OK] F 充值面板回填钱包
+  [OK] F 物品详情→原版 GoodsHelper 读表
+  [OK] F 兑换领取→本地模型等价状态写回
+
+--- G 社交系统（声望/亲密/称号/皮肤写回） ---
+  [OK] G 声望 setAttr→getAttr 写回读回
+  [OK] G 排行面板回填我的声望
+  [OK] G 亲密度 setAttr→getAttr 写回读回
+  [OK] G 社区面板回填亲密度
+  [OK] G 称号 addTitle→containsTitle 写回读回
+  [OK] G 称号面板回填已装备
+  [OK] G 外观 setSkinId→getSkinId 写回读回
+  [OK] G 外观面板回填皮肤
+  [OK] G 引导配置表读回（9 组）
+
+--- H 次要弹窗（确定/取消） ---
+  [OK] H 弹窗确定→action_requested + 角色属性写回
+  [OK] H 弹窗 answer=ok 回填
+  [OK] H 弹窗取消→action_requested（无写回）
+  [OK] H 弹窗 answer=cancel 回填
+  [OK] H 8 屏全部有确定动作记录
+
+--- 逐屏 wired / display 清单 ---
+  wired(35): agreement,archive,binding_mail,binding_shiming,biwu,black_store,challenge_map,chessboard,community,dream,exam,exchange,fistfoot,gambling,goods_info,guide,homeland,homeland_life,house_skin,inherit,lunjian,minigame,pay,practice,pvp_match,ranking,retrieve_archive,self_created,set_name,shenbing,switch_server,teacher_build,title_skin,tujian,update
+  display(11): binding_mail,biwu,black_store,exchange,goods_info,house_skin,lunjian,pay,pvp_match,switch_server,update
+  [OK] 35 长尾面板全部 wired 或有 [展示] 标注
+  [OK] 每组 ≥2 真实动作断言（A–H 共 8 组）
+  [OK] GameHost 本地档未连 7900/官方（全程无 socket 连接）
+
+--- 第 2 轮：GameHost 本地档装配 + 51 面板注册 + 35 长尾面板接线 ---
+  [OK] GameHost 本地档 status=local
+  [OK] 51 面板注册
+  [OK] 35 长尾面板齐备
+  [OK] 35 长尾面板逐个 show_panel 不崩
+  [OK] wire_all hook 调起 wire_longtail（未被 ImportError 吞掉）
+
+--- A 武学养成（神兵/自创/拳脚/练功） ---
+  [OK] A 神兵装备→final_attr(atk) 变化
+  [OK] A 神兵面板回填已装备
+  [OK] A 自创招式 ZhaoCreator setters→读回
+  [OK] A 自创面板回填招式名
+  [OK] A 拳脚 setAccpoint→getAccpoint 变化
+  [OK] A 拳脚面板回填加点数值
+  [OK] A 练功 LianGong/XiuLian 状态变化
+  [OK] A 练功面板回填状态
+
+--- B 家园生活（买地/装修/产出） ---
+  [OK] B 家园买地→DiQiModel:getDiQi 入包
+  [OK] B 家园面板回填领取结果
+  [OK] B 装修皮肤→HouseSkin 写回读回
+  [OK] B 装修面板回填当前皮肤
+  [OK] B 食盒产出→FurnitureModel:dinner jing 变化
+  [OK] B 生活面板回填产出结果
+
+--- C 比武 PVP（本地等价 + [展示-网络]，真实往返由 lt_c_pvp 覆盖） ---
+  [OK] C 比武上台→本地模型等价 fid 写回
+  [OK] C 比武面板回填台上状态
+  [OK] C 论剑榜→本地模型等价声望写回
+  [OK] C 论剑面板回填榜单结果
+  [OK] C PVP 校验→本地模型等价写回
+
+--- D 挑战梦境（建图/梦境/传承/师门/科举） ---
+  [OK] D 挑战图建图→原版 86 房
+  [OK] D 挑战图面板回填房间数
+  [OK] D 梦境 createMap→原版 7 房
+  [OK] D 梦境面板回填楼层
+  [OK] D 传承 nextRole 写回读回
+  [OK] D 传承面板回填继承人
+  [OK] D 师门 setGbpoint 写回读回
+  [OK] D 师门面板回填建设点
+  [OK] D 科举 getExamStyle 读表
+
+--- E 图鉴棋牌小游戏 ---
+  [OK] E 图鉴 TuJianUtil 18 类+成就
+  [OK] E 图鉴面板回填成就
+  [OK] E 棋盘 getChessInfo(1000) 读表
+  [OK] E 赌坊押注→角色货币真实变化
+  [OK] E 赌坊面板回填货币
+  [OK] E 小游戏配置表读回（钓鱼7/拼图6）
+
+--- F 经济长尾（本地等价 + [展示-网络]，真实往返由 lt_f_economy 覆盖） ---
+  [OK] F 黑市购买→本地等价实扣+入包
+  [OK] F 黑市面板回填余额
+  [OK] F 充值→本地等价元宝写回
+  [OK] F 充值面板回填钱包
+  [OK] F 物品详情→原版 GoodsHelper 读表
+  [OK] F 兑换领取→本地模型等价状态写回
+
+--- G 社交系统（声望/亲密/称号/皮肤写回） ---
+  [OK] G 声望 setAttr→getAttr 写回读回
+  [OK] G 排行面板回填我的声望
+  [OK] G 亲密度 setAttr→getAttr 写回读回
+  [OK] G 社区面板回填亲密度
+  [OK] G 称号 addTitle→containsTitle 写回读回
+  [OK] G 称号面板回填已装备
+  [OK] G 外观 setSkinId→getSkinId 写回读回
+  [OK] G 外观面板回填皮肤
+  [OK] G 引导配置表读回（9 组）
+
+--- H 次要弹窗（确定/取消） ---
+  [OK] H 弹窗确定→action_requested + 角色属性写回
+  [OK] H 弹窗 answer=ok 回填
+  [OK] H 弹窗取消→action_requested（无写回）
+  [OK] H 弹窗 answer=cancel 回填
+  [OK] H 8 屏全部有确定动作记录
+
+--- 逐屏 wired / display 清单 ---
+  wired(35): agreement,archive,binding_mail,binding_shiming,biwu,black_store,challenge_map,chessboard,community,dream,exam,exchange,fistfoot,gambling,goods_info,guide,homeland,homeland_life,house_skin,inherit,lunjian,minigame,pay,practice,pvp_match,ranking,retrieve_archive,self_created,set_name,shenbing,switch_server,teacher_build,title_skin,tujian,update
+  display(11): binding_mail,biwu,black_store,exchange,goods_info,house_skin,lunjian,pay,pvp_match,switch_server,update
+  [OK] 35 长尾面板全部 wired 或有 [展示] 标注
+  [OK] 每组 ≥2 真实动作断言（A–H 共 8 组）
+  [OK] GameHost 本地档未连 7900/官方（全程无 socket 连接）
+
+--- 两轮一致性 ---
+  [OK] 两轮长尾动作结果完全一致
+
+RESULT: PASS（128 项通过 / 0 项失败）

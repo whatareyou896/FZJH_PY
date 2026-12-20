@@ -109,20 +109,81 @@ def sec(t):
 
 
 # ---------------------------------------------------------------- 状态快照 --
+# UI-05J：active role 状态路径适配。
+#   服务端把 lunjian_records 等写进 active_role.json 指向的 roles/<rid>/state/，
+#   旧探针恒读 roles/legacy/state/ → create_role 后计数断言失败。
+#   这里按服务端同一套规则解析目标目录：active_role.json(roleId) →
+#   account_archive_state.json(active/slots) → 无 active 则 legacy。
+_USERS = os.path.join(ROOT, 'jhserver', 'data', 'users')
+_ARCHIVE_STATE = os.path.join(ROOT, 'jhserver', 'account_archive_state.json')
+
+
+def _read_json(path, default=None):
+    try:
+        with open(path, encoding='utf-8', errors='replace') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def _resolve_role_state_dir():
+    """返回当前 active role 的 state 目录（与私服 identity.active_role_id 一致）。
+    无 active/roleId 时回退 roles/legacy/state（旧基线）。"""
+    legacy = None
+    for acc in sorted(glob.glob(os.path.join(_USERS, '*'))):
+        if not os.path.isdir(acc):
+            continue
+        legacy = legacy or os.path.join(acc, 'roles', 'legacy', 'state')
+        act = _read_json(os.path.join(acc, 'active_role.json')) or {}
+        rid = str(act.get('roleId') or '').strip()
+        if not rid or rid in ('legacy', 'empty'):
+            continue
+        cand = os.path.join(acc, 'roles', rid, 'state')
+        if os.path.isdir(cand):
+            return cand
+    # active_role.json 缺失时查 account_archive_state.accounts.<*>.active/slots
+    astate = _read_json(_ARCHIVE_STATE) or {}
+    for _acc, a in (astate.get('accounts') or {}).items():
+        if not isinstance(a, dict):
+            continue
+        active = a.get('active')
+        for slot in (a.get('slots') or []):
+            if not isinstance(slot, dict):
+                continue
+            if active in (None, '', 0, '0') and int(slot.get('index') or 0) != 0:
+                continue
+            rid = str(slot.get('roleId') or '').strip()
+            if not rid or rid == 'empty':
+                continue
+            for acc_dir in sorted(glob.glob(os.path.join(_USERS, '*'))):
+                cand = os.path.join(acc_dir, 'roles', rid, 'state')
+                if os.path.isdir(cand):
+                    return cand
+    return legacy or os.path.join(_USERS, 'legacy', 'roles', 'legacy', 'state')
+
+
 def _state_dirs():
-    pats = os.path.join(ROOT, 'jhserver', 'data', 'users', '*', 'roles', '*', 'state', '*.json')
+    """所有角色 state 目录（快照/还原全覆盖，避免遗漏 active 切换前的旧目录）。"""
+    pats = os.path.join(_USERS, '*', 'roles', '*', 'state', '*.json')
     return sorted(set(os.path.dirname(p) for p in glob.glob(pats)))
+
+
+def _active_role_files():
+    """active_role.json 全量（快照/还原含新建即清）。"""
+    return sorted(glob.glob(os.path.join(_USERS, '*', 'active_role.json')))
 
 
 def snapshot_states():
     snap = {}
-    # 角色级状态在 data/users/<acc>/roles/<rid>/state/；mixed 状态（misc_extra_state 的
-    # account 键 recharge/yashi/email_auth）由 scopes 写到 jhserver 根级，二者都要快照。
+    # 角色级状态（active + legacy）与 jhserver 根级 mixed 状态都要快照；
+    # active_role.json 也纳入，保证新建角色目录/指针在 finally 还原（新建即清）。
     dirs = list(_state_dirs()) + [os.path.join(ROOT, 'jhserver')]
     for d in dirs:
         for n in STATE_NAMES:
             p = os.path.join(d, n)
             snap[p] = open(p, 'rb').read() if os.path.isfile(p) else None
+    for p in _active_role_files():
+        snap[p] = open(p, 'rb').read()
     return snap
 
 
@@ -141,8 +202,10 @@ def restore_states(snap):
 
 
 def prepare_biwu_state():
-    """运行前把共享 biwu_state 复位为可复跑基线（原内容已快照，finally 还原）。"""
-    for d in _state_dirs():
+    """运行前把 active role 的 biwu_state 复位为可复跑基线（原内容已快照，finally 还原）。
+    同时复位 legacy 目录以兼容无 active 基线。"""
+    targets = [_resolve_role_state_dir()] + _state_dirs()
+    for d in dict.fromkeys(targets):
         p = os.path.join(d, 'biwu_state.json')
         if not os.path.isfile(p):
             continue
@@ -158,14 +221,17 @@ def prepare_biwu_state():
 
 
 def read_lunjian_count(key):
-    for d in _state_dirs():
+    # 优先 active role 目标目录（服务端真实写入处），legacy 兜底兼容旧基线。
+    targets = [_resolve_role_state_dir()] + _state_dirs()
+    for d in dict.fromkeys(targets):
         p = os.path.join(d, 'biwu_state.json')
         if os.path.isfile(p):
             try:
                 st = json.loads(open(p, encoding='utf-8').read())
-                return int((st.get('lunjian_records') or {}).get(key, 0))
+                recs = st.get('lunjian_records') or {}
+                return int(recs.get(key, 0))
             except (OSError, ValueError):
-                return -1
+                continue
     return -1
 
 

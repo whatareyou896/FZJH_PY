@@ -80,7 +80,7 @@ SERVER_PORTS = (PORT, HOMELAND_PORT)
 TEMP_PREFIXES = ('fz_task_', 'fz_replay_', 'fzjh_storage_probe_', 'fzjh_zip_import_',
                  'fzjh_v2_', 'fz_ui03_')
 # 会自启 / 复用私服的探针（7900 默认端口；homeland 用专属 7917）
-SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity', 'homeland', 'e2e')
+SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity', 'homeland', 'e2e', 'e2e_gui')
 # 共享运行期状态文件名（INT-02H：biwu/challenge/activity 跑前快照、跑后按字节还原；
 # INT-02I 增补 homeland 的 5 个状态文件）
 JH_ROOT = os.path.join(ROOT, 'jhserver')
@@ -152,6 +152,9 @@ TESTS = [
              server_port=HOMELAND_PORT, preserve_state=True),
     TestItem('e2e', 'INT-01 端到端联调（真实私服全链路 + 连续两次重启一致；e2e 自管 7900 起停）',
              ['pc_client/core/e2e.py'], timeout=300.0,
+             needs_server=True, preserve_state=True),
+    TestItem('e2e_gui', 'UI-06C GUI 点击流端到端（offscreen 面板信号→原版模型 + 重启存档一致；自管 7900）',
+             ['pc_client/core/e2e_gui.py'], timeout=300.0,
              needs_server=True, preserve_state=True),
     TestItem('assets_extract', 'INT-04 资源解包（只读 APK → pc_client/assets，原子幂等）',
              ['pc_client/assets_extract/run.py'], timeout=300.0, preserve_assets=True),
@@ -792,7 +795,8 @@ def build_report(results, total_elapsed, started_at, argv, cleanup_notes, lock_m
     lines.append('- 命令: `%s`' % ' '.join(
         ['"' + PY + '"' if ' ' in PY else PY, 'pc_client/run_tests.py'] + list(argv)))
     lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补 biwu/challenge/activity，'
-                 'INT-02I 补 homeland/ui_panels_b，INT-02J 补 e2e/assets_extract）' % (
+                 'INT-02I 补 homeland/ui_panels_b，INT-02J 补 e2e/assets_extract，'
+                 'UI-06C 补 e2e_gui）' % (
                      len(TESTS), len(results)))
     lines.append('- 互斥锁: %s' % (lock_msg or '未使用'))
     lines.append('- 判定: 每项退出码为 0 且输出无 `RESULT: FAIL` 行才算 PASS')

@@ -1915,12 +1915,12 @@
       ],
       "verify": "D:/software/python/python pc_client/core/e2e_gui.py",
       "prompt": "阶段 1 第三张卡（依赖 UI-06A、UI-06B 验收后）。新增 pc_client/core/e2e_gui.py：在 offscreen 下用 QTest/Qt 事件驱动真实 GUI 点击流（不是直接调 python API 绕过界面）：launcher/ensure 私服 7900 → GameHost 登录建角 → MainWindow 显示且 HUD 为真实角色 → 任务面板接/交 → 地图移动/挂机计时 60s → 商店购买扣款入包 → 战斗入口（FightRunner/FightPanel 至少 1 场）→ 存档上传 upload_user_file_3 → 销毁并重建 GameHost 下载存档 → 核对 money/items/skills 一致；状态快照+finally 还原、socket 守卫仅 127.0.0.1、只连 7900（参考 core/e2e.py 与 probes/ui/run.py 的 offscreen 写法）。在 pc_client/run_tests.py 的 TESTS 增 e2e_gui（第 29 项，timeout 充足，preserve_state=True / 端口管理参考 e2e 项），更新 tests/test_report.md。只改 owned_paths 3 个文件。自检 D:/software/python/python pc_client/core/e2e_gui.py（另跑 run_tests.py 确认 29/29）。",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-06c",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 15:57",
+      "submitted_at": "2026-12-20 16:26",
+      "closed_at": "2026-12-20 16:31",
       "notes": [
         "2026-12-20 14:30 总头拆阶段1卡：GUI 点击流端到端验收（P0-4）+ 回归 29 项。"
       ]
@@ -1948,12 +1948,12 @@
       ],
       "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_longtail.py",
       "prompt": "阶段 1 第四张卡（依赖 UI-06B 验收后）。新增 pc_client/ui/panel_wiring_lt.py：wire_longtail(win, host)（UI-06B 的 wire_all 末尾 try hook 已预留）；参考各面板文件与对应的探针宿主写法（probes/ui/lt_a_cultivation.py … lt_h_sweep.py、probes/ui/run.py --panels B）把 UI-05A–H 的 35 个长尾面板核心信号接到 GameHost / 原版模型 / 127.0.0.1:7900（A 神兵装备→final_attr atk 变化、B 家园买地/dinner 产出、C 比武/论剑 7900 往返+领奖、D 挑战建图/梦境/传承/师门、E 图鉴/棋牌/赌坊、F 黑市购买 buy_black_goods、G 声望/称号/皮肤写回、H 弹窗确定/取消）；动作结果回填面板并刷新 HUD；不能接的按钮显式标 [展示] 不假装；网络只连本机、状态快照还原。新增 pc_client/probes/ui/lt_gui_longtail.py：offscreen 下逐屏 show_panel 不崩 + A–H 每组≥2 个真实动作断言 + 逐屏 wired/display 清单，两轮一致 RESULT: PASS。只改 owned_paths 2 个文件（不碰其他面板与 wiring 文件）。自检 D:/software/python/python pc_client/probes/ui/lt_gui_longtail.py。",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-06d",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 15:57",
+      "submitted_at": "2026-12-20 16:19",
+      "closed_at": "2026-12-20 16:30",
       "notes": [
         "2026-12-20 14:30 总头拆阶段1卡：长尾 35 面板动作接线（P0-2 收尾，依赖 UI-06B；与 UI-06C 可并行）。"
       ]
@@ -1978,12 +1978,12 @@
       ],
       "verify": "D:/software/python/python pc_client/probes/ui/lt_c_pvp.py",
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client/probes/ui/lt_c_pvp.py 修状态路径敏感 bug：现象=运行 packaging/main.py --smoke 或任何 create_role 后（jhserver account_archive_state.json active=1 且存在 active_role.json/roles/<roleId>/），服务端把 lunjian_records 等写入 active role 的 state 目录，而探针仍读写 roles/legacy/state/biwu_state.json，导致「服务端 biwu_state.lunjian_records 计数 +1」断言失败。改法：在探针内实现 _resolve_role_state_dir()：读 jhserver/data/users/<uid>/account_archive_state.json → active 为真且有 slots[0].roleId 时返回 roles/<roleId>/state，否则 roles/legacy/state（兼容旧基线）；所有 biwu_state/misc_extra_state 的读/写/快照/还原都走该解析；快照含 active_role.json 与目标 state 文件（新建即清，finally 还原）。验收：① 基线（当前已还原）lt_c_pvp PASS；② 先跑一次 QT_QPA_PLATFORM=offscreen D:/software/python/python pc_client/packaging/main.py --smoke（制造 active role）再跑 lt_c_pvp 必 PASS（注意：main.py --smoke 会起 7900 并建角，跑完你探针内需还原你动过的状态，但 active role 目录可能由 smoke 留下——可在验收说明里列出清理步骤）；③ 两轮一致。只改该 1 个文件。",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05j",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 15:52",
+      "submitted_at": "2026-12-20 15:56",
+      "closed_at": "2026-12-20 16:30",
       "notes": [
         "2026-12-20 15:30 总头开卡（R27）：UI-06A 验收时暴露——create_role 后 lt_c_pvp 失败 38/39；还原 jhserver 基线（移走新建 role）后 39/39 PASS，确认是探针状态路径未适配 active role，非逻辑回归。"
       ]
@@ -2017,6 +2017,41 @@
       ],
       "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_frozen.py",
       "prompt": "阶段1 补卡（依赖 UI-06A，已 done）。问题：UI-06A 的 packaging/launcher.py 用 sys.executable 起 fz_boot_server.py，冻结后 sys.executable 是 FZJHClient.exe 本身，导致双击 exe 无法自动拉起私服。在 E:/PythonProject/fzjh_re/pc_client：① packaging/launcher.py 加 frozen 检测（getattr(sys,\"frozen\",False) 或 sys.executable 后缀 .exe 且同目录 _internal）：优先找 exe 同级 FZJHServer.exe（新）→ 或 exe 同级 jhserver/ + 可用 python 解释器（环境变量 FZJH_PYTHON）→ 都没有时抛可读错误并说明如何手动起服；源码模式逻辑不变。② 新建 packaging/server_entry.py（调用 jhserver/fz_boot_server.py 的启动入口，参数透传）并用 build_exe.py 追加一步 PyInstaller 构建 FZJHServer.exe（把 jhserver 顶层 .py、fz_api、boot_templates、配置 json 打入；排除 client_fz/client_ink/data/saves/backups 等大目录与运行期目录；产物放 dist/FZJHClient/FZJHServer.exe 或 dist/FZJHClient/server/FZJHServer.exe，并同步最小 jhserver 资源到其运行 cwd 可定位位置）；正文 build_exe.py 重建 dist，BUILD_INFO 写 source_commit。③ 新建 probes/ui/lt_gui_frozen.py：设 QT_QPA_PLATFORM=offscreen；先确认 7900 关闭并清理残留；运行打包后的 FZJHClient.exe --smoke 子进程（不手工起私服），断言 rc=0 且输出 SMOKE PASS、期间 7900 曾监听、进程退出后 7900 释放、无残留 fz_boot_server；跑后还原 jhserver 状态（参考 lt_gui_boot.py 快照/还原），两轮一致 RESULT: PASS。④ packaging/README.md 更新运行说明。只改 owned_paths 5 个文件；不要改 main.py / game_host.py。自检 D:/software/python/python pc_client/probes/ui/lt_gui_frozen.py。",
+      "state": "done",
+      "owner": "ui-06e",
+      "blocked": null,
+      "claimed_at": "2026-12-20 15:57",
+      "submitted_at": "2026-12-20 16:16",
+      "closed_at": "2026-12-20 16:32",
+      "notes": [
+        "2026-12-20 15:30 总头开卡（R27）：UI-06A 进度卡自报「冻结 exe 场景 launcher 无法起私服，属后续」；验收项「重打包后冻结 exe --smoke PASS」需本卡补齐。"
+      ]
+    },
+    {
+      "id": "UI-06F",
+      "wave": "W7",
+      "title": "阶段1补·真实入口 main.py 挂载全量 51 面板（分组导航）+ 重打包验证",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/packaging/main.py",
+        "pc_client/packaging/smoke.py",
+        "pc_client/probes/ui/lt_gui_realapp.py",
+        "README.md"
+      ],
+      "deliverables": [
+        "packaging/main.py：用 ui.panels.build_all_panels(host=host, win=win) + PANEL_GROUPS 以分组导航（win.add_group/分组）挂载全部 51 面板（核心 A 6 + 核心 B 7 + 战斗演出 3 + 长尾 A–H 35），替换硬编码 13 面板表；--smoke 断言更新为 51 面板 + 分组数 + 至少 1 个长尾面板存在且 wiring 动作可用（panel_wiring 接线 + 长尾 wired 数>0）",
+        "probes/ui/lt_gui_realapp.py：不借助探针自建窗口，直接调用 packaging/main.py 的 _build_window 验证真实入口：51 面板/分组/长尾面板 show 不崩/wire_all 生效",
+        "重打包 dist（build_exe.py）并验证冻结 exe --smoke PASS（含 51 面板）；README 的桌面客户端说明更新（原写 13 面板）"
+      ],
+      "acceptance": [
+        "lt_gui_realapp.py PASS：真实入口注册 51 面板（分组数=11）、抽查长尾面板 show 不崩、host.wiring_actions 含核心+长尾动作",
+        "main.py --smoke offscreen PASS（51 面板）；重打包后冻结 FZJHClient.exe --smoke PASS",
+        "不回归：lt_gui_boot 12 项、lt_gui_panels 77 项、lt_gui_longtail 128 项"
+      ],
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_realapp.py",
+      "prompt": "阶段1 集成补卡（0.2g）：最终复盘发现真实入口 packaging/main.py 仍只挂载 13 个核心面板（硬编码 panels 列表），UI-06B 的 PANEL_GROUPS/ALL_PANELS=51 与 UI-06D 的 wire_longtail 只在探针/e2e_gui 自建窗口里生效——真实双击 exe 看不到 35 个长尾面板。修法：改 pc_client/packaging/main.py 用 `from ui.panels import build_all_panels, PANEL_GROUPS`，在 MainWindow 中按分组 add_group 挂载全部 51 面板（构造 build_all_panels(host=host, win=win)，若需 win 先建空窗口再逐个 add）；--smoke 断言更新：面板注册=51、分组=11、至少抽查 1 个长尾面板（如 shenbing）存在并可 show、wire_all 后 host.wiring_actions 同时含核心与长尾动作（可用 host.wiring_actions 长度/内容检查）；保留退出停自有私服逻辑。新增 pc_client/probes/ui/lt_gui_realapp.py（offscreen：导入 packaging.main._build_window 或等价真实入口函数，断言 51 面板/11 分组/长尾面板 show 不崩/wiring 生效，两轮一致 RESULT: PASS）。更新 packaging/smoke.py（若断言 6/10 项含“13 面板/主界面”改为 51，保持 rc=0）；重跑 pc_client/build_exe.py 重建 dist，验证冻结 FZJHClient.exe --smoke PASS（用 QT_QPA_PLATFORM=offscreen，子进程；注意 launcher 会自动起 FZJHServer.exe，跑后确认 7900 释放），更新根 README.md「运行桌面客户端」段（13 面板→51 面板分组 + 自动起私服 + 双击 exe 说明）。只改 4 个 owned 文件；不要改面板/ wiring/game_host。自检 D:/software/python/python pc_client/probes/ui/lt_gui_realapp.py（另跑 main.py --smoke、冻结 exe --smoke）。",
       "state": "todo",
       "owner": null,
       "blocked": null,
@@ -2024,9 +2059,9 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 15:30 总头开卡（R27）：UI-06A 进度卡自报「冻结 exe 场景 launcher 无法起私服，属后续」；验收项「重打包后冻结 exe --smoke PASS」需本卡补齐。"
+        "2026-12-20 16:45 总头开卡（R28）：最终复盘发现——probes/e2e 各自 build_all_panels 建 51 面板窗口，但真实入口 main.py 仍是 UI-06A 的 13 面板表 → 双击 exe 看不到 35 个长尾面板且 wire_longtail 找不到面板。修 main.py 挂载 51 面板并重打包验证。"
       ]
     }
   ],
-  "updated": "2026-12-20 15:50"
+  "updated": "2026-12-20 16:45"
 }

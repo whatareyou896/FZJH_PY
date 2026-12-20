@@ -1,0 +1,119 @@
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+baseTask updateCount	task16	nil	50	nil
+--------------------------------------------------------------
+[1] = {
+    ["type"] = "属性",
+    ["value"] = function: 000001F9C56988B0,
+    ["name"] = "exp",
+},
+[2] = {
+    ["type"] = "属性",
+    ["value"] = function: 000001F9C5698880,
+    ["name"] = "pot",
+},
+[3] = {
+    ["type"] = "属性",
+    ["value"] = 5,
+    ["name"] = "yueli",
+},
+[4] = {
+    ["type"] = "物品",
+    ["dayFlagName"] = "飞贼任务奖励",
+    ["name"] = "tie115",
+    ["value"] = 1,
+    ["dayFlagValue"] = 1,
+},
+role:getBuffAttr(buffName) = 	0
+buffName = 	addFeizeiExp	rewardBuff = 	2	finalBuff = 	2
+baseTask updateCount	task16	nil	50	50
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+协程执行开始：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list
+CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:402: attempt to index global 'YXHelper' (a nil value)
+stack traceback:
+	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:255: in function 'send'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:40: in function 'doSend'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:111: in function <..._official_decrypted/assets/src/app\extends\Http\Http.lua:12>
+	[C]: in function 'xpcall'
+	..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:19: in function <..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:16>
+协程执行完成：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list	耗时:	0.0043857097625732
+协程执行开始：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list
+CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:402: attempt to index global 'YXHelper' (a nil value)
+stack traceback:
+	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:255: in function 'send'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:40: in function 'doSend'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:111: in function <..._official_decrypted/assets/src/app\extends\Http\Http.lua:12>
+	[C]: in function 'xpcall'
+	..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:19: in function <..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:16>
+协程执行完成：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list	耗时:	0.0038638114929199
+repairUserData repairUserData repairUserData
+MapFactory:	createMap	1
+=== UI-06C GUI 点击流端到端（offscreen + 真实私服 7900）===
+
+--- 0. refetch 确认 7900 空闲 + state 快照 ---
+  [OK] 7900 空闲（无残留 LISTENING）
+
+--- 1. 首轮：GameHost 登录建角 → 主窗口 → GUI 点击流 → 存档上传 ---
+  [OK] GameHost 装配（online/local）
+  [OK] 真实角色可读（name/lv/atk）
+  [OK] GUI 登录进入 → HUD 显示真实角色
+  [OK] GUI 任务接/交（state 6→5）
+  [OK] GUI 地图移动（getStep=1/inroom）
+  [OK] GUI 挂机 60s 原版产出 pot/exp>0
+  [OK] GUI 商店购买（银票 5000→4990 + 入包 +1）
+  [OK] GUI 战斗入口演出（FightPanel 快照+结算弹窗）
+  [OK] GUI 背包/属性面板回填真实角色
+  首轮角色: money=12345 items=0 skills=2
+  [OK] upload_user_file_3 存档落盘（saveStored=true）
+
+--- 2. 重启：重建 GameHost 下载存档 → 核对 money/items/skills 一致 ---
+  [OK] 重启后 GameHost 装配（download 角色）
+  [OK] 重启后 money 一致
+  [OK] 重启后 items 一致
+  [OK] 重启后 skills 一致
+  [OK] GUI 重启复核：HUD 显示下载角色
+
+RESULT: PASS（16 项通过 / 0 项失败）

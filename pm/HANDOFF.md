@@ -1,4 +1,4 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 15:55，UI-06B 验收 done → UI-06C/D + UI-05J + UI-06E 全 ready；53/57 done）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 16:45，阶段1 收口：UI-06C/D/05J/06E 验收 done，57/58 done，gate --full 29/29 PASS；仅剩 UI-06F 0.2g 集成补卡）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
@@ -101,6 +101,7 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 > **最终目标收口 · 阶段 1（PC 端真正可玩）新卡 UI-06A–D（4.0 人日，W7）**：现打包 exe 仅 13 面板 + role_host 固定测试侠客（0 接线、无网络登录、dist 不含私服）。拆卡：**UI-06A**(1.0g, ready) GameHost 宿主 + `packaging/main.py` 切 BootRuntime/登录链 + `packaging/launcher.py` 私服启停 + build_exe 随包私服；**UI-06B**(1.2g, 依赖A) `MainWindow` 分组 + 51 面板全量注册 + `ui/panel_wiring.py` 核心 13 面板信号→真实模型；**UI-06C**(0.8g, 依赖A+B) `core/e2e_gui.py` GUI 点击流 E2E + run_tests 29 项；**UI-06D**(1.0g, 依赖B) `ui/panel_wiring_lt.py` 长尾 35 面板动作接线。口令文件 `pm/templates/dispatch/UI-06A..D.md`；全部验收后 55/55 卡、155/155 人日。
 > **2026-12-20 15:30 更新**：UI-06A ✅ done（`lt_gui_boot.py` 12/12、`main.py --smoke` 10/10 status=online，GameHost 登录建角真实角色回填 HUD）；**UI-06B 已解锁 ready**；新增补卡 **UI-05J**（0.2g：`lt_c_pvp` 适配 active role 状态路径——UI-06A 验收暴露 create_role 后 38/39，还原基线后 39/39）与 **UI-06E**（0.5g：冻结 exe 自带私服 FZJHServer.exe + launcher frozen 模式 + lt_gui_frozen）；看板 57 卡/155.7 人日，done 52。
 > **2026-12-20 15:55 更新**：**UI-06B ✅ done**（`lt_gui_panels.py` 77 项 PASS：51 面板分组注册 + 逐个 show 不崩 + 13 核心面板真实动作接线并经 host.wiring_actions 断言；`main.py --smoke` 10/10 且 `panel_wiring 接线` OK）→ 解锁 **UI-06C**(0.8g GUI E2E+29 项)、**UI-06D**(1.0g 长尾35面板接线)、**UI-05J**(0.2g lt_c_pvp active-role)、**UI-06E**(0.5g frozen exe 私服) 全 ready。看板 57 卡/155.7 人日，done 53 / 153.2 人日；口令 `pm/templates/dispatch/UI-06{C,D}.md`、`UI-05J.md`、`UI-06E.md`。
+> **2026-12-20 16:45 阶段1 收口**：**UI-06C** ✅（`core/e2e_gui.py` 16 项 PASS：GUI 点击流 + 重启核对；`run_tests` 29 项）、**UI-06D** ✅（`panel_wiring_lt.py` + `lt_gui_longtail` 128 项，35 长尾面板 wired/11 display 标注）、**UI-05J** ✅（`lt_c_pvp` 适配 active role，39/39）、**UI-06E** ✅（`FZJHServer.exe` 随 dist + launcher frozen + `lt_gui_frozen` 22 项两轮 PASS）。**`pm.py gate --full`：29/29 PASS（352.6s，只读区未动）**；看板 **57/58 done，155.7/155.9 人日**；`pm.py shims` **0 PENDING**。复盘发现真实入口 `main.py` 仍只挂 13 面板（探针/e2e 自建 51 窗口）→ 开 **UI-06F**（0.2g ready）修 `main.py` 挂载 51 面板+重打包验证。
 
 1. **项目收官**：51/51 卡、151/151 人日全部 done；`run_tests.py` 28/28 PASS；`gate --full` PASS；无剩余任务。
 2. **后续可选（非任务板）**：R15 仓库瘦身（`git rm -r --cached apk_* jhserver/client_*`，需总头确认）、R16 except 过宽、R19 backups/stage 清理（`jhserver/backups` 361K、`packaging/dist/_stage_*` 已被 gitignore）。

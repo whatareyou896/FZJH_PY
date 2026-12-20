@@ -2,7 +2,7 @@
 
 > 由 `pc_client/core/loader.py`（`SHIM_ORDER`）按序 dofile；`bootstrap.lua` 仅为兼容转发入口。
 > **全部公共 shim 文件归 core agent 独占**；其他 agent 只读，发现缺口写 `pc_client/shims/requests/<module>.lua`（见 `pm/templates/shim_request-template.lua`）。
-> 文档快照：2026-12-20 13:35 终态（51/51 done · 151/151 人日）（CORE-00..08 + CORE-06H/06I、MOD-01..10、UI-01/02/03/03H/04、UI-05A–H + Z、INT-01/02/02H/02I/02J/03/04/04H/05、DOC-01..04 全部 done；`pm.py shims` **0 条 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；`--panels all` 11 组 370 项；dist 已重打包）。
+> 文档快照：2026-12-20 16:45（57/58 done · 155.7/155.9 人日 · 回归 29 项 · 0 PENDING）（CORE-00..08 + CORE-06H/06I、MOD-01..10、UI-01/02/03/03H/04、UI-05A–H + Z、INT-01/02/02H/02I/02J/03/04/04H/05、DOC-01..04 全部 done；`pm.py shims` **0 条 PENDING（10/10 done）**；回归 `run_tests.py` **28 项 PASS**；`--panels all` 11 组 370 项；dist 已重打包）。
 
 ## 加载顺序与职责（顺序不可随意调：后层可依赖前层）
 

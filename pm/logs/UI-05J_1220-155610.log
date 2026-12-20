@@ -1,0 +1,53 @@
+== UI-05C 比武 PVP 3 屏自检（offscreen）==
+repairUserData repairUserData repairUserData
+
+--- 1. biwu_panel 比武（上台/挑战/上报/领奖，真实 127.0.0.1:7900 往返） ---
+  [OK] 私服握手成功（FZJH03 会话钥登记 ≥1）
+  [OK] 比武面板可打开（offscreen）
+  [OK] AssetIcons 可用并注入图标 pixmap
+  [OK] 「上台」按钮发信号并完成 join_fight2 往返（HTTP 200 + errcode 0）
+  [OK] 上台下发 fid>0 并回填面板（状态=台上 + 结果文案）
+  [OK] 「发起挑战」发信号 fight_type=4 并完成 fight2/4 往返（errcode 0）
+  [OK] 匹配对手下发整档字段（name/lv/fight_id/win_points>0）并回填面板
+  [OK] 「上报结果」发信号 win 并完成 report_fight_result2 往返（errcode 0）
+  [OK] 上报 win 真实生效（current_cnt=1 / win_times=1 / win_points>0）并回填状态
+  [OK] 同 fid+result 重复上报幂等（current_cnt/win_times 不变）
+  [OK] 「领奖」先查 get_fight_reward_list（HTTP 200 + errcode 0 + is_get/名次字段）
+  [OK] get_fight_reward 领奖成功（HTTP 200 + errcode 0 + reward_list 非空）并回填面板
+  [辅助] BiWu 模型可 require/init（真实 HTTP 走 Net.request；BiWu 模型回调依赖 YXHelper 不在本屏路径） — OK
+
+--- 2. lunjian_panel 论剑（人气榜/奖励预览/我的奖励/每日统计，真实 127.0.0.1:7900 往返） ---
+  [OK] 论剑面板可打开（offscreen）
+  [OK] 「刷新本周人气榜」完成 get_fight_board/2 往返（HTTP 200 + errcode 0 + 10 行）
+  [OK] 榜单行含原版字段（sort/name/lv/menpai/renqi）并注入面板摘要
+  [OK] 榜单项可选中并在详情展示（name 出现）
+  [OK] 「奖励预览」完成 get_fight_reward_notice 往返（HTTP 200 + errcode 0）
+  [OK] 奖励预览含宗师/高手/新秀分组并显示在面板
+  [OK] 「我的奖励」get_fight_reward_list 合法响应（未领字段 / 已领提示）
+  [OK] 我的奖励字段回填面板（非空列表 + 结果文案）
+  [OK] 「每日论剑统计」add_record/lunjian_<lv>_0 往返（HTTP 200 + errcode 0）
+  [OK] 服务端 biwu_state.lunjian_records 计数 +1（真实落盘状态变化）
+  [OK] 论剑战报 get_fight_msg2 注入面板（6 条非空）
+
+--- 3. pvp_match_panel 匹配/战报（pvp_roleData_verify + pvp1 PVPRoom + ReplayPVPBattleRunner） ---
+  [OK] PVP 匹配面板可打开（offscreen）
+  [OK] 「校验参战数据」完成 pvp_roleData_verify 往返（HTTP 200 + errcode 0 + verify=1）
+  [OK] 校验结果回填面板状态与文案
+  [OK] pvp1 PVPRoom:addData 写入 2 条招式流（takeData 可读）
+  [OK] PVPRoom:hasZhao 按角色/模式命中（u1/au=True, u2/au=False）
+  [OK] 匹配/战报列表注入面板（1 匹配 / 2 条战报）
+  [OK] 匹配项可选中（详情含 pvp1 / 可战）
+  [OK] 「开始匹配」发信号 rid=pvp1 → 原版 PVPRoom:addData 追加招式（2→3）
+  [OK] 匹配后面板刷新（players=3 / 战报 2→3）
+  [OK] 「回放战报」发信号 → ReplayPVPBattleRunner:create 构造实例成功
+  [OK] 战报选中详情与回放结果回填面板
+  [辅助] pvp1 PVPClient 可 require（离线不连 120.24.215.82:9530） — OK
+  [OK] 自启私服随探针退出（7900 端口释放）
+
+--- 4. 网络守卫汇总（仅 127.0.0.1，绝不拨官方 119.23.215.99:9529） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫拦截非本机连接 == 0（运行期）
+  [OK] 所有连接目标均为本机（127.0.0.1/::1/localhost）
+  [OK] 未连接官方 119.23.215.99:9529
+
+RESULT: PASS（39 项通过 / 0 项失败）

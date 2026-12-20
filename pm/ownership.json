@@ -9,7 +9,10 @@
     ".pytest_cache",
     "saves",
     "logs",
-    "*.log"
+    "*.log",
+    "build",
+    "dist",
+    "*.spec"
   ],
   "readonly": [
     {
