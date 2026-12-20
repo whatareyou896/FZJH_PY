@@ -32,6 +32,8 @@
 | R25 | **文档/看板漂移二次复发**：R13 关闭后 3 小时内 README/shims README 再次落后（回归项数、PENDING 数、UI-03 状态），且 risks.md 快照段未随动 | 新 agent 误判现状、返工 | 新开 **DOC-04**（0.3g）同步至 12:20 现状；建议 `gate --full` 增加只读文档数字校验（grep README 旧串即 FAIL）或每次 accept 强制 DOC 卡随行 | 总头 | CLOSED |
 | R26 | **打包产物与源码版本漂移**：`pc_client/packaging/dist` 构建于 10:20，早于 INT-05（10:35）去除硬编码默认路径 → dist 内 `bootstrap.lua:19`/`shims/00_env.lua:114` 仍含旧 `E:/PythonProject` 路径（dist 被 gitignore，不污染仓库，直接分发仍换机即挂） | 分发包换机即挂 | `build_exe.py` 输出带源码 commit hash 标记；UI-05Z 收口时重跑 INT-03 重建 dist 并校验不含旧硬编码 | 总头/INT-03 | CLOSED |
 
+| R27 | **阶段1 接入暴露的两点**：① 冻结 exe 下 `launcher` 拿 `sys.executable` 当 python 用，无法自起私服；② `lt_c_pvp` 按 `roles/legacy` 读写状态，经 `create_role` 产生 active role 后失败（38/39） | 双击 exe 仍需另起私服；非套件内直接跑 `lt_c_pvp` 假红 | 开卡 **UI-06E**（0.5g，frozen 模式 + FZJHServer.exe + lt_gui_frozen）与 **UI-05J**（0.2g，lt_c_pvp 适配 active role）；套件内（整树还原）不受影响 | 总头/UI-06 | OPEN |
+
 ## 2026-12-20 检视扫描快照（证据）
 
 - `python -m compileall` pc_client 全量语法 OK；PT 源码无 `TODO/FIXME/XXX/HACK` 遗留标记；无密钥硬编码（`github_pat/ghp_/password=` 0 命中）。

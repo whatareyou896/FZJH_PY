@@ -1842,14 +1842,15 @@
       ],
       "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_boot.py",
       "prompt": "阶段 1 第一张卡（最终目标：让 PC 客户端真正可玩）。现状见打包入口 pc_client/packaging/main.py：用 role_host.RoleHost() 固定最小档（测试侠客），无网络无登录、0 接线；core/boot.py 的 BootRuntime + core/net.py + core/e2e.py 已证明 7900 私服全链路可行。在 E:/PythonProject/fzjh_re/pc_client 新建 ui/game_host.py：GameHost(assets=None, saves_dir=None, net_root=\"http://127.0.0.1:7900/\")，提供 start()/login_or_create()/refresh_all()/call etc.，内部用 BootRuntime（assemble→handshake→startup_gate→create_role→download_role/本地档→load_role），把 role 包装成 RoleHandle（参考 role_host.py 的 RoleHandle 或自己封装）；网络调用遵守既有约定（只连 127.0.0.1），socket 守卫白名单仅本机；状态可还原。新建 packaging/launcher.py：ensure_server()/stop()——若 7900 已开则复用不杀；否则在 ROOT/jhserver 或 exe 同级 jhserver 找 fz_boot_server.py 用 sys.executable 拉起 --port 7900 --no-relay --no-snapshot 并等端口 ≤30s，atexit/finally 只停自己拉的进程；找不到时抛出可读错误（UI 弹提示不静默）。改 packaging/main.py：用 GameHost 替换 RoleHost（保留 --smoke，smoke 检查项升级为含 GameHost/登录/HUD真实角色/13 面板注册），并在创建窗口后 try: from ui.panel_wiring import wire_all; wire_all(win, host)（模块暂缺则跳过）；同步 login_panel.py 提供 set_status/信号接 host。改 build_exe.py：让 dist 同级带最小 jhserver 运行集（fz_boot_server.py/fz_*.py/fz_api/boot_templates 等运行必需文件，排除 client_fz/client_ink 大目录；或将 fz_boot_server 打成 FZJHServer.exe）供 launcher 定位；README 写明运行方式。新增 pc_client/probes/ui/lt_gui_boot.py（offscreen，TemporaryDirectory saves，先用 launcher 起/复用 7900，构造 GameHost→登录建角→断言真实角色 atk/name 回填窗口 HUD、13 面板挂载、退出释放端口/状态还原，两轮一致 RESULT: PASS）。只改 owned_paths 6 个文件；不要动 cores/shims/其它面板。自检：D:/software/python/python pc_client/probes/ui/lt_gui_boot.py。",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-06a",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 14:31",
+      "submitted_at": "2026-12-20 14:47",
+      "closed_at": "2026-12-20 15:21",
       "notes": [
-        "2026-12-20 14:30 总头拆阶段1卡（最终目标收口 P0-1/2/3）：GameHost 宿主 + 入口切 BootRuntime 登录链 + 私服 launcher。依赖：无（ready）。"
+        "2026-12-20 14:30 总头拆阶段1卡（最终目标收口 P0-1/2/3）：GameHost 宿主 + 入口切 BootRuntime 登录链 + 私服 launcher。依赖：无（ready）。",
+        "2026-12-20 15:30 总头验收：accept 重跑 lt_gui_boot 12/12 PASS；main.py --smoke 10/10（7.5s，status=online）；录得两个后续点：冻结 exe 自起私服（→UI-06E）、lt_c_pvp 对 active role 状态敏感（→UI-05J，已还原 jhserver 基线后 39/39 PASS）。"
       ]
     },
     {
@@ -1956,7 +1957,76 @@
       "notes": [
         "2026-12-20 14:30 总头拆阶段1卡：长尾 35 面板动作接线（P0-2 收尾，依赖 UI-06B；与 UI-06C 可并行）。"
       ]
+    },
+    {
+      "id": "UI-05J",
+      "wave": "W7",
+      "title": "UI-05C 热修：lt_c_pvp 状态路径适配 active role（create_role 后仍 PASS）",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/probes/ui/lt_c_pvp.py"
+      ],
+      "deliverables": [
+        "lt_c_pvp.py 的 biwu_state / misc_extra_state 读取与快照还原改为按当前 active role 解析：读 jhserver/data/users/<uid>/account_archive_state.json 的 active/slots 定位 roles/<roleId>/state/，无 active 则 legacy/state；快照/还原覆盖 active_role.json 与 active role 目录（新建即清）"
+      ],
+      "acceptance": [
+        "基线（无 active role）下 lt_c_pvp.py PASS（39 项）",
+        "先制造 active role（运行 main.py --smoke 或 create_role）后再跑 lt_c_pvp.py 仍 PASS，且跑后状态还原（无新建残留）",
+        "两轮一致 RESULT: PASS"
+      ],
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_c_pvp.py",
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client/probes/ui/lt_c_pvp.py 修状态路径敏感 bug：现象=运行 packaging/main.py --smoke 或任何 create_role 后（jhserver account_archive_state.json active=1 且存在 active_role.json/roles/<roleId>/），服务端把 lunjian_records 等写入 active role 的 state 目录，而探针仍读写 roles/legacy/state/biwu_state.json，导致「服务端 biwu_state.lunjian_records 计数 +1」断言失败。改法：在探针内实现 _resolve_role_state_dir()：读 jhserver/data/users/<uid>/account_archive_state.json → active 为真且有 slots[0].roleId 时返回 roles/<roleId>/state，否则 roles/legacy/state（兼容旧基线）；所有 biwu_state/misc_extra_state 的读/写/快照/还原都走该解析；快照含 active_role.json 与目标 state 文件（新建即清，finally 还原）。验收：① 基线（当前已还原）lt_c_pvp PASS；② 先跑一次 QT_QPA_PLATFORM=offscreen D:/software/python/python pc_client/packaging/main.py --smoke（制造 active role）再跑 lt_c_pvp 必 PASS（注意：main.py --smoke 会起 7900 并建角，跑完你探针内需还原你动过的状态，但 active role 目录可能由 smoke 留下——可在验收说明里列出清理步骤）；③ 两轮一致。只改该 1 个文件。",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 15:30 总头开卡（R27）：UI-06A 验收时暴露——create_role 后 lt_c_pvp 失败 38/39；还原 jhserver 基线（移走新建 role）后 39/39 PASS，确认是探针状态路径未适配 active role，非逻辑回归。"
+      ]
+    },
+    {
+      "id": "UI-06E",
+      "wave": "W7",
+      "title": "阶段1补·冻结 exe 自带私服启停（launcher frozen 模式）",
+      "estimate_days": 0.5,
+      "optional": false,
+      "depends_on": [
+        "UI-06A"
+      ],
+      "owned_paths": [
+        "pc_client/packaging/launcher.py",
+        "pc_client/packaging/server_entry.py",
+        "pc_client/build_exe.py",
+        "pc_client/packaging/README.md",
+        "pc_client/probes/ui/lt_gui_frozen.py"
+      ],
+      "deliverables": [
+        "launcher.py frozen 模式：sys.frozen 时不拿 sys.executable 当 python；优先定位同目录 FZJHServer.exe（或同目录 python+sh 脚本/jhserver 解释器），起 --port 7900 --no-relay --no-snapshot；找不到时给明确可读错误（不静默）",
+        "server_entry.py + build_exe.py：PyInstaller 将 fz_boot_server.py 打成 FZJHServer.exe（onedir/onefile 均可），随 dist/FZJHClient/ 同级分发（含 fz_api/boot_templates 必要数据）",
+        "probes/ui/lt_gui_frozen.py：重打包后验证：7900 关闭状态下 frozen FZJHClient.exe --smoke 自动拉起私服并 PASS（rc=0）、退出后自起私服被停/7900 释放、无残留；源码模式 lt_gui_boot 不回归",
+        "packaging/README.md 写明双击运行/自动起服行为"
+      ],
+      "acceptance": [
+        "lt_gui_frozen.py rc=0 RESULT: PASS：frozen FZJHClient.exe --smoke 自启私服 PASS 且退出后 7900 释放",
+        "D:/software/python/python pc_client/probes/ui/lt_gui_boot.py 仍 PASS（源码模式不回归）",
+        "build_exe.py 重建成功，dist 带 FZJHServer.exe / BUILD_INFO source_commit 更新；dist 内 *.lua 无 E:/PythonProject"
+      ],
+      "verify": "D:/software/python/python pc_client/probes/ui/lt_gui_frozen.py",
+      "prompt": "阶段1 补卡（依赖 UI-06A，已 done）。问题：UI-06A 的 packaging/launcher.py 用 sys.executable 起 fz_boot_server.py，冻结后 sys.executable 是 FZJHClient.exe 本身，导致双击 exe 无法自动拉起私服。在 E:/PythonProject/fzjh_re/pc_client：① packaging/launcher.py 加 frozen 检测（getattr(sys,\"frozen\",False) 或 sys.executable 后缀 .exe 且同目录 _internal）：优先找 exe 同级 FZJHServer.exe（新）→ 或 exe 同级 jhserver/ + 可用 python 解释器（环境变量 FZJH_PYTHON）→ 都没有时抛可读错误并说明如何手动起服；源码模式逻辑不变。② 新建 packaging/server_entry.py（调用 jhserver/fz_boot_server.py 的启动入口，参数透传）并用 build_exe.py 追加一步 PyInstaller 构建 FZJHServer.exe（把 jhserver 顶层 .py、fz_api、boot_templates、配置 json 打入；排除 client_fz/client_ink/data/saves/backups 等大目录与运行期目录；产物放 dist/FZJHClient/FZJHServer.exe 或 dist/FZJHClient/server/FZJHServer.exe，并同步最小 jhserver 资源到其运行 cwd 可定位位置）；正文 build_exe.py 重建 dist，BUILD_INFO 写 source_commit。③ 新建 probes/ui/lt_gui_frozen.py：设 QT_QPA_PLATFORM=offscreen；先确认 7900 关闭并清理残留；运行打包后的 FZJHClient.exe --smoke 子进程（不手工起私服），断言 rc=0 且输出 SMOKE PASS、期间 7900 曾监听、进程退出后 7900 释放、无残留 fz_boot_server；跑后还原 jhserver 状态（参考 lt_gui_boot.py 快照/还原），两轮一致 RESULT: PASS。④ packaging/README.md 更新运行说明。只改 owned_paths 5 个文件；不要改 main.py / game_host.py。自检 D:/software/python/python pc_client/probes/ui/lt_gui_frozen.py。",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 15:30 总头开卡（R27）：UI-06A 进度卡自报「冻结 exe 场景 launcher 无法起私服，属后续」；验收项「重打包后冻结 exe --smoke PASS」需本卡补齐。"
+      ]
     }
   ],
-  "updated": "2026-12-20 14:30"
+  "updated": "2026-12-20 15:30"
 }

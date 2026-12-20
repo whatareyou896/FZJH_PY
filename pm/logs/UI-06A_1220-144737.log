@@ -1,0 +1,24 @@
+repairUserData repairUserData repairUserData
+== UI-06A GameHost 启动链 + 私服启停自检（offscreen）==
+
+--- 1. socket 守卫（白名单仅 127.0.0.1） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫放行本机 7900
+
+--- 2. launcher 私服生命周期 ---
+  [OK] 私服 7900 就绪
+  [OK] launcher 拉起自有进程
+
+--- 3. GameHost 登录建角 + 真实角色回填 ---
+  [OK] GameHost 状态 online（真实私服）
+  [OK] 真实角色可读（atk/name/lv）
+  [OK] GameHost 只连本机（无官方连接）
+
+--- 4. 主窗口 13 面板 + HUD 回填 ---
+  [OK] 主窗口装配自检全过
+  [OK] 13 面板挂载
+  [OK] HUD 显示真实角色货币
+  [OK] 登录面板状态回填
+  [OK] 退出释放 7900（只停自己进程）
+
+RESULT: PASS（12 项通过 / 0 项失败）

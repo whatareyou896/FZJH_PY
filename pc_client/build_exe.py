@@ -146,6 +146,16 @@ def build():
         shutil.copytree(packed_assets, _p(APPDIR, 'assets'),
                         dirs_exist_ok=True, ignore=shutil.ignore_patterns('.tmp_build'))
 
+    # 3.5) UI-06A：复制最小 jhserver 运行集到 exe 同级（供 launcher 定位起私服）
+    #      排除 client_fz/client_ink 大目录与 data/saves/backups 运行期目录。
+    srv_src = _p(ROOT, 'jhserver')
+    srv_dst = _p(APPDIR, 'jhserver')
+    if os.path.isdir(srv_src):
+        print('[build] 复制 jhserver 最小运行集（排除 client_fz/client_ink/data）…')
+        _srv_ignore = shutil.ignore_patterns('client_fz', 'client_ink', 'data',
+                                             'saves', 'backups', '__pycache__', '*.pyc')
+        shutil.copytree(srv_src, srv_dst, dirs_exist_ok=True, ignore=_srv_ignore)
+
     # 4) 源码版本标记（R26：dist 与源码 commit 一致性）
     commit = source_commit()
     with open(_p(APPDIR, 'BUILD_INFO.txt'), 'w', encoding='utf-8') as f:

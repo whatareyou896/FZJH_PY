@@ -63,6 +63,10 @@ class LoginPanel(QWidget):
     def saves(self):
         return list(self._saves)
 
+    def set_status(self, text):
+        """宿主回填登录/连接状态（online/local/error 或可读提示）。"""
+        self.status.setText(str(text or ''))
+
     def selected_code(self):
         row = self.list.currentRow()
         if 0 <= row < len(self._saves):
