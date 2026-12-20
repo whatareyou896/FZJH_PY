@@ -25,3 +25,6 @@ jhserver/data/
 # e2e / private server runtime leftovers
 jhserver/backups/
 jhserver/saves/
+
+# Phase 2 mud save slots (pm2 A-05)
+pc_client/mud/saves/

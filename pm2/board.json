@@ -1,0 +1,510 @@
+{
+  "name": "fzjh_re Phase 2 · M1 一条命通关",
+  "created": "2026-12-20 22:23",
+  "updated": "2026-12-20 22:23",
+  "notes": [
+    "M1 = 17 卡（dev-a 7 / dev-b 8 / qa 2），见 pm2/ROADMAP.md §3；状态唯一来源是本文件。",
+    "三会话：dev-a 世界与战斗 / dev-b 角色与界面 / qa 验收（不写产品代码）。lead=用户。",
+    "流程：show <ID> → claim --as <role> → 实现 + 自测 → 写 progress/<ID>.md → submit --as <role> → QA accept/reject。"
+  ],
+  "gates": {
+    "fast": [
+      "python pc_client/mud/widgets.py",
+      "python pc_client/mud/fight_view.py --smoke",
+      "python pc_client/mud/app.py --smoke"
+    ],
+    "full": [
+      "python pc_client/run_tests.py"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "A-01",
+      "title": "世界屏抽离 + Screen 协议（WorldScreen）",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/mud/screens/world_screen.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_world_screen.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`WorldScreen(MudEngine(), FakeHost())` 可构造（offscreen）且不抛异常；`refresh()` 可重复调用。",
+        "`refresh()` 后房间名与描述控件文本 == `engine.room_view()['name']` / `['dsc']`（或包含）。",
+        "出口按钮个数 == `len(engine.room_view()['exits'])`；触发一个出口按钮后 `engine.room_id` 改变、`host.notify` 至少调用 1 次。",
+        "NPC 按钮文本为 NPC 真名；触发后 `engine.dialog` 非空、对话浮层可见（`not isHidden()`）、标题 == NPC 名、选项按钮数 == `len(engine.dialog['options'])`。",
+        "点击对话选项（如 `dlg:leave`）→ 调用 `engine.act(opt_key)`；`dlg:leave` 后 `engine.dialog is None` 且浮层隐藏。",
+        "触发 `fight:<nid>` 且 `engine.last_fight` 非空 → 假 host 的 `open_battle` 被调用 1 次，第 1 参数为 `engine.last_fight`。",
+        "`world_screen.py` 不 import `mud.app` / `main_window`（源码 grep 或 ast 断言）；只调用 host 的 CONTRACT §2 方法。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "把现有 `app.py` 里的「世界屏」（房间名 / 青色描述 / 出口节点图 / 这里有 NPC / 任务行 / 对话浮层）抽成独立控件 `pc_client/mud/screens/world_screen.py` 的 `WorldScreen(engine, host, parent=None)`，实现 CONTRACT §1/§3 的 Screen 协议，供 B-01 的 `MainWindow` 直接挂载。世界屏以后不再依赖 `app.py`。"
+    },
+    {
+      "id": "A-07",
+      "title": "角色数据面 API（snapshot 扩展 / bag_view / skills_view / use·equip·skill act / state_version）",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/mud/engine.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_engine_api.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`snapshot()` 含 17 个键，`atk/def/dodge/parry` 为数值（非 None），不抛异常。",
+        "`bag_view()` 顶层键 `items/capacity/money` 正确；默认空背包返回 `items == []` 合法；通过注入示例物品（构造带 `items` 的角色或写 engine 内部）验证 `use:` 后 `count` 减 1、数量为 0 时该条目消失。",
+        "`equip:<id>` 后该物品 `equipped == True` 且 `unequip:<slot>` 后为 False；`equip_slot` 与 `unequip:<slot>` 参数一致。",
+        "`skills_view()` 默认角色 >=5 条，含 id/name/lv/kind/equipped/desc/effect；`skillPrepare` 里的 `haotianzhang` 为 `equipped == True`。",
+        "`skill_equip:<id>` 后该技能 equipped=True、同准备位原技能变 False；`skill_unequip:<id>` 后 False。",
+        "`state_version`：初始 0；`go:` 成功后 +1；`look` / `status` 不变；非法动作（`use:nope`、`equip:nope`、`unequip:nope`）返回中文提示且 `state_version` 不变。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "在 `engine.py` 落地 CONTRACT §4.1/§4.2 的数据面：`snapshot()` 扩到 17 字段，新增 `bag_view()`、`skills_view()`、`state_version`，以及 `use:` / `equip:` / `unequip:` / `skill_equip:` / `skill_unequip:` 五个动作键。这是 B-03/04/05 三个屏的唯一数据来源。"
+    },
+    {
+      "id": "A-02",
+      "title": "对话树（条件 / 结果 / 分支 / 动作）",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/mud/dialogue.py",
+        "pc_client/mud/engine.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_dialogue.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "对一个真实 NPC（如 `fb01` 的 `fb01r01_1` 莫流年 或 `fb01r04_1` 张风）`engine.act(\"talk:<nid>\")` 返回多行台词，且 `engine.dialog[\"options\"]` 非空（至少含 `dlg:leave`）。",
+        "条件判定生效：构造/切换运行时标记后同一 NPC 命中不同 `conditionsK` 分支（测试覆盖至少 2 个分支）。",
+        "`换人` 结果生效：talk 后该 NPC 当前节点变化，紧接着再 talk 进入新节点文案（如 `fb1r01a_1`→`fb1r01a_1a` 类型链路）。",
+        "结果写回生效：`玩家属性变化`（exp/money 变化可观测）、`玩家物品变化`（`bag_view` 计数或角色 items 变化）至少各 1 例。",
+        "`dlg:leave` 后 `engine.dialog is None`；未识别条件/结果不崩且 `unsupported` 去重记录。",
+        "`comparewin`：`canCompete=1` 的 NPC 出现「切磋」选项；战斗胜利后对应分支可被命中（测试可用 monkeypatch 跳过真实战斗或调 `engine.act(\"fight:<nid>\")`）。",
+        "对 `map_id=\"fb01\"` 全量 NPC（`engine.npcs` 全遍历）逐个 `talk` 一遍不抛异常（允许部分 NPC 无台词）。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "新增 `dialogue.py`，按原版 `mapRole` + `mapConditionAndResult` 配表驱动对话：条件判定 → 结果执行 → 分支（换人/选项/切磋/告辞）。取代现在只吐 `rlt_textNN.arg2` 的极简 `_talk` / `_dialog_act`，并通过 `engine.act()` 暴露给界面（UI 只按 `engine.dialog[\"options\"]` 渲染按钮）。"
+    },
+    {
+      "id": "A-03",
+      "title": "多任务状态机与奖励",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 2.0,
+      "depends_on": [
+        "A-02"
+      ],
+      "owned_paths": [
+        "pc_client/mud/quest.py",
+        "pc_client/mud/engine.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_quest.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`quests_view()` 返回 list，每项含 `id/name/state/desc/target/progress/reward{exp,pot,money}`；`fb01` 至少解析出 2 条任务。",
+        "无 qid 的 `quest:accept` 兼容旧行为（接取第一条可接任务）；带 qid 可接指定任务；重复接取/未满足前置时返回中文提示且不改状态。",
+        "完整主线跑通（用现有流程：接任务 → 走到目标 NPC → 对话/战斗 → `ready` → `quest:turnin:<qid>` → `done`），奖励 exp/pot/money 增量与定义一致（可取 `snapshot()` 前后差）。",
+        "交还后任务不消失：`quests_view()` 里该任务 state == `done`，其它任务状态不受影响。",
+        "`room_view()[\"quest\"]` 在有 active/ready 任务时非空、全部 done 时为 None；`options()` 返回的任务键带 qid 且 `act()` 能处理。",
+        "第二个任务的推进逻辑可观测（目标达成 → `ready`），或按原版条件不可达时给出「locked/未满足」的正确判定（测试写明依据）。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "新增 `quest.py`，用原版 `res/script/map/map.lua` 的任务定义（多任务）+ `mapRoom`/`mapRole` 关联，替换现在写死的单任务 `self.quest[0]`：`quests_view()` 列表、`quest:accept[:<qid>]` / `quest:turnin[:<qid>]`、目标推进、奖励发放与状态机。"
+    },
+    {
+      "id": "A-04",
+      "title": "真实 NPC 战斗 + 战果写回 + 掉落",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 2.0,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/mud/fight.py",
+        "pc_client/mud/headless_fight.lua",
+        "pc_client/mud/engine.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_fight_roundtrip.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "同一 NPC + 同一 seed 两次战斗的 `result` 与 `frames` 一致；不同 NPC（如小怪 vs 张风）的初始 `qiMax/neiliMax` 不再等于玩家数值（断言至少 1 个 NPC 的对手 qiMax 与玩家不同）。",
+        "`fight_result` 含 `rewards` 键且结构正确；胜利时 `exp/pot/money` 至少一项 > 0。",
+        "胜利后 `engine.snapshot()` 的 exp/money 相对战前变化 == `rewards` 对应值（±0 误差）；掉落物品出现在 `engine.bag_view()`（或角色 items）中。",
+        "失败（可用弱化 NPC 或 monkeypatch/种子找一场败局，或直接构造）时 exp/money 不变、`rewards` 为零值，不抛异常。",
+        "`headless_fight.lua` 对手数据来自 `mapRoleBase`（可在动画前 `frames_data` 里看到非玩家数值）；`engine.last_fight` 仍带 `frames_data/event_log/ids/report/result/scene`。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "战斗对手改成真实 NPC（原版 `mapRoleBase` 等级/属性/技能，而不是克隆玩家角色），战斗结束后把战果写回：玩家气血/内力、经验/潜能、银两、掉落物品；并在 `fight_result` 里带上 `rewards` 供 A-06 演出与主界面日志使用。"
+    },
+    {
+      "id": "A-05",
+      "title": "三槽位存读档（JSON 落盘，含新档）",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 2.0,
+      "depends_on": [
+        "A-03"
+      ],
+      "owned_paths": [
+        "pc_client/mud/save.py",
+        "pc_client/mud/engine.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/tests/test_save.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`save_slot(1)` 后 `saves/slot1.json` 存在且是合法 JSON，顶层含 `version/saved_at/room_id/role/bag/skills/quests/extra`。",
+        "`save_slots()` 返回 3 个槽；未存过的 `exists == False`；存过后 `exists == True` 且 `name/lv/room/time` 与当前一致。",
+        "改动角色状态（移动几间房 + 接任务 + 改属性/物品）→ `save_slot(1)` → 新建 `MudEngine()`（模拟重启）→ `load_slot(1)` 后 `room_id / snapshot() 关键属性 / bag_view() / skills_view() / quests_view()` 与存档前一致。",
+        "`delete_slot(1)` 后文件消失且 `save_slots()[0][\"exists\"] == False`。",
+        "损坏档（写入非法 JSON）`load_slot` 返回 False 且内存状态不变、不抛异常。",
+        "`new_game(2)` 产生一个可 `load_slot(2)` 的初始存档（起始房间、默认属性）。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "新增 `save.py`：把引擎状态（房间、角色属性/背包/装备/技能/准备位、任务状态、对话/标记运行时、步数/击杀等）序列化到 `pc_client/mud/saves/slot{1,2,3}.json`，支持 `save_slots()` / `save_slot(n)` / `load_slot(n)` / `delete_slot(n)` / `new_game(n)`，损坏/缺字段容错。"
+    },
+    {
+      "id": "A-06",
+      "title": "战斗演出接真实战果 + 打磨",
+      "assignee": "dev-a",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [
+        "A-04"
+      ],
+      "owned_paths": [
+        "pc_client/mud/fight_view.py",
+        "pc_client/mud/tests/**"
+      ],
+      "verify": "python pc_client/mud/fight_view.py --smoke",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`pc_client/mud/fight_view.py --smoke` 退出码 0，输出 `RESULT: PASS (n/n)` 且包含新增奖励/跳过一致性断言。",
+        "构造带 `rewards` 的胜利结果：结算后遮罩文本包含\"获得\"及奖励数字；无 `rewards` 键时不崩且文案兼容。",
+        "失败结果不显示奖励文案。",
+        "`skip()` 后 `_finished == True`、`timer.isActive() == False`、HUD 血条 `_disp == _cur`。",
+        "不破坏既有演出断言（冲锋/攻击/受击/飘字/特效/hit-stop/震动仍全部 PASS）。"
+      ],
+      "summary": "让 v3 战斗窗口消费 A-04 的新战果：`rewards` 在胜利结算时展示（经验/潜能/银两/掉落），失败/平局/脱身不展示奖励；演出节奏与手感打磨（默认 1x 时长、连击/命中反馈、跳过/加速后的状态一致性），并补齐 smoke 断言。"
+    },
+    {
+      "id": "B-01",
+      "title": "主窗口壳（菜单/切屏/日志/战斗弹窗/快捷键）+ app.py 薄入口 + screens/__init__.py",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [
+        "A-01"
+      ],
+      "owned_paths": [
+        "pc_client/mud/main_window.py",
+        "pc_client/mud/app.py",
+        "pc_client/mud/screens/__init__.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_shell.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`MainWindow(MudEngine())` 可构造并 show（offscreen）；`current_key() == \"world\"`；世界屏由 `create_screen(\"world\", ...)` 得到（可 monkeypatch `SCREEN_SPECS[\"world\"]` 为测试用假屏验证切屏逻辑，再验证真实 `WorldScreen` 可挂上）。",
+        "六个菜单键全部存在；对不存在的屏（如 `status` 未实现时）点击不崩、显示占位、`current_key` 不切到无效屏（或切了但显示占位——两种都可，须在测试里写清）。",
+        "`open_screen(\"world\"|\"status\"|...)` 切换后 `current_key()` 正确；已创建过的屏被复用（同一实例）。",
+        "`append_log([\"a\",\"b\"])` 后日志控件文本含 a、b；`notify([\"x\"])` 同时追加日志并触发当前屏 `refresh()`（用假屏计数验证）。",
+        "`open_battle(result)` 创建并显示 `FightWindow`（stub 或真），`skip()`/`finished` 后 `notify` 被调用且战斗窗口关闭/隐藏；不阻塞事件循环。",
+        "`app.py` 只剩入口与 `--smoke`（不再含世界屏绘制代码：grep 断言不含 `MapGraph`/`DialogOverlay` 类定义）。",
+        "verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "把单窗口的 `app.py` 改成「薄入口 + `MainWindow` 壳 + 6 键切屏」：顶栏菜单（江湖 / 角色 / 背包 / 武学 / 任务 / 存档）、底部固定日志栏、房间名、`host` 接口（CONTRACT §2）、`open_battle` 弹 `FightWindow`、`screens/__init__.py` 注册表（缺屏不崩、置灰）。"
+    },
+    {
+      "id": "B-02",
+      "title": "控件库扩展（列表 / 标签页 / 提示条 / 按钮 / 滚动）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/mud/widgets.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_widgets.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`widgets.py` 原自检仍 PASS（8/8）；新控件均可 offscreen 构造与 `grab()` 不崩。",
+        "`YuList`：空列表显示空态文本；添加 N 个行控件后子控件数 == N；超长可滚动（`grab()` 不崩）。",
+        "`YuTabs`：切到不同 key 时内容容器切换（当前索引正确）、发出/回调切换事件；未知 key 不崩。",
+        "`YuHint`：三种级别 set_text 后可读文本正确。",
+        "确认浮层：`ask()` 返回选项 key；取消/Esc 不崩。",
+        "`tests_ui/test_widgets.py` 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "在 `widgets.py` 补充 5 个屏共用控件（原版水墨风：黄绿按钮、青/白/灰文字、暗色面板、宋体），并保证现有控件与 `widgets.py` 自检不回归。"
+    },
+    {
+      "id": "B-03",
+      "title": "角色属性屏（StatusScreen）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [
+        "A-07"
+      ],
+      "owned_paths": [
+        "pc_client/mud/screens/status_screen.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_status.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`StatusScreen(MudEngine(), host)` 可构造且 `refresh()` 不崩（offscreen）。",
+        "渲染文本（所有 QLabel 文本拼接）包含：姓名、等级、经验、潜能、银两、元宝、气血（qi/qiMax 数值）、内力、精力、攻击、防御、闪避、招架 的关键数字/标签。",
+        "修改 engine 属性后 `refresh()` 文本随之更新（如 `rh.add_attr(\"money\", 100)` 后出现新数值）。",
+        "`quests_view()` 不可用或为空时显示「暂无任务」类文案不崩；有 active 任务时显示任务名。",
+        "offscreen `grab()` 不崩；verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "`mud/screens/status_screen.py` 的 `StatusScreen(engine, host, parent=None)`：原版 `zhuye.png`/状态面板风格展示全部角色属性 + 任务摘要，数据全部来自 `engine.snapshot()` / `engine.quests_view()`（CONTRACT §4.2）。"
+    },
+    {
+      "id": "B-04",
+      "title": "背包 / 装备屏（BagScreen）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 2.0,
+      "depends_on": [
+        "A-07"
+      ],
+      "owned_paths": [
+        "pc_client/mud/screens/bag_screen.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_bag.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`BagScreen(MudEngine(), host)` 可构造、`refresh()` 不崩；默认空背包显示空态文案。",
+        "注入示例背包后：列表条目数 == `len(bag_view()[\"items\"])`，每项含名称与数量；点选某物品后详情区含其 `desc`。",
+        "对可装备未装备物品点「装备」→ 调 `engine.act(\"equip:<id>\")`（可用 monkeypatch 捕获 key）；`refresh()` 后该项显示已装备/按钮变「卸下」。",
+        "对 `usable` 物品点「使用」→ 调 `engine.act(\"use:<id>\")`；数量为 1 使用后条目消失或数量更新（按 A-07 行为断言）。",
+        "卸下按钮调用 `engine.act(\"unequip:<slot>\")` 且 `slot == bag_view() 中 equip_slot`。",
+        "`money` 与 `capacity` 数值正确渲染；`grab()` 不崩；verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "`mud/screens/bag_screen.py` 的 `BagScreen(engine, host, parent=None)`：左侧/上方物品列表（kind 分组或标签页），右侧详情 + 操作按钮（使用 / 装备 / 卸下）；操作全部通过 `engine.act(\"use:<id>\")` / `\"equip:<id>\"` / `\"unequip:<slot>\"` 执行后 `host.notify(lines)`。"
+    },
+    {
+      "id": "B-05",
+      "title": "武学 / 技能屏（SkillScreen）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [
+        "A-07"
+      ],
+      "owned_paths": [
+        "pc_client/mud/screens/skill_screen.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_skill.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`SkillScreen(MudEngine(), host)` 可构造、`refresh()` 不崩；列表条目数 == `len(skills_view())`（默认 5）。",
+        "每项含名称与等级文本；已准备武学（`haotianzhang`）有「已准备」类标记。",
+        "点选武学后详情区含 `desc`/`effect` 文本；未准备项按钮为「准备」，已准备项为「卸下」。",
+        "点击「准备」→ 调用 `engine.act(\"skill_equip:<id>\")`（monkeypatch 捕获或真实调用后 `skills_view()` 中该技能 `equipped == True`）。",
+        "点击「卸下」→ 调用 `engine.act(\"skill_unequip:<id>\")` 后 `equipped == False`。",
+        "`grab()` 不崩；verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "`mud/screens/skill_screen.py` 的 `SkillScreen(engine, host, parent=None)`：列出角色武学（名称/等级/类别/已准备标记/效果描述），可「准备 / 卸下」→ `engine.act(\"skill_equip:<id>\")` / `\"skill_unequip:<id>\"` → `host.notify(lines)`。"
+    },
+    {
+      "id": "B-06",
+      "title": "任务屏（QuestScreen）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [
+        "A-03"
+      ],
+      "owned_paths": [
+        "pc_client/mud/screens/quest_screen.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_quest_screen.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`QuestScreen(MudEngine(), host)` 可构造、`refresh()` 不崩。",
+        "`quests_view()` 返回 N 条时列表 N 项；每项文本含名称与对应状态中文标签（可接/进行中/可交还/已完成映射正确）。",
+        "可接任务显示「接取」按钮，点击调用 `engine.act(\"quest:accept:<id>\")` 后再次 `refresh()` 该任务状态变「进行中」（或 ready）。",
+        "待交还任务显示「交还」按钮，点击调用 `engine.act(\"quest:turnin:<id>\")`；已完成任务不再显示操作按钮。",
+        "奖励数值（经验/潜能/银两）在条目或详情中可读到；`grab()` 不崩；verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "`mud/screens/quest_screen.py` 的 `QuestScreen(engine, host, parent=None)`：展示 `quests_view()` 列表（状态标签 + 目标 + 进度 + 奖励），「可接」可接取、「待交还」可交还，动作走 `engine.act(\"quest:accept:<id>\")` / `\"quest:turnin:<id>\"`。"
+    },
+    {
+      "id": "B-07",
+      "title": "存读档屏（SaveScreen）",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.5,
+      "depends_on": [
+        "A-05"
+      ],
+      "owned_paths": [
+        "pc_client/mud/screens/save_screen.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_save_screen.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`SaveScreen(MudEngine(), host)` 可构造、`refresh()` 不崩；存在 3 个槽位条目。",
+        "空槽显示空态文案；`engine.save_slot(1)` 后 `refresh()` 槽 1 显示名字/等级/房间/时间。",
+        "点击「保存」调 `engine.save_slot(n)` 并提示成功；点击「读取」调 `engine.load_slot(n)` 并提示成功/失败（损坏档/空槽失败提示）。",
+        "点击「删除」调 `engine.delete_slot(n)` 后槽位回空态；「新游戏」调 `engine.new_game(n)`。",
+        "`host.notify` 被调用（假 host 断言）；`grab()` 不崩；verify 退出码 0 且输出 `RESULT: PASS (n/n)`。"
+      ],
+      "summary": "`mud/screens/save_screen.py` 的 `SaveScreen(engine, host, parent=None)`：3 个槽位卡片（存在则显示名字/等级/房间/时间，否则「空」），每槽提供「存档 / 读档 / 删除 / 新游戏」按钮，调 `engine.save_slots() / save_slot(n) / load_slot(n) / delete_slot(n) / new_game(n)`，完成后 `host.notify([])`。"
+    },
+    {
+      "id": "B-08",
+      "title": "UI 收尾（快捷键 / 空态 / 溢出 / 滚动 / 最小窗口）+ UI e2e",
+      "assignee": "dev-b",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07"
+      ],
+      "owned_paths": [
+        "pc_client/mud/app.py",
+        "pc_client/mud/main_window.py",
+        "pc_client/mud/widgets.py",
+        "pc_client/mud/screens/*.py",
+        "pc_client/mud/tests_ui/**"
+      ],
+      "verify": "python pc_client/mud/tests_ui/test_ui_e2e.py",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`tests_ui/test_ui_e2e.py` 退出码 0 且输出 `RESULT: PASS (n/n)`；流程覆盖：MainWindow 构造 → 6 个屏依次 `open_screen` 不崩 → 世界屏点出口走图 → NPC 对话出现浮层并点击选项关闭 → 接任务 → 触发战斗（`FightWindow` 显示，`skip()` 后结算）→ 世界屏刷新 → 交任务 → 存档槽 1 → 新建 `MainWindow(MudEngine())` 读档槽 1 → 房间/属性/任务/背包一致。",
+        "最小窗口 760x600 下 6 个屏 `grab()` 不崩且无 QWidget 溢出关键按钮（可做控件几何断言）。",
+        "`gate fast` 三项（widgets / fight_view --smoke / app --smoke）仍 PASS。",
+        "快捷键可用（按约定键切屏/Esc 返回，测试模拟按键或调用同一槽函数断言）。",
+        "进度卡列出收尾改动清单与遗留项（若有，需经 QA 确认可带入 M2）。"
+      ],
+      "summary": "六个屏都落地后的整体收尾：最小窗口（760x600）不裁切/不溢出、各屏空态与超长文本滚动、快捷键与 Esc 行为、`open_battle` 后世界屏刷新一致；并交付一条 UI 端到端脚本 `tests_ui/test_ui_e2e.py`（offscreen）：新档 → 切 6 屏 → 走图 → 对话 → 接任务 → 真实战斗（skip）→ 交任务 → 存档 → 重载读档 → 各屏数据一致。"
+    },
+    {
+      "id": "QA-01",
+      "title": "验收基线 + 验收工具 / 报告模板（qa/ 目录）",
+      "assignee": "qa",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 0.5,
+      "depends_on": [],
+      "owned_paths": [
+        "pm2/qa/**",
+        "pm2/reports/**",
+        "pm2/accept/**",
+        "pm2/templates/**"
+      ],
+      "verify": "python pm2/pm2.py gate --as qa",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`pm2/qa/README.md`、`pm2/qa/e2e_m1.py`、`pm2/reports/_template.md` 存在；`e2e_m1.py` 可被 `python pm2/qa/e2e_m1.py` 运行（当前阶段允许为骨架：输出 `E2E SKELETON` 并退出 0，或已可跑部分断言；须写明哪些项等 M1 完成）。",
+        "`python pm2/pm2.py gate --as qa` 退出码 0（当前 review 卡为 0 时 fast gates 全 PASS）。",
+        "没有改动任何 `pc_client/**` 文件（`git status`/`git diff --name-only` 自查，进度卡记录）。",
+        "进度卡写明 QA 验收节奏与打回格式（`reject --note` 内容结构：哪条 acceptance 不过 / 复现命令 / 期望 vs 实际）。"
+      ],
+      "summary": "建立 QA 的验收基线与可复跑工具：`pm2/qa/` 下的验收单模板、反例脚本骨架、M1 e2e 规格（`pm2/qa/README.md` + `pm2/qa/e2e_m1.py` 骨架，M1 gate 前必须可跑）；并确认当前 `gate --as qa` 通过（fast gates：widgets / fight_view --smoke / app --smoke）。"
+    },
+    {
+      "id": "QA-02",
+      "title": "M1 里程碑验收（gate --full + e2e + 报告）",
+      "assignee": "qa",
+      "owner": null,
+      "state": "todo",
+      "estimate_days": 1.0,
+      "depends_on": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "QA-01"
+      ],
+      "owned_paths": [
+        "pm2/qa/**",
+        "pm2/reports/**",
+        "pm2/accept/**"
+      ],
+      "verify": "python pm2/pm2.py gate --full --as qa",
+      "blocked": null,
+      "review_notes": [],
+      "acceptance": [
+        "`python pm2/pm2.py gate --full --as qa` 退出码 0，输出含 `GATE PASS`，且 fast gates + `run_tests.py` 29 项全 PASS。",
+        "`python pm2/qa/e2e_m1.py` 退出码 0，输出 `RESULT: PASS (n/n)`，覆盖：新档→移动≥3房→对话分支→接任务→真实 NPC 战斗（固定 seed）→ 气血/经验/银两变化→交任务领奖→存槽1→重建对象→读槽1→房间/属性/背包/任务/技能一致。",
+        "`pm2/reports/M1-gate.md` 存在且含逐卡结论（15 张开发卡 + QA-01）、回归数字（29/29 等）、e2e 结果、未决项清单。",
+        "未决项若存在：每条都有「是否阻塞 M2 / 建议处理卡」结论，等 lead 确认。",
+        "QA 全程未改 `pc_client/**`；只读区指纹未变（gate 自动检查）。"
+      ],
+      "summary": "M1 收官：全部 15 张开发卡 done 后，跑 `gate --full`（fast gates + `pc_client/run_tests.py` 29 项不回归）、`pm2/qa/e2e_m1.py` 完整通过，写 `pm2/reports/M1-gate.md`（逐卡结论、回归数字、e2e 证据、未决项清单），并给 lead 一份「用户试玩清单」勾选结果。"
+    }
+  ]
+}
