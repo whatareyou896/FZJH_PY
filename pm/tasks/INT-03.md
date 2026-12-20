@@ -19,7 +19,7 @@
 
 - 干净 Windows 上（仅本机 python 环境）双击启动到主界面；启动耗时 <5s
 
-- 自检命令（可复跑，退出码 0）：``
+- 自检命令（可复跑，退出码 0）：`D:/software/python/python pc_client/packaging/smoke.py`
 
 ## 给这个 agent 的指令
 
@@ -28,10 +28,11 @@
 ## 总头检视备注
 
 - 2026-12-20 08:25 总头检视（R7）：① verify 为空，派发前须补（打包产物启动冒烟 rc=0）；② PyInstaller 未装：pip install pyinstaller（联网）或 embeddable Python 目录分发；③ .gitignore 排除 dist/build 体积产物。
+- 2026-12-20 10:05 总头：verify 已配置为 pc_client/packaging/smoke.py（需产出该冒烟脚本：校验打包产物存在+可启动到主界面/关键模块可导入，退出码 0；可在无 GUI 环境用 offscreen/烟测参数）。
 
 ## 收尾（照做）
 
 1. `python pm/pm.py claim INT-03 --agent <你的名字>`
 2. 写 `pm/progress/INT-03.md`（≤30 行：做了什么 / 怎么跑 / 未决 shim 缺口）
 3. `python pm/pm.py submit INT-03`（自动跑自检 + 越界扫描）
-4. 通过后等总头 `pm/pm.py accept INT-03`
+4. 通过后等总头 `pm/pm.py accept`

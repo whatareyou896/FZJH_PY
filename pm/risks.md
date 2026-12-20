@@ -15,11 +15,14 @@
 | R8 | UI 工作量被低估（交互态/提示/红点/动效） | M2/M3 拖期 | MVP 13 屏 + 文本/按钮级交互；UI-05 可选。**检视**：UI-03（8g）等 MOD-09 未开工；UI-05 30g；UI-04 已证 `doViewEvent` 需真实 uiNode 改走 snapshot | UI-* | OPEN |
 | R9 | 多 agent 并发写冲突 / 公共 shim 被踩 | 返工、合并堵车 | `claim` 重叠检测 + `submit` 越界扫描 + 只读指纹。**检视**：新增运行期共享状态面 —— 7900 私服、`jhserver/data/**` 状态 JSON、`pc_client/fixtures/*.json`（replay 重写）；MOD-08 探针会改写再恢复 `biwu_state.json`；MOD-07 改用专属端口 7917 规避 7900 争用；`run_tests.py` 已清理/还原，但探针并行仍有竞态 | 总头 | OPEN |
 | R10 | 没有版本控制，改坏了退不回 | 只能靠快照定位 | **已 git init + GitHub origin/main**（`8d8a517`，`.gitignore` 忽略 saves/logs/`jhserver/data/`） | 总头 | CLOSED |
-| R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | WATCH |
+| R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | CLOSED |
 | R12 | **探针"通过"含金量不均**：MOD-09 用 grep 契约 + 手调私有 `__updateCurrency` 被拒；MOD-08 领奖断言「成功或幂等拒绝」恒真、战斗用本地角色非匹配对手；MOD-10 多处 grep 契约 + `ok1 or ok2` 弱断言 | "headless 通过"≠业务跑通；假绿 | MOD-09 返工后已通过真实购买/签到/元旦 2→5 往返；MOD-07 同样真实往返通过（R12 收窄）；UI-03/INT-01 任务卡继续要求真实操作断言，grep 仅辅助 | 各卡 | WATCH |
 | R13 | **文档/看板漂移**：`pc_client/README.md` 停在 CORE-04 之后（仍把 CORE-06 列待办，无 run_tests/MOD-08/10）；`HANDOFF §2` 旧备注"3 条 PENDING"未随 6 条更新；`shims/README.md` 缺口区未含新 3 条 | 新 agent 误判现状 | 新开文档卡 **DOC-03** 统一同步（HANDOFF 本次已修） | core | OPEN |
 | R14 | **公共缺口**：09:15 lead 合并 `LogSystem`/`AchievementSystem` 全局 + `PopText/RichPrint/PopYuanBaoBuyItemLayer` 静默进 `boot.py`（4 条 shim done，全量 23/23 PASS）；**仍 PENDING 3 条**：`mod_biwu`（PartUI 哑层/HttpManager 桩）、`mod_meridian`（Audio/XingZhenEffects、Record 写档链）、`mod_fight`（AnimRes 桩） | 剩余缺口仍需各探针本地兜底 | 后续 core 合并剩余 3 条；新探针优先用 boot 已注入全局，不要再手写 LogSystem/PopText/AchievementSystem 兜底 | core | WATCH |
 | R15 | **git 追踪范围失控**：已跟踪 15427 文件，其中 `apk_decrypted` 4307 + `apk_official_decrypted` 4292 + `jhserver/client_fz/client_ink` 6420，与 R10 原建议（只追踪 `pc_client/ pm/ reports/`）相反；`.git` 27MB；PAT 曾出现在命令行 | 仓库膨胀、只读区 diff 噪声、误提交只读产物 | 建议后续 `git rm -r --cached apk_* jhserver/client_*` 并补 `.gitignore`（工作区文件不动）；PAT 改 credential helper 并轮换 | 总头 | OPEN |
+| R17 | **并行会话互杀**：总头/QA/agent 同时跑回归共享 7900/7917、临时目录 → 假失败或互清进程 | 假红/假绿、排查成本 | INT-02I 已加 `.fzjh_suite.lock`（存活锁/外部占用 → rc=2 不抢占，过期锁自清）、端口释放校验、boot/replay `no_role_baseline` 隔离；e2e 启动前 refetch 清残留 | 总头/int-02 | WATCH |
+| R18 | **`core/boot.py:download_role()` 未二次解密** `download_user_file_2` 的 `data`（JHHU02/FZJH03 密文串 `465a4a483033...`）→ `json.loads` 抛 JSONDecodeError | 真实私服下载存档链路不可用（当前 boot 探针走本地档掩盖） | INT-01 e2e 已用正确二次解密验证 21 项；开热修卡 **CORE-06I** 修 boot（并保明文兼容） | core | OPEN |
+| R19 | **运行期残留膨胀**：e2e/私服产生 `jhserver/backups/role_reset_*`（每次建号/充值一份）、`jhserver/saves/`，并改写受跟踪的 `jhserver/account_archive_state.json` | 工作区脏、仓库噪声 | `.gitignore` 增补 backups/saves；验收后 `git checkout` 还原受跟踪状态文件；e2e 后续可把 backups 纳入快照清理 | 总头/INT-01 | OPEN |
 | R16 | **探针/测试重复代码**：14 份 `def chk(`、4 份 `LocalServer`、多处 `time.sleep` 轮询、库代码默认路径硬编码 `E:/PythonProject/fzjh_re`（`bootstrap.lua:19`、`00_env.lua:114`、`probes/fight/run.py:43`、`probes/ui/fight_demo.py:52`） | 可维护性差、拷贴扩散、换机即挂 | 新卡不得再拷 `LocalServer`/`chk`（就地 import 或 `probes/_common.py`）；INT-01/收口阶段抽公共 harness 并去硬编码默认路径 | core/INT-01 | OPEN |
 
 ## 2026-12-20 检视扫描快照（证据）
@@ -27,4 +30,4 @@
 - `python -m compileall` pc_client 全量语法 OK；PT 源码无 `TODO/FIXME/XXX/HACK` 遗留标记；无密钥硬编码（`github_pat/ghp_/password=` 0 命中）。
 - `except Exception`/裸 except 86 处（集中在 probes 与清理逻辑，接受但新代码应限定异常类型）；`print()` 在 `pc_client/core` 仅 `__main__` 自检块。
 - 规模：`pc_client/core` 10 文件 / `shims` 7+9 文件 / `ui` 21 文件；最大 `replay.py` 782 行、`net.py` 573 行、`10_cc.lua` 882 行（可接受，继续观察 `replay.py` 膨胀）。
-- 分发去向：R11→INT-02H；R12→MOD-09（返工已通过）/MOD-07（已通过）/UI-03/INT-01（待检视）；R13→DOC-03；R14→core（PENDING shim）；R15/R16→总头/INT-01；运行期状态竞态（R9）→MOD-07/INT-04/INT-02H。
+- 分发去向：R11→INT-02H/INT-02I（已补齐 25 项）；R12→MOD-09（返工已通过）/MOD-07（已通过）/UI-03/INT-01（待检视）；R13→DOC-03；R14→core（PENDING shim）；R15/R16→总头/INT-01；运行期状态竞态（R9）→MOD-07/INT-04/INT-02H。

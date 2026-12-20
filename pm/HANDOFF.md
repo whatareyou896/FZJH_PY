@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 09:30，UI-03 验收 → UI 组 B 全齐；INT-01/INT-02I ready）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 10:05，INT-01/INT-02I 验收；开 CORE-06I 修 boot 二次解密）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 31 卡 / 114.0 人日（77%）** —— CORE-00..07 + CORE-06H 全部完成；**模块层 MOD-01..10 全部完成**；**UI-01/02/03/04 全部完成**；DOC-01/02/03；INT-02/02H/04；**claimed 0 / review 0**；**ready 2 张** = INT-01（端到端联调 2g，verify 已配 pc_client/core/e2e.py）、INT-02I（回归套件补 homeland + ui --panels B 热修 0.3g）。剩余 4 张 / 33.8 人日：INT-01 + INT-02I ready，INT-03（等 M2）、UI-05（M3 后）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑：**公式/属性链 → 最小角色存档 → 真实存档落盘/读档（跨进程）→ cc.* 无头运行时 → 协程/事件底座 + 原版 Helper 2176 行 → 网络层（cc.XMLHttpRequest 线程池 + JMForLua JHHU02/FZJH03 + 响应签名 + exchange_publickey 握手）** 全部自检通过；私服 `127.0.0.1:7900` 上 `get_time / exchange_publickey / getWebConfig / create_account` 跑通（`probes/net/run.py` 47 项）。全量 846 个 `app.models.*` 抽样 30/30 可 require（CORE-04 `--full` = 804/846 = 95.0%）。当前：**done 33 卡 / 116.3 人日（79%）** —— CORE-00..07 + CORE-06H 及 CORE-06I 待修；**模块层 MOD-01..10 全部完成**；**UI-01..04 全部完成**；DOC-01..03；INT-01/02/02H/02I/04；**claimed 0 / review 0**；**ready 2 张** = INT-03（打包发布 1.5g，verify 已配 `pc_client/packaging/smoke.py`）、CORE-06I（boot 热修：download_role 二次解密 JHHU02，0.2g）。剩余 3 张 / 31.7 人日：INT-03 + CORE-06I ready，UI-05（M3 后按屏拆卡）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -37,6 +37,8 @@
 | MOD-10 | 5 | `probes/challenge/run.py`：挑战图 hdfb0505(86 房)/梦境 createMap(1) 7 房/传承 nextRole 持久化/TeacherBuildSystem 字段与资源/挂机 60s 2 条 + 科举图鉴 require；缺口 `mod_challenge.lua` | `pc_client/probes/challenge/run.py`（26 项 PASS）|
 | INT-02 | 2 | `pc_client/run_tests.py`：一条命令串行 20 项全量回归（含 ui --panels A / fight_demo / lua_host 等），逐项 PASS/FAIL+耗时，任一失败 rc=1；自启私服前后清残留、replay 前快照还原 fixtures；写 `pc_client/tests/test_report.md` | `pc_client/run_tests.py`（20/20 PASS，~162s）|
 
+| INT-01 | 2 | `core/e2e.py`（21 项 PASS）+ `reports/pc_client_progress.md`：真实私服全链路（handshake→闸门→create_role→loadRole→task16 接取→fb01 移动→挂机 60s→buyGoods→addItemCount→upload_user_file_3→重启下载→再上传→再重启下载），连续两次重启 money/items/skills 一致（money=77777）；运行期 19 份状态快照还原；发现 boot.py download_role 未二次解密（已开 CORE-06I） | `pc_client/core/e2e.py` |
+| INT-02I | 0.3 | `run_tests.py` 23→25 项（+homeland[7917]+ui_panels_b[46 项]）；套件互斥锁 `.fzjh_suite.lock`（存活锁/端口被占 → rc=2 不抢占）、端口释放校验、boot/replay `no_role_baseline` 账号基线隔离、homeland 状态文件入 preserve_state；全量 25/25 PASS（~194s）| `pc_client/run_tests.py` |
 | UI-03 | 8 | `ui/panels/` 组 B 7 面板（TaskPanel/MapPanel/StorePanel/ActivityPanel/SettingsPanel/MailPanel/CommonDialogPanel）+ `asset_icon.py`（读 INT-04 index.json，缺资源纯文本降级）；`probes/ui/run.py --panels B` 46 项：真实 acceptTask/submitTask、getStep/addRoomRole、QTimer 挂机 60s→原版产出、Store:buyGoods 实扣+入包、zip 导出再导入 182 键相等；默认/--panels A 分支不回归 | `pc_client/probes/ui/run.py --panels B` |
 | INT-02H | 0.5 | `run_tests.py` 20→23 项（biwu/challenge/activity），`preserve_state` 快照还原 jhserver/data 状态（biwu_state 等 26 个状态文件哈希零变化）+ 清理残留私服；全量 23/23 PASS（205s）| `pc_client/run_tests.py` |
 | INT-04 | 2 | `assets_extract/run.py`（10 项 PASS）：只读 APK zip 解包 → `pc_client/assets/`（icons 160 / avatars 40 / maps 11 / audio 8 + index.json，1.9MB，幂等 3 轮 sha1 一致）| `pc_client/assets_extract/run.py` |
@@ -44,7 +46,7 @@
 | MOD-07 | 3.5 | `probes/homeland/run.py`（26 项 PASS，专属端口 7917）：买地 get_land_store_list→bidding_land（银票实扣 remove_point + DiQiModel 地契入包 + HomelandAttr.dq）、摆家具 get_user_map→putin_furniture（账本回读 jjId）、派仆人 add_employee(管家+仆人)→update_employee_extra→get_employee_data 回读；state 快照+finally 还原、socket 守卫；缺口 `mod_homeland.lua` | `pc_client/probes/homeland/run.py` |
 | MOD-09 | 6 | `probes/activity/run.py` 返工（27 项核心 PASS + 11 辅助）：私服 7900 真实购买 buy_black_goods（钱包元宝实扣 120 + fromNetworkGrantGoods 入包 + 幂等重放不重复扣）、真实签到 get_login_reward（奖励入包 + state 1→2）、元旦 set_login_yuandan_reward（2→5）；邮件/钱包保留原版模型断言；grep 降为 `[辅助]` 不计失败；状态快照还原 | `pc_client/probes/activity/run.py` |
 
-累计 **114.0 人日 / 31 张卡（35 卡盘 / 147.8 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+累计 **116.3 人日 / 33 张卡（36 卡盘 / 148.0 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
 备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
@@ -79,8 +81,9 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **当前在途**：无（UI-03 已验收：46 项 PASS，默认/--panels A 不回归）。
-2. **下一步派发（ready 2 张，互不重叠）**：**INT-01**（端到端联调 2g，owner `int-01`，verify 已配 `pc_client/core/e2e.py`）、**INT-02I**（回归套件补 homeland + ui --panels B → 25 项，0.3g，owner `int-02i`）。INT-03 等 M2；UI-05 M3 后按屏拆卡。QA 审计（`pm/audit/2026-12-20_0919.md`）P1 建议：run_tests 加套件级互斥锁（防并行会话互杀私服/清临时目录，R17）。
+1. **当前在途**：无。
+2. **下一步派发（ready 2 张，互不重叠）**：**INT-03**（打包发布 1.5g，owner `int-03`，verify 已配 `pc_client/packaging/smoke.py`，需先 pip 装 PyInstaller 或走 embeddable+目录分发）、**CORE-06I**（boot 热修 0.2g，owner `core-hotfix`，修 `download_role()` 对 JHHU02 二次加密 data 再解密，verify `probes/boot/run.py`）。UI-05 M3 后按屏拆卡。
+3. QA 审计（`pm/audit/2026-12-20_0919.md`，PASS（黄），无 P0）：P1 四条的处置 —— ①套件互斥锁/端口占用 rc=2 已由 INT-02I 落地（R17）；②`ui --panels B` 已入 run_tests（R11）；③INT-04 幂等清空重生成触发 bulk-delete 守卫已记录；④R16 重复代码保留观察。
 3. **未决 shim 关注（`pm.py shims`：3 条 PENDING，09:15 已合并 4 条）**：lead 已把公共缺口并入 `core/boot.py`（`LogSystem` 全局、`AchievementSystem` 全局、Definition 加载后重设 `PopText/RichPrint/PopYuanBaoBuyItemLayer` 静默）→ `mod_activity`/`mod_challenge`/`mod_task`/`mod_homeland` 标 done，全量 23/23 PASS。剩余 PENDING（部分合并）：`mod_biwu`（缺 `Layer/PartUI/PartUI.lua` 哑层、`HttpManager.isNeedNewEncript` 桩）、`mod_meridian`（缺 `Audio`/`XingZhenEffects` 静默、`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 桩）、`mod_fight`（`AnimResManager` spine38 无头桩）；`mod_map` 已 done。旧记录（保留参考）：`mod_activity` / `mod_biwu` / `mod_challenge`（本批新增）+ 旧的 `mod_fight` / `mod_meridian` / `mod_task`。共性诉求：`LogSystem` 全局、`AchievementSystem` 全局（建议 boot 注入）、`PopText`/UI 静默层（建议 10_cc 在 Definition 加载后重设）、`Layer/PartUI/PartUI.lua` 哑层。合并后 `pm.py shim-done <name>`。
    - `mod_fight.lua`：`AnimResManager` spine38 无头桩（探针 `package.preload` 闭环）→ 可随后续战斗任务或 `10_cc` 静默层合入，合后 `shim-done mod_fight`；
    - `mod_meridian.lua`：`Audio/PopText/XingZhenEffects` 静默哑对象（建议 `10_cc.lua` 静默层）；`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 桩（建议 boot/CORE-01）；`ShenBingEffct` 已由 boot 覆盖；

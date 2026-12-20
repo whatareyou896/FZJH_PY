@@ -9,20 +9,31 @@
 
 行为：
   * 串行执行 TESTS 列表（storage → cc → bus → net → third → role → skill → boot → fight
-    → replay → meridian → task → map → biwu → challenge → activity → ui(UI-01)
-    → ui --panels A(UI-02) → ui/fight_demo(UI-04) → core/loader.py → lua_host.py
-    → role_host.py → core/loop.py；INT-02H 补入 biwu/challenge/activity 后共 23 项）。
+    → replay → meridian → task → map → biwu → challenge → activity → homeland → ui(UI-01)
+    → ui --panels A(UI-02) → ui --panels B(UI-03) → ui/fight_demo(UI-04) → core/loader.py
+    → lua_host.py → role_host.py → core/loop.py；INT-02H 补 biwu/challenge/activity，
+    INT-02I 补 homeland/ui_panels_b 后共 25 项）。
   * 每一项的 PASS 判定：退出码 == 0（且输出中不得出现 `RESULT: FAIL` 行）；超时/异常 ⇒ FAIL。
-  * 任一失败 ⇒ 整体退出码 1；全绿 ⇒ 退出码 0。
-  * 私服残留处理：net/boot/replay/biwu/activity 探针会自启 127.0.0.1:7900 的 jhserver；
-    套件在每个 "会起私服"的探针前后都会检查端口，发现残留的 fz_boot_server 进程就
-    taskkill 清掉（只杀命令行含 fz_boot_server 的 python 进程，不碰无关服务），保证反复跑结果一致。
-  * 共享状态保护（INT-02H）：biwu/challenge/activity 标记 preserve_state，执行前快照
-    jhserver/data 下角色状态（wallet / items_state / action_festival_state /
-    shop_store_state / biwu_state，含 jhserver 根级 legacy 候选），执行后按字节原样还原，
-    并清理运行期新建的状态残留——即使探针中途超时/异常，biwu_state.json 等也会恢复。
+  * 任一失败 ⇒ 整体退出码 1；全绿 ⇒ 退出码 0；套件互斥锁被占用 ⇒ 退出码 2。
+  * 套件级互斥锁（R17）：套件启动时创建 `.fzjh_suite.lock`（JSON：pid/started/argv），
+    检测到存活的其它会话锁即提示并 rc=2 退出（不抢占，避免并行会话互杀私服/互删临时目录）；
+    进程已退出的过期锁自动清理；结束时（含异常）释放自己的锁。
+  * 独占端口门禁（R17）：起跑时若 7900/7917 已被外部会话占用 → 不抢杀，直接 rc=2 提示退出
+    （仅"过期锁遗留"场景才清理遗留 fz_boot_server）；每项起私服前端口被外部插入则短暂等待，
+    仍占用则中止 rc=2。套件不再在收尾无差别清 7900/7917，避免误杀并行验证会话。
+  * 私服残留处理：net/boot/replay/biwu/activity 探针自启 127.0.0.1:7900，homeland 探针自启
+    专属 127.0.0.1:7917；每个起私服项退出后校验其端口已释放（7917/7900 未释放判 FAIL 并
+    清掉残留 fz_boot_server，只杀命令行含 fz_boot_server 的进程）。
+  * 共享状态保护（INT-02H/INT-02I）：biwu/challenge/activity/homeland 标记 preserve_state，
+    执行前按字节快照 jhserver/data 下角色状态（wallet / items_state / action_festival_state /
+    shop_store_state / biwu_state / homeland* 状态，含 jhserver 根级 legacy 候选），执行后
+    按字节原样还原并清理运行期新建残留——即使探针中途超时/异常也会恢复。
+  * 账号基线隔离（INT-02I）：boot/replay 标记 no_role_baseline——共享账号被 e2e 建号后
+    download_user_file_2 会下发角色档，两项的「无档 errcode=1 / seeded=True」前置失效；
+    套件在其运行期临时还原「account_archive_state active=0 + 无 active_role.json」基线，
+    结束后按字节原样还原（含删除基线期新建的 active_role.json）。
   * 临时目录清理：套件开始/每项结束后清理探针产生的临时目录/文件
-    （前缀 fz_task_ / fz_replay_ / fzjh_storage_probe_ / fzjh_zip_import_ / fzjh_v2_）。
+    （前缀 fz_task_ / fz_replay_ / fzjh_storage_probe_ / fzjh_zip_import_ / fzjh_v2_ / fz_ui03_）。
   * fixture 保护：replay 探针会重新录制并覆盖 `pc_client/fixtures/*.json`（内容是带时间戳的
     响应，属 CORE-07 产物、非本任务所有权）；套件在 replay 执行前快照该目录（内容 + mtime ns），
     执行后原样还原，避免每次跑回归都把 fixtures 改脏。
@@ -33,6 +44,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import glob
+import json
 import os
 import re
 import shutil
@@ -47,20 +59,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))          # pc_client/
 ROOT = os.path.dirname(HERE)                              # fzjh_re/
 PY = sys.executable
 PORT = 7900
+HOMELAND_PORT = 7917
 DEFAULT_REPORT = os.path.join(HERE, 'tests', 'test_report.md')
 FIXTURE_DIR = os.path.join(HERE, 'fixtures')               # replay 探针会重写，跑完还原
+LOCK_PATH = os.path.join(ROOT, '.fzjh_suite.lock')         # 套件级互斥锁（R17）
 
 # 探针自启私服的端口（LocalServer / BootRuntime 网络模式）
 SERVER_PORT = PORT
+SERVER_PORTS = (PORT, HOMELAND_PORT)
 # 探针临时目录/文件前缀（只清这些，避免误删系统临时文件）
-TEMP_PREFIXES = ('fz_task_', 'fz_replay_', 'fzjh_storage_probe_', 'fzjh_zip_import_', 'fzjh_v2_')
-# 会自启 / 复用 127.0.0.1:7900 私服的探针
-SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity')
-# 共享运行期状态文件名（INT-02H：biwu/challenge/activity 跑前快照、跑后按字节还原）
+TEMP_PREFIXES = ('fz_task_', 'fz_replay_', 'fzjh_storage_probe_', 'fzjh_zip_import_',
+                 'fzjh_v2_', 'fz_ui03_')
+# 会自启 / 复用私服的探针（7900 默认端口；homeland 用专属 7917）
+SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity', 'homeland')
+# 共享运行期状态文件名（INT-02H：biwu/challenge/activity 跑前快照、跑后按字节还原；
+# INT-02I 增补 homeland 的 5 个状态文件）
 JH_ROOT = os.path.join(ROOT, 'jhserver')
 JH_DATA_USERS = os.path.join(JH_ROOT, 'data', 'users')
 STATE_NAMES = ('wallet.json', 'items_state.json', 'action_festival_state.json',
-               'shop_store_state.json', 'biwu_state.json')
+               'shop_store_state.json', 'biwu_state.json',
+               'homeland_land_state.json', 'homeland_home_state.json',
+               'homeland_person_state.json', 'homeland_state.json', 'homeland.json')
 
 
 @dataclass
@@ -70,8 +89,10 @@ class TestItem:
     args: list           # 传给子进程的参数（相对 fzjh_re）
     timeout: float = 240.0
     needs_server: bool = False
+    server_port: int = 0              # 0=默认 7900；homeland 专属 7917
     preserve_fixtures: bool = False   # 跑完把 pc_client/fixtures/ 还原成跑前快照
     preserve_state: bool = False      # 跑完把 jhserver 共享状态文件还原成跑前快照
+    no_role_baseline: bool = False    # 运行期临时隔离「账号无活跃角色」基线（boot/replay 前置）
 
 
 # 顺序 = 任务卡点名顺序（串行）
@@ -91,11 +112,12 @@ TESTS = [
     TestItem('skill', 'MOD-02 武学 / 技能',
              ['pc_client/probes/skill/run.py']),
     TestItem('boot', 'CORE-06 启动/登录链（本地档 + 私服网络闸门）',
-             ['pc_client/probes/boot/run.py'], needs_server=True),
+             ['pc_client/probes/boot/run.py'], needs_server=True, no_role_baseline=True),
     TestItem('fight', 'MOD-06 战斗系统（固定种子无头战斗）',
              ['pc_client/probes/fight/run.py'], timeout=300.0),
     TestItem('replay', 'CORE-07 录制 / 回放 / 日志 / 未定义全局守卫',
-             ['pc_client/probes/replay/run.py'], needs_server=True, preserve_fixtures=True),
+             ['pc_client/probes/replay/run.py'], needs_server=True,
+             preserve_fixtures=True, no_role_baseline=True),
     TestItem('meridian', 'MOD-03 经脉 / 神兵 / 拳脚 / 自创武学 / 领悟',
              ['pc_client/probes/meridian/run.py']),
     TestItem('task', 'MOD-04 任务系统（主线 / 师门 / 师门建设 / 日常）',
@@ -108,10 +130,15 @@ TESTS = [
              ['pc_client/probes/challenge/run.py'], preserve_state=True),
     TestItem('activity', 'MOD-09 活动 / 商城 / 钱包 / 邮件（真实购买/签到/元旦，自启私服）',
              ['pc_client/probes/activity/run.py'], needs_server=True, preserve_state=True),
+    TestItem('homeland', 'MOD-07 家园 / 买地 / 摆家具 / 派仆人（专属端口 7917 自启私服）',
+             ['pc_client/probes/homeland/run.py'], needs_server=True,
+             server_port=HOMELAND_PORT, preserve_state=True),
     TestItem('ui', 'UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen）',
              ['pc_client/probes/ui/run.py']),
     TestItem('ui_panels_a', 'UI-02 核心界面组 A（--panels A）',
              ['pc_client/probes/ui/run.py', '--panels', 'A']),
+    TestItem('ui_panels_b', 'UI-03 核心界面组 B（--panels B，46 项）',
+             ['pc_client/probes/ui/run.py', '--panels', 'B']),
     TestItem('ui_fight_demo', 'UI-04 战斗演出（offscreen 事件驱动）',
              ['pc_client/probes/ui/fight_demo.py']),
     TestItem('core_loader', 'CORE-00 shim 装配 + 全局检查',
@@ -193,12 +220,23 @@ def _kill_pid(pid):
             pass
 
 
-def cleanup_stale_server(context=''):
-    """清理残留在 127.0.0.1:7900 的 fz_boot_server 进程；返回说明列表。"""
+def _wait_port_free(port=SERVER_PORT, timeout=1.5):
+    """等端口释放（最多 timeout 秒）；返回是否已释放。"""
+    t0 = time.time()
+    while _port_open(port):
+        if time.time() - t0 >= timeout:
+            return False
+        time.sleep(0.1)
+    return True
+
+
+def cleanup_stale_server(context='', port=SERVER_PORT):
+    """清理残留在 127.0.0.1:<port> 的 fz_boot_server 进程；返回说明列表。"""
+    port = int(port or SERVER_PORT)
     notes = []
-    if not _port_open(SERVER_PORT):
+    if not _port_open(port):
         return notes
-    pids = _listening_pids(SERVER_PORT)
+    pids = _listening_pids(port)
     killed = []
     foreign = []
     for pid in sorted(pids):
@@ -214,16 +252,16 @@ def cleanup_stale_server(context=''):
                 (context + '：') if context else '', pid, cmd or 'fz_boot_server.py'))
         # 等端口释放
         t0 = time.time()
-        while time.time() - t0 < 6.0 and _port_open(SERVER_PORT):
+        while time.time() - t0 < 6.0 and _port_open(port):
             time.sleep(0.1)
-        if _port_open(SERVER_PORT):
-            notes.append('端口 %d 仍被占用（结束进程后未释放）' % SERVER_PORT)
+        if _port_open(port):
+            notes.append('端口 %d 仍被占用（结束进程后未释放）' % port)
     if foreign:
         for pid, cmd in foreign:
             notes.append('%s端口 %d 被非 fz_boot_server 进程占用 pid=%d（%s）' % (
-                (context + '：') if context else '', SERVER_PORT, pid, cmd))
-    if not pids and _port_open(SERVER_PORT):
-        notes.append('端口 %d 在监听但未找到 PID（探针将尝试复用）' % SERVER_PORT)
+                (context + '：') if context else '', port, pid, cmd))
+    if not pids and _port_open(port):
+        notes.append('端口 %d 在监听但未找到 PID（探针将尝试复用）' % port)
     return notes
 
 
@@ -383,6 +421,189 @@ def restore_states(saved):
 
 
 # ---------------------------------------------------------------------------
+# 账号「无活跃角色」基线隔离（INT-02I，boot / replay 前置）
+#   共享账号被联调/e2e 建号（active_role.json + account_archive_state 槽位）后，
+#   download_user_file_2 会下发角色档：boot 的「无档→errcode=1」与 replay 的
+#   「seeded=True」前置失效（core/boot.py 尚未二次解密 data，见 INT-01 记录）。
+#   套件在这两项运行期临时还原「账号存在但 active=0、无 active_role.json」基线，
+#   结束后按字节原样还原（含删除基线期服务端新建的 active_role.json）。
+# ---------------------------------------------------------------------------
+ACCOUNT_ARCHIVE = os.path.join(JH_ROOT, 'account_archive_state.json')
+
+
+def _active_role_files():
+    return sorted(glob.glob(os.path.join(JH_DATA_USERS, '*', 'active_role.json')))
+
+
+def isolate_no_role_baseline():
+    saved = {}
+    for p in [ACCOUNT_ARCHIVE] + _active_role_files():
+        try:
+            with open(p, 'rb') as f:
+                saved[p] = f.read()
+        except OSError:
+            saved[p] = None
+    acct = ''
+    if saved.get(ACCOUNT_ARCHIVE):
+        try:
+            doc = json.loads(saved[ACCOUNT_ARCHIVE].decode('utf-8'))
+            keys = list((doc.get('accounts') or {}).keys())
+            if keys:
+                acct = keys[0]
+        except Exception:  # noqa: BLE001
+            pass
+    if not acct and os.path.isdir(JH_DATA_USERS):
+        dirs = [d for d in sorted(os.listdir(JH_DATA_USERS))
+                if os.path.isdir(os.path.join(JH_DATA_USERS, d))]
+        acct = dirs[0] if dirs else ''
+    try:
+        os.makedirs(os.path.dirname(ACCOUNT_ARCHIVE), exist_ok=True)
+        with open(ACCOUNT_ARCHIVE, 'w', encoding='utf-8') as f:
+            json.dump({'accounts': {acct: {'active': 0}}} if acct else {'accounts': {}}, f,
+                      ensure_ascii=False)
+    except OSError:
+        pass
+    for p in _active_role_files():
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+    return saved
+
+
+def restore_no_role_baseline(saved):
+    # 删除基线期服务端新建的 active_role.json（跑前不在 saved 里的）
+    for p in _active_role_files():
+        if p not in saved:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    for p, data in saved.items():
+        try:
+            if data is None:
+                if os.path.isfile(p):
+                    os.remove(p)
+                continue
+            cur = None
+            if os.path.isfile(p):
+                with open(p, 'rb') as f:
+                    cur = f.read()
+            if cur != data:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, 'wb') as f:
+                    f.write(data)
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------------------
+# 套件级互斥锁（R17）：防止并行会话互杀私服 / 互删临时目录造成假失败
+#   `.fzjh_suite.lock`（JSON：pid/started/argv）；检测到存活锁 → rc=2 提示退出；
+#   进程已退出的过期锁自动清理；结束时（含异常）释放自己的锁。
+# ---------------------------------------------------------------------------
+def _pid_alive(pid):
+    if not pid or int(pid) <= 0:
+        return False
+    if os.name == 'nt':
+        try:
+            import ctypes
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            k32 = ctypes.windll.kernel32
+            k32.OpenProcess.restype = ctypes.c_void_p
+            k32.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+            h = k32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, int(pid))
+            if not h:
+                return False
+            try:
+                k32.GetExitCodeProcess.restype = ctypes.c_int
+                k32.GetExitCodeProcess.argtypes = [ctypes.c_void_p,
+                                                   ctypes.POINTER(ctypes.c_ulong)]
+                code = ctypes.c_ulong()
+                ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+                return bool(ok) and code.value == STILL_ACTIVE
+            finally:
+                k32.CloseHandle.restype = ctypes.c_int
+                k32.CloseHandle.argtypes = [ctypes.c_void_p]
+                k32.CloseHandle(h)
+        except Exception:  # noqa: BLE001
+            return False
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except OSError:
+        return False
+
+
+def read_lock():
+    try:
+        with open(LOCK_PATH, encoding='utf-8') as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def acquire_suite_lock(argv=None):
+    """返回 (ok, message, stale_cleaned)。存活锁不抢占；过期锁自动清理。"""
+    stale = False
+    info = read_lock()
+    if info:
+        pid = int(info.get('pid') or 0)
+        if pid != os.getpid() and _pid_alive(pid):
+            return False, ('已有回归/验证会话正在运行：.fzjh_suite.lock pid=%d started=%s（%s）'
+                           % (pid, info.get('started') or '?',
+                              ' '.join(str(a) for a in (info.get('argv') or []))[:80])), False
+        stale = True
+        try:
+            os.remove(LOCK_PATH)
+        except OSError:
+            pass
+    payload = {
+        'pid': os.getpid(),
+        'started': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'argv': list(argv or []),
+    }
+    try:
+        fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        other = read_lock()
+        return False, ('套件锁竞争失败：.fzjh_suite.lock pid=%s' % other.get('pid')), stale
+    except OSError as e:  # noqa: BLE001
+        return False, '无法创建套件锁 .fzjh_suite.lock: %s' % e, stale
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        json.dump(payload, f, ensure_ascii=False)
+    return True, '已获取套件互斥锁 .fzjh_suite.lock（pid=%d）' % os.getpid(), stale
+
+
+def _port_owner_summary(port):
+    """端口占用者摘要（pid + 命令行前 120 字），用于 rc=2 提示。"""
+    pids = sorted(_listening_pids(port))
+    if not pids:
+        return '无 PID'
+    items = []
+    for pid in pids:
+        cmd = _cmdline(pid)
+        items.append('%d=%s' % (pid, (cmd[:120] if cmd else '<unknown>')))
+    return '; '.join(items)
+
+
+def _claim_busy_ports():
+    """套件起跑前检查 7900/7917 是否空闲；返回占用中的端口列表。"""
+    return [p for p in SERVER_PORTS if _port_open(p)]
+
+
+def release_suite_lock():
+    info = read_lock()
+    if int(info.get('pid') or 0) == os.getpid():
+        try:
+            os.remove(LOCK_PATH)
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------------------
 # 子进程执行
 # ---------------------------------------------------------------------------
 def _child_env():
@@ -475,19 +696,20 @@ def _fmt_secs(s):
     return '%.2fs' % s
 
 
-def build_report(results, total_elapsed, started_at, argv, cleanup_notes):
+def build_report(results, total_elapsed, started_at, argv, cleanup_notes, lock_msg=''):
     passed = sum(1 for r in results if r['ok'])
     failed = len(results) - passed
     lines = []
-    lines.append('# 回归测试报告（INT-02 / INT-02H）')
+    lines.append('# 回归测试报告（INT-02 / INT-02H / INT-02I）')
     lines.append('')
     lines.append('- 时间: %s' % started_at)
     lines.append('- 解释器: `%s`（Python %s）' % (PY, sys.version.split()[0]))
     lines.append('- 工作目录: `%s`' % ROOT.replace('\\', '/'))
     lines.append('- 命令: `%s`' % ' '.join(
         ['"' + PY + '"' if ' ' in PY else PY, 'pc_client/run_tests.py'] + list(argv)))
-    lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补入 biwu / challenge / activity）' % (
+    lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补 biwu/challenge/activity，INT-02I 补 homeland/ui_panels_b）' % (
         len(TESTS), len(results)))
+    lines.append('- 互斥锁: %s' % (lock_msg or '未使用'))
     lines.append('- 判定: 每项退出码为 0 且输出无 `RESULT: FAIL` 行才算 PASS')
     lines.append('- 结果: **%s** — 通过 %d / 失败 %d，总耗时 %s' % (
         'PASS' if failed == 0 else 'FAIL', passed, failed, _fmt_secs(total_elapsed)))
@@ -572,6 +794,13 @@ def main(argv=None):
         print('[!] --only 没有匹配到任何测试项；--list 查看名称')
         return 2
 
+    # R17：套件级互斥锁（同一时间只允许一个回归会话；并行会话会互杀私服/互删临时目录）
+    locked, lock_msg, stale_lock = acquire_suite_lock(argv)
+    if not locked:
+        print('[!] ' + lock_msg)
+        print('    已退出（rc=2）：等另一会话结束后重跑；若锁进程已退出，下次运行会自动清理过期锁。')
+        return 2
+
     cleanup_notes = []
     started_at = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     t_all = time.time()
@@ -579,77 +808,104 @@ def main(argv=None):
     print('=' * 78)
     print('INT-02 回归测试套件 · 共 %d 项 · 串行执行 · 解释器 %s' % (len(items), PY))
     print('=' * 78)
+    print('[lock] ' + lock_msg)
 
-    # 套件开始前：清掉上次残留的私服 / 临时目录
-    cleanup_notes += cleanup_stale_server('套件开始前')
-    cleanup_notes += cleanup_leftover_temp()
-
-    results = []
-    for idx, item in enumerate(items, 1):
-        # 会起私服的探针：执行前确保端口干净（不留上一个探针的私服）
-        if item.needs_server:
-            cleanup_notes += cleanup_stale_server('执行 %s 前' % item.name)
-        before_temp = _temp_entries()
-        fx_saved = snapshot_files(FIXTURE_DIR) if item.preserve_fixtures else None
-        st_saved = snapshot_states() if item.preserve_state else None
-        res = run_item(item, timeout=args.timeout)
-        # 执行后：共享状态按字节原样还原（biwu_state.json 等；超时/异常也会还原）
-        if st_saved is not None:
-            st_written, st_removed = restore_states(st_saved)
-            if st_written or st_removed:
-                cleanup_notes.append('%s 还原 jhserver 状态文件（写回 %d / 清理新建 %d）' % (
-                    item.name, st_written, st_removed))
-        # 执行后：还原被探针重写的 fixture（fingerprint 保持与跑前一致）
-        if fx_saved is not None:
-            fx_touched, fx_removed = restore_files(FIXTURE_DIR, fx_saved)
-            if fx_touched or fx_removed:
-                cleanup_notes.append('%s 还原 pc_client/fixtures（写回 %d / 删除 %d）' % (
-                    item.name, fx_touched, fx_removed))
-        # 执行后：清理本项留下的私服 / 临时目录
-        if item.needs_server or _port_open(SERVER_PORT):
-            cleanup_notes += cleanup_stale_server('执行 %s 后' % item.name)
-        removed = _remove_temp_entries(_temp_entries() - before_temp)
-        if removed:
-            cleanup_notes.append('%s 清理临时项 %d 个' % (item.name, len(removed)))
-        results.append(res)
-        mark = 'PASS' if res['ok'] else 'FAIL'
-        extra = ('  # ' + res['note']) if res['note'] else ''
-        print('[%2d/%2d] %-14s %s  %7s%s' % (
-            idx, len(items), res['name'], mark, _fmt_secs(res['elapsed']), extra), flush=True)
-        if not res['ok']:
-            for ln in tail_lines(res['output'], 12, maxlen=180):
-                print('        | ' + ln, flush=True)
-
-    total_elapsed = time.time() - t_all
-    passed = sum(1 for r in results if r['ok'])
-    failed = len(results) - passed
-
-    # 收尾再查一次（防止最后一个探针的私服残留）
-    cleanup_notes += cleanup_stale_server('套件结束后')
-    removed = _remove_temp_entries({n for n in _temp_entries() if n.startswith(TEMP_PREFIXES)})
-    if removed:
-        cleanup_notes.append('套件结束后清理临时项 %d 个' % len(removed))
-
-    # 去重清理说明（保持顺序）
-    seen = set()
-    cleanup_notes = [x for x in cleanup_notes if not (x in seen or seen.add(x))]
-
-    report = build_report(results, total_elapsed, started_at, argv or [], cleanup_notes)
     try:
-        write_report(args.report, report)
-        report_msg = '报告: %s' % args.report.replace('\\', '/')
-    except Exception as e:  # noqa: BLE001
-        report_msg = '报告写入失败: %s' % e
+        # R17：套件独占 7900/7917。起跑时端口被占 → 不抢杀外部会话，直接 rc=2 提示；
+        # 仅当检测到「过期锁」（上一个套件异常退出）时才清理其遗留的 fz_boot_server。
+        busy = _claim_busy_ports()
+        if busy and stale_lock:
+            for p in busy:
+                cleanup_notes += cleanup_stale_server('清理过期锁遗留', port=p)
+            busy = _claim_busy_ports()
+        if busy:
+            print('[!] 端口被外部会话占用：%s' % ' | '.join(
+                '%d（%s）' % (p, _port_owner_summary(p)) for p in busy))
+            print('    已退出（rc=2）：回归套件需要独占 7900/7917，避免互杀私服/干扰共享状态；'
+                  '请等其它会话结束后重跑。')
+            return 2
+        cleanup_notes += cleanup_leftover_temp()
 
-    print('-' * 78)
-    if failed:
-        print('失败项: ' + ', '.join(r['name'] for r in results if not r['ok']))
-    print('汇总: 通过 %d / 失败 %d / 共 %d，总耗时 %s' % (passed, failed, len(results), _fmt_secs(total_elapsed)))
-    if cleanup_notes:
-        print('环境清理: ' + '；'.join(cleanup_notes[:6]) + (' …' if len(cleanup_notes) > 6 else ''))
-    print(report_msg)
-    print('RESULT:', 'PASS' if failed == 0 else 'FAIL')
-    return 0 if failed == 0 else 1
+        results = []
+        for idx, item in enumerate(items, 1):
+            sport = item.server_port or SERVER_PORT
+            # 会起私服的探针：改由探针自启（本项端口须空闲；若被外部会话插入则短暂等待）
+            if item.needs_server and not _wait_port_free(sport, timeout=10.0):
+                print('[!] 执行 %s 前检测到端口 %d 被外部会话占用（%s）；套件中止（rc=2，不互踩）。'
+                      % (item.name, sport, _port_owner_summary(sport)))
+                return 2
+            before_temp = _temp_entries()
+            fx_saved = snapshot_files(FIXTURE_DIR) if item.preserve_fixtures else None
+            st_saved = snapshot_states() if item.preserve_state else None
+            acct_saved = isolate_no_role_baseline() if item.no_role_baseline else None
+            res = run_item(item, timeout=args.timeout)
+            if acct_saved is not None:
+                restore_no_role_baseline(acct_saved)
+            # 执行后：共享状态按字节原样还原（biwu_state.json / homeland*.json 等；超时/异常也会还原）
+            if st_saved is not None:
+                st_written, st_removed = restore_states(st_saved)
+                if st_written or st_removed:
+                    cleanup_notes.append('%s 还原 jhserver 状态文件（写回 %d / 清理新建 %d）' % (
+                        item.name, st_written, st_removed))
+            # 执行后：还原被探针重写的 fixture（fingerprint 保持与跑前一致）
+            if fx_saved is not None:
+                fx_touched, fx_removed = restore_files(FIXTURE_DIR, fx_saved)
+                if fx_touched or fx_removed:
+                    cleanup_notes.append('%s 还原 pc_client/fixtures（写回 %d / 删除 %d）' % (
+                        item.name, fx_touched, fx_removed))
+            # 执行后：校验自启私服已随探针退出（端口释放）；未释放判 FAIL 并强制清理残留
+            if item.needs_server:
+                if not _wait_port_free(sport, timeout=1.5):
+                    res['ok'] = False
+                    note = '自启私服未退出（端口 %d 未释放）' % sport
+                    res['note'] = (res['note'] + '；' + note) if res['note'] else note
+                    cleanup_notes += cleanup_stale_server('执行 %s 后' % item.name, port=sport)
+                    if _port_open(sport):
+                        cleanup_notes.append('%s 结束后端口 %d 仍被占用（%s）'
+                                             % (item.name, sport, _port_owner_summary(sport)))
+            removed = _remove_temp_entries(_temp_entries() - before_temp)
+            if removed:
+                cleanup_notes.append('%s 清理临时项 %d 个' % (item.name, len(removed)))
+            results.append(res)
+            mark = 'PASS' if res['ok'] else 'FAIL'
+            extra = ('  # ' + res['note']) if res['note'] else ''
+            print('[%2d/%2d] %-14s %s  %7s%s' % (
+                idx, len(items), res['name'], mark, _fmt_secs(res['elapsed']), extra), flush=True)
+            if not res['ok']:
+                for ln in tail_lines(res['output'], 12, maxlen=180):
+                    print('        | ' + ln, flush=True)
+
+        total_elapsed = time.time() - t_all
+        passed = sum(1 for r in results if r['ok'])
+        failed = len(results) - passed
+
+        # 收尾清理临时项（端口已逐项校验释放；不再无差别清 7900/7917，避免误杀外部会话）
+        removed = _remove_temp_entries({n for n in _temp_entries() if n.startswith(TEMP_PREFIXES)})
+        if removed:
+            cleanup_notes.append('套件结束后清理临时项 %d 个' % len(removed))
+
+        # 去重清理说明（保持顺序）
+        seen = set()
+        cleanup_notes = [x for x in cleanup_notes if not (x in seen or seen.add(x))]
+
+        report = build_report(results, total_elapsed, started_at, argv or [], cleanup_notes, lock_msg)
+        try:
+            write_report(args.report, report)
+            report_msg = '报告: %s' % args.report.replace('\\', '/')
+        except Exception as e:  # noqa: BLE001
+            report_msg = '报告写入失败: %s' % e
+
+        print('-' * 78)
+        if failed:
+            print('失败项: ' + ', '.join(r['name'] for r in results if not r['ok']))
+        print('汇总: 通过 %d / 失败 %d / 共 %d，总耗时 %s' % (passed, failed, len(results), _fmt_secs(total_elapsed)))
+        if cleanup_notes:
+            print('环境清理: ' + '；'.join(cleanup_notes[:6]) + (' …' if len(cleanup_notes) > 6 else ''))
+        print(report_msg)
+        print('RESULT:', 'PASS' if failed == 0 else 'FAIL')
+        return 0 if failed == 0 else 1
+    finally:
+        release_suite_lock()
 
 
 if __name__ == '__main__':

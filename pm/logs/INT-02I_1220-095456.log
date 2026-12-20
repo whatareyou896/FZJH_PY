@@ -1,0 +1,34 @@
+==============================================================================
+INT-02 回归测试套件 · 共 25 项 · 串行执行 · 解释器 D:\software\python\python.exe
+==============================================================================
+[lock] 已获取套件互斥锁 .fzjh_suite.lock（pid=11876）
+[ 1/25] storage        PASS    7.65s
+[ 2/25] cc             PASS   20.40s
+[ 3/25] bus            PASS   22.16s
+[ 4/25] net            PASS    4.03s
+[ 5/25] third          PASS    0.80s
+[ 6/25] role           PASS    3.89s
+[ 7/25] skill          PASS    1.87s
+[ 8/25] boot           PASS   24.59s
+[ 9/25] fight          PASS    6.44s
+[10/25] replay         PASS   20.03s
+[11/25] meridian       PASS    2.05s
+[12/25] task           PASS    4.97s
+[13/25] map            PASS    4.85s
+[14/25] biwu           PASS    9.79s
+[15/25] challenge      PASS    5.03s
+[16/25] activity       PASS    9.06s
+[17/25] homeland       PASS   12.59s
+[18/25] ui             PASS    3.20s
+[19/25] ui_panels_a    PASS    3.12s
+[20/25] ui_panels_b    PASS    7.42s
+[21/25] ui_fight_demo  PASS   10.60s
+[22/25] core_loader    PASS    0.81s
+[23/25] lua_host       PASS    1.47s
+[24/25] role_host      PASS    1.94s
+[25/25] core_loop      PASS    0.81s
+------------------------------------------------------------------------------
+汇总: 通过 25 / 失败 0 / 共 25，总耗时 194.08s
+环境清理: storage 清理临时项 1 个；replay 还原 pc_client/fixtures（写回 6 / 删除 0）；task 清理临时项 1 个；ui_panels_b 清理临时项 4 个
+报告: E:/PythonProject/fzjh_re/pc_client/tests/test_report.md
+RESULT: PASS

@@ -18,3 +18,7 @@ pc_client/logs/
 
 # local boot server runtime user data
 jhserver/data/
+
+# e2e / private server runtime leftovers
+jhserver/backups/
+jhserver/saves/

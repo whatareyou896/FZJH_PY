@@ -978,12 +978,12 @@
       ],
       "prompt": "联调 E:/PythonProject/fzjh_re/jhserver（私服 127.0.0.1:7900，启动：fz_boot_server.py --port 7900 --no-relay）与 pc_client：写 core/e2e.py 跑完整闭环 登录->主界面->改属性/买物品->upload_user_file_3->重启客户端->download_user_file_2->核对数据一致。把遇到的接口差异记入 reports/pc_client_progress.md。",
       "verify": "D:/software/python/python pc_client/core/e2e.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-01",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 09:25",
+      "submitted_at": "2026-12-20 09:36",
+      "closed_at": "2026-12-20 09:56",
       "notes": [
         "2026-12-20 08:25 总头检视（R12/R11/R16）：① 当前 verify 为空，派发前总头须先补自检命令（pc_client/core/e2e.py 冒烟 rc=0）；② 联调必须真实走私服 7900 全链路（启动/登录→任务→移动→挂机→商店→存档→比武），不得 grep/桩替代；③ 抽公共探针 harness（LocalServer/chk/pump）供复用；④ 依赖 UI-03 验收。",
         "2026-12-20 09:28 总头：verify 已配置为 pc_client/core/e2e.py（需产出该脚本，退出码 0 冒烟/联调）；派发前无需再改。"
@@ -1072,12 +1072,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补入两项：① homeland：pc_client/probes/homeland/run.py（MOD-07；自启私服 127.0.0.1:7917，非 7900 —— needs_server 清理逻辑只匹配 7900 fz_boot_server，需确认 7917 进程由探针退出关闭并校验端口释放；preserve_state=True）；② ui_panels_b：pc_client/probes/ui/run.py --panels B（UI-03，46 项，offscreen，无需私服）。重跑全量 25 项必须 PASS rc=0、更新 pc_client/tests/test_report.md、无残留私服/临时项/状态漂移，默认 ui 与 ui_panels_a 不回归。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-02i",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 09:25",
+      "submitted_at": "2026-12-20 09:54",
+      "closed_at": "2026-12-20 09:59",
       "notes": [
         "2026-12-20 09:10 总头检视开卡（R11）：INT-02H 补了 biwu/challenge/activity 后，MOD-07 homeland 又被验收但仍在 run_tests 之外（20→23 项，无 homeland）。",
         "2026-12-20 09:28 总头：UI-03 验收后补充 —— --panels B（46 项）同样不在 run_tests，纳入本卡；估时 0.2→0.3g。"
@@ -1103,7 +1103,7 @@
         "干净 Windows 上（仅本机 python 环境）双击启动到主界面；启动耗时 <5s"
       ],
       "prompt": "把 E:/PythonProject/fzjh_re/pc_client 打包为 Windows 可运行分发：优先 PyInstaller（若未装先 pip install pyinstaller，需联网）；离线则用 python.org embeddable zip + 目录分发 + bat 启动。带上 lupa 的 _lupa.pyd 与 lua51.dll、pc_client 下 lua 源与 shims、apk_official_decrypted/assets 里需要的表（可裁剪为只读子集）、Qt 必要插件（platforms/qwindows.dll 等）。写 packaging/README.md 与 build 脚本，验收：打包目录双击运行到主界面。",
-      "verify": "",
+      "verify": "D:/software/python/python pc_client/packaging/smoke.py",
       "state": "todo",
       "owner": null,
       "blocked": null,
@@ -1111,7 +1111,8 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 08:25 总头检视（R7）：① verify 为空，派发前须补（打包产物启动冒烟 rc=0）；② PyInstaller 未装：pip install pyinstaller（联网）或 embeddable Python 目录分发；③ .gitignore 排除 dist/build 体积产物。"
+        "2026-12-20 08:25 总头检视（R7）：① verify 为空，派发前须补（打包产物启动冒烟 rc=0）；② PyInstaller 未装：pip install pyinstaller（联网）或 embeddable Python 目录分发；③ .gitignore 排除 dist/build 体积产物。",
+        "2026-12-20 10:05 总头：verify 已配置为 pc_client/packaging/smoke.py（需产出该冒烟脚本：校验打包产物存在+可启动到主界面/关键模块可导入，退出码 0；可在无 GUI 环境用 offscreen/烟测参数）。"
       ]
     },
     {
@@ -1232,7 +1233,38 @@
       "notes": [
         "2026-12-20 08:25 总头检视开卡（R13）：pc_client/README 停在 CORE-04 之后，shims/README 缺口区未含新 3 条。"
       ]
+    },
+    {
+      "id": "CORE-06I",
+      "wave": "W5",
+      "title": "boot 热修：download_role 二次解密 download_user_file_2（JHHU02）",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/core/boot.py"
+      ],
+      "deliverables": [
+        "core/boot.py download_role() 对 data 的 JHHU02 密文串（465a4a483033...）先 net.decrypt 再 json.loads；明文/已是列表时保持原兼容",
+        "回归：probes/boot/run.py 13 项 + core/e2e.py 21 项（真实重启下载）全 PASS"
+      ],
+      "acceptance": [
+        "probes/boot/run.py PASS（13 项）",
+        "core/e2e.py PASS（21 项，真实两次重启下载角色）",
+        "download_role 对 JHHU02 二次加密与明文两种 data 都能解析"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client/core/boot.py 修 download_role()：真实私服 download_user_file_2 响应外层 net.decrypt 后，doc[\"data\"] 仍是 JHHU02/FZJH03 二次加密串（以 465a4a483033 开头，即 hex(\"FZJH03\")），当前直接 json.loads(doc[\"data\"]) 会 JSONDecodeError。修法：若 data 是 str 且以 465a4a483033 开头则再 net.decrypt(data) 后 json.loads；否则维持现状（str 直接 loads / list 直接用）。参考 pc_client/core/e2e.py login_download() 的正确写法。只改 pc_client/core/boot.py，改完跑 D:/software/python/python pc_client/probes/boot/run.py 与 D:/software/python/python pc_client/core/e2e.py 均 rc=0。",
+      "verify": "D:/software/python/python pc_client/probes/boot/run.py",
+      "state": "todo",
+      "owner": null,
+      "blocked": null,
+      "claimed_at": null,
+      "submitted_at": null,
+      "closed_at": null,
+      "notes": [
+        "2026-12-20 10:05 总头开卡（R18）：INT-01 联调发现 boot.py:download_role 未对 JHHU02 二次加密 data 再解密，真实私服路径必崩（e2e 已用正确逻辑验证 21 项 PASS）。"
+      ]
     }
   ],
-  "updated": "2026-12-20 09:28"
+  "updated": "2026-12-20 10:05"
 }

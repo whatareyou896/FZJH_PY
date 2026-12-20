@@ -1,0 +1,24 @@
+=== INT-01 端到端联调（客户端 <-> 私服 7900）===
+
+--- 0. refetch 确认 7900 空闲 + state 快照 ---
+  [OK] 7900 空闲（无残留 LISTENING）
+
+--- 1. 首轮：启动私服 → 登录建号 → 任务/移动/挂机/商店 → 存档上传 ---
+
+[stderr]
+Traceback (most recent call last):
+  File "E:\PythonProject\fzjh_re\pc_client\core\e2e.py", line 442, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\e2e.py", line 372, in main
+    b, L, loop, hk = boot_runtime()
+                     ^^^^^^^^^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\e2e.py", line 225, in boot_runtime
+    r = b.handshake()
+        ^^^^^^^^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\boot.py", line 189, in handshake
+    r = self.net.handshake()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "E:\PythonProject\fzjh_re\pc_client\core\net.py", line 379, in handshake
+    raise RuntimeError('exchange_publickey 请求失败: %s' % err)
+RuntimeError: exchange_publickey 请求失败: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=7900): Max retries exceeded with url: /api/service/exchange_publickey (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000025C6B939760>: Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。'))

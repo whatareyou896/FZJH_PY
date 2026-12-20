@@ -1,0 +1,98 @@
+repairUserData repairUserData repairUserData
+baseTask updateCount	task16	nil	50	nil
+MapFactory:	createMap	1
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+计算实际收益没有雅士时间：
+attr name :pot
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+attr name :exp
+luck：10
+kongfu：100
+yaShiAddition：0
+shiSiZhenAddition：0
+inheritAddition：0
+
+
+CalHangUpTaskRewards:__calRewards kongfu :100
+CalHangUpTaskRewards:__calRewards luck :10
+CalHangUpTaskRewards:__calRewards shiSiZhenValue :0
+CalHangUpTaskRewards:__calRewards inheritAddition :0
+CalHangUpTaskRewards:__calRewards yaShiActiveTime :0
+协程执行开始：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list
+CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:200: attempt to call method 'isNeedNewEncript' (a nil value)
+stack traceback:
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:40: in function 'doSend'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:111: in function <..._official_decrypted/assets/src/app\extends\Http\Http.lua:12>
+	[C]: in function 'xpcall'
+	..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:19: in function <..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:16>
+协程执行完成：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list	耗时:	0.0032153129577637
+协程执行开始：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list
+CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:CoroutineStackError:	...icial_decrypted/assets/src/app\extends\Http\BaseHttp.lua:200: attempt to call method 'isNeedNewEncript' (a nil value)
+stack traceback:
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:40: in function 'doSend'
+	..._official_decrypted/assets/src/app\extends\Http\Http.lua:111: in function <..._official_decrypted/assets/src/app\extends\Http\Http.lua:12>
+	[C]: in function 'xpcall'
+	..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:19: in function <..._decrypted/assets/src/third\coroutine\CoroutineStack.lua:16>
+协程执行完成：	retryWithHeaderhttp://127.0.0.1:7900/api/v5/get_ckitems_list	耗时:	0.0033411979675293
+repairUserData repairUserData repairUserData
+repairUserData repairUserData repairUserData
+=== INT-01 端到端联调（客户端 <-> 私服 7900）===
+
+--- 0. refetch 确认 7900 空闲 + state 快照 ---
+  [OK] 7900 空闲（无残留 LISTENING）
+
+--- 1. 首轮：启动私服 → 登录建号 → 任务/移动/挂机/商店 → 存档上传 ---
+  [OK] exchange_publickey 握手
+  [OK] create_role 建号 + 登录角色就绪
+  [OK] 主界面角色摘要可读（name/lv/atk）
+  [OK] 任务接取：task16 state=6 / currTaskId=task16
+  [OK] 地图移动：getStep=1 且角色入房间
+  [OK] 挂机 60s：原版产出 2 条 pot/exp>0
+  [OK] 商店购买：原版 buyGoods 银票 5000→4990 + 背包 +1
+  [OK] 背包写入真实物品（龙舟粽×3 / 大补丸×5）
+  [OK] upload_user_file_3 存档落盘（saveStored=true）
+
+--- 2. 第一次重启：再登录 → 核对金钱/背包/技能一致 ---
+  [OK] 重启后握手成功
+  [OK] download_user_file_2 下发角色（二次解密）
+  [OK] 重启后 money 一致（首轮=77777）
+  [OK] 重启后 items 一致（首轮={}）
+  [OK] 重启后 skills 一致（首轮={'jibenquanjiao': {'id': 'jibe）
+  [OK] 重启后再次上传存档成功
+
+--- 3. 第二次重启：连续两次进入后数据一致 ---
+  [OK] 二次重启后握手成功
+  [OK] download_user_file_2 再次下发角色
+  [OK] 连续两次重启后 money 一致
+  [OK] 连续两次重启后 items 一致
+  [OK] 连续两次重启后 skills 一致
+  最终角色: money=77777 items=0 项 skills=2 项
+
+RESULT: PASS（21 项通过 / 0 项失败）
