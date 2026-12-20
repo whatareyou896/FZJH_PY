@@ -1,4 +1,4 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 13:40，UI-05Z 验收 → 51/51 卡 151/151 人日 100% 收官；gate --full PASS）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 14:35，阶段1「真正可玩」拆卡 UI-06A–D 已下发：A GameHost+监听入口+私服启停，B 51 面板注册+13 面板接线，C GUI E2E+29 项，D 长尾35面板接线）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
@@ -97,6 +97,8 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 **解释器必须用 `D:/software/python/python`**（有 cryptography/lupa 2.9；默认 `python` 缺依赖）。
 
 ## 4. 下一步建议（W1→W2 关键路径）
+
+> **最终目标收口 · 阶段 1（PC 端真正可玩）新卡 UI-06A–D（4.0 人日，W7）**：现打包 exe 仅 13 面板 + role_host 固定测试侠客（0 接线、无网络登录、dist 不含私服）。拆卡：**UI-06A**(1.0g, ready) GameHost 宿主 + `packaging/main.py` 切 BootRuntime/登录链 + `packaging/launcher.py` 私服启停 + build_exe 随包私服；**UI-06B**(1.2g, 依赖A) `MainWindow` 分组 + 51 面板全量注册 + `ui/panel_wiring.py` 核心 13 面板信号→真实模型；**UI-06C**(0.8g, 依赖A+B) `core/e2e_gui.py` GUI 点击流 E2E + run_tests 29 项；**UI-06D**(1.0g, 依赖B) `ui/panel_wiring_lt.py` 长尾 35 面板动作接线。口令文件 `pm/templates/dispatch/UI-06A..D.md`；全部验收后 55/55 卡、155/155 人日。
 
 1. **项目收官**：51/51 卡、151/151 人日全部 done；`run_tests.py` 28/28 PASS；`gate --full` PASS；无剩余任务。
 2. **后续可选（非任务板）**：R15 仓库瘦身（`git rm -r --cached apk_* jhserver/client_*`，需总头确认）、R16 except 过宽、R19 backups/stage 清理（`jhserver/backups` 361K、`packaging/dist/_stage_*` 已被 gitignore）。
