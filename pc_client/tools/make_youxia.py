@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
 """从原版战斗录屏抠出黄色武人的动作帧 → assets/fight/xiaoren/
 
-源：tupian/Screenrecording_20261220_211109_com.xhtt.app.fzjh.mp4（原版竖屏战斗录屏）
-方法：ffmpeg 抽帧（crop 720:400:0:230, fps=30）→ 按连通域黄色阈值抠出小人 → 2x 预放大
+源：tupian/zhoudoulupin.mp4（原版战斗录屏，720x1560 @29fps，crop 720:480:0:230, fps=30）
+方法：ffmpeg 抽帧 → 按 bbox 裁切 → 黄色阈值抠图（统一原版亮黄 #f2e21b）→ 2x 预放大
 
-产物（颜色统一原版亮黄 #f2e21b，alpha 由黄色饱和度生成抗锯齿边）：
-  idle_r.png    我方待机（面右）       帧 24  bbox(258,325,307,393)
-  idle_l.png    敌方待机（面左）       帧 24  bbox(597,312,657,395)
-  run_r1/2.png  我方跑动 2 帧（面右）  帧 32/38
-  run_l1/2.png  敌方跑动（镜像）
-  attack_r.png  我方突刺（面右）       帧 112 bbox(201,327,286,393)
-  attack_l.png  敌方突刺（镜像）
-  hit_l.png     受击后仰（面左）       帧 0   bbox(588,323,644,393)
+产物：
+  idle_r.png    我方待机（面右）        帧 0   bbox(179,324,224,387)
+  idle_l.png    敌方待机（面左）        帧 0   bbox(514,326,565,394)
+  run_r1..4.png 我方奔跑 4 帧（面右）   帧 13/15/17/19
+  run_l1..4.png 敌方奔跑 4 帧（镜像）
+  attack_r.png  我方推掌（主攻击帧）    帧 44  bbox(484,324,557,392)
+  attack2_r.png 我方起手（次攻击帧）    帧 22  bbox(438,339,500,393)
+  attack_l / attack2_l  敌方（镜像）
+  hit_l.png     受击后仰（面左）        帧 44  bbox(581,336,613,392)
   hit_r.png     受击后仰（镜像）
-  down.png      倒地                  帧 0   bbox(519,364,573,395)
+  down.png      倒地（保留自上一条录屏 Screenrecording_*.mp4，不覆盖）
 
 用法：D:/software/python/python pc_client/tools/make_youxia.py [--ffmpeg <path>]
 """
@@ -29,23 +30,25 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 PC = os.path.dirname(HERE)
 ROOT = os.path.dirname(PC)
-SRC = os.path.join(ROOT, 'tupian', 'Screenrecording_20261220_211109_com.xhtt.app.fzjh.mp4')
+SRC = os.path.join(ROOT, 'tupian', 'zhoudoulupin.mp4')
 OUT = os.path.join(PC, 'assets', 'fight', 'xiaoren')
 
-# (输出名, 帧号(0-based), bbox(x0,y0,x1,y1)，crop 后坐标系)
+# (输出名, 帧号(0-based), bbox(x0,y0,x1,y1)) —— 帧为 crop=720:480:0:230 后的局部坐标
 SPEC = [
-    ('idle_r.png', 24, (258, 325, 307, 393)),
-    ('idle_l.png', 24, (597, 312, 657, 395)),
-    ('run_r1.png', 32, (404, 317, 459, 378)),
-    ('run_r2.png', 38, (540, 326, 594, 387)),
-    ('attack_r.png', 112, (201, 327, 286, 393)),
-    ('hit_l.png', 0, (588, 323, 644, 393)),
-    ('down.png', 0, (519, 364, 573, 395)),
+    ('idle_r.png', 0, (179, 324, 224, 387)),
+    ('idle_l.png', 0, (514, 326, 565, 394)),
+    ('run_r1.png', 13, (186, 325, 235, 393)),
+    ('run_r2.png', 15, (327, 317, 383, 379)),
+    ('run_r3.png', 17, (444, 293, 497, 355)),
+    ('run_r4.png', 19, (459, 324, 515, 385)),
+    ('attack_r.png', 44, (484, 324, 557, 392)),
+    ('attack2_r.png', 22, (438, 339, 500, 393)),
+    ('hit_l.png', 44, (581, 336, 613, 392)),
 ]
 MIRROR = [
-    ('run_r1.png', 'run_l1.png'),
-    ('run_r2.png', 'run_l2.png'),
-    ('attack_r.png', 'attack_l.png'),
+    ('run_r1.png', 'run_l1.png'), ('run_r2.png', 'run_l2.png'),
+    ('run_r3.png', 'run_l3.png'), ('run_r4.png', 'run_l4.png'),
+    ('attack_r.png', 'attack_l.png'), ('attack2_r.png', 'attack2_l.png'),
     ('hit_l.png', 'hit_r.png'),
 ]
 PAD = 2
@@ -97,6 +100,17 @@ def cut_yellow(im, bbox):
     return Image.fromarray(rgba, 'RGBA')
 
 
+def foot_anchor(img):
+    """脚底锚点：底部 20% 行黄色像素 x 范围中点 / 宽。"""
+    a = np.asarray(img)[:, :, 3] > 40
+    h, w = a.shape
+    bot = a[int(h * 0.80):, :]
+    xs = np.where(bot.any(axis=0))[0]
+    if not len(xs):
+        return 0.5
+    return float((xs.min() + xs.max()) / 2.0 / w)
+
+
 def main():
     if not os.path.isfile(SRC):
         print('录屏不存在:', SRC)
@@ -109,7 +123,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix='fzjh_xr_')
     try:
         subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-i', SRC,
-                        '-vf', 'crop=720:400:0:230,fps=30', '-q:v', '4',
+                        '-vf', 'crop=720:480:0:230,fps=30', '-q:v', '4',
                         os.path.join(tmp, 'f_%04d.jpg'), '-y'], check=True)
         os.makedirs(OUT, exist_ok=True)
         for name, frame, bbox in SPEC:
@@ -117,25 +131,26 @@ def main():
             img = cut_yellow(im, bbox)
             img = img.resize((img.width * SCALE, img.height * SCALE), Image.LANCZOS)
             img.save(os.path.join(OUT, name))
-            print('saved', name, img.size)
+            print('saved %-13s %-10s anchor=%.2f' % (name, '%dx%d' % img.size, foot_anchor(img)))
         for src_name, dst_name in MIRROR:
             img = Image.open(os.path.join(OUT, src_name)).transpose(Image.FLIP_LEFT_RIGHT)
             img.save(os.path.join(OUT, dst_name))
-            print('saved', dst_name, img.size)
-        # 拼一张预览
+            print('saved %-13s %-10s anchor=%.2f' % (dst_name, '%dx%d' % img.size, foot_anchor(img)))
+        # 预览拼图
         names = [s[0] for s in SPEC] + [m[1] for m in MIRROR]
         tiles = [Image.open(os.path.join(OUT, n)) for n in names]
-        hh = 180
+        hh = 170
         scaled = [t.resize((max(1, int(t.width * hh / t.height)), hh), Image.LANCZOS)
                   for t in tiles]
-        W = sum(s.width for s in scaled) + 16 * (len(scaled) + 1)
-        sheet = Image.new('RGB', (W, hh + 44), (18, 18, 18))
+        cols = 8
+        rows = (len(scaled) + cols - 1) // cols
+        W = cols * 200
+        sheet = Image.new('RGB', (W, rows * (hh + 34)), (18, 18, 18))
         d = ImageDraw.Draw(sheet)
-        x = 16
-        for n, s in zip(names, scaled):
-            sheet.paste(s, (x, 32), s)
-            d.text((x, 8), n[:-4], fill=(255, 200, 120))
-            x += s.width + 16
+        for i, (n, s) in enumerate(zip(names, scaled)):
+            cx, cy = (i % cols) * 200 + 10, (i // cols) * (hh + 34) + 24
+            sheet.paste(s, (cx, cy), s)
+            d.text((cx, cy - 18), n[:-4], fill=(255, 200, 120))
         sheet.save(os.path.join(OUT, '_preview.png'))
         print('preview ->', os.path.join(OUT, '_preview.png'))
     finally:

@@ -239,8 +239,11 @@ class YuBar(QWidget):
                  text_px=14, show_text=True, fmt='%d/%d', radius=0):
         super().__init__(parent)
         self._color = QColor(color)
-        self._cur = 0.0
+        self._cur = 0.0            # 目标值
         self._max = 1.0
+        self._disp = 0.0           # 显示值（平滑过渡，tick_value 驱动）
+        self._disp_max = 1.0
+        self._inited = False
         self._px = text_px
         self._show = show_text
         self._fmt = fmt
@@ -250,13 +253,40 @@ class YuBar(QWidget):
     def set_value(self, cur, mx):
         self._cur = float(cur or 0)
         self._max = max(1.0, float(mx or 0))
+        if not self._inited:
+            self._disp = self._cur
+            self._disp_max = self._max
+            self._inited = True
+        self.update()
+
+    def tick_value(self, dt):
+        """把显示值向目标值平滑逼近（dt 秒）。"""
+        if dt and dt > 0:
+            k = min(1.0, dt * 14.0)
+            moved = False
+            if abs(self._disp - self._cur) > 0.05:
+                self._disp += (self._cur - self._disp) * k
+                moved = True
+            else:
+                self._disp = self._cur
+            if abs(self._disp_max - self._max) > 0.05:
+                self._disp_max += (self._max - self._disp_max) * k
+                moved = True
+            else:
+                self._disp_max = self._max
+            if moved:
+                self.update()
+
+    def snap(self):
+        self._disp = self._cur
+        self._disp_max = self._max
         self.update()
 
     def paintEvent(self, e):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         r = self.rect().adjusted(0, 0, -1, -1)
-        pct = max(0.0, min(1.0, self._cur / self._max))
+        pct = max(0.0, min(1.0, self._disp / max(1.0, self._disp_max)))
         p.fillRect(r, QColor('#151515'))
         if pct > 0:
             fw = int(round((r.width() - 2) * pct))
@@ -269,7 +299,7 @@ class YuBar(QWidget):
         p.setPen(QPen(QColor('#6b6b6b'), 1))
         p.drawRect(r)
         if self._show:
-            txt = self._fmt % (int(round(self._cur)), int(round(self._max)))
+            txt = self._fmt % (int(round(self._disp)), int(round(self._disp_max)))
             draw_outline_text(p, self.rect(), txt, px=self._px, color='#ffffff',
                               outline='#000000', outline_w=3, family='Microsoft YaHei')
 
