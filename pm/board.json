@@ -1466,11 +1466,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_a_cultivation.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1505,11 +1501,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_b_homeland.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1544,11 +1536,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_c_pvp.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1585,11 +1573,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_d_challenge.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1625,11 +1609,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_e_collection.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1665,11 +1645,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_f_economy.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1705,11 +1681,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_g_misc.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1742,11 +1714,7 @@
       "verify": "D:/software/python/python pc_client/probes/ui/lt_h_sweep.py",
       "state": "todo",
       "owner": null,
-      "blocked": {
-        "reason": "已拆卡：等 M3 里程碑后由总头 unblock",
-        "at": "2026-12-20 11:25",
-        "by": "lead"
-      },
+      "blocked": null,
       "claimed_at": null,
       "submitted_at": null,
       "closed_at": null,
@@ -1799,5 +1767,5 @@
       "verified": null
     }
   ],
-  "updated": "2026-12-20 11:28"
+  "updated": "2026-12-20 11:24"
 }
