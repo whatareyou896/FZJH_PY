@@ -1,18 +1,25 @@
 # -*- coding: utf-8 -*-
-"""mud/fight_view.py —— 原版风格战斗画面（对齐 tupian/duizhan*.png）
+"""mud/fight_view.py —— 原版风格战斗画面（PC 自适应版 + 移动打击动画）
 
-数据全部来自原版 FightSystem（fight.py 的 frames_data / event_log）：
-  · 逐帧气血/内力 → 顶部左右红条/黄条（白字数值）
-  · event_log 的 jump/back → 黄色武人出招/回位（贴图抠自原版截图）
-  · event_log 的 msg（原版打印文字，带 RED/HIY 颜色标记）→ 下方战报逐条滚动
-  · 战报与飘字/血条全部来自真实战斗数据，不是简化公式动画
+数据来自原版 FightSystem（fight.py 的 frames_data / event_log）：
+  · 逐帧气血/内力 → 顶部左右红条/黄条
+  · event_log 的 jump/back → 我方/敌方在场地内冲刺接敌、攻击、退回原位
+  · 逐帧气血下降 → 受击后仰 + 人形红闪 + 伤害飘字
+  · event_log 的 msg（原版打印文字带 RED/HIY 颜色标记）→ 下方战报逐条滚动
 
-界面结构（竖屏 560x900）：
-  顶部：我方名字 + 气血条 + 内力条  ｜  敌方名字 + 气血条 + 内力条
-  中部：水墨场景 + 地面 + 黄色武人剪影 + 受击红闪 + 飘字
-  下部：战报（宋体、原版配色）
-  底部：加速 / 跳过 / 退出（黄绿原版按钮）
-  结束：全窗遮罩 "胜利 / 败北 + 你战胜了XX +（点击下方按钮退出战斗）"
+武人动作帧素材来自原版战斗录屏（tupian/Screenrecording_*.mp4，见 tools/make_youxia.py）：
+  idle_r / idle_l      待机（我方朝右 / 敌方朝左）
+  run_r1/2 / run_l1/2  移动（2 帧循环）
+  attack_r / attack_l  突刺
+  hit_l / hit_r        受击后仰
+  down                 倒地
+
+布局为 PC 窗口自适应（默认 1120x760，可自由缩放）：
+  顶部 HUD：左右各一（名字 + 气血条 + 内力条）
+  中部舞台：水墨场景 + 地面 + 武人动画
+  下部战报：宋体多色
+  底部按钮：加速 / 跳过 / 退出（黄绿原版按钮）
+  结束遮罩：胜利 / 败北 / 平局 / 脱身
 """
 from __future__ import annotations
 
@@ -20,7 +27,7 @@ import os
 import sys
 
 from PyQt5.QtCore import Qt, QRect, QRectF, QTimer, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen, QPixmap
+from PyQt5.QtGui import QColor, QLinearGradient, QPainter, QPixmap
 from PyQt5.QtWidgets import (QHBoxLayout, QLabel, QTextEdit, QVBoxLayout,
                              QWidget)
 
@@ -39,6 +46,15 @@ SCENE_MAP = {
     '山道': 'shandao.png',
 }
 
+# 贴图脚底锚点（相对贴图宽度比例，tools/make_youxia.py 产出时按底部 20% 像素统计）
+SPRITE_ANCHOR = {
+    'idle_r.png': 0.49, 'idle_l.png': 0.42,
+    'run_r1.png': 0.37, 'run_r2.png': 0.38, 'run_l1.png': 0.62, 'run_l2.png': 0.61,
+    'attack_r.png': 0.68, 'attack_l.png': 0.31,
+    'hit_l.png': 0.47, 'hit_r.png': 0.52, 'down.png': 0.50,
+}
+REF_H = 156.0            # 统一缩放基准（2x 贴图参考高度）
+
 
 def _scene_pixmap(name='城镇室外'):
     p = os.path.join(SCENE_DIR, SCENE_MAP.get(name, 'default.png'))
@@ -48,24 +64,25 @@ def _scene_pixmap(name='城镇室外'):
 
 
 class FighterHud(QWidget):
-    """战斗顶部单侧状态：名字 + 气血条 + 内力条。"""
+    """战斗顶部单侧状态：名字 + 气血条 + 内力条（宽度自适应）。"""
 
     def __init__(self, side='left', parent=None):
         super().__init__(parent)
         self.side = side
-        self.setFixedSize(252, 82)
+        self.setMinimumWidth(200)
+        self.setFixedHeight(78)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(3)
+        lay.setSpacing(4)
         self.name_lbl = QLabel('', self)
         self.name_lbl.setFixedHeight(24)
         self.name_lbl.setAlignment(Qt.AlignLeft if side == 'left' else Qt.AlignRight)
-        self.name_lbl.setStyleSheet('color:#f2f2f2; font-family:"SimSun"; font-size:17px; '
+        self.name_lbl.setStyleSheet('color:#f2f2f2; font-family:"SimSun"; font-size:18px; '
                                     'font-weight:bold; background:transparent;')
         lay.addWidget(self.name_lbl)
-        self.qi = YuBar('#c22318', height=20, text_px=14, parent=self)
+        self.qi = YuBar('#c22318', height=22, text_px=15, parent=self)
         lay.addWidget(self.qi)
-        self.neili = YuBar('#d9c21c', height=9, show_text=False, parent=self)
+        self.neili = YuBar('#d9c21c', height=10, show_text=False, parent=self)
         lay.addWidget(self.neili)
 
     def set_name(self, name):
@@ -77,82 +94,138 @@ class FighterHud(QWidget):
 
 
 class Arena(QWidget):
-    """战斗演出画布：背景 + 地面 + 黄色武人 + 受击红闪 + 伤害飘字。"""
+    """战斗演出舞台：背景 + 地面 + 武人移动/攻击/受击/倒地 + 伤害飘字。"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setMinimumHeight(360)
+        self.setMinimumHeight(300)
         self.bg = QPixmap()
-        self.poses = {'L': 'stand', 'R': 'stand'}
-        self.off = {'L': 0.0, 'R': 0.0}       # 前冲 0..1
-        self.lunge = {'L': 0.0, 'R': 0.0}     # 前冲目标
-        self.hit = {'L': 0, 'R': 0}           # 受击剩余帧（抖动/红闪）
-        self.floats = []                      # [{'text','side','age','life'}]
+        self.home = {'L': 0.20, 'R': 0.80}          # 站位比例（左右拉开）
+        self.x = dict(self.home)                    # 当前 x 比例
+        self.target = dict(self.home)               # 移动目标 x 比例
+        self.state = {'L': 'idle', 'R': 'idle'}     # idle / run / attack / hit / down
+        self._ret_attack = {'L': False, 'R': False}
+        self.hit_t = {'L': 0, 'R': 0}
+        self.anim_t = {'L': 0, 'R': 0}
+        self.floats = []                            # [{'text','side','age','life'}]
+        self._scale = 1.0
+        self._h_fig = 150
+        self._foot = 0
 
+    # ---------- 外部事件（由 FightWindow 按 event_log 驱动） ----------
     def set_scene(self, name):
         self.bg = _scene_pixmap(name)
 
-    def set_pose(self, side, pose):
-        self.poses[side] = pose
+    def _gap_ratio(self):
+        return max(0.07, min(0.20, 130.0 * self._scale / max(1, self.width())))
+
+    def on_jump(self, side):
+        """出招：冲向对手身前。"""
+        if self.state[side] == 'down':
+            return
+        gap = self._gap_ratio()
+        if side == 'L':
+            self.target['L'] = self.x['R'] - gap
+        else:
+            self.target['R'] = self.x['L'] + gap
+        self.target[side] = max(0.08, min(0.92, self.target[side]))
+        self.state[side] = 'run'
+        self._ret_attack[side] = True
+
+    def on_back(self, side):
+        """收招：回原位。"""
+        if self.state[side] == 'down':
+            return
+        self.target[side] = self.home[side]
+        self.state[side] = 'run'
+        self._ret_attack[side] = False
 
     def on_hit(self, side, dmg):
-        self.hit[side] = 5
-        self.floats.append({'text': '-%d' % int(dmg), 'side': side, 'age': 0, 'life': 22})
+        if dmg <= 0:
+            return
+        self.floats.append({'text': '-%d' % int(round(dmg)), 'side': side,
+                            'age': 0, 'life': 22})
+        if self.state[side] != 'down':
+            self.state[side] = 'hit'
+            self.hit_t[side] = 5
+
+    def on_down(self, side):
+        self.state[side] = 'down'
+        self.target[side] = self.x[side]
+        self._ret_attack[side] = False
 
     def tick_anim(self):
         for s in ('L', 'R'):
-            self.off[s] += (self.lunge[s] - self.off[s]) * 0.45
-            if self.hit[s] > 0:
-                self.hit[s] -= 1
+            self.anim_t[s] += 1
+            st = self.state[s]
+            if st == 'run':
+                dx = self.target[s] - self.x[s]
+                self.x[s] += dx * 0.55
+                if abs(dx) < 0.012:
+                    self.x[s] = self.target[s]
+                    self.state[s] = 'attack' if self._ret_attack[s] else 'idle'
+            elif st == 'hit':
+                self.hit_t[s] -= 1
+                if self.hit_t[s] <= 0:
+                    self.state[s] = 'idle'
         for f in self.floats:
             f['age'] += 1
         self.floats = [f for f in self.floats if f['age'] < f['life']]
 
+    # ---------- 几何 ----------
     def _geom(self):
         W, H = max(1, self.width()), max(1, self.height())
-        return W, H, int(H * 0.70)
-
-    def _fighter_rect(self, side):
-        W, H, foot = self._geom()
-        pm = xiaoren_pix(self._pix_name(side))
-        h = int(H * 0.205)
-        if pm.isNull():
-            return QRect(0, 0, 0, 0)
-        w = max(1, int(pm.width() * h / float(pm.height())))
-        cx = W * (0.26 if side == 'L' else 0.74)
-        cx += (self.off[side] if side == 'L' else -self.off[side]) * W * 0.12
-        if self.hit[side] > 0:
-            cx += 4 if self.hit[side] % 2 else -4
-        top = foot - h
-        return QRect(int(cx - w / 2), int(top), w, int(h))
+        h_fig = max(96.0, min(240.0, H * 0.34))
+        scale = h_fig / REF_H
+        foot = int(H * 0.64)
+        return W, H, h_fig, scale, foot
 
     def _pix_name(self, side):
-        pose = self.poses[side]
-        if pose == 'down':
-            return 'down_l.png' if side == 'R' else 'down_l.png'
+        st = self.state[side]
         suffix = 'r' if side == 'L' else 'l'
-        if pose == 'attack':
+        if st == 'down':
+            return 'down.png'
+        if st == 'hit':
+            return 'hit_%s.png' % suffix
+        if st == 'attack':
             return 'attack_%s.png' % suffix
-        return 'stand_%s.png' % suffix
+        if st == 'run':
+            f = 1 + (self.anim_t[side] // 3) % 2
+            return 'run_%s%d.png' % (suffix, f)
+        return 'idle_%s.png' % suffix
+
+    def _sprite_rect(self, side, name, scale, foot):
+        pm = xiaoren_pix(name)
+        if pm.isNull():
+            return QRect(), pm
+        w = int(pm.width() * scale)
+        h = int(pm.height() * scale)
+        x_px = self.x[side] * self.width()
+        if self.state[side] == 'hit':
+            x_px += 4 if self.hit_t[side] % 2 else -4
+        anchor = SPRITE_ANCHOR.get(name, 0.5)
+        left = int(x_px - w * anchor)
+        top = int(foot - h)
+        return QRect(left, top, w, h), pm
 
     def paintEvent(self, e):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         p.setRenderHint(QPainter.SmoothPixmapTransform, True)
-        W, H, foot = self._geom()
+        W, H, h_fig, scale, foot = self._geom()
+        self._scale, self._h_fig, self._foot = scale, h_fig, foot
         p.fillRect(self.rect(), QColor('#040404'))
 
-        # 背景场景图：宽度铺满，底部灰地落在角色脚下，上下渐隐入黑
+        # 背景场景图：宽度铺满、底边过脚底，上下渐隐融黑
         if not self.bg.isNull():
             tw = W
             th = max(1, int(round(self.bg.height() * tw / float(self.bg.width()))))
             img = self.bg.scaled(tw, th, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
-            y0 = int(foot - th * 0.72)
-            p.setOpacity(0.92)
+            y0 = int(foot - th * 0.70)
+            p.setOpacity(0.90)
             p.drawPixmap(0, y0, img)
             p.setOpacity(1.0)
-            # 上下黑边渐变融入
-            fade = 54
+            fade = max(24, min(64, th // 5))
             g = QLinearGradient(0, y0, 0, y0 + fade)
             g.setColorAt(0.0, QColor(4, 4, 4, 255))
             g.setColorAt(1.0, QColor(4, 4, 4, 0))
@@ -161,51 +234,54 @@ class Arena(QWidget):
             g2.setColorAt(0.0, QColor(4, 4, 4, 0))
             g2.setColorAt(1.0, QColor(4, 4, 4, 255))
             p.fillRect(QRect(0, y0 + th - fade, W, fade), g2)
+        else:
+            p.fillRect(QRect(0, foot - 34, W, 68), QColor(48, 50, 54))
 
-        # 角色（后画敌方/我方，红闪用半透明剪影叠加）
-        for side in ('L', 'R'):
-            self._draw_fighter(p, side)
+        # 角色（按 x 排序，靠近的显示在上层）
+        order = sorted(('L', 'R'), key=lambda s: self.x[s])
+        for side in order:
+            self._draw_fighter(p, side, scale, foot)
 
         # 飘字
         for f in self.floats:
             side = f['side']
-            fr = self._fighter_rect(side)
-            if fr.isNull():
-                continue
             k = f['age'] / float(f['life'])
-            alpha = max(0, int(255 * (1.0 - k)))
-            y = fr.top() - 6 - int(f['age'] * 1.4)
+            alpha = max(0.0, 1.0 - k)
+            x_px = self.x[side] * W
+            y = int(foot - h_fig - 8 - int(f['age'] * 1.5 * max(0.8, scale)))
             p.save()
-            p.setOpacity(alpha / 255.0)
-            txt_rect = QRect(fr.center().x() - 70, y - 20, 140, 30)
-            draw_outline_text(p, txt_rect, f['text'], px=22, color='#ff5a3c',
-                              outline='#200000', outline_w=4, family='Microsoft YaHei')
+            p.setOpacity(alpha)
+            tr = QRect(int(x_px - 80 * scale), y - int(28 * scale),
+                       int(160 * scale), int(34 * scale))
+            draw_outline_text(p, tr, f['text'], px=max(20, int(26 * scale)),
+                              color='#ff5a3c', outline='#1c0000', outline_w=4.5,
+                              family='Microsoft YaHei')
             p.restore()
 
-    def _draw_fighter(self, p, side):
-        fr = self._fighter_rect(side)
-        if fr.isNull():
+    def _draw_fighter(self, p, side, scale, foot):
+        name = self._pix_name(side)
+        fr, pm = self._sprite_rect(side, name, scale, foot)
+        if pm.isNull():
             return
-        pm = xiaoren_pix(self._pix_name(side))
-        if side == 'R' and self.poses[side] == 'down':
-            pass  # down_l 本身朝左
-        # 脚下椭圆阴影
-        W, H, foot = self._geom()
+        # 脚下阴影（用 idle 宽度做基准）
+        idle = xiaoren_pix('idle_r.png' if side == 'L' else 'idle_l.png')
+        iw = (idle.width() if not idle.isNull() else 100) * scale
+        cx = self.x[side] * self.width()
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(0, 0, 0, 150))
-        p.drawEllipse(QRectF(fr.center().x() - fr.width() * 0.42, foot - 7,
-                             fr.width() * 0.84, 13))
+        p.drawEllipse(QRectF(cx - iw * 0.42, foot - 8 * scale, iw * 0.84, 14 * scale))
+        # 贴图缩放绘制
         img = pm.scaled(fr.width(), fr.height(), Qt.IgnoreAspectRatio,
                         Qt.SmoothTransformation)
         p.drawPixmap(fr.topLeft(), img)
-        # 受击红闪（按剪影形状染红，不是方块）
-        if self.hit[side] > 0:
+        # 受击人形红闪
+        if self.state[side] == 'hit' and self.hit_t[side] > 0:
             red = QPixmap(img.size())
             red.fill(Qt.transparent)
             rp = QPainter(red)
             rp.drawPixmap(0, 0, img)
             rp.setCompositionMode(QPainter.CompositionMode_SourceIn)
-            rp.fillRect(red.rect(), QColor(255, 72, 40, 230))
+            rp.fillRect(red.rect(), QColor(255, 72, 40, 235))
             rp.end()
             p.setOpacity(0.85)
             p.drawPixmap(fr.topLeft(), red)
@@ -227,7 +303,9 @@ class ResultOverlay(QWidget):
         self.title = title
         self.sub = sub
         self.tip = tip
-        self.setGeometry(self.parentWidget().rect())
+        pw = self.parentWidget()
+        # 遮罩不盖底部按钮栏（原版结算时按钮依然可点）
+        self.setGeometry(0, 0, pw.width(), max(0, pw.height() - 84))
         self.show()
         self.raise_()
         self.update()
@@ -236,29 +314,29 @@ class ResultOverlay(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         W, H = self.width(), self.height()
-        p.fillRect(self.rect(), QColor(0, 0, 0, 206))
-        cy = int(H * 0.50)
+        p.fillRect(self.rect(), QColor(0, 0, 0, 200))
+        cy = int(H * 0.46)
         if self.title:
-            draw_outline_text(p, QRect(0, cy - 56, W, 76), self.title, px=52,
+            draw_outline_text(p, QRect(0, cy - 60, W, 84), self.title, px=54,
                               color='#f3f3f3', outline='#000000', outline_w=5,
                               family='SimSun')
         if self.sub:
-            draw_outline_text(p, QRect(0, cy + 24, W, 30), self.sub, px=19,
+            draw_outline_text(p, QRect(0, cy + 26, W, 32), self.sub, px=20,
                               color='#e7e7e7', outline='#000000', outline_w=2.5,
                               family='SimSun')
         if self.tip:
-            draw_outline_text(p, QRect(0, cy + 62, W, 26), self.tip, px=15,
+            draw_outline_text(p, QRect(0, cy + 66, W, 26), self.tip, px=15,
                               color='#9a9a9a', outline='#000000', outline_w=2,
                               family='SimSun')
 
 
 class FightWindow(QWidget):
-    """战斗画面主窗口：QTimer 推进原版战斗逐帧数据。"""
+    """战斗画面主窗口：QTimer 推进原版战斗数据 + 移动打击动画。"""
 
     finished = pyqtSignal(dict)
 
-    TICK_MS = 30        # 每 tick 毫秒
-    STEP = 3            # 每 tick 推进逻辑帧（把原版 185s 的战斗压缩到 ~18s）
+    TICK_MS = 33        # 每 tick 毫秒（≈30fps 的动画节奏）
+    STEP = 2            # 每 tick 推进逻辑帧（1851 帧 ≈ 30s，可加速/跳过）
 
     def __init__(self, fight_result, scene='城镇室外', player_name='', parent=None):
         super().__init__(parent)
@@ -273,8 +351,8 @@ class FightWindow(QWidget):
         self.speed = 1
         self._finished = False
         self._prev_qi = {}
-        self.resize(560, 900)
-        self.setMinimumSize(520, 820)
+        self.resize(1120, 760)
+        self.setMinimumSize(760, 560)
         self.setWindowTitle('仿江湖 · 战斗')
         self.setStyleSheet('FightWindow { background:#050505; }')
 
@@ -282,20 +360,19 @@ class FightWindow(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # 顶部 HUD
+        # 顶部 HUD（左右各占一半，自适应宽度）
         top = QWidget(self)
         top.setStyleSheet('background:#050505;')
         tl = QHBoxLayout(top)
-        tl.setContentsMargins(16, 10, 16, 2)
-        tl.setSpacing(0)
+        tl.setContentsMargins(28, 12, 28, 4)
+        tl.setSpacing(32)
         self.hud_l = FighterHud('left', top)
         self.hud_r = FighterHud('right', top)
-        tl.addWidget(self.hud_l, 0, Qt.AlignTop)
-        tl.addStretch(1)
-        tl.addWidget(self.hud_r, 0, Qt.AlignTop)
+        tl.addWidget(self.hud_l, 1)
+        tl.addWidget(self.hud_r, 1)
         root.addWidget(top)
 
-        # 演出画布
+        # 舞台
         self.arena = Arena(self)
         self.arena.set_scene(scene or '城镇室外')
         root.addWidget(self.arena, 1)
@@ -303,28 +380,28 @@ class FightWindow(QWidget):
         # 战报
         self.report = QTextEdit(self)
         self.report.setReadOnly(True)
-        self.report.setFixedHeight(152)
-        self.report.setFont(QFont('SimSun', 11))
+        self.report.setFixedHeight(168)
         self.report.setStyleSheet(
             'QTextEdit{background:#070707; color:#b9b9b9; border:none;'
-            ' border-top:1px solid #2a2a2a; padding:6px 16px 4px 16px;}'
+            ' border-top:1px solid #2a2a2a; padding:8px 28px 6px 28px;'
+            ' font-family:"SimSun"; font-size:15px;}'
             'QScrollBar:vertical{background:#0a0a0a; width:6px;}'
             'QScrollBar::handle:vertical{background:#333; border-radius:3px;}')
         root.addWidget(self.report)
 
-        # 底部按钮（原版黄绿按钮）
+        # 底部按钮
         bar = QWidget(self)
         bar.setFixedHeight(78)
         bar.setStyleSheet('background:#050505;')
         bl = QHBoxLayout(bar)
-        bl.setContentsMargins(22, 8, 22, 14)
-        bl.setSpacing(16)
+        bl.setContentsMargins(28, 8, 28, 14)
+        bl.setSpacing(18)
         self.btn_speed = YuButton('加速 1x', bar, px=16, height=52)
         self.btn_skip = YuButton('跳过', bar, px=16, height=52)
         self.btn_close = YuButton('退出', bar, px=16, height=52)
         bl.addStretch(1)
         for b in (self.btn_speed, self.btn_skip, self.btn_close):
-            b.setFixedWidth(148)
+            b.setFixedWidth(170)
             bl.addWidget(b)
         bl.addStretch(1)
         self.btn_speed.clicked.connect(self.toggle_speed)
@@ -332,14 +409,12 @@ class FightWindow(QWidget):
         self.btn_close.clicked.connect(self.close)
         root.addWidget(bar)
 
-        # 结果遮罩
         self.result_overlay = ResultOverlay(self)
         self.result_text = self.result_overlay   # smoke 兼容别名
 
-        # 初始化 HUD（第 1 帧）
+        # 初始 HUD
         p0 = self._players_of(0)
-        left = p0.get('L') or {}
-        right = p0.get('R') or {}
+        left, right = p0.get('L') or {}, p0.get('R') or {}
         self.hud_l.set_name(player_name or left.get('name') or '我')
         self.hud_r.set_name(right.get('name') or self.result_data.get('enemy_name') or '对手')
         if left:
@@ -349,6 +424,12 @@ class FightWindow(QWidget):
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self._tick)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self.report.setFixedHeight(max(120, min(220, int(self.height() * 0.21))))
+        if self.result_overlay.isVisible():
+            self.result_overlay.setGeometry(0, 0, self.width(), max(0, self.height() - 84))
 
     # ---------------- 数据辅助 ----------------
     def _players_of(self, idx):
@@ -380,13 +461,10 @@ class FightWindow(QWidget):
     def toggle_speed(self):
         self.speed = 1 if self.speed >= 3 else self.speed + 1
         self.btn_speed.setText('加速 %dx' % self.speed)
-        if self.timer.isActive():
-            self.timer.start(max(12, self.TICK_MS // self.speed))
 
     def skip(self):
         self.timer.stop()
         if not self._finished:
-            # 把剩余事件全部写出（战报完整）
             while self.ev_i < len(self.events):
                 self._handle_event(self.events[self.ev_i])
                 self.ev_i += 1
@@ -410,7 +488,6 @@ class FightWindow(QWidget):
 
     # ---------------- 每帧应用 ----------------
     def _sync_state(self, snap):
-        # 直接按 id 分派（不做 O(n) 查找）
         pl = {p.get('id'): p for p in (snap.get('players') or [])}
         for side, pid in (('L', self.player_id), ('R', self.enemy_id)):
             p = pl.get(pid)
@@ -423,10 +500,8 @@ class FightWindow(QWidget):
             if prev is not None and qi < prev - 0.5:
                 self.arena.on_hit(side, prev - qi)
             self._prev_qi[side] = qi
-            if qi <= 0 and self.arena.poses[side] != 'down':
-                self.arena.set_pose(side, 'down')
-                self.arena.lunge[side] = 0.0
-        # 事件（帧号 <= 当前帧）
+            if qi <= 0 and self.arena.state[side] != 'down':
+                self.arena.on_down(side)
         cur = int(snap.get('frame', 0))
         while self.ev_i < len(self.events) and self.events[self.ev_i].get('frame', 0) <= cur:
             self._handle_event(self.events[self.ev_i])
@@ -438,20 +513,18 @@ class FightWindow(QWidget):
             self._report_line(ev.get('s', ''))
         elif k == 'jump':
             side = self._side_of(ev.get('id'))
-            if self.arena.poses[side] != 'down':
-                self.arena.set_pose(side, 'attack')
-            self.arena.lunge[side] = 1.0
+            if self.arena.state[side] != 'down':
+                self.arena.on_jump(side)
         elif k == 'back':
             side = self._side_of(ev.get('id'))
-            if self.arena.poses[side] != 'down':
-                self.arena.set_pose(side, 'stand')
-            self.arena.lunge[side] = 0.0
+            if self.arena.state[side] != 'down':
+                self.arena.on_back(side)
 
     def _report_line(self, s):
         if not s:
             return
-        html = ('<div style="font-family:\'SimSun\'; font-size:15px; '
-                'line-height:140%%;">%s</div>' % rich_html(s))
+        html = ('<div style="font-family:SimSun; font-size:15px; '
+                'line-height:145%%;">%s</div>' % rich_html(s))
         self.report.append(html)
         sb = self.report.verticalScrollBar()
         sb.setValue(sb.maximum())
@@ -462,7 +535,6 @@ class FightWindow(QWidget):
             return
         self._finished = True
         self.timer.stop()
-        # 剩余事件补写
         while self.ev_i < len(self.events):
             self._handle_event(self.events[self.ev_i])
             self.ev_i += 1
@@ -495,7 +567,7 @@ def _first_ready_fight():
 
 
 def smoke():
-    """无头自检：用一场原版战斗数据驱动画面，断言帧推进、血条、武人、战报。"""
+    """无头自检：用一场原版战斗数据驱动画面，断言帧推进、血条、武人动画、战报。"""
     os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
     os.environ.setdefault('QT_QPA_FONTDIR', 'C:/Windows/Fonts')
     from PyQt5.QtWidgets import QApplication
@@ -520,20 +592,35 @@ def smoke():
         and any(e['k'] == 'back' for e in r['event_log']))
     chk('事件流含原版打印文字', any(e['k'] == 'msg' for e in r['event_log']))
     chk('背景图加载', not win.arena.bg.isNull())
-    chk('武人剪影加载', not xiaoren_pix('stand_r.png').isNull()
-        and not xiaoren_pix('attack_l.png').isNull())
+    names = ['idle_r.png', 'idle_l.png', 'run_r1.png', 'run_r2.png', 'attack_r.png',
+             'attack_l.png', 'hit_l.png', 'hit_r.png', 'down.png']
+    chk('武人动作帧齐全', all(not xiaoren_pix(n).isNull() for n in names))
     chk('初始血条渲染', win.hud_l.qi._cur > 0 and win.hud_r.qi._cur > 0,
         '%s / %s' % (win.hud_l.qi._cur, win.hud_r.qi._cur))
     chk('双方名字显示', bool(win.hud_l.name_lbl.text()) and bool(win.hud_r.name_lbl.text()),
         '%s vs %s' % (win.hud_l.name_lbl.text(), win.hud_r.name_lbl.text()))
-    # 推几帧，确认飘字/战报真的出现
-    for _ in range(300):
-        if win.pos < len(win.frames):
-            win.pos += 1
-            win._sync_state(win.frames[win.pos - 1])
+    chk('站位拉开（20% / 80%）', abs(win.arena.home['R'] - win.arena.home['L']) >= 0.55,
+        str(win.arena.home))
+    # 推进模拟：确认移动/攻击/受击状态真的出现
+    saw = {'run': False, 'attack': False, 'hit': False, 'float': False}
+    for _ in range(900):
+        if win.pos >= len(win.frames):
+            break
+        win.pos += 1
+        win._sync_state(win.frames[win.pos - 1])
+        win.arena.tick_anim()
+        for s in ('L', 'R'):
+            st = win.arena.state[s]
+            if st in saw:
+                saw[st] = True
+        if win.arena.floats:
+            saw['float'] = True
+    chk('出现移动（冲刺接敌）', saw['run'], str(saw))
+    chk('出现攻击姿态', saw['attack'], str(saw))
+    chk('出现受击姿态', saw['hit'], str(saw))
+    chk('出现伤害飘字', saw['float'], str(len(win.arena.floats)))
+    chk('舞台渲染（含飘字/受击）', not win.arena.grab().toImage().isNull())
     chk('战报逐条出现', win.report.toPlainText().strip() != '', win.report.toPlainText()[:30])
-    chk('受击产生飘字', len(win.arena.floats) > 0 or any(
-        l['k'] == 'msg' for l in r['event_log'][:20]), str(len(win.arena.floats)))
     win.skip()
     chk('跳过到末帧', win.pos == len(win.frames), '%d/%d' % (win.pos, len(win.frames)))
     chk('战报完整（含原版文字）', len(win.report.toPlainText()) > 100,

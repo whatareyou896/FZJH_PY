@@ -282,7 +282,7 @@ def draw_cloud_backdrop(painter, rect, opacity=0.45):
     painter.save()
     painter.setOpacity(opacity)
     pw, ph = pm.width(), pm.height()
-    scale = max(rect.width() / float(pw) * 0.62, 0.5)
+    scale = max(rect.width() / float(pw) * 0.46, 0.45)
     dw, dh = int(pw * scale), int(ph * scale)
     painter.drawPixmap(rect.right() - dw + 40, rect.bottom() - dh + 40, dw, dh, pm)
     painter.restore()
@@ -323,7 +323,7 @@ def smoke():
     chk('颜色标记 NOR 结束', '受到62点气血伤害' in html)
     chk('颜色标记剥离 plain', plain_text('HIY气喘吁吁NOR') == '气喘吁吁')
     chk('武人剪影贴图已加载',
-        not xiaoren_pix('stand_r.png').isNull() and not xiaoren_pix('attack_l.png').isNull())
+        not xiaoren_pix('idle_r.png').isNull() and not xiaoren_pix('attack_l.png').isNull())
     print('\nRESULT: %s（%d/%d）' % ('PASS' if not fail else 'FAIL', ok, ok + len(fail)))
     return 0 if not fail else 1
 

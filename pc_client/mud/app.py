@@ -72,7 +72,7 @@ class Backdrop(QWidget):
     def paintEvent(self, e):
         p = QPainter(self)
         p.fillRect(self.rect(), QColor('#030303'))
-        draw_cloud_backdrop(p, self.rect(), 0.16)
+        draw_cloud_backdrop(p, self.rect(), 0.07)
 
 
 class MapGraph(QWidget):
@@ -82,7 +82,7 @@ class MapGraph(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setFixedHeight(198)
+        self.setMinimumHeight(200)
         self.cur_name = ''
         self.exits = []
         self._cur_rect = QRect()
@@ -101,16 +101,22 @@ class MapGraph(QWidget):
 
     def _relayout(self):
         # 按原版截图：左出口水平向左、右出口水平向右、上出口右上斜、下出口右下斜
+        # 尺寸/间距随控件宽高自适应（PC 宽屏）
         W, H = max(1, self.width()), max(1, self.height())
         cx, cy = W / 2.0, H / 2.0
-        cw, ch, nw, nh = 156, 52, 116, 42
+        cw = max(150, min(224, int(W * 0.21)))
+        ch = 54
+        nw = max(110, min(178, int(W * 0.16)))
+        nh = 44
         self._cur_rect = QRect(int(cx - cw / 2), int(cy - ch / 2), cw, ch)
         self._nb = []
+        gap = max(40, min(150, int(W * 0.07)))
+        dy = max(58, min(96, int(H * 0.30)))
         pos = {
-            'left': (cx - cw / 2 - 42 - nw / 2, cy),
-            'right': (cx + cw / 2 + 42 + nw / 2, cy),
-            'up': (cx + cw / 2 + 56 + nw / 2, cy - 70),
-            'down': (cx + cw / 2 + 56 + nw / 2, cy + 70),
+            'left': (cx - cw / 2 - gap - nw / 2, cy),
+            'right': (cx + cw / 2 + gap + nw / 2, cy),
+            'up': (cx + cw / 2 + gap + nw / 2, cy - dy),
+            'down': (cx + cw / 2 + gap + nw / 2, cy + dy),
         }
         for ex in self.exits:
             d = ex['dir']
@@ -133,7 +139,7 @@ class MapGraph(QWidget):
         p.setBrush(QColor(3, 12, 14))
         p.setPen(QPen(QColor('#2ec9d2'), 1.6))
         p.drawRect(cr)
-        draw_outline_text(p, cr, self.cur_name, px=17, color='#3fd8e0',
+        draw_outline_text(p, cr, self.cur_name, px=(18 if self.width() >= 620 else 17), color='#3fd8e0',
                           outline_w=0, family='SimSun', bold=True)
         # 相邻房间：灰框白字（hover 金色）
         for r, d, name in self._nb:
@@ -141,7 +147,7 @@ class MapGraph(QWidget):
             p.setBrush(QColor(12, 18, 12) if hot else QColor(4, 8, 8))
             p.setPen(QPen(QColor(C_GOLD) if hot else QColor('#8f8f8f'), 1.4))
             p.drawRect(r)
-            draw_outline_text(p, r, name, px=15,
+            draw_outline_text(p, r, name, px=(16 if self.width() >= 620 else 15),
                               color=C_GOLD if hot else '#e6e6e6',
                               outline_w=0, family='SimSun')
 
@@ -191,8 +197,13 @@ class DialogOverlay(Overlay):
     def __init__(self, parent=None):
         super().__init__(parent, dim=228)
         self.dialog = None
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(48, 34, 48, 34)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 24, 0, 24)
+        self.box = QWidget(self)
+        self.box.setMaximumWidth(760)
+        self.box.setStyleSheet('background:transparent;')
+        lay = QVBoxLayout(self.box)
+        lay.setContentsMargins(28, 12, 28, 12)
         lay.setSpacing(14)
 
         self.lbl_title = QLabel('', self)
@@ -212,15 +223,32 @@ class DialogOverlay(Overlay):
         self.btn_lay.setContentsMargins(0, 0, 0, 0)
         self.btn_lay.setSpacing(10)
 
-        lay.addStretch(1)
         lay.addWidget(self.lbl_title)
         lay.addWidget(self.lbl_desc)
         lay.addSpacing(6)
         lay.addWidget(self.btn_box, 0, Qt.AlignHCenter)
-        lay.addStretch(2)
+        outer.addStretch(1)
+        outer.addWidget(self.box, 0, Qt.AlignHCenter)
+        outer.addStretch(2)
+
+    def _fit_width(self):
+        pw = self.parentWidget().width() if self.parentWidget() else self.width()
+        bw = max(360, min(760, pw - 120))
+        self.box.setFixedWidth(bw)
+        lw = bw - 56
+        self.lbl_desc.setFixedWidth(lw)
+        # 富文本 QLabel 的 heightForWidth 在 AlignHCenter 布局里不会自动套用，显式设高
+        h = self.lbl_desc.heightForWidth(lw)
+        if h and h > 0:
+            self.lbl_desc.setFixedHeight(h + 4)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._fit_width()
 
     def show_dialog(self, dlg, lines=None):
         self.dialog = dlg
+        self.setGeometry(self.parentWidget().rect())
         self.lbl_title.setText(dlg.get('name', ''))
         parts = []
         desc = dlg.get('desc') or ''
@@ -233,6 +261,7 @@ class DialogOverlay(Overlay):
             else:
                 parts.append('<span style="color:#7fd6d8">“%s”</span>' % _esc(s))
         self.lbl_desc.setText('<div style="line-height:150%%">%s</div>' % '<br>'.join(parts))
+        self._fit_width()
         while self.btn_lay.count():
             it = self.btn_lay.takeAt(0)
             w = it.widget()
@@ -244,7 +273,6 @@ class DialogOverlay(Overlay):
             b.clicked.connect(lambda _=False, k=key: self.action.emit(k))
             self.btn_lay.addWidget(b)
         self.btn_box.adjustSize()
-        self.setGeometry(self.parentWidget().rect())
         self.show()
         self.raise_()
 
@@ -258,8 +286,14 @@ class StatusOverlay(Overlay):
         super().__init__(parent, dim=255)
         self._snap = {}
         self._quest = None
-        lay = QVBoxLayout(self)
-        lay.setContentsMargins(26, 18, 26, 20)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 18, 0, 22)
+        self.box = QWidget(self)
+        self.box.setMaximumWidth(860)
+        self.box.setStyleSheet('background:transparent;')
+        outer.addWidget(self.box, 1, Qt.AlignHCenter)
+        lay = QVBoxLayout(self.box)
+        lay.setContentsMargins(28, 0, 28, 0)
         lay.setSpacing(10)
 
         # 顶部：活动 | 设置（原版顶栏装饰）
@@ -323,12 +357,12 @@ class StatusOverlay(Overlay):
         # 原版水墨月夜底图（压得很淡）
         pm = ui_pix('paper_moon.png')
         if not pm.isNull():
-            w = self.width()
-            h = int(pm.height() * w / float(pm.width()))
+            h = int(self.height() * 0.66)
+            w = int(pm.width() * h / float(pm.height()))
             p.save()
-            p.setOpacity(0.30)
-            p.drawPixmap(0, self.height() - h + 70, pm.scaled(w, h, Qt.IgnoreAspectRatio,
-                                                               Qt.SmoothTransformation))
+            p.setOpacity(0.28)
+            p.drawPixmap(self.width() - w + 60, self.height() - h + 40,
+                         pm.scaled(w, h, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
             p.restore()
 
     def show_status(self, snap, quest=None):
@@ -389,8 +423,8 @@ class MudWindow(QWidget):
         super().__init__()
         self.engine = engine or MudEngine()
         self.setWindowTitle('仿江湖 · 文字版')
-        self.resize(560, 920)
-        self.setMinimumSize(520, 820)
+        self.resize(1120, 780)
+        self.setMinimumSize(760, 600)
         self.setObjectName('root')
         self.setStyleSheet(STYLE)
         self._build()
@@ -429,11 +463,19 @@ class MudWindow(QWidget):
         line.setStyleSheet('background:#454545; border:none;')
         root.addWidget(line)
 
-        # 中区
+        # 中区（内容居中限宽，PC 宽屏自适应）
         self.scene_area = Backdrop(self)
-        body = QVBoxLayout(self.scene_area)
-        body.setContentsMargins(20, 14, 20, 8)
-        body.setSpacing(6)
+        outer = QHBoxLayout(self.scene_area)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.addStretch(1)
+        content = QWidget(self.scene_area)
+        content.setMaximumWidth(960)
+        content.setStyleSheet('background:transparent;')
+        outer.addWidget(content, 12)
+        outer.addStretch(1)
+        body = QVBoxLayout(content)
+        body.setContentsMargins(20, 16, 20, 10)
+        body.setSpacing(8)
 
         self.lbl_desc = QLabel('', self.scene_area)
         self.lbl_desc.setWordWrap(True)
@@ -491,6 +533,9 @@ class MudWindow(QWidget):
     def resizeEvent(self, e):
         super().resizeEvent(e)
         r = self.rect()
+        if hasattr(self, 'log'):
+            self.log.setFixedHeight(max(120, min(230, int(r.height() * 0.20))))
+            self.map.setFixedHeight(max(200, min(300, int(r.height() * 0.28))))
         for ov in (self.dlg_overlay, self.status_overlay):
             if ov.isVisible():
                 ov.setGeometry(r)
@@ -513,7 +558,7 @@ class MudWindow(QWidget):
         if rv['npcs']:
             for npc in rv['npcs']:
                 b = YuButton(npc['name'], self.npc_row, px=18, height=54)
-                b.setFixedWidth(118)
+                b.setFixedWidth(132)
                 b.clicked.connect(lambda _=False, nid=npc['id']: self.on_action('talk:' + nid))
                 self.npc_lay.addWidget(b)
             self.npc_lay.addStretch(1)
