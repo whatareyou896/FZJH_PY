@@ -1,0 +1,56 @@
+repairUserData repairUserData repairUserData
+== UI-05H 次要弹窗/零星屏扫尾自检（offscreen，8 屏）==
+  [OK] 弹窗清单覆盖 ≥8 屏
+
+--- 屏 binding_mail（BindingMailDialog） ---
+  [OK] binding_mail 可打开且为 QDialog
+  [OK] binding_mail 对象字段校验（id=binding_mail, fields=4）
+  [OK] binding_mail 原版文案可读（绑定邮箱）
+  [OK] binding_mail 确定按钮动作（ok）
+
+--- 屏 binding_shiming（BindingShiMingInfoDialog） ---
+  [OK] binding_shiming 可打开且为 QDialog
+  [OK] binding_shiming 对象字段校验（id=binding_shiming, fields=4）
+  [OK] binding_shiming 原版文案可读（实名认证）
+  [OK] binding_shiming 确定按钮动作（ok）
+
+--- 屏 archive（ArchiveDialog） ---
+  [OK] archive 可打开且为 QDialog
+  [OK] archive 对象字段校验（id=archive, fields=5）
+  [OK] archive 原版文案可读（角色存档概览）
+  [OK] archive 确定按钮动作（ok）
+
+--- 屏 update（UpdateDialog） ---
+  [OK] update 可打开且为 QDialog
+  [OK] update 对象字段校验（id=update, fields=1）
+  [OK] update 原版文案可读（版本更新）
+  [OK] update 确定按钮动作（ok）
+
+--- 屏 agreement（AgreementDialog） ---
+  [OK] agreement 可打开且为 QDialog
+  [OK] agreement 对象字段校验（id=agreement, fields=1）
+  [OK] agreement 原版文案可读（用户协议）
+  [OK] agreement 确定按钮动作（ok）
+
+--- 屏 retrieve_archive（RetrieveArchiveDialog） ---
+  [OK] retrieve_archive 可打开且为 QDialog
+  [OK] retrieve_archive 对象字段校验（id=retrieve_archive, fields=4）
+  [OK] retrieve_archive 原版文案可读（找回存档）
+  [OK] retrieve_archive 确定按钮动作（ok）
+
+--- 屏 set_name（SetNameDialog） ---
+  [OK] set_name 可打开且为 QDialog
+  [OK] set_name 对象字段校验（id=set_name, fields=3）
+  [OK] set_name 原版文案可读（设置角色）
+  [OK] set_name 确定按钮动作（ok）
+
+--- 屏 switch_server（SwitchServerDialog） ---
+  [OK] switch_server 可打开且为 QDialog
+  [OK] switch_server 对象字段校验（id=switch_server, fields=2）
+  [OK] switch_server 原版文案可读（切换游戏服务器）
+  [OK] switch_server 确定按钮动作（ok）
+
+--- 汇总 ---
+  [OK] 逐屏清单全覆盖（8 屏）
+
+RESULT: PASS（34 项通过 / 0 项失败）

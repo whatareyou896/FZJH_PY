@@ -1607,12 +1607,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① tujian_panel.py 图鉴/成就（TuJianUtil/AchievementSystem 读表/解锁点）；② chessboard_panel.py 象棋（Chessboard 模型可 require + 读配置）；③ gambling_panel.py 赌坊（GamblingHouse）；④ minigame_panel.py 小游戏入口（MiniGame）。无可运行模型时按「可打开+合法空态」降级并在进度卡标注 [辅助]，不得 grep 冒充主断言。只改本卡 5 个文件。",
       "verify": "D:/software/python/python pc_client/probes/ui/lt_e_collection.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05e",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 12:30",
+      "submitted_at": "2026-12-20 12:36",
+      "closed_at": "2026-12-20 12:53",
       "notes": [
         "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。",
         "2026-12-20 12:20 QA 审计（1200）硬要求：① 复用 probes/_common.py 的 chk/LocalServer，不得再拷；② 每屏 ≥3 项真实模型断言（图鉴读表/棋牌状态机真实推进），grep 仅 [辅助]，禁止恒真断言（>=0 / ~= nil 当主断言）；③ TemporaryDirectory 隔离 saves，禁止写 jhserver/data/**；④ owned_paths 仅 4 面板 + lt_e_collection.py，不得改 run.py/__init__.py/run_tests.py（归 UI-05Z）。"
@@ -1644,12 +1644,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① black_store_panel.py 黑市货架/购买（MOD-09：black_market_store 货架字段，或本地 Store/Bag 模型；真实路径优先 127.0.0.1:7900 往返并快照还原 jhserver 状态）；② pay_panel.py 充值/钱包（wallet 字段/条目标签，模型读数据）；③ exchange_panel.py 活动兑换（ChongGuangDuiHuan/Anniversary/SpringFestival 契约/模型，真实解析可用优先）；④ goods_info_panel.py 物品详情弹窗（GoodsInfo/ItemDescInfo）。只改本卡 5 个文件。",
       "verify": "D:/software/python/python pc_client/probes/ui/lt_f_economy.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05f",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 12:33",
+      "submitted_at": "2026-12-20 12:44",
+      "closed_at": "2026-12-20 12:54",
       "notes": [
         "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。",
         "2026-12-20 12:20 QA 审计（1200）硬要求：① 黑市购买必须走真实 127.0.0.1:7900 网关（buy_black_goods 钱包实扣 + 入包 + 幂等重放，参考 MOD-09），本地 Store 货架仅辅助；② socket 守卫白名单仅本机并正面测官方 IP 拦截；③ 状态快照 + finally 还原（wallet/items/state 等）；④ 不碰他人面板/run_tests.py；禁恒真断言。"
@@ -1681,12 +1681,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组 4 屏：① ranking_panel.py 排行（RankingUI 对应模型/读表，或合法空态）；② community_panel.py 社区/聊天（CommunityUI）；③ guide_panel.py 引导（GuideSystem/GuideSystemUI）；④ title_skin_panel.py 称号/外观（TitleUI/SkinNewUI）。无运行模型按可打开+合法空态降级并标注 [辅助]。只改本卡 5 个文件。",
       "verify": "D:/software/python/python pc_client/probes/ui/lt_g_misc.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05g",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 12:37",
+      "submitted_at": "2026-12-20 12:42",
+      "closed_at": "2026-12-20 12:54",
       "notes": [
         "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。",
         "2026-12-20 12:20 QA 审计（1200）硬要求：① 排行/社区若走私服端点，必须 HTTP 200 + errcode 0 + 可观测状态变化，grep 契约仅 [辅助]；② 称号/外观写回须读回验证（真实 setter/getter 或模型字段）；③ 同 E 的隔离/所有权/禁恒真断言要求。"
@@ -1715,12 +1715,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 widgets / UI-02/03 panel 风格新增面板（每屏一个自包含 QWidget 文件，构造 (role_handle=None,parent=None) 风格对齐现有 panels；图标用 panels/asset_icon.AssetIcons 读 pc_client/assets/index.json，缺资源纯文本降级；不做动效；不碰 panels/__init__.py、probes/ui/run.py、ui/widgets/**、theme.py、main_window.py、shims/**）。新增独立 offscreen 探针脚本（QT_QPA_PLATFORM=offscreen；from core.boot import BootRuntime 装配 + set_local_role + load_role；boot 已注入 PopText/RichPrint/LogSystem/AchievementSystem 静默层不用再兜底）。每屏 ≥3 条断言：① 能打开（offscreen 实例化+show 不崩）；② 读原版模型数据（非空或合法空态）；③ 核心按钮生效——至少 1 个真实原版模型调用产生可观测状态变化（grep/方法存在只能 [辅助] 不计失败）。探针连跑 2 轮输出一致、最后打印 RESULT: PASS、rc=0。 本组做扫尾：在 misc_dialogs.py 内按 res/Layer 清单逐屏补次要弹窗/零星屏（候选：BindingMailUI/BindingShiMingInfoUI/ArchiveUI/UpdateUI/AgreementUI/RetrieveArchiveUI/SetNameUI/SwitchServerUI/QALayer/Other 等，覆盖 ≥8 个屏），每个提供 create(parent=None)/show 入口；探针逐个 offscreen 实例化+show 不崩、返回对象非空，能读数据的读表；每屏只做「可打开+合法空态」级断言并逐屏列出；不得碰他人 panel 文件。只改本卡 2 个文件。",
       "verify": "D:/software/python/python pc_client/probes/ui/lt_h_sweep.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "ui-05h",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 12:43",
+      "submitted_at": "2026-12-20 12:46",
+      "closed_at": "2026-12-20 12:54",
       "notes": [
         "2026-12-20 11:25 总头：UI-05 拆分子卡（pm/plans/UI-05-split.md），等 M3 宣布后 unblock 派发；与其它 UI-05* 并行时不得改他人文件。",
         "2026-12-20 12:20 QA 审计（1200）硬要求：① ≥8 屏/弹窗各有「打开 + 数据/对象非空 + 真实动作」断言，逐屏清单入进度卡；② 禁止恒真 `>=0` / `~= nil` 充当主断言（对象须校验类型/关键字段）；③ 同 E 的隔离/所有权要求。"
@@ -1749,21 +1749,25 @@
         "pc_client/tests/**",
         "pc_client/probes/ui/lt_a_cultivation.py",
         "pc_client/probes/ui/lt_d_challenge.py",
-        "pc_client/build_exe.py"
+        "pc_client/build_exe.py",
+        "pc_client/README.md",
+        "pc_client/shims/README.md"
       ],
       "deliverables": [
         "probes/ui/run.py --panels all：逐个真实执行 UI-01 默认 + UI-02(A) + UI-03(B) + lt_a..lt_h 八个探针（子进程/导入皆可），汇总报告含各卡项数（A26/B36/C39/D27 + E/F/G/H 实际项数），默认无参保持 UI-01 原检查不回归",
         "ui/panels/__init__.py 导出全部新 panel 与分组常量",
         "run_tests.py TESTS +ui_panels_all（27→28 项）+ tests/test_report.md 更新",
         "P2② 弱断言修补：lt_a_cultivation.py 恒真 [辅助]（ActiveSkillPracticeModel ~=nil / realm>=0）改真实校验或 aux() 不计失败；lt_d_challenge.py getRoom 由 ok and r~=nil 改为校验返回房间 id/字段",
-        "P2① dist 重建：重跑 build_exe.py 重建 dist（源码 INT-05 已去硬编码路径），smoke.py 10 项 PASS 且 dist 内 bootstrap.lua:19 / 00_env.lua:114 不再含 E:/PythonProject；输出带 source commit 标记（build_exe.py 可加）"
+        "P2① dist 重建：重跑 build_exe.py 重建 dist（源码 INT-05 已去硬编码路径），smoke.py 10 项 PASS 且 dist 内 bootstrap.lua:19 / 00_env.lua:114 不再含 E:/PythonProject；输出带 source commit 标记（build_exe.py 可加）",
+        "收口文档：pc_client/README.md / pc_client/shims/README.md 更新到终态（回归 28 项、done 50/51、UI-05Z done、UI-05 母卡收尾说明、0 PENDING、dist 重建），防 R25 文档漂移"
       ],
       "acceptance": [
         "probes/ui/run.py --panels all rc=0 且逐组列出项数、汇总 PASS；默认无参/--panels A/--panels B 不回归",
         "run_tests.py 全量 28/28 PASS rc=0（含 ui_panels_all）",
-        "grep 检查：dist 内无 E:/PythonProject 默认路径；lt_a/lt_d 无恒真主断言；panels/__init__.py 可 import 全部新 panel"
+        "grep 检查：dist 内无 E:/PythonProject 默认路径；lt_a/lt_d 无恒真主断言；panels/__init__.py 可 import 全部新 panel",
+        "README/shims README 无旧数字（grep \"27 项|28 项|44 done|待领取\" 与终态一致）；风险 R25 关闭建议写入进度卡"
       ],
-      "prompt": "聚合收口卡（依赖 UI-05A..H 全 done）。① pc_client/probes/ui/run.py 增 --panels all：逐个真实执行 UI-01 默认 + UI-02(A) + UI-03(B) + lt_a..lt_h 八组探针并汇总各组项数（A26/B36/C39/D27 + E/F/G/H 实际项数），默认无参分支保持 UI-01 原检查不动；② panels/__init__.py 导出全部新 panel 与分组常量；③ run_tests.py TESTS 增加 ui_panels_all（27→28 项，超时给足），更新 test_report.md；④ QA 审计 1200 P2②：修 probes/ui/lt_a_cultivation.py 的恒真 [辅助]（ActiveSkillPracticeModel ~=nil、realm>=0）与 lt_d_challenge.py getRoom 的 ok and r~=nil 弱断言，改为真实字段校验或 aux() 不计失败（不得削弱原有真实主断言）；⑤ QA 审计 1200 P2①：重跑 pc_client/build_exe.py 重建 dist（当前 dist 建于 10:20，含 INT-05 已删的硬编码路径），smoke.py 10 项 PASS，确认 dist 内 bootstrap.lua:19 与 _internal/shims/00_env.lua:114 不再含 E:/PythonProject；可在 build_exe.py 输出 source commit hash 标记。只改 owned_paths 内文件。",
+      "prompt": "聚合收口卡（依赖 UI-05A..H 全 done）。① pc_client/probes/ui/run.py 增 --panels all：逐个真实执行 UI-01 默认 + UI-02(A) + UI-03(B) + lt_a..lt_h 八组探针并汇总各组项数（A26/B36/C39/D27 + E/F/G/H 实际项数），默认无参分支保持 UI-01 原检查不动；② panels/__init__.py 导出全部新 panel 与分组常量；③ run_tests.py TESTS 增加 ui_panels_all（27→28 项，超时给足），更新 test_report.md；④ QA 审计 1200 P2②：修 probes/ui/lt_a_cultivation.py 的恒真 [辅助]（ActiveSkillPracticeModel ~=nil、realm>=0）与 lt_d_challenge.py getRoom 的 ok and r~=nil 弱断言，改为真实字段校验或 aux() 不计失败（不得削弱原有真实主断言）；⑤ QA 审计 1200 P2①：重跑 pc_client/build_exe.py 重建 dist（当前 dist 建于 10:20，含 INT-05 已删的硬编码路径），smoke.py 10 项 PASS，确认 dist 内 bootstrap.lua:19 与 _internal/shims/00_env.lua:114 不再含 E:/PythonProject；可在 build_exe.py 输出 source commit hash 标记。只改 owned_paths 内文件。 ⑥ 文档收口：把 pc_client/README.md、pc_client/shims/README.md 同步到终态（回归 27→28 项含 ui_panels_all、done 50/51、UI-05Z done、UI-05 母卡收尾、0 PENDING），避免再次漂移（R25）。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels all",
       "state": "todo",
       "owner": null,
@@ -1773,7 +1777,8 @@
       "closed_at": null,
       "notes": [
         "2026-12-20 11:25 总头：UI-05 聚合收口卡（pm/plans/UI-05-split.md），依赖 A–H 全部 done；改 run.py/__init__.py/run_tests.py 的共享面只由本卡负责。",
-        "2026-12-20 12:20 QA 审计（1200）硬要求：--panels all 必须逐个真实执行 lt_a..h 八探针（非仅检查面板可打开）；run_tests 28 项；顺带修 P2② 弱断言 + P2① dist 重建；不碰他人面板内部逻辑。"
+        "2026-12-20 12:20 QA 审计（1200）硬要求：--panels all 必须逐个真实执行 lt_a..h 八探针（非仅检查面板可打开）；run_tests 28 项；顺带修 P2② 弱断言 + P2① dist 重建；不碰他人面板内部逻辑。",
+        "2026-12-20 13:00 总头：E/F/G/H + DOC-04 已于 12:55 验收 done；Z 解锁并扩权 +pc_client/README.md、shims/README.md 做终态文档收口（防 R25 再发）。"
       ],
       "verified": null
     },
@@ -1801,16 +1806,16 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re 按 QA 审计 2026-12-20_1200.md P1①（R13/R25 文档漂移复发）同步三份文档到 12:20 现状：① pc_client/README.md——状态总览：50 卡盘 / done 44 / 136.7 人日(91%) / review0 / claimed0 / ready=UI-05E,F,G,H / UI-05Z 等 A–H；回归 run_tests.py 27 项（含 e2e、assets_extract、ui_panels_b；INT-02J）；shims 0 PENDING（10/10 done）；UI-05 拆为 A–H+Z（A–D done 26/36/39/27 项，E–H ready）；删掉过时「20/23 项」「6 条 PENDING」「UI-03 claimed」「INT-02I 待领取」；② pc_client/shims/README.md——缺口区改为 0 PENDING（mod_biwu/mod_meridian/mod_fight 已由 CORE-08 合并，全 10 条 done），状态节刷新到 12-20 12:20；③ pm/risks.md——只校对本文档内数字与快照（总头已同时写入 R13 重开/R25/R26 等内容，保持一致，不要删风险行）。自检 D:/software/python/python pc_client/core/loader.py PASS + 旧串 grep 0 命中。只改这三个 md。",
       "verify": "D:/software/python/python pc_client/core/loader.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "doc-04",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 12:27",
+      "submitted_at": "2026-12-20 12:31",
+      "closed_at": "2026-12-20 12:53",
       "notes": [
         "2026-12-20 12:20 总头依据 QA 审计 2026-12-20_1200 P1① 开卡（R13 重开 / R25）：README 仍写 23 项/6 条 PENDING/UI-03 claimed，与现状 27 项/0 PENDING/44 done 严重脱节。"
       ]
     }
   ],
-  "updated": "2026-12-20 12:20"
+  "updated": "2026-12-20 13:00"
 }

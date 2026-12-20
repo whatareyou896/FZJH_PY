@@ -1,10 +1,10 @@
-# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 12:25，按 QA 二次审计 1200 下发 DOC-04 + E–H/Z 硬要求；余 E/F/G/H ready + Z 收口）
+# HANDOFF · 接手下一位 agent 先读这个（更新：2026-12-20 13:00，E/F/G/H + DOC-04 验收 done；49/51 done，仅剩 UI-05Z 收口 ready）
 
 > 框架用法见 `pm/README.md`；任务卡在 `pm/tasks/<ID>.md`；进度卡在 `pm/progress/`；本文件只写“现在在哪、怎么跑、踩过什么坑”。
 
 ## 1. 一句话状态
 
-原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **27/27 PASS**（e2e + assets_extract 已纳入，套件互斥锁 + 整树状态还原）。当前：**done 44 卡 / 136.7 人日（91%）** —— CORE-00..07 + CORE-06H/06I；模块层 MOD-01..10；UI-01..04 + UI-03H；DOC-01..03；INT-01/02/02H/02I/02J/03/04/05；**UI-05 长尾第一批 4 组已验收**：UI-05A 武学养成(5.0g，26 项)/UI-05B 家园生活(3.5g，36 项)/UI-05C 比武 PVP(3.0g，39 项)/UI-05D 挑战梦境传承师门(4.5g，27 项)。review 0 / claimed 0；`pm.py shims` 0 PENDING。**剩余 6 张 / 14.0 人日**：UI-05E 图鉴棋牌(3.5g)/UI-05F 经济(3.0g)/UI-05G 社交系统(3.5g)/UI-05H 扫尾(3.0g) **ready**；UI-05Z 聚合(1.0g，等 E–H)；UI-05 母卡估时 0（已拆卡，`pm/plans/UI-05-split.md`）。
+原版 Lua（解剖版 `apk_decrypted/assets`）已能在 **lupa + Lua 5.2** 里无头跑（网络层/启动链/回放/模块层 MOD-01..10 全部打通），全量回归 `run_tests.py` **27/27 PASS**（e2e + assets_extract 已纳入，套件互斥锁 + 整树状态还原）。当前：**done 49 卡 / 150.0 人日（99%）**，仅剩 **UI-05Z 聚合收口（1.0g，ready）** + UI-05 母卡占位（估时 0，blocked）。CORE-00..07+CORE-06H/06I；MOD-01..10；UI-01..04+UI-03H+**UI-05A–H 全部 done（A26/B36/C39/D27/E23/F51/G24/H34 项）**；DOC-01..04；INT-01/02/02H/02I/02J/03/04/05；CORE-08（shims 0 PENDING）；回归 `run_tests.py` 27 项；review0/claimed0。UI-05Z：`--panels all` 逐跑 UI-01/A/B+lt_a..h、`panels/__init__.py` 全导出、`run_tests.py` 27→28 项、修 lt_a/lt_d 弱断言（P2②）、重建 dist（R26）、README/shims README 终态（R25）。
 
 ## 2. 已完成卡片（看板已 done）
 
@@ -57,7 +57,12 @@
 | MOD-07 | 3.5 | `probes/homeland/run.py`（26 项 PASS，专属端口 7917）：买地 get_land_store_list→bidding_land（银票实扣 remove_point + DiQiModel 地契入包 + HomelandAttr.dq）、摆家具 get_user_map→putin_furniture（账本回读 jjId）、派仆人 add_employee(管家+仆人)→update_employee_extra→get_employee_data 回读；state 快照+finally 还原、socket 守卫；缺口 `mod_homeland.lua` | `pc_client/probes/homeland/run.py` |
 | MOD-09 | 6 | `probes/activity/run.py` 返工（27 项核心 PASS + 11 辅助）：私服 7900 真实购买 buy_black_goods（钱包元宝实扣 120 + fromNetworkGrantGoods 入包 + 幂等重放不重复扣）、真实签到 get_login_reward（奖励入包 + state 1→2）、元旦 set_login_yuandan_reward（2→5）；邮件/钱包保留原版模型断言；grep 降为 `[辅助]` 不计失败；状态快照还原 | `pc_client/probes/activity/run.py` |
 
-累计 **136.7 人日 / 44 张卡（50 卡盘 / 150.7 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
+| UI-05E | 3.5 | 4 面板（tujian/chessboard/gambling/minigame）+ `lt_e_collection.py` 23 项：图鉴 18 类+成就、棋盘 1000-1004+getChessInfo、赌坊货币真实读写 12345→12245→12495、小游戏 fishingInfo 7/puzzle 6；复用 _common.chk | `pc_client/probes/ui/lt_e_collection.py` |
+| UI-05F | 3.0 | 4 面板（black_store/pay/exchange/goods_info）+ `lt_f_economy.py` 51 项：真实 7900 往返 black_market_store→buy_black_goods（元宝实扣 120+fromNetworkGrantGoods 入包+幂等重放）、get_yuanbao/get_applestore_list/check_pay_sign、周年兑换 7 档状态 1→2、ItemDescInfo 武器/护具详情；守卫仅本机+状态还原 | `pc_client/probes/ui/lt_f_economy.py` |
+| UI-05G | 3.5 | 4 面板（ranking/community/guide/title_skin）+ `lt_g_misc.py` 24 项：声望 setAttr/getAttr 0→77、亲密度 0→33、GuideSystem 9 组+实例读回、称号 addTitle/containsTitle 写回读回、HouseSkin setSkinId/getSkinId | `pc_client/probes/ui/lt_g_misc.py` |
+| UI-05H | 3.0 | `misc_dialogs.py` 8 个 QDialog + `lt_h_sweep.py` 34 项逐屏打开/字段校验/文案/确定动作 | `pc_client/probes/ui/lt_h_sweep.py` |
+| DOC-04 | 0.3 | README + shims README + risks 快照同步到 12:20（27 项/0 PENDING/44 done/UI-05 A–D done E–H ready）；旧串 grep 0 命中 | `pc_client/core/loader.py` |
+累计 **150.0 人日 / 49 张卡（51 卡盘 / 151 人日）**（含过程登记的 hotfix/文档卡）。看板：`D:/software/python/python pm/pm.py status`。
 备注（**未决 shim 关注**）：`pm.py shims` 6 条 PENDING（新增 mod_activity / mod_biwu / mod_challenge，`mod_map` 已 done）—— `mod_fight.lua`（AnimResManager spine38 无头桩）、`mod_meridian.lua`（`Audio/PopText/XingZhenEffects` 静默层；`Record`→`DataBase:getLuaTable/setLuaTable`+`HttpManagerEx` 桩；`ShenBingEffct` 已由 boot 覆盖）、`mod_task.lua`（`Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖成 UI 版导致 headless 崩——需静默层兜底；`getCurrMap` 依赖地图场景）。`mod_map.lua` 已 `shim-done`（Observable 已解决，其余为原版 bug 记录）。非 shim 记录：`getStep` 不可达节点死循环、`CalHangUpTaskRewards:getRewards` 首次 nil、`Definition` 重置 `WEB_TIME=0`（需 SetTime）、领悟状态机只在 `client_fz`、EventSink `doViewEvent` 需真实 uiNode（改用 snapshot 逐帧数据）。`shims/README.md` 缺口区与当前状态已同步；`reports/shim_gaps.md` 剩 2 条 UI 层不阻塞缺口；`pc_client/README.md` 还停在 CORE-04 之后（已开 DOC-03）；项目计划书 §0.1 已更新到 22 卡 / 81.7 人日。
 CORE-04 的 `--full` 全量 models require = **804/846（95.0%）**，抽样 30/30；余下 42 个失败归因见 `pm/progress/CORE-04.md`（Game 桩缺 `isTesting/getChannelId` + Loader 期全局 `Decorator/OperationFactory/Task/AttrName/GameConst` → CORE-06；视图层 require → UI/boot；`require("socket")` → CORE-03/05）。
 
@@ -92,8 +97,8 @@ $P pm/pm.py gate --full              # 只读区 + 回归
 
 ## 4. 下一步建议（W1→W2 关键路径）
 
-1. **当前在途**：无（UI-05A–D 已验收 done）。
-2. **下一步派发（ready 4 张，互不重叠可并行）**：**UI-05E** 图鉴棋牌(3.5g)、**UI-05F** 经济长尾(3.0g)、**UI-05G** 社交系统(3.5g)、**UI-05H** 扫尾(3.0g)；派发口令见 `pm/templates/dispatch/UI-05{E,F,G,H}.md`。四组全 done 后派 **UI-05Z**（1.0g，`--panels all` + `panels/__init__.py` + `run_tests` 28 项）。
+1. **当前在途**：无（E/F/G/H + DOC-04 已于 12:55 验收 done）。
+2. **下一步派发（ready 1 张 = 终极收口卡 UI-05Z，1.0g）**：`pm.py claim UI-05Z --agent ui-05z`；验收后全量 `run_tests.py` 28/28 + `gate --full`，UI-05 母卡（0g 占位）收尾 → 51/51 全部完成。
 3. **状态收口**：`pm.py shims` 0 PENDING；风险表 R14/R18/R21/R24 已 CLOSED；残余仅 R15（git 跟踪 1.57 万文件/29MB，总头收尾）与 R16 残余（`core/e2e.py` 仍自带一份 LocalServer）+ R19（运行期残留已 gitignore 且套件整树还原）。
 4. **QA 二次审计（`pm/audit/2026-12-20_1200.md`，PASS 黄/无 P0）**：P1① 文档漂移复发 → 新开 **DOC-04**（0.3g，ready）；P1② 「14 提交未推」为本地 `origin/main` ref 未 fetch 的误报（ls-remote 实测远端已到 8493b75，已 fetch 同步；今后 push 后 `git fetch origin main` 再校验）；P2① dist 陈旧 → UI-05Z 收口时重跑 build_exe.py；P2② lt_a/lt_d 弱断言 → UI-05Z 一并修；P2③ R16 残余、P2④ R19 backups 留收尾。风险表：R13 重开 OPEN，新增 R25/R26。E/F/G/H 已写入审计硬要求（E：_common+禁恒真；F：黑市真 7900 往返+守卫+状态还原；G：端点 200+errcode0 或真实写回读回；H：≥8 屏各打开+数据+动作、禁恒真）。
 

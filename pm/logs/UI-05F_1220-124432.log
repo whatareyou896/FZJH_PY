@@ -1,0 +1,70 @@
+== UI-05F 经济长尾 4 屏自检（offscreen）==
+repairUserData repairUserData repairUserData
+
+--- 1. black_store_panel 黑市（货架/购买，真实 127.0.0.1:7900 往返：实扣+入包+幂等） ---
+  [OK] 私服握手成功（FZJH03 会话钥登记 ≥1）
+  [OK] 黑市面板可打开（offscreen）
+  [OK] AssetIcons 可用并注入图标 pixmap
+  [OK] 「刷新货架」完成 black_market_store 往返（HTTP 200 + errcode 0 + 商品≥1）
+  [OK] 货架行含原版字段（id/itemId/name/price>0）并回填面板列表/标题
+  [OK] 选中货架项在详情展示（名称/物品/价格）
+  [OK] 购买前余额准备：GM 充值端点 test_chongzhi/4 可达（errcode 0）
+  [OK] 「购买」按钮发信号 goods_id 并完成 buy_black_goods 往返（HTTP 200 + errcode 0）
+  [OK] 响应含真实发货清单 goodsList（≥1）
+  [OK] 货币实扣：服务端钱包元宝减少 == 商品价（120）
+  [OK] 真实入包：响应 goodsList 经 GoodsHelper:fromNetworkGrantGoods → 背包 +1
+  [OK] 面板回填实扣后余额与购买结果文案
+  [OK] 同交易号幂等重放：不再扣款（钱包不变）
+  [OK] 幂等结果回填面板（余额不变 + 文案含 幂等/不重复扣款）
+  购买：元宝 6430→6310（-120），背包 0→1
+  [辅助] 原版 Store/StoreSellBag 模型可 require（本地货架仅辅助） — OK
+
+--- 2. pay_panel 充值/钱包（get_yuanbao + get_applestore_list + check_pay_sign 真实往返） ---
+  [OK] 充值面板可打开（offscreen）
+  [OK] 「刷新」完成 get_yuanbao 往返（HTTP 200 + errcode 0）
+  [OK] get_yuanbao 余额与服务端钱包/角色属性一致（User:setRoleAttr 写回）
+  [OK] get_applestore_list 完成往返（store_status=OPEN + 档位≥1 + 字段完整）
+  [OK] 充值档位回填面板（列表数=接口条数 + 首行含名称/元宝）
+  [OK] 选中档位详情展示（商品键/元宝）
+  [OK] 「充值」按钮发信号 product key 并完成 check_pay_sign 往返（HTTP 200 + errcode 0）
+  [OK] check_pay_sign 真实发放元宝（+100，balance 6310→6410）
+  [OK] 充值后余额三方一致（get_yuanbao / wallet.json / 角色 yuanbao 属性）并回填面板
+  [OK] 充值结果文案回填面板（成功 + 档位名 + 余额）
+  [辅助] StoreLayer/PayLayer 契约文件存在于原版解密资产 — OK
+
+--- 3. exchange_panel 活动兑换（周年登录有礼 / 每日充值奖励，真实 127.0.0.1:7900 往返） ---
+  [OK] 兑换面板可打开（offscreen）
+  [OK] 「刷新」完成 get_anniversary_login_list 往返（HTTP 200 + errcode 0 + 7 档）
+  [OK] 登录有礼回填面板（标题含活动名 / 列表 7 行 / 首行「登录第1天」）
+  [OK] 「刷新」完成 get_anniversary_reward_list 往返（HTTP 200 + errcode 0 + 15 档）
+  [OK] 每日充值奖励回填面板（列表 15 行 + 标签含 15）
+  [OK] 选中登录有礼条目详情展示（第1天/状态/奖励名）
+  [OK] 「领取登录奖励」发信号 rid 并完成 get_anniversary_login_reward 往返（HTTP 200 + errcode 0 + reward 非空）
+  [OK] 奖励按原版模型逻辑 role:addItemCount(id,num) 真实入包（mianju1199 0→1）
+  [OK] 领取后重查列表：该档状态 1→2 并回填面板（已领取）
+  [OK] 领取结果文案回填面板（成功 + 奖励名 + 物品ID）
+  [OK] 同档重复领取被服务端拒绝（errcode 1 该奖励已领取）
+  [OK] 「领取充值奖励」完成 get_anniversary_reward 往返（HTTP 200 + errcode 0 + data[date]=0）
+  [OK] 领取后重查 get_anniversary_reward_list：该日 is_received 1→2 并回填面板
+  [辅助] AnniversaryLoginReward 模型可 require（模型回调链依赖 YXHelper，本屏真实请求走 Net.request） — OK
+
+--- 4. goods_info_panel 物品详情（get_goods + GoodsHelper + ItemDescInfo 真实模型） ---
+  [OK] 物品详情弹窗可打开（offscreen）
+  [OK] 「查询详情」发信号 goods_id=300161 并完成 get_goods/300161 往返（HTTP 200 + errcode 0 + name/itemId/price/dsc）
+  [OK] 原版 GoodsHelper:getGoodsResClass 与接口一致（name/itemId/icon/dsc）
+  [OK] ItemDescInfo:getNormalWeaponDescInfo 真实详情（伤害>0 / 6 条属性 / 【硬度】）
+  [OK] 武器详情回填面板（名称/价格/描述/伤害力/属性 6 条）
+  [OK] 结果文案回填（详情已加载 + 商品名）
+  [OK] 护具 300195：get_goods + ItemDescInfo:getArmorDescInfo（保护力/武藏评分>0）
+  [OK] 护具详情回填面板（名称/保护力/武藏评分/描述）
+  [OK] 「关闭」按钮发 close_requested 并隐藏弹窗
+  [辅助] ItemDescInfo / GoodsHelper 导出方法存在（函数类型检查） — OK
+  [OK] 自启私服随探针退出（7900 端口释放）
+
+--- 5. 网络守卫汇总（仅 127.0.0.1，绝不拨官方 119.23.215.99:9529） ---
+  [OK] 守卫对官方 IP 主动抛错（有效性）
+  [OK] 守卫拦截非本机连接 == 0（运行期）
+  [OK] 所有连接目标均为本机（127.0.0.1/::1/localhost）
+  [OK] 未连接官方 119.23.215.99:9529
+
+RESULT: PASS（51 项通过 / 0 项失败）

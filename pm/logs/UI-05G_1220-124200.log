@@ -1,0 +1,36 @@
+repairUserData repairUserData repairUserData
+== UI-05G 社交与系统 4 屏自检（offscreen）==
+
+--- 1. ranking_panel 排行（声望真实写回读回） ---
+  [OK] 排行面板可打开（offscreen）
+  [OK] 榜单 3 类（prestige/intimacy/group）
+  [OK] 角色声望写回读回（0.0→77.0）
+  [OK] 面板回填我的声望
+  [OK] 刷新排行按钮发信号（prestige）
+  [OK] [辅助] 私服 social_family 排行端点契约
+
+--- 2. community_panel 社区（亲密度真实写回读回） ---
+  [OK] 社区面板可打开（offscreen）
+  [OK] 频道 3 类（world/family/private）
+  [OK] 角色亲密度写回读回（0.0→33.0）
+  [OK] 面板回填亲密度
+  [OK] 发送消息按钮发信号（world,你好）
+  [OK] [辅助] ChatModel 可 require
+
+--- 3. guide_panel 引导（配置表 + GuideSystem 真实实例） ---
+  [OK] 引导面板可打开（offscreen）
+  [OK] 读引导配置表（9 组）注入面板
+  [OK] GuideSystem 真实实例进度读回（合法空态）
+  [OK] 查看引导按钮发信号（首组）
+  [OK] [辅助] 引导配置组键格式（groupN）
+
+--- 4. title_skin_panel 称号/外观（QA② 写回读回） ---
+  [OK] 称号/外观面板可打开（offscreen）
+  [OK] 读称号资源表（312 项）注入面板
+  [OK] 称号 addTitle→containsTitle 写回读回（false|true）
+  [OK] 面板回填已装备称号
+  [OK] 外观 setSkinId→getSkinId 写回读回（skin_g_test）
+  [OK] 切换皮肤按钮发信号
+  [OK] [辅助] 皮肤配置表 7 项
+
+RESULT: PASS（24 项通过 / 0 项失败）

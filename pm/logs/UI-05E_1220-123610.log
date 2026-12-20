@@ -1,0 +1,35 @@
+repairUserData repairUserData repairUserData
+== UI-05E 图鉴/棋牌小游戏 4 屏自检（offscreen）==
+
+--- 1. tujian_panel 图鉴（18 类 + 具体成就条目） ---
+  [OK] 图鉴面板可打开（offscreen）
+  [OK] 读原版图鉴分类（18 类，首类 jian）注入面板
+  [OK] 读原版成就配置具体条目（北秋烟寒/xinwuchengjiu1）
+  [OK] 面板回填成就条目
+  [OK] 查看图鉴按钮发信号（首类 jian）
+  [OK] [辅助] TuJianUtil 方法齐备
+
+--- 2. chessboard_panel 象棋（5 棋盘 + getChessInfo 具体字段） ---
+  [OK] 象棋面板可打开（offscreen）
+  [OK] 读原版棋盘表（5 局 1000-1004）注入面板
+  [OK] getChessInfo(1000) 具体字段（幽冥棋局/1000/1;2;3;4;5）
+  [OK] 进入棋局按钮发信号（1000）
+  [OK] [辅助] 棋盘列表接口
+
+--- 3. gambling_panel 赌坊（货币押注/派奖真实读写） ---
+  [OK] 赌坊面板可打开（offscreen）
+  [OK] 读原版角色货币注入面板（12345）
+  [OK] 押注扣钱真实变化（12345→12245）
+  [OK] 派奖入账真实变化（12245→12495）
+  [OK] 面板回填结算后货币
+  [OK] 押注按钮发信号（large,100）
+  [OK] [辅助] 原版骰子状态机层存在（缺 UI 资源，未实例化）
+
+--- 4. minigame_panel 小游戏（配置表具体条目） ---
+  [OK] 小游戏面板可打开（offscreen）
+  [OK] 读原版小游戏配置表（钓鱼 7 / 拼图 6）注入面板
+  [OK] 钓鱼配置表 key=1000 具体条目（buttonname=垂钓）
+  [OK] 进入小游戏按钮发信号（fishingInfo）
+  [OK] [辅助] 题库/答题配置表可 require
+
+RESULT: PASS（23 项通过 / 0 项失败）
