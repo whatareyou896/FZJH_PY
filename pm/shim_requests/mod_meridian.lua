@@ -32,3 +32,6 @@
 -- 现象：app.models.skill.ActiveZhaoMeditate.ActiveZhaoMeditateSystem 在 apk_decrypted 无；
 --   探针改为核对配置表（境界/残页/常量）+ 私服 insight.py 六个端点契约。
 -- 建议：若后续要在 headless 跑领悟状态机，需把私服 client_fz 的该系统纳入 package.path（只读区）。
+
+-- [lead 2026-12-20 09:10] 部分合并：PopText 静默已并入 boot.py；ShenBingEffct 已在 boot LOADER_GLOBALS。
+-- 仍 PENDING 的缺口：Audio / XingZhenEffects 静默哑对象（建议 10_cc）；Record 写档链 DataBase:getLuaTable/setLuaTable + HttpManagerEx 桩。

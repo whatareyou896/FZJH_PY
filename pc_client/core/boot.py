@@ -131,8 +131,17 @@ class BootRuntime:
 
         # loadBase 里 shim 未覆盖的核心全局
         _try('Definition', 'app.Definition', None)  # EMPTY_FUNC / 常量 / 时间函数
+        # Definition.lua:650/666 会把 00_env 的 no-op RichPrint/PopText 覆盖成 UI 版
+        # （PopText → require app.Resource → 缺 Layer/PartUI/PartUI.lua 直接崩；R1/R14 共同缺口）
+        # → headless 下恢复静默语义；PopYuanBaoBuyItemLayer 仅元宝不足分支调用，无头同样静默。
+        L.execute('PopText = function() end; RichPrint = function() end; '
+                  'if PopYuanBaoBuyItemLayer == nil then PopYuanBaoBuyItemLayer = function() end end')
         _try('scheduler', 'app.controllers.scheduler', None)
         _try('Observable', 'app.extends.observable.Observable', None)  # Loader.lua:256（BaseMap:ctor 等）
+        # BaseHttp 上报链索引全局 LogSystem（mod_task/mod_activity/mod_homeland/mod_biwu 共同缺口）
+        _try('LogSystem', 'app.models.LogSystem.LogSystem', None)
+        # DreamSystem:createMap 索引全局 AchievementSystem（mod_challenge 缺口）
+        _try('AchievementSystem', 'app.models.AchievementSystem.AchievementSystem', None)
         _try('GameChannelContext', 'app.models.GameChannels.GameChannelContext', None)
         _try('Decorator', 'app.Decorator', None)
         _try('Collection', 'app.models.collection.Collection', None)

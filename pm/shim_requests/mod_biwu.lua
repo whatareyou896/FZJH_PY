@@ -66,3 +66,6 @@ M.items[#M.items + 1] = {
 --  * ReplayPVPBattleRunner:__createCharacter 需完整 role + fistFoot/teacherBuild PVP 数据；本卡只验 create/方法存在 + MOD-06 同 seed 复现。
 
 return M
+
+-- [lead 2026-12-20 09:10] 部分合并：已并入 boot.py（LogSystem 全局、PopText/RichPrint/PopYuanBaoBuyItemLayer 静默、AchievementSystem 全局）。
+-- 仍 PENDING 的缺口：Layer/PartUI/PartUI.lua 哑层、HttpManager.isNeedNewEncript 桩 + mixed-key encode 清洗。

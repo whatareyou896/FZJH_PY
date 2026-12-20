@@ -1,0 +1,127 @@
+{
+ "category": "maps",
+ "count": 11,
+ "items": [
+  {
+   "key": "map_000",
+   "path": "maps/map_000.png",
+   "source": "assets/res/Image/UI/MapUI/beijing.png",
+   "kind": "map",
+   "size": [
+    180,
+    320
+   ],
+   "bytes": 20378
+  },
+  {
+   "key": "map_001",
+   "path": "maps/map_001.png",
+   "source": "assets/res/Image/UI/MapUI/beijing3.png",
+   "kind": "map",
+   "size": [
+    180,
+    320
+   ],
+   "bytes": 13416
+  },
+  {
+   "key": "map_002",
+   "path": "maps/map_002.png",
+   "source": "assets/res/Image/UI/MapUI/beijing4.png",
+   "kind": "map",
+   "size": [
+    180,
+    320
+   ],
+   "bytes": 52667
+  },
+  {
+   "key": "map_003",
+   "path": "maps/map_003.png",
+   "source": "assets/res/Image/UI/MapUI/danchuang.png",
+   "kind": "map",
+   "size": [
+    245,
+    320
+   ],
+   "bytes": 3741
+  },
+  {
+   "key": "map_004",
+   "path": "maps/map_004.png",
+   "source": "assets/res/Image/UI/MapUI/di.png",
+   "kind": "map",
+   "size": [
+    320,
+    160
+   ],
+   "bytes": 652
+  },
+  {
+   "key": "map_005",
+   "path": "maps/map_005.png",
+   "source": "assets/res/Image/UI/MapUI/ding2.png",
+   "kind": "map",
+   "size": [
+    320,
+    303
+   ],
+   "bytes": 1009
+  },
+  {
+   "key": "map_006",
+   "path": "maps/map_006.png",
+   "source": "assets/res/Image/UI/MapUI/jiaotan.png",
+   "kind": "map",
+   "size": [
+    320,
+    245
+   ],
+   "bytes": 19261
+  },
+  {
+   "key": "map_007",
+   "path": "maps/map_007.png",
+   "source": "assets/res/Image/UI/MapUI/newMapDi.png",
+   "kind": "map",
+   "size": [
+    320,
+    247
+   ],
+   "bytes": 15186
+  },
+  {
+   "key": "map_008",
+   "path": "maps/map_008.png",
+   "source": "assets/res/Image/UI/MapUI/oldMapDi.png",
+   "kind": "map",
+   "size": [
+    320,
+    247
+   ],
+   "bytes": 33968
+  },
+  {
+   "key": "map_009",
+   "path": "maps/map_009.png",
+   "source": "assets/res/Image/UI/MapUI/tongguanbeijin.png",
+   "kind": "map",
+   "size": [
+    180,
+    320
+   ],
+   "bytes": 19065
+  },
+  {
+   "key": "map_010",
+   "path": "maps/map_010.png",
+   "source": "assets/res/Image/UI/MapUI/tuceng.png",
+   "kind": "map",
+   "size": [
+    320,
+    320
+   ],
+   "bytes": 3221
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+=== INT-04 资源解包（只读 APK → pc_client/assets）===
+  [OK] 找到官方 APK（父目录，只读）
+
+[stderr]
+[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["E:\\PythonProject\\fzjh_re\\pc_client\\assets\\icons\\gongfu_049.png"],"targetCount":1}

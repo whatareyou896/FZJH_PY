@@ -1,0 +1,7 @@
+shims loaded : 7/7
+lua runtime  : Lua 5.2 (52)
+PC_CLIENT_DIR: E:/PythonProject/fzjh_re/pc_client
+PC_ASSETS    : E:/PythonProject/fzjh_re/apk_decrypted/assets
+globals check: 14/14 OK
+SKILL_METHOD_TYPE_QUANJIAO = 1
+RESULT: PASS

@@ -1,0 +1,15 @@
+=== INT-04 资源解包（只读 APK → pc_client/assets）===
+  [OK] 找到官方 APK（父目录，只读）
+  [OK] 图标解包 ≥10 张（64px，近方形武学/Buff 图标）
+  [OK] 头像解包（64px，允许 0=纯文本降级）
+  [OK] 世界地图缩略图 ≥10 张（长边 ≤320px）
+  [OK] 音频解包（限量 ≤8，体积可控）
+  [OK] 顶层 index.json 有效（schema + 4 分类）
+  [OK] icons/index.json 条目数 == 实际文件数
+  [OK] maps/index.json 条目数 == 实际文件数
+  [OK] 产物总体积 < 8MB（入库体积可控）
+  [OK] 未写回 APK（产物仅在 assets/）
+
+  summary: {'icons': 160, 'avatars': 40, 'maps': 11, 'audio': 8}
+
+RESULT: PASS（10 项通过 / 0 项失败）

@@ -9,13 +9,18 @@
 
 行为：
   * 串行执行 TESTS 列表（storage → cc → bus → net → third → role → skill → boot → fight
-    → replay → meridian → task → map → ui(UI-01) → ui --panels A(UI-02) → ui/fight_demo(UI-04)
-    → core/loader.py → lua_host.py → role_host.py → core/loop.py）。
+    → replay → meridian → task → map → biwu → challenge → activity → ui(UI-01)
+    → ui --panels A(UI-02) → ui/fight_demo(UI-04) → core/loader.py → lua_host.py
+    → role_host.py → core/loop.py；INT-02H 补入 biwu/challenge/activity 后共 23 项）。
   * 每一项的 PASS 判定：退出码 == 0（且输出中不得出现 `RESULT: FAIL` 行）；超时/异常 ⇒ FAIL。
   * 任一失败 ⇒ 整体退出码 1；全绿 ⇒ 退出码 0。
-  * 私服残留处理：net/boot/replay 探针会自启 127.0.0.1:7900 的 jhserver；套件在每个
-    "会起私服"的探针前后都会检查端口，发现残留的 fz_boot_server 进程就 taskkill 清掉
-    （只杀命令行含 fz_boot_server 的 python 进程，不碰无关服务），保证反复跑结果一致。
+  * 私服残留处理：net/boot/replay/biwu/activity 探针会自启 127.0.0.1:7900 的 jhserver；
+    套件在每个 "会起私服"的探针前后都会检查端口，发现残留的 fz_boot_server 进程就
+    taskkill 清掉（只杀命令行含 fz_boot_server 的 python 进程，不碰无关服务），保证反复跑结果一致。
+  * 共享状态保护（INT-02H）：biwu/challenge/activity 标记 preserve_state，执行前快照
+    jhserver/data 下角色状态（wallet / items_state / action_festival_state /
+    shop_store_state / biwu_state，含 jhserver 根级 legacy 候选），执行后按字节原样还原，
+    并清理运行期新建的状态残留——即使探针中途超时/异常，biwu_state.json 等也会恢复。
   * 临时目录清理：套件开始/每项结束后清理探针产生的临时目录/文件
     （前缀 fz_task_ / fz_replay_ / fzjh_storage_probe_ / fzjh_zip_import_ / fzjh_v2_）。
   * fixture 保护：replay 探针会重新录制并覆盖 `pc_client/fixtures/*.json`（内容是带时间戳的
@@ -27,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import glob
 import os
 import re
 import shutil
@@ -49,7 +55,12 @@ SERVER_PORT = PORT
 # 探针临时目录/文件前缀（只清这些，避免误删系统临时文件）
 TEMP_PREFIXES = ('fz_task_', 'fz_replay_', 'fzjh_storage_probe_', 'fzjh_zip_import_', 'fzjh_v2_')
 # 会自启 / 复用 127.0.0.1:7900 私服的探针
-SERVER_PROBES = ('net', 'boot', 'replay')
+SERVER_PROBES = ('net', 'boot', 'replay', 'biwu', 'activity')
+# 共享运行期状态文件名（INT-02H：biwu/challenge/activity 跑前快照、跑后按字节还原）
+JH_ROOT = os.path.join(ROOT, 'jhserver')
+JH_DATA_USERS = os.path.join(JH_ROOT, 'data', 'users')
+STATE_NAMES = ('wallet.json', 'items_state.json', 'action_festival_state.json',
+               'shop_store_state.json', 'biwu_state.json')
 
 
 @dataclass
@@ -60,6 +71,7 @@ class TestItem:
     timeout: float = 240.0
     needs_server: bool = False
     preserve_fixtures: bool = False   # 跑完把 pc_client/fixtures/ 还原成跑前快照
+    preserve_state: bool = False      # 跑完把 jhserver 共享状态文件还原成跑前快照
 
 
 # 顺序 = 任务卡点名顺序（串行）
@@ -90,6 +102,12 @@ TESTS = [
              ['pc_client/probes/task/run.py']),
     TestItem('map', 'MOD-05 地图 / 行动 / 移动 / 挂机',
              ['pc_client/probes/map/run.py']),
+    TestItem('biwu', 'MOD-08 比武 / PVP 匹配 / 战报 / 领奖（自启私服）',
+             ['pc_client/probes/biwu/run.py'], needs_server=True, preserve_state=True),
+    TestItem('challenge', 'MOD-10 挑战地图 / 梦境 / 传承 / 师门 / 杂项',
+             ['pc_client/probes/challenge/run.py'], preserve_state=True),
+    TestItem('activity', 'MOD-09 活动 / 商城 / 钱包 / 邮件（真实购买/签到/元旦，自启私服）',
+             ['pc_client/probes/activity/run.py'], needs_server=True, preserve_state=True),
     TestItem('ui', 'UI-01 PyQt5 UI 框架 / 通用控件 / Lua 桥（默认无参 offscreen）',
              ['pc_client/probes/ui/run.py']),
     TestItem('ui_panels_a', 'UI-02 核心界面组 A（--panels A）',
@@ -313,6 +331,58 @@ def restore_files(dirpath, saved):
 
 
 # ---------------------------------------------------------------------------
+# 共享状态保护（INT-02H）：biwu/challenge/activity 会改写 jhserver/data 下状态
+#   biwu 探针自身会重置/还原 biwu_state.json，activity 自身快照 wallet/items/festival/store，
+#   套件再在进程外按字节快照兜底：探针超时/异常退出也能原样还原，并清理运行期新建残留。
+# ---------------------------------------------------------------------------
+def state_paths():
+    files = []
+    for n in STATE_NAMES:
+        files += glob.glob(os.path.join(JH_DATA_USERS, '*', n))
+        files += glob.glob(os.path.join(JH_DATA_USERS, '*', 'roles', '*', 'state', n))
+    for n in STATE_NAMES:
+        # 根级 legacy 候选（含不存在项，便于识别并清理运行期新建的残留）
+        files.append(os.path.join(JH_ROOT, n))
+    return sorted(set(os.path.normpath(p) for p in files))
+
+
+def snapshot_states():
+    snap = {}
+    for p in state_paths():
+        try:
+            with open(p, 'rb') as f:
+                snap[p] = f.read()
+        except OSError:
+            snap[p] = None
+    return snap
+
+
+def restore_states(saved):
+    """按字节还原状态文件；跑前不存在的根级候选若被新建则删除。返回 (写回数, 清理数)。"""
+    written = 0
+    removed = 0
+    for p, data in saved.items():
+        try:
+            if data is None:
+                if os.path.isfile(p):
+                    os.remove(p)
+                    removed += 1
+                continue
+            cur = None
+            if os.path.isfile(p):
+                with open(p, 'rb') as f:
+                    cur = f.read()
+            if cur != data:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, 'wb') as f:
+                    f.write(data)
+                written += 1
+        except OSError:
+            pass
+    return written, removed
+
+
+# ---------------------------------------------------------------------------
 # 子进程执行
 # ---------------------------------------------------------------------------
 def _child_env():
@@ -409,13 +479,15 @@ def build_report(results, total_elapsed, started_at, argv, cleanup_notes):
     passed = sum(1 for r in results if r['ok'])
     failed = len(results) - passed
     lines = []
-    lines.append('# 回归测试报告（INT-02）')
+    lines.append('# 回归测试报告（INT-02 / INT-02H）')
     lines.append('')
     lines.append('- 时间: %s' % started_at)
     lines.append('- 解释器: `%s`（Python %s）' % (PY, sys.version.split()[0]))
     lines.append('- 工作目录: `%s`' % ROOT.replace('\\', '/'))
     lines.append('- 命令: `%s`' % ' '.join(
         ['"' + PY + '"' if ' ' in PY else PY, 'pc_client/run_tests.py'] + list(argv)))
+    lines.append('- 套件: 全量 %d 项（本次执行 %d 项；INT-02H 补入 biwu / challenge / activity）' % (
+        len(TESTS), len(results)))
     lines.append('- 判定: 每项退出码为 0 且输出无 `RESULT: FAIL` 行才算 PASS')
     lines.append('- 结果: **%s** — 通过 %d / 失败 %d，总耗时 %s' % (
         'PASS' if failed == 0 else 'FAIL', passed, failed, _fmt_secs(total_elapsed)))
@@ -519,7 +591,14 @@ def main(argv=None):
             cleanup_notes += cleanup_stale_server('执行 %s 前' % item.name)
         before_temp = _temp_entries()
         fx_saved = snapshot_files(FIXTURE_DIR) if item.preserve_fixtures else None
+        st_saved = snapshot_states() if item.preserve_state else None
         res = run_item(item, timeout=args.timeout)
+        # 执行后：共享状态按字节原样还原（biwu_state.json 等；超时/异常也会还原）
+        if st_saved is not None:
+            st_written, st_removed = restore_states(st_saved)
+            if st_written or st_removed:
+                cleanup_notes.append('%s 还原 jhserver 状态文件（写回 %d / 清理新建 %d）' % (
+                    item.name, st_written, st_removed))
         # 执行后：还原被探针重写的 fixture（fingerprint 保持与跑前一致）
         if fx_saved is not None:
             fx_touched, fx_removed = restore_files(FIXTURE_DIR, fx_saved)

@@ -5,7 +5,7 @@
 
 | # | 风险 | 影响 | 对冲措施 | 责任 | 状态 |
 |---|---|---|---|---|---|
-| R1 | 模型 init 尾部拉 UI（`Role:init`；presenter 直调 Layer 单例；`Definition.lua:666` 把 `PopText` 覆盖成 UI 版） | 模块 agent 反复卡住、返工 | CORE-02 UI 静默开关 + 哑对象；缺口写 shim 请求。**检视：仍存在** —— 6 条 PENDING shim 中 4 条指向 `PopText` 覆盖与 `Layer/PartUI/PartUI.lua` 缺失，各探针各自 no-op 兜底 | core | OPEN |
+| R1 | 模型 init 尾部拉 UI（`Role:init`；presenter 直调 Layer 单例；`Definition.lua:666` 把 `PopText` 覆盖成 UI 版） | 模块 agent 反复卡住、返工 | CORE-02 UI 静默开关 + 哑对象；缺口写 shim 请求。**检视**：09:15 已把 `PopText/RichPrint` 静默层并入 boot（Definition 加载后重设），4 条相关 shim done；剩余 `Layer/PartUI/PartUI.lua` 哑层（mod_biwu）未补 | core | WATCH |
 | R2 | `MainCoroutinePool` / `while yield` 语义不对 | 所有 HTTP 回调挂死 | CORE-04 完成；`probes/bus` 67 项 + `run_tests.py` 20/20 全绿 | core | CLOSED |
 | R3 | 会话密钥 FZJH03 / 签名 time-nonce-signature 对不上 | 全线解密失败 | `probes/net` 47 项 + `probes/boot` 13 项 + MOD-08 真实私服往返（HTTP 200 / errcode=0）全部通过 | core | CLOSED |
 | R4 | 私服 688 端点中未覆盖部分 | 个别界面报错 | CORE-07 录制回放 + 接口降级桩。**检视：未落地统一降级桩**；MOD-08 用 `Net.request` 直连端点绕开 `BiWu` 方法链；MOD-09 被拒因缺真实端点往返；MOD-10/09 多处仅 grep 契约字符串 | core | OPEN |
@@ -15,10 +15,10 @@
 | R8 | UI 工作量被低估（交互态/提示/红点/动效） | M2/M3 拖期 | MVP 13 屏 + 文本/按钮级交互；UI-05 可选。**检视**：UI-03（8g）等 MOD-09 未开工；UI-05 30g；UI-04 已证 `doViewEvent` 需真实 uiNode 改走 snapshot | UI-* | OPEN |
 | R9 | 多 agent 并发写冲突 / 公共 shim 被踩 | 返工、合并堵车 | `claim` 重叠检测 + `submit` 越界扫描 + 只读指纹。**检视**：新增运行期共享状态面 —— 7900 私服、`jhserver/data/**` 状态 JSON、`pc_client/fixtures/*.json`（replay 重写）；MOD-08 探针会改写再恢复 `biwu_state.json`；MOD-07 改用专属端口 7917 规避 7900 争用；`run_tests.py` 已清理/还原，但探针并行仍有竞态 | 总头 | OPEN |
 | R10 | 没有版本控制，改坏了退不回 | 只能靠快照定位 | **已 git init + GitHub origin/main**（`8d8a517`，`.gitignore` 忽略 saves/logs/`jhserver/data/`） | 总头 | CLOSED |
-| R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | OPEN |
+| R11 | **回归套件盲区**：`run_tests.py`（20 项）未纳入新验收的 MOD-08 `biwu`、MOD-10 `challenge`，以及待返工的 MOD-09 `activity` | 新卡回退逃过 `gate --full` | 新开热修卡 **INT-02H**（owned `pc_client/run_tests.py`、`pc_client/tests/**`）补 3 项并复跑全量 | int-02 | WATCH |
 | R12 | **探针"通过"含金量不均**：MOD-09 用 grep 契约 + 手调私有 `__updateCurrency` 被拒；MOD-08 领奖断言「成功或幂等拒绝」恒真、战斗用本地角色非匹配对手；MOD-10 多处 grep 契约 + `ok1 or ok2` 弱断言 | "headless 通过"≠业务跑通；假绿 | MOD-09 返工后已通过真实购买/签到/元旦 2→5 往返；MOD-07 同样真实往返通过（R12 收窄）；UI-03/INT-01 任务卡继续要求真实操作断言，grep 仅辅助 | 各卡 | WATCH |
 | R13 | **文档/看板漂移**：`pc_client/README.md` 停在 CORE-04 之后（仍把 CORE-06 列待办，无 run_tests/MOD-08/10）；`HANDOFF §2` 旧备注"3 条 PENDING"未随 6 条更新；`shims/README.md` 缺口区未含新 3 条 | 新 agent 误判现状 | 新开文档卡 **DOC-03** 统一同步（HANDOFF 本次已修） | core | OPEN |
-| R14 | **公共缺口长期 PENDING（6 条）**：`LogSystem`/`AchievementSystem` 全局注入、`PopText` 静默层、`Layer/PartUI/PartUI.lua` 哑层；每个探针各写一套本地兜底（lambda / `package.preload` / 手工注入） | 行为分叉、新探针重复踩坑、真机与无头差异被掩盖 | 待 core 合并：boot 全局 + `10_cc` Definition 加载后重设静默层；合并后 `pm.py shim-done` | core | OPEN |
+| R14 | **公共缺口**：09:15 lead 合并 `LogSystem`/`AchievementSystem` 全局 + `PopText/RichPrint/PopYuanBaoBuyItemLayer` 静默进 `boot.py`（4 条 shim done，全量 23/23 PASS）；**仍 PENDING 3 条**：`mod_biwu`（PartUI 哑层/HttpManager 桩）、`mod_meridian`（Audio/XingZhenEffects、Record 写档链）、`mod_fight`（AnimRes 桩） | 剩余缺口仍需各探针本地兜底 | 后续 core 合并剩余 3 条；新探针优先用 boot 已注入全局，不要再手写 LogSystem/PopText/AchievementSystem 兜底 | core | WATCH |
 | R15 | **git 追踪范围失控**：已跟踪 15427 文件，其中 `apk_decrypted` 4307 + `apk_official_decrypted` 4292 + `jhserver/client_fz/client_ink` 6420，与 R10 原建议（只追踪 `pc_client/ pm/ reports/`）相反；`.git` 27MB；PAT 曾出现在命令行 | 仓库膨胀、只读区 diff 噪声、误提交只读产物 | 建议后续 `git rm -r --cached apk_* jhserver/client_*` 并补 `.gitignore`（工作区文件不动）；PAT 改 credential helper 并轮换 | 总头 | OPEN |
 | R16 | **探针/测试重复代码**：14 份 `def chk(`、4 份 `LocalServer`、多处 `time.sleep` 轮询、库代码默认路径硬编码 `E:/PythonProject/fzjh_re`（`bootstrap.lua:19`、`00_env.lua:114`、`probes/fight/run.py:43`、`probes/ui/fight_demo.py:52`） | 可维护性差、拷贴扩散、换机即挂 | 新卡不得再拷 `LocalServer`/`chk`（就地 import 或 `probes/_common.py`）；INT-01/收口阶段抽公共 harness 并去硬编码默认路径 | core/INT-01 | OPEN |
 

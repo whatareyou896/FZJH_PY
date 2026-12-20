@@ -878,10 +878,10 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 基于 UI-01 与 MOD-04/05/09 的探针接口写 7 个面板（pc_client/ui/panels/）：任务列表/追踪、地图与挂机（节点、行动按钮、计时、产出提示）、商店、活动/签到、设置（存档导出为 fzjh_save_*.zip 并支持导入）、邮件、通用弹窗。布局参考 res/Layer 下 TaskUI/MapUI/StoreUI/ActivityUI 的功能点，用 Qt 重排。验收 pc_client/probes/ui/run.py 串联：接任务->移动->挂机 60s->商店购买->导出存档->导入。",
       "verify": "D:/software/python/python pc_client/probes/ui/run.py --panels B",
-      "state": "todo",
-      "owner": null,
+      "state": "claimed",
+      "owner": "ui-03",
       "blocked": null,
-      "claimed_at": null,
+      "claimed_at": "2026-12-20 08:42",
       "submitted_at": null,
       "closed_at": null,
       "notes": [
@@ -1040,6 +1040,37 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补入三项：MOD-08 biwu（pc_client/probes/biwu/run.py，needs_server=True，注意它会改写并还原 jhserver/data 下 biwu_state.json）、MOD-10 challenge（pc_client/probes/challenge/run.py）、MOD-09 activity（pc_client/probes/activity/run.py，专业端口 7900，needs_server=True，跑前后快照还原 wallet/items_state/action_festival_state/shop_store_state）。确认每项前后清残留私服/临时项、fixture 快照还原覆盖 replay；重跑全量 run_tests.py 必须全绿 rc=0 且 pc_client/tests/test_report.md 更新为 23 项。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
       "verify": "D:/software/python/python pc_client/run_tests.py",
+      "state": "done",
+      "owner": "int-02h",
+      "blocked": null,
+      "claimed_at": "2026-12-20 08:41",
+      "submitted_at": "2026-12-20 08:50",
+      "closed_at": "2026-12-20 09:03",
+      "notes": [
+        "2026-12-20 08:25 总头检视开卡（R11）：run_tests.py 20 项未覆盖新验收的 MOD-08/10 探针与待返工的 MOD-09。"
+      ]
+    },
+    {
+      "id": "INT-02I",
+      "wave": "W5",
+      "title": "回归套件补项：纳入 homeland（热修）",
+      "estimate_days": 0.2,
+      "optional": false,
+      "depends_on": [],
+      "owned_paths": [
+        "pc_client/run_tests.py",
+        "pc_client/tests/**"
+      ],
+      "deliverables": [
+        "pc_client/run_tests.py TESTS 补入 homeland（MOD-07，专属端口 7917，自启私服，preserve_state）→ 24 项",
+        "pc_client/tests/test_report.md 更新为 24 项"
+      ],
+      "acceptance": [
+        "run_tests.py 全量 24/24 PASS rc=0",
+        "跑完 7917/7900 均无残留、状态文件还原"
+      ],
+      "prompt": "在 E:/PythonProject/fzjh_re/pc_client/run_tests.py 的 TESTS 中补入 homeland 项：pc_client/probes/homeland/run.py（MOD-07；自启私服 127.0.0.1:7917，非 7900 —— 注意 needs_server 清理逻辑只匹配 7900 fz_boot_server，需确认 7917 进程由探针自身退出时关闭，并跑后校验端口已释放；preserve_state=True 保护 jhserver/data 状态）。重跑全量 24 项必须 PASS rc=0、更新 test_report.md、无残留私服/临时项/状态漂移。只改 pc_client/run_tests.py 与 pc_client/tests/**。",
+      "verify": "D:/software/python/python pc_client/run_tests.py",
       "state": "todo",
       "owner": null,
       "blocked": null,
@@ -1047,7 +1078,7 @@
       "submitted_at": null,
       "closed_at": null,
       "notes": [
-        "2026-12-20 08:25 总头检视开卡（R11）：run_tests.py 20 项未覆盖新验收的 MOD-08/10 探针与待返工的 MOD-09。"
+        "2026-12-20 09:10 总头检视开卡（R11）：INT-02H 补了 biwu/challenge/activity 后，MOD-07 homeland 又被验收但仍在 run_tests 之外（20→23 项，无 homeland）。"
       ]
     },
     {
@@ -1101,12 +1132,12 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 写 assets_extract 工具：遍历 apk_official_decrypted/assets/res 下图片/音频（png/jpg/mp3），按用途归类到 pc_client/assets/icons|avatars|maps|audio，Pillow 缩放图标到 64px，输出索引 JSON 供 UI 使用。不做任何写回 APK 的操作。 自检入口为 pc_client/assets_extract/run.py（退出码 0：提取并校验 icons/maps 各 >=10 张、index.json 有效）；产物写入 pc_client/assets/（icons|avatars|maps|audio + index.json）。",
       "verify": "D:/software/python/python pc_client/assets_extract/run.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "int-04",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 08:52",
+      "submitted_at": "2026-12-20 08:58",
+      "closed_at": "2026-12-20 09:00",
       "notes": [
         "2026-12-19 22:40 总头补齐 verify=assets_extract/run.py；owned_paths +pc_client/assets/**（产物落点 pc_client/assets/，与 UI 复用路径一致）",
         "2026-12-20 08:25 总头检视（R15/R16）：产物落 pc_client/assets/**，index.json 必需（供 UI-03/UI-05 消费）；png/mp3 注意入库体积（过大由总头定 .gitignore/裁剪）；不写回 APK；脚本不写死绝对路径。"
@@ -1190,16 +1221,16 @@
       ],
       "prompt": "在 E:/PythonProject/fzjh_re/pc_client 同步 pc_client/README.md 与 pc_client/shims/README.md 到当前状态：CORE-05/06/06H/07、MOD-03/04/05/06/08/10、UI-02/04、INT-02（run_tests.py 20 项）、6 条 PENDING shim 缺口（LogSystem/AchievementSystem 全局、PopText 静默层、Layer/PartUI/PartUI.lua、HttpManager.isNeedNewEncript）与已 done 的 mod_role/mod_skill/mod_map；删掉过时的 CORE-06 待办与「3 条 PENDING」旧表述。自检命令 D:/software/python/python pc_client/core/loader.py 需 PASS。只改这两个 md。",
       "verify": "D:/software/python/python pc_client/core/loader.py",
-      "state": "todo",
-      "owner": null,
+      "state": "done",
+      "owner": "doc-03",
       "blocked": null,
-      "claimed_at": null,
-      "submitted_at": null,
-      "closed_at": null,
+      "claimed_at": "2026-12-20 08:52",
+      "submitted_at": "2026-12-20 08:54",
+      "closed_at": "2026-12-20 09:00",
       "notes": [
         "2026-12-20 08:25 总头检视开卡（R13）：pc_client/README 停在 CORE-04 之后，shims/README 缺口区未含新 3 条。"
       ]
     }
   ],
-  "updated": "2026-12-20 08:42"
+  "updated": "2026-12-20 09:10"
 }

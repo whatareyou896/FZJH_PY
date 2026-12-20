@@ -1,162 +1,125 @@
-# pc_client · Python 宿主 + 原版 Lua 逻辑（基座 CORE-00/01/02/04 已完成）
+# pc_client · Python 宿主 + 原版 Lua 逻辑（headless 客户端）
 
-> 目标：验证"用 Python 跑原版游戏逻辑"的可行性。**不重写 Lua**，用 lupa 内嵌 **Lua 5.2** 直接执行解密后的原版模块（Lua 5.1 专有 API 由 `00_env.lua` 第 0 节垫片补齐，`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
+> 目标：验证并实现"用 Python 跑原版游戏逻辑"——**不重写 Lua**，用 lupa 内嵌 **Lua 5.2** 直接执行解密的原版模块（Lua 5.1 专有 API 由 `shims/00_env.lua` 第 0 节垫片补齐；`PC_LUA_RUNTIME=51` 可回退对照，见 `pm/decisions/0002-lua52-runtime.md`）。
+>
+> 文档快照：2026-12-20 08:50。框架/看板/坑清单以 `pm/HANDOFF.md`、`pm/README.md`、`pm/board.json` 为准；本文件只描述 `pc_client/` 的当前形态。
 
-## 已完成
+## 状态总览
 
-### 第一步：公式 / 技能曲线（`lua_host.py`）
+| 层 | 状态 | 内容 |
+|---|---|---|
+| 基座 CORE-00..04 | ✅ done | `core/loader.py`（Lua 5.2 装配 **7 个公共 shim + 14 关键全局**）、真实存档 `core/storage.py`、cc 无头运行时 `core/cc_runtime.py` + `10_cc.lua`、third `20_third.lua`、原版 Helper `30_helper.lua`、协程/事件底座 `60_bus.lua` + `core/loop.py` |
+| 网络 CORE-05 | ✅ done | `core/net.py` + `50_net.lua`：`cc.XMLHttpRequest` 线程池 + 主线程 pump + JMForLua `JHHU02/FZJH03` + 响应签名校验 + `exchange_publickey` 会话钥；`DOMAIN=http://127.0.0.1:7900/api/v5/`、`PC_NET_ROOT=http://127.0.0.1:7900/`；`probes/net/run.py` 47 项 |
+| 启动 CORE-06 / 06H | ✅ done | `core/boot.py` `BootRuntime`：按原版 `Loader.lua` 顺序注入 **32 个全局** → 完整 `User:loadRole`（`Role:init` 全量，不再裁剪）→ 自动拉起私服 7900 → 握手 → `get_token/get_time/getWebConfig/get_partition_list2/download_user_file_2`；CORE-06H 在 loadBase 段补 `Observable`；`probes/boot/run.py` 13 项 |
+| 回放 CORE-07 | ✅ done | `core/replay.py`：`FixtureStore` / `RecordingNet` / `ReplayNet` / `StartupChainRunner` / `UndefinedGlobalGuard` / `ReplayLogger`；`fixtures/` 6 条启动链录制；`probes/replay/run.py` 25 项（录制 → 停服断网回放同 Role） |
+| 模块层 MOD-01..10 | ✅ done | 见下表，全部 headless 自检 PASS（官方解剖资产 `apk_official_decrypted/assets` 为主） |
+| UI 层 | UI-01/02/04 ✅；UI-03 在途 | UI-01：`ui/main_window.py`（暗色 QSS）、`ui/theme.py`、`ui/widgets/`（虚拟列表/背包格/属性条/富文本/Toast/自绘弹窗队列/BindManager）、`core/ui_bridge.py`（UI 线程派发），`probes/ui/run.py` 32 项；UI-02：`ui/panels/` 6 核心面板（Login/MainHUD/Attr/Bag/Skill/Meridian），`probes/ui/run.py --panels A` 26 项；UI-04：`ui/fight_view.py` + `ui/fight_panel.py` + `probes/ui/fight_demo.py` 24 项；**UI-03**（核心界面组 B，7 面板）claimed 进行中 |
+| 回归 INT-02 / INT-02H | ✅ 20 项；23 项待验收 | `run_tests.py` 一条命令串行全量自检（含状态保护/私服残留清理/fixture 还原，写 `tests/test_report.md`）；INT-02 基线 20 项；**INT-02H**（review）补入 `biwu` / `challenge` / `activity` → **全量 23 项**，报告 23/23 PASS |
 
-- ✅ 用 **Lua 5.2**（lupa 2.9 内置 `lua52`；5.1 专有 API 有垫片）加载原版 `RoleFormula.lua`、`Skill.lua`
-- ✅ 23 个角色公式可调用（qiMax / lv / exp / kongfu / hitRate / neiLiLimit / neiLiSpeed …）
-- ✅ 技能经验↔等级曲线（`Skill:getExp` / `Skill:getLv`）
-- ✅ 与 `角色属性系统.md` 报告公式逐项吻合
+### 模块探针（MOD-01..10）
 
-### 第二步：最小角色存档 → Role 对象 → 完整属性链（`role_host.py`）
+| 卡 | 内容 | 探针 | 断言 / 说明 |
+|---|---|---|---|
+| MOD-01 | 角色 / 装备 / 背包 / 物品 | `probes/role/run.py` | 装备/属性 6 项 + 物品增删 8 例（`RoleHost` + 原版公式对拍） |
+| MOD-02 | 武学 / 技能 | `probes/skill/run.py` | 18 项（经验曲线、准备位、突破材料、自创武学入口） |
+| MOD-03 | 经脉 / 神兵 / 拳脚 / 自创 / 领悟 | `probes/meridian/run.py` | 34 项（`dukangyin` / 神兵特效进 `final_attr('atk')`；领悟状态机仅在私服 `client_fz`，按配置表 + 6 端点契约） |
+| MOD-04 | 任务（主线 / 师门 / 师门建设 / 日常） | `probes/task/run.py` | 34 项（`BootRuntime` 全全局；`Observable` 由 CORE-06H 覆盖） |
+| MOD-05 | 地图 / 行动 / 移动 / 挂机 | `probes/map/run.py` | 23 项（`fb01` 45 房间、`getStep`、行动力扣减、挂机 60/120s、MapRole） |
+| MOD-06 | 战斗系统（固定种子无头战斗） | `probes/fight/run.py` | PASS（公式 7/7；seed=42 跑完 1851 帧 / 4526 事件；同种子轨迹哈希一致） |
+| MOD-07 | 家园（买地 / 摆家具 / 派仆人） | `probes/homeland/run.py` | 26 项（专属端口 7917；银票实扣/地契入包/账本回读；state 快照还原） |
+| MOD-08 | 比武 / PVP / 论剑 | `probes/biwu/run.py` | 29 项（私服 7900：join_fight2 → fight2/4 → headless_fight → report_fight_result2 幂等 → 领奖） |
+| MOD-09 | 活动 / 商城 / 钱包 / 邮件 | `probes/activity/run.py` | 27 项核心 + 11 项辅助（私服 7900：`buy_black_goods` 元宝实扣 + 入包 + 幂等、`get_login_reward` state 1→2、元旦 2→5；grep 断言降为 `[辅助]`） |
+| MOD-10 | 挑战地图 / 梦境 / 传承 / 师门 / 杂项 | `probes/challenge/run.py` | 26 项（hdfb0505 86 房、梦境 7 房、传承 `nextRole`、师门建设字段、科举/图鉴/挂机产出） |
 
-- ✅ 通过**真实 `require` 链**加载原版 `app.models.role.Role`（含 `Role_Item` / `Role_Skill` / `Role_ActiveZhao` / `Role_Attr` / `Role_Flag` / `Role_Item` / `Role_Title` 等全部混入方法）
-- ✅ 构造**最小角色存档**（纯数据 dict）→ `Role.new(data)` → 裁剪版 init（`role_bootstrap.lua`）→ 原版 `role:getFinalAttr(name)`
-- ✅ 走通完整属性链：`getFinalAttr` → RoleModule 子模块责任链（GetDefault / GetAtk / GetDef / GetDodge / GetParry / GetFangHu / GetDamage / GetEffectAttr / GetTotalAttr） → `Role_Skill:getSkillLvAndFactor` / `Role_Weapon:getCurrTypeByWeapon` / `Role_Attr:getEffectStr` / `Role_Attr:getJiaLiAtk` → `Skill:getLv` 等
-- ✅ **手算 9/9 校验通过**（atk / def / dodge / parry / effectStr / effectDex / Skill 等级 / setAttr 重算）
+> UI 探针：`probes/ui/run.py`（无参 = UI-01 32 项；`--panels A` = UI-02 26 项）、`probes/ui/fight_demo.py`（UI-04 24 项）。
 
-## 文件
+## 自检与回归
 
-| 文件                   | 作用                                                                                                                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lua_host.py`        | 第一步宿主：`GameLua`（公式 `calc()` / 技能 `skill_exp/lv` / `demo()`）；运行时由 `core.loader.create_runtime()` 装配                                                                       |
-| `role_host.py`       | **第二步宿主**：`RoleHost` / `RoleHandle`（`create_role(save)` / `final_attr(name)` / `set_attr()` / `summary()` / `demo()`）；`DEFAULT_SAVE` 最小存档模板                                     |
-| `core/loader.py`     | **shim 注册表 + 运行时装配**：`SHIM_ORDER`（7 个 shim 的唯一权威顺序）、`create_runtime()`（lupa `lua52`，`LUA_RUNTIME`/`PC_LUA_RUNTIME=51` 可回退）、`build_pkg_path()`；`python core/loader.py` 自检、`--list` 看列表                   |
-| `shims/00_env.lua`   | 第 0 节 **Lua 5.1 专有 API 垫片**（`unpack/loadstring/math.mod/table.maxn/table.getn/setfenv/getfenv/module/debug.traceback` 参数转置）；目录全局 / `constants.lua` / 基础全局函数 / 时间 / `printTable` / 原版 `extends` 三件套 + `cocos2d/functions.lua`；**pairs 认 `__pairs`**（CORE-00H）、**require 兼容 `.lua` 后缀模块名**（CORE-00I） |
-| `shims/10_cc.lua`    | **cocos 无头 shim**（CORE-02）：调度器 `_PC_CC` / `cc.Director` / 哑对象树 `cc.Node`+30 余子类 / `ccui.*` / 常量枚举 / 静默开关+监听收集 / 未知符号自动 stub / 默认 `cc.FileUtils`、`display` 全局 |
-| `shims/20_third.lua` | `inherit/assertIsInstance/NewClass/class/abstract` / `requireWithEncrypt`（CORE-03 扩展）                                                                                          |
-| `shims/30_helper.lua`| **CORE-04**：`Helper = require("app.Helper")`（原版 2176 行 / 84 方法原样并入）+ 4 处无头补丁（`isNan` 数值语义、补 `mathCeil/mathRound`、全局 `mathFloor/mathCeil/mathRound/getRange` 别名、`getValueFromScript` 别名） |
-| `shims/40_storage.lua`| **双模式**（CORE-01）：无 `_PC.storage` → 内存桩；有 → 原版 `app.DataBase` + 原版 `md5`/`tableToString`，`cc.UserDefault`/`cc.FileUtils`/`JMForLua` 接 `core/storage.py`                                                                                                          |
-| `core/storage.py`    | **真实存档层**（CORE-01）：`Storage(saves_dir)`（`saves/userdefault.json` + `saves/luaTablePath/<md5>`）、`jm_encrypt/jm_decrypt`（复用 `jhserver/fz_crypto.py` JHHU02 容器）、`export_zip/import_zip`（PC 备份包 / 官服账号 v2 包 / 裸包）、`open_runtime()`、`lua_to_py/py_to_lua/norm_json` |
-| `core/cc_runtime.py` | **cocos 控制面**（CORE-02）：`CCRuntime(L)` → `tick(dt)/step(n)/run_for(sec)`、`schedule()/schedule_once()/cancel()/pending()`、`silent(flag)`、`on_add_child(fn)`、`listeners()/stats()/clear()` |
-| `probes/storage/run.py` | CORE-01 自检：父进程造档落盘导出 → **子进程**读档重建比对（29 项） |
-| `probes/cc/run.py`   | CORE-02 自检：调度器 17 项 + 对象树/静默 19 项 + 常量 5 项 + 抽样 models require（41 项；`--full` 跑全量 846） |
-| `shims/50_net.lua`   | `HttpManager` 空桩（CORE-05 真实化）                                                                                                                                               |
-| `shims/60_bus.lua`   | **CORE-04**：`MainCoroutinePool`/`BlockCoroutinPool`（`CoroutinePool:create()`）、`CoroutineStack`、`MessageCenter`、`socket` 兼容（`gettime/sleep`）、`Game` 钩子桩（`addBlockAsyncFunc/schedule/unschedule/setLogicLoop/setRenderLoop/…`）、`MainControllLayer` 钩子桩、`_PC_BUS.step(dt)` 帧推进；`_PC_BUS` 全局 |
-| `core/loop.py`       | **主循环控制面**（CORE-04）：`MainLoop(L)` → `tick(dt)/step(n)/run_for/run_until/drain/add_block/add_coroutine/add_async/set_logic_loop/set_render_loop/count/pool_count/pending/stats/errors`、`cc` 属性 |
-| `probes/bus/run.py`  | CORE-04 自检（67 项）：运行时 5.2 + yield 跨 xpcall、Block 栈/嵌套/错误隔离、协程池、scheduler、MessageCenter、原版 Helper 方法、垫片兼容、抽样 models require（`--full` 跑全量 846） |
-| `shims/README.md`    | **shim 所有权表 + 加载顺序 + 缺口提交流程**（改 shim 前先读）                                                                                                                        |
-| `bootstrap.lua`      | **兼容入口**：仍可按序 dofile 7 个 shim（新代码用 `core/loader.py`）                                                                                                                |
-| `role_bootstrap.lua` | 裁剪版 `Role:init()`：执行属性计算相关前半段（真实模块 create/init），跳过 UI 重依赖的挂机/边框/突破系统                                                                                                            |
-| `constants.lua`      | 从 `Definition.lua` 自动提取的 167 个全局常量                                                                                                                                              |
-
-> 架构约定（CORE-00 起）：**运行时装配一律走 `core/loader.py`，不要各自 dofile `bootstrap.lua`**；shim 分层与所有权见 `shims/README.md`。
-
-## 运行
+解释器固定用 `D:/software/python/python`（lupa 2.9 / PyQt5 5.15 / requests / Pillow / cryptography），在 `E:/PythonProject/fzjh_re` 下执行：
 
 ```bash
-cd E:/PythonProject/fzjh_re/pc_client
-D:/software/python/python lua_host.py     # 第一步自检：公式 + 技能曲线
-D:/software/python/python role_host.py    # 第二步自检：最小存档 → Role → 属性链 + 手算校验
-D:/software/python/python core/loader.py  # shim 装配自检（7/7 shim、关键全局 14/14）；--list 看列表
-D:/software/python/python core/loader.py --list
-D:/software/python/python probes/storage/run.py   # CORE-01：真实存档往返 + zip 导入导出（父子进程）
-D:/software/python/python probes/cc/run.py        # CORE-02：调度器/哑对象/静默开关/抽样 models require
-D:/software/python/python probes/bus/run.py       # CORE-04：协程池/栈/调度器/MessageCenter/Helper/垫片（67 项；--full 跑全量 models）
-D:/software/python/python core/storage.py         # 存储层冒烟（DataBase 为原版、JMForLua 往返）
-D:/software/python/python core/cc_runtime.py      # cc 控制面冒烟
-D:/software/python/python core/loop.py            # 主循环冒烟（addBlockAsyncFunc yield 3 次，drain 5 帧 PASS）
+P=D:/software/python/python
+$P pc_client/core/loader.py            # 基座自检：7/7 shim、14/14 全局、Lua 5.2（RESULT: PASS）
+$P pc_client/lua_host.py               # 公式 / 技能曲线宿主冒烟
+$P pc_client/role_host.py              # Role 属性链 9/9 对拍
+$P pc_client/run_tests.py              # 全量回归（23 项，串行，约 3.5 分钟；rc=0 全绿）
+$P pc_client/run_tests.py --list       # 列出 23 项
+$P pc_client/run_tests.py --only biwu challenge activity   # 只跑子集（调试）
+$P pc_client/run_tests.py --only net,boot                  # 支持逗号或空格分隔
 ```
 
-作为模块用：
+全量 23 项（`run_tests.py`）：`storage → cc → bus → net → third → role → skill → boot → fight → replay → meridian → task → map → biwu → challenge → activity → ui → ui_panels_a → ui_fight_demo → core_loader → lua_host → role_host → core_loop`；每项退出码 0 且无 `RESULT: FAIL` 才 PASS，任一失败整体 rc=1；报告覆盖写入 `tests/test_report.md`。套件每项前后清理残留 `fz_boot_server`（7900，只杀 fz_boot_server 进程）、清理探针临时项（前缀 `fz_task_ / fz_replay_ / fzjh_storage_probe_ / fzjh_zip_import_ / fzjh_v2_`）、replay 前后快照还原 `fixtures/`；INT-02H 起 `biwu / challenge / activity` 带 `preserve_state`：跑前按字节快照 `jhserver/data` 下 wallet / items_state / action_festival_state / shop_store_state / biwu_state（含根级 legacy 候选），跑后按字节还原并清理运行期新建残留（`biwu_state.json` 保证还原）。
 
-```python
-from role_host import RoleHost, make_save
+单独跑模块探针：`$P pc_client/probes/<mod>/run.py`（会起私服的项见下）；`$P pc_client/probes/ui/run.py --panels A`、`$P pc_client/probes/ui/fight_demo.py`。
 
-h = RoleHost()
-role = h.create_role()                          # 默认最小存档
-print(role.final_attr('atk'))                   # 580.4919...
-print(role.final_attrs(['atk', 'def', 'dodge', 'parry']))
+需要私服 7900 的探针：`net / boot / replay / biwu / activity`（`LocalServer` 模式：7900 未开则临时拉起，跑完关闭；MOD-07 用 7917）。探针内置 socket 守卫，只允许 127.0.0.1 / ::1 / localhost，绝不连接官方 `119.23.215.99:9529`。**注意**：多个探针共用 7900 与同一账号状态文件，不要在并行任务的同一时刻跑两个起私服的探针。
 
-# 自定义存档（浅覆盖默认）
-role2 = h.create_role(save=make_save(name='小明', lv=10, exp=0, skills={}, skillPrepare={}))
-print(role2.final_attr('atk'))
+## 文件地图
 
-# 改字段立即重算（走原版 setAttr/checkAttr）
-role.set_attr('secStr', 30)
-print(role.effect_str(), role.final_attr('atk'))
-```
-
-最小存档字段（其余走 Role 类默认值）：`userid/name/sex/age/lv/exp/str/dex/con/int/sec*/neili*/qi*/jing*/money/skills/skillPrepare/equips/items/family`。  
-`skills` 结构 `{skillId: {id, exp}}`；`skillPrepare` 结构 `{类型: skillId}`（如 `quanjiao1 -> haotianzhang`）。
-
-## 第二步实测结果（默认存档）
-
-存档：`测试侠客 lv=50 exp=15748 age=30`；技能 `jibenquanjiao(15000)` `jibenzhaojia(8000)` `jibenqinggong(6000)` `jibenneigong(9000)` `haotianzhang(12000)`；准备 `quanjiao1=haotianzhang`；无装备。
-
-| 属性                 |            getFinalAttr 结果 | 校验       |
-| ------------------ | -------------------------: | -------- |
-| atk                |                580.4919479 | ✅ 公式复算一致 |
-| def                |                207.8444331 | ✅        |
-| dodge              |                 104.021728 | ✅        |
-| parry              |                    151.875 | ✅        |
-| effectStr          | 35（str 30 + 0.5×secStr 10） | ✅        |
-| effectDex          |                       22.5 | ✅        |
-| getLv() / getExp() |                 50 / 15748 | ✅        |
-
-`setAttr('secStr', 30)` 后：effectStr 45、atk 648.7851182，均与手算一致（9/9）。
+| 路径 | 作用 |
+|---|---|
+| `core/loader.py` | **运行时装配唯一入口**：`SHIM_ORDER`（7 个 shim 顺序）、`create_runtime()`（默认 `lua52`，`PC_LUA_RUNTIME=51` 回退）、`DEFAULT_ASSETS=apk_decrypted/assets`（需要官方解剖资产时传 `assets=.../apk_official_decrypted/assets`）、`build_pkg_path()` |
+| `core/storage.py` | 真实存档层（CORE-01）：`Storage(saves_dir)`（`saves/userdefault.json` + `saves/luaTablePath/<md5>`，JHHU02 容器）、`export_zip/import_zip`（PC 备份包 / 官服账号 v2 包 / 裸包）、`open_runtime()`、`lua_to_py/py_to_lua/norm_json` |
+| `core/cc_runtime.py` | cocos 控制面（CORE-02）：`CCRuntime(L)` → `tick/step/run_for/schedule/schedule_once/cancel/pending/silent/on_add_child/listeners/stats` |
+| `core/loop.py` | 主循环控制面（CORE-04）：`MainLoop(L)` → `tick/step/run_for/run_until/drain/add_block/add_coroutine/add_async/set_logic_loop/set_render_loop/count/pool_count/pending/stats/errors` |
+| `core/net.py` | 网络层（CORE-05）：`NetRuntime(L)`、`_PC_NET` 桥、JMForLua 容器（JHHU02 / FZJH03 会话钥）、`register_keys` / `handshake` / `verify_signature`、同步 `request_sync` |
+| `core/boot.py` | 启动链（CORE-06/06H）：`BootRuntime`（32 全局注入 + `User:loadRole` + 自动拉起私服 7900 + 握手 + 启动闸门 + `download_user_file_2`）；默认 `apk_official_decrypted/assets` |
+| `core/replay.py` | 录制/回放（CORE-07）：`FixtureStore` / `RecordingNet` / `ReplayNet` / `StartupChainRunner` / `UndefinedGlobalGuard` / `ReplayLogger` |
+| `core/ui_bridge.py` | UI 线程桥（UI-01）：跨线程 `post/post_delayed` → Qt `QueuedConnection` 主线程派发、防重入、shutdown 排空 |
+| `lua_host.py` / `role_host.py` | 公式/技能曲线宿主；最小存档 → `Role` → 属性链宿主（`RoleHost` / `RoleHandle`，9/9 手算对拍） |
+| `bootstrap.lua` / `role_bootstrap.lua` | 旧的兼容入口（dofile 7 shim）与裁剪版 `Role:init()`；新代码一律走 `core/loader.py`，boot 走完整 `User:loadRole` |
+| `constants.lua` | 从 `Definition.lua` 提取的 167 个全局常量 |
+| `shims/00_env.lua` | 第 0 节 Lua 5.1 专有 API 垫片 + 目录全局 + 常量 + 时间/printTable + 原版 `extends`/cocos functions + `pairs` 认 `__pairs`（CORE-00H）+ `require` 兼容 `.lua` 后缀（CORE-00I）+ `EMPTY_FUNC` |
+| `shims/10_cc.lua` | cocos 无头 shim（CORE-02）：`_PC_CC` 调度器、`cc.Director`、`cc.Node`+30 余子类、`ccui.*`、常量枚举、静默开关/监听收集、未知符号 stub、默认 `cc.UserDefault`/`cc.FileUtils`、`display`/`device` 全局 |
+| `shims/20_third.lua` | third 直通（CORE-03）：rx / async / coroutine / encryptor / json / http / module / cache / Random / inherit / class / dotween / tableProxy / TableToString + 全局别名 |
+| `shims/30_helper.lua` | 原版 `app.Helper`（2176 行 / 84 方法）+ 4 处无头补丁（`isNan` 数值语义、`mathCeil/mathRound`、全局别名、`getValueFromScript` 别名） |
+| `shims/40_storage.lua` | 存储双模式（CORE-01）：无 `_PC.storage` 为内存桩；有则走原版 `app.DataBase` + 原版 `md5`/`tableToString`，`cc.UserDefault`/`cc.FileUtils`/`JMForLua` 接 `core/storage.py` |
+| `shims/50_net.lua` | 网络层（CORE-05）：真实 `cc.XMLHttpRequest`（线程池 + 主线程 pump）、`JMForLua` 走 `_PC_NET`、全局 `json` 换原版 `third.json.json`、`Net.request/register_keys` 辅助；`HttpManager.recordClickTask` 最低桩 |
+| `shims/60_bus.lua` | 协程/事件底座（CORE-04）：原版 `CoroutinePool`/`CoroutineStack`/`AsyncFunction`/`MessageCenter`/`scheduler`、`socket.gettime/sleep`、`Game` 钩子桩（含 CORE-06 `getDomain/getPlatformId/getVersion/getChannelId/getPackageId/isTesting`、`socket` 进 `package.loaded`）、`_PC_BUS.step(dt)` |
+| `shims/README.md` | shim 所有权表 + 加载顺序 + 缺口提交流程（改 shim 前先读） |
+| `probes/<mod>/run.py` | 各卡自检探针（见上表）；`probes/ui/` 含 UI-01/02 探针与 `fight_demo.py` |
+| `fixtures/` | 启动链录制 fixture 6 条（`01_exchange_publickey` … `06_download_user_file_2`）+ README |
+| `run_tests.py` + `tests/test_report.md` | 全量回归套件与最近一次报告（23 项） |
+| `ui/` | `main_window.py`、`theme.py`、`widgets/`、`panels/`（UI-01/02 + UI-03 在途面板）、`fight_view.py`、`fight_panel.py` |
 
 ## 关键设计 / 踩坑
 
-1. **模块必须走 `require`**：`dofile` 绕过 `package.loaded`，同一模块会被执行两次（`Skill.lua` 二次执行会因表被就地修改而崩）。
-2. **`User:getRole()` 必须提前挂**：原版 `User:loadRole` 先设 `_role` 再 `init()`；`RoleBuff:update` 在 init 期间就会调 `getFinalAttr`，而 `getSkillLvWithRoleLvLimit` 会读 `User:getRole().onlyId`。`RoleHandle` 每次访问前也会切回本角色。
-3. **`cc.exports = _G`**：原版 Loader 用 `cc.exports.Skill = require(...)` 等设置全局；`Role_Attr` 等处直接引用全局 `Skill`。
-4. **`init()` 尾部会拉 UI**：`HangUpTaskSystem` → `RoleTaskControllor` → `DialogALayer` 等。`role_bootstrap.lua` 只执行 `Role:init()` 属性相关的前半段，跳过的 4 个系统与属性计算无关。
-5. **先天属性不能直接 setAttr**：`Role_Attr:setAttr` 对当前玩家的 `str/dex/con/int` 直接 `return`（只能走分配流程）；测试要改 `secStr` 等后天属性。
-6. **属性链游戏规则**：`getFinalAttr` = 基础属性（子模块责任链，先匹配到 `atk` 的是 `RoleModule_GetBaseAttr_GetAtk`） + `getBuffAttr` 累加（RoleBuff / 神兵 / 拳脚特效等） + `_buffManager` 效果。
+1. **模块一律 `require`，不要 `dofile`**：绕过 `package.loaded` 会重复执行（`Skill.lua` 二次执行会崩）。
+2. **运行时是 Lua 5.2**：原版协程在 `xpcall` 里 yield，5.1 会报 `attempt to yield across metamethod/C-call boundary`；`00_env.lua` 第 0 节补齐 5.1 专有 API。
+3. **`cc.exports = _G`**：原版 Loader 用 `cc.exports.X = require(...)` 写全局。
+4. **FZJH03 会话钥**：`exchange_publickey` 解出的是 JSON 密钥表，`k` 是 32 个 ASCII 字符直接作 AES-256 key；iv=`PcIQIZifRalhZ88n`；`50_net.lua` 登记后会话生效。响应签名 `md5(time & nonce & 原始响应hex & T_TOKEN)`，豁免 `get_time/get_token/report_cheat/getWebConfig`。
+5. **`Storage.attach` 会重载 `40_storage.lua`**，之后必须再 `NetRuntime(L)`（或按 `core/loader.py` 的封装顺序）才能保留 `50_net` 的 `json`/JMForLua。
+6. **headless 全局坑**：`Definition.lua:666` 会把 `00_env` 的 no-op `PopText` 覆盖成 UI 版（→ `app.Resource` 缺 `Layer/PartUI/PartUI.lua`）；`Definition.lua:260` 重置 `WEB_TIME=0`，需显式 `SetTime(ts)`；`BaseMap:ctor` 需全局 `Observable`（CORE-06H 已由 boot 注入）；`CalHangUpTaskRewards:getRewards` 首次返回 nil（连调两次）；`BaseMap:getStep` 目标不可达会死循环（只测可达节点/加循环上限）。
+7. **战斗无头化**：`probes/fight/headless_fight.lua` 复刻 `FightRunner:newRun` 拓扑（`HeadlessUpdater` 10FPS 逻辑帧 + `EventSink` + `writeBack`）；`AnimResManager` 依赖 spine38，无头用 `package.preload` 桩；`LogSystem.enabled=false`。EventSink 事件对象不适合当稳定数据源（`doViewEvent` 需真实 uiNode），UI-04 改用逐帧 `snapshot`。
+8. **先天天赋不能 `setAttr`**：`Role_Attr:setAttr` 对 `str/dex/con/int` 直接 return，测试改 `secStr` 等后天属性。
+9. **属性链实测**（`role_host` 默认档 `测试侠客 lv=50`，无装备）：atk `580.4919479` / def `207.8444331` / dodge `104.021728` / parry `151.875` / effectStr `35` / effectDex `22.5`；`setAttr('secStr',30)` 后 effectStr `45`、atk `648.7851182`（9/9 手算一致）。
 
-## CORE-01 存储层（真实存档）
+## 未决 shim 缺口（`pm.py shims` = 6 条 PENDING）
 
-- **不重写 DataBase**：`Storage.attach(L)` 注入 `_PC.storage` 后重载 `40_storage.lua`，走原版 `require("app.DataBase")`（`User:saveRole()` → `trimRoleData` → `DataBase:setRoleData` → `luaTableEncode` → `JMForLua:encrypt`）。
-- 落盘：`pc_client/saves/luaTablePath/<md5("RoleData")>`（`4f75b5f9bee488fcb0a552652e053765`，JHHU02 hex 密文）+ `pc_client/saves/userdefault.json`。
-- 读档重建（等价 `User:loadRole` 的数据段）：`Role.new()` → `Helper:tableCover(role, data)` → `role.id="wanjia"` → `User:setRole(role)` → `role_bootstrap.minimalInit(role)`；新运行时记得 `g.Skill = g.require("app.models.skill.Skill")`。
-- 实测：默认存档 RoleData **179 字段**，跨进程读回逐字段深度相等，属性 atk/def/dodge/parry/effectStr/effectDex/lv/exp 全一致。
-- zip：`export_zip` 产出 `fzjh_save_<ts>.zip`（`manifest.json` + `RoleData.lua` + `userdefault.json`）；`import_zip` 识别 PC 备份包 / 官服账号 v2 包（`roles/<rid>/save.json`）/ 裸包。**仓库里没有真实客户端导出的存档 zip**，v2 包是探针合成的最小样本。
+请求原文在 `pc_client/shims/requests/<module>.lua`（并同步到 `pm/shim_requests/`）；core 合并进公共 shim 后 `python pm/pm.py shim-done <module>`。探针内均有本地兜底（不阻塞验收），共性诉求：**`LogSystem` / `AchievementSystem` 全局**（`core/boot.py` load_loader_globals 列表各 +1）、**`PopText` 静默层**（`Definition.lua:666` 覆盖后按 headless 重设）、**`Layer/PartUI/PartUI.lua` 哑层**、**`HttpManager.isNeedNewEncript` 桩**。
 
-```python
-from role_host import RoleHost
-from core.storage import Storage, open_runtime, lua_to_py
-h = RoleHost(); role = h.create_role()
-st = Storage('E:/PythonProject/fzjh_re/pc_client/saves'); st.attach(h.L)
-h.L.globals().User['saveRole'](h.L.globals().User)
-# 另开运行时读档：
-L, st2 = open_runtime(saves_dir='E:/PythonProject/fzjh_re/pc_client/saves')
-L.globals().Skill = L.globals().require('app.models.skill.Skill')
-data = st2.get_role_data(L)
-```
+| 请求文件 | 来源卡 | 缺口（建议落点） | 状态 |
+|---|---|---|---|
+| `mod_activity.lua` | MOD-09 | `LogSystem` 全局（boot）；`PopText` 静默层；`WEB_TIME` 需 `SetTime`（记录） | PENDING |
+| `mod_biwu.lua` | MOD-08 | `Layer/PartUI/PartUI.lua` 哑层（`app.Resource`）；`HttpManager.isNeedNewEncript` nil + `BaseHttp` mixed-key json 编码（记录，探针改走 `Net.request`） | PENDING |
+| `mod_challenge.lua` | MOD-10 | `AchievementSystem` 全局（boot）；`WEB_TIME`（记录）；`getRewards` 首次 nil（原版 bug，记录） | PENDING |
+| `mod_fight.lua` | MOD-06 | `AnimResManager` 无头桩（spine38 动画资源表，建议 10_cc 或独立桩）；`FightLog` 噪声已用 `LogSystem.enabled=false` | PENDING |
+| `mod_meridian.lua` | MOD-03 | `Audio` / `PopText` / `XingZhenEffects` 静默哑对象（10_cc）；`Record` 写档链 `DataBase:getLuaTable/setLuaTable` + `HttpManagerEx` 上报桩（CORE-01/06）；`ShenBingEffct` 全局已被 boot 覆盖 | PENDING |
+| `mod_task.lua` | MOD-04 | `Observable` 已由 CORE-06H 落地；剩 `PopText` 被 `Definition.lua:666` 覆盖（→ `Layer/PartUI/PartUI.lua`）待静默层兜底；`Role_Map:getCurrMap` 依赖地图场景（记录） | PENDING |
+| `mod_homeland.lua` | MOD-07 | 新请求（尚未复制到 `pm/shim_requests/` 登记）；待总头登记后合并 | 待登记 |
 
-> 坑：`pairs()` 必须尊重 `__pairs`（`third.inherit` 实例字段在 `rawget(self,"__inherit").values`），已在 `00_env.lua` 打补丁（CORE-00H），否则 `trimRoleData` 只输出 `__inherit`。
+已合并并 `.done`：`mod_role.lua`、`mod_skill.lua`、`mod_map.lua`（`mod_role/mod_skill` 的 6 条由 CORE-06 解决；`mod_map` 的 `Observable` 由 CORE-06H 解决）。
 
-## CORE-02 cc 无头运行时
+## 待办（剩余工作）
 
-- `10_cc.lua` 纯 Lua 实现调度器/对象树/静默开关，状态挂在全局 `_PC_CC`（同时是 `cc._rt`）；`core/cc_runtime.py` 的 `CCRuntime(L)` 是唯一 Python 控制面。
-- 调度语义（cocos）：`schedule(fn, interval, repeat_n, delay)`；`delay=0` 时首触发等一个 `interval`（`interval=0` → 每帧）；`repeat_n=9` = 共 10 次；`repeat_n=-1` 无限。回调签名：script → `fn(dt)`；`node:onUpdate` → `fn(dt)`（NodeEx 的 `Node:schedule` 建在它之上）；`node:scheduleUpdateWithPriorityLua` → `fn(dt, node)`。
-- 静默开关：`cc.silent()` 默认 `True`；`registerScriptHandler / registerScriptKeypadHandler / addTouchEventListener / addClickEventListener` 统一记到 `cc.listeners()`（`{node, node_id, event, has_fn, silent}`）。`cc.silent(False)` 时 `addChild` 会调 `_PC_CC.on_add_child`（供 UI 桥）。
-- 哑对象：`cc.Node:create()` / `cc.Layer:create()` / `ccui.Button:create()` … 真实维护 `addChild/getChildren/getChildByTag/getParent/removeChild` 与 position/size/scale/visible/tag getter；其余方法返回 `self`（setter 链式安全）；实例 `__index` **动态**查 class 表，因此 `app.extends.NodeEx` 的 `local Node = cc.Node; function Node:xxx()` 打补丁直接生效。
-- 未知 `cc.X` / `ccui.X` / `ccexp.X` 自动懒生成并缓存 stub；全大写未知常量返回稳定字符串（可 `==`）。
-- 覆盖率实测：全量 846 个 `app.models.*` 逐模块独立运行时 `require` → **780 通过（92.2%）**；剩余失败均为非 cc 层缺口（见 `pm/progress/CORE-02.md`）。
-
-## CORE-04 协程/事件底座与原版 Helper
-
-- **运行时 Lua 5.2**：原版 `third/coroutine/CoroutineStack.lua` 与 `third/async/AsyncFunction.lua` 在 `xpcall` 包裹体里 `coroutine.yield()`（真机 LuaJIT 支持），标准 5.1 报 `attempt to yield across metamethod/C-call boundary`；5.2 支持 yield 跨 xpcall 且保持纯 double 模型。`loader.py` 默认 `lua52`，`PC_LUA_RUNTIME=51` 可回退对照（见 `pm/decisions/0002-lua52-runtime.md`）。`00_env.lua` 第 0 节补 5.1 专有 API 垫片。
-- **`30_helper.lua` 并入原版 `app.Helper`（2176 行 / 84 方法）**：`Helper = require("app.Helper")`，附带原版 `TableProxy` 的全局副作用（`pairs/ipairs/table.insert/remove/getn/clone/createSafeTable` 覆写，与真机一致）。4 处无头补丁：`isNan` 数值语义、`mathCeil/mathRound`、全局别名、`getValueFromScript` 别名。
-- **`60_bus.lua` 真实化**：原版 `CoroutinePool`/`CoroutineStack`/`AsyncFunction`/`MessageCenter`/`scheduler` 直接 require 复用；`socket.gettime/sleep` 兼容；`Game` 钩子桩（`addBlockAsyncFunc`→`CoroutineStack:push`、`schedule` 走原版 scheduler 并登记 `__schedulerHandleList`、`setLogicLoop/setRenderLoop`、`setTime/getTime`）与最小 `MainControllLayer` 桩；`_PC_BUS.step(dt)` 复刻 `Game:load` 每帧回调（`_PC_CC.tick` → `CoroutineStack:resume()` 占用则跳过逻辑循环 → `Game.__logicLoop` 或默认 `MainCoroutinePool:update + BlockCoroutinPool:update` → `__renderLoop`）。
-- **`core/loop.py`**：`MainLoop(L)` 主循环控制面（`tick/step/run_for/run_until/drain`、`add_block/add_coroutine/add_async`、`set_logic_loop/set_render_loop`、`count/pool_count/pending/stats/errors`、`cc`）。
-- 实测：`probes/bus/run.py` **67/67 PASS**（yield 跨 xpcall、阻塞栈嵌套/错误隔离、协程池队首语义、scheduler、MessageCenter、Helper 方法、垫片兼容、抽样 models 30/30）；`core/loop.py` 冒烟 PASS。
-
-## 待办（下一步）
-
-- CORE-03：`third.*` 其余库 shim（rx / async / coroutine / encryptor / json / http / module / cache / Random / dotween / tableProxy / class；很多原版纯 Lua 已可直接 `require`，逐个实测只补缺口）。
-- CORE-05：网络层（`cc.XMLHttpRequest` 线程池 + JMForLua + 签名 + 握手，接私服 `127.0.0.1:7900`；Http 层走 `MainCoroutinePool:addAsync` / `AsyncFunction`）。
-- CORE-06：启动/登录链（`app/views/layer/MainLayer`、加载原版 `Game` 替换钩子桩、Loader 期全局 `GetColorList/Task/Decorator/OperationFactory/AttrName` 等、`class("XxxLayer", cc.Layer)` 继承哑类实测）。
-- 数值/模块层其余：MOD-01..10、UI-01..05、INT-01..04（见 `pm/board.json`）。
-- 真实存档 zip 样本到位后给 `Storage.import_zip` 加分支。
+- **UI-03**：核心界面组 B（任务、地图挂机、商店、活动签到、邮件、设置等 7 面板，claimed 进行中）；验收后解锁 **INT-01** 端到端联调。
+- **INT-03**：打包发布（Windows 可双击运行；PyInstaller 未安装，需 pip 或 embeddable Python）。
+- **INT-04**：资源解包（可选）；**UI-05**：长尾界面（M3/M4 后按屏切块）。
+- **6 条 PENDING shim 缺口**（见上）待 core 合并；`mod_homeland.lua` 待登记。
+- 真实客户端导出的存档 zip 样本到位后给 `Storage.import_zip` 加分支（当前仅合成样本）。
+- 进度与验收记录见 `pm/progress/`、`pm/HANDOFF.md`、`pm/risks.md`。
 
 ## 依赖
 
-- `lupa 2.9`（已安装，`D:/software/python/python`）
-- `PyQt5 5.15`（已安装，后续 UI 用）
-
+- `lupa 2.9`、`PyQt5 5.15`、`requests`、`Pillow`、`cryptography`（均在 `D:/software/python/python`）
+- 私服：`jhserver/fz_boot_server.py`（只读，探针自动拉起 `127.0.0.1:7900 --no-relay --no-snapshot`）

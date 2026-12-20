@@ -1,0 +1,446 @@
+{
+ "category": "avatars",
+ "count": 40,
+ "items": [
+  {
+   "key": "skin_000",
+   "path": "avatars/skin_000.png",
+   "source": "assets/res/Image/UI/SkinUI/Shared/OutputPrintBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    32
+   ],
+   "bytes": 2799
+  },
+  {
+   "key": "skin_001",
+   "path": "avatars/skin_001.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/1.png",
+   "kind": "skin",
+   "size": [
+    64,
+    16
+   ],
+   "bytes": 4353
+  },
+  {
+   "key": "skin_002",
+   "path": "avatars/skin_002.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/10.png",
+   "kind": "skin",
+   "size": [
+    28,
+    64
+   ],
+   "bytes": 5055
+  },
+  {
+   "key": "skin_003",
+   "path": "avatars/skin_003.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/2.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 4117
+  },
+  {
+   "key": "skin_004",
+   "path": "avatars/skin_004.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/3.png",
+   "kind": "skin",
+   "size": [
+    64,
+    23
+   ],
+   "bytes": 4976
+  },
+  {
+   "key": "skin_005",
+   "path": "avatars/skin_005.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/4.png",
+   "kind": "skin",
+   "size": [
+    64,
+    7
+   ],
+   "bytes": 3182
+  },
+  {
+   "key": "skin_006",
+   "path": "avatars/skin_006.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/5.png",
+   "kind": "skin",
+   "size": [
+    28,
+    29
+   ],
+   "bytes": 357
+  },
+  {
+   "key": "skin_007",
+   "path": "avatars/skin_007.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/6.png",
+   "kind": "skin",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 7944
+  },
+  {
+   "key": "skin_008",
+   "path": "avatars/skin_008.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/7.png",
+   "kind": "skin",
+   "size": [
+    64,
+    31
+   ],
+   "bytes": 4295
+  },
+  {
+   "key": "skin_009",
+   "path": "avatars/skin_009.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/8.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 3386
+  },
+  {
+   "key": "skin_010",
+   "path": "avatars/skin_010.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/9.png",
+   "kind": "skin",
+   "size": [
+    39,
+    64
+   ],
+   "bytes": 2188
+  },
+  {
+   "key": "skin_011",
+   "path": "avatars/skin_011.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/attrFuncBtn.png",
+   "kind": "skin",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 7944
+  },
+  {
+   "key": "skin_012",
+   "path": "avatars/skin_012.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/attrTabBtnBg.png",
+   "kind": "skin",
+   "size": [
+    28,
+    29
+   ],
+   "bytes": 357
+  },
+  {
+   "key": "skin_013",
+   "path": "avatars/skin_013.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/attrTabKuangBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    7
+   ],
+   "bytes": 3182
+  },
+  {
+   "key": "skin_014",
+   "path": "avatars/skin_014.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/listBtn.png",
+   "kind": "skin",
+   "size": [
+    39,
+    64
+   ],
+   "bytes": 2188
+  },
+  {
+   "key": "skin_015",
+   "path": "avatars/skin_015.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/listBtnBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 3386
+  },
+  {
+   "key": "skin_016",
+   "path": "avatars/skin_016.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/mainBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    31
+   ],
+   "bytes": 4295
+  },
+  {
+   "key": "skin_017",
+   "path": "avatars/skin_017.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/mainFamilyAndMapBtn.png",
+   "kind": "skin",
+   "size": [
+    64,
+    23
+   ],
+   "bytes": 4976
+  },
+  {
+   "key": "skin_018",
+   "path": "avatars/skin_018.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/mainFuncBtn.png",
+   "kind": "skin",
+   "size": [
+    28,
+    64
+   ],
+   "bytes": 5055
+  },
+  {
+   "key": "skin_019",
+   "path": "avatars/skin_019.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/mainTaskBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 4117
+  },
+  {
+   "key": "skin_020",
+   "path": "avatars/skin_020.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_1/prg-brushGray.png",
+   "kind": "skin",
+   "size": [
+    64,
+    9
+   ],
+   "bytes": 877
+  },
+  {
+   "key": "skin_021",
+   "path": "avatars/skin_021.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/attrFuncBtn.png",
+   "kind": "skin",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 6976
+  },
+  {
+   "key": "skin_022",
+   "path": "avatars/skin_022.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/attrTabBtnBg.png",
+   "kind": "skin",
+   "size": [
+    24,
+    25
+   ],
+   "bytes": 335
+  },
+  {
+   "key": "skin_023",
+   "path": "avatars/skin_023.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/attrTabKuangBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    6
+   ],
+   "bytes": 704
+  },
+  {
+   "key": "skin_024",
+   "path": "avatars/skin_024.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/listBtn.png",
+   "kind": "skin",
+   "size": [
+    40,
+    40
+   ],
+   "bytes": 736
+  },
+  {
+   "key": "skin_025",
+   "path": "avatars/skin_025.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/listBtnBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 1996
+  },
+  {
+   "key": "skin_026",
+   "path": "avatars/skin_026.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/loadingBarBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    9
+   ],
+   "bytes": 880
+  },
+  {
+   "key": "skin_027",
+   "path": "avatars/skin_027.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/mainBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    40
+   ],
+   "bytes": 5751
+  },
+  {
+   "key": "skin_028",
+   "path": "avatars/skin_028.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/mainFamilyAndMapBtn.png",
+   "kind": "skin",
+   "size": [
+    64,
+    23
+   ],
+   "bytes": 3029
+  },
+  {
+   "key": "skin_029",
+   "path": "avatars/skin_029.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/mainFuncBtn.png",
+   "kind": "skin",
+   "size": [
+    28,
+    64
+   ],
+   "bytes": 3323
+  },
+  {
+   "key": "skin_030",
+   "path": "avatars/skin_030.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_2/mainTaskBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    14
+   ],
+   "bytes": 2080
+  },
+  {
+   "key": "skin_031",
+   "path": "avatars/skin_031.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/MainbgPic.jpg",
+   "kind": "skin",
+   "size": [
+    36,
+    64
+   ],
+   "bytes": 2721
+  },
+  {
+   "key": "skin_032",
+   "path": "avatars/skin_032.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/MainbgPic.png",
+   "kind": "skin",
+   "size": [
+    36,
+    64
+   ],
+   "bytes": 5850
+  },
+  {
+   "key": "skin_033",
+   "path": "avatars/skin_033.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/attrFuncBtn.png",
+   "kind": "skin",
+   "size": [
+    64,
+    64
+   ],
+   "bytes": 9052
+  },
+  {
+   "key": "skin_034",
+   "path": "avatars/skin_034.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/attrTabKuangBg.png",
+   "kind": "skin",
+   "size": [
+    64,
+    6
+   ],
+   "bytes": 3574
+  },
+  {
+   "key": "skin_035",
+   "path": "avatars/skin_035.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/bg_zi.png",
+   "kind": "skin",
+   "size": [
+    57,
+    64
+   ],
+   "bytes": 6995
+  },
+  {
+   "key": "skin_036",
+   "path": "avatars/skin_036.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/bian1.png",
+   "kind": "skin",
+   "size": [
+    28,
+    64
+   ],
+   "bytes": 6160
+  },
+  {
+   "key": "skin_037",
+   "path": "avatars/skin_037.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/bian_2.png",
+   "kind": "skin",
+   "size": [
+    28,
+    64
+   ],
+   "bytes": 6214
+  },
+  {
+   "key": "skin_038",
+   "path": "avatars/skin_038.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/btn1.png",
+   "kind": "skin",
+   "size": [
+    64,
+    26
+   ],
+   "bytes": 5303
+  },
+  {
+   "key": "skin_039",
+   "path": "avatars/skin_039.png",
+   "source": "assets/res/Image/UI/SkinUI/Skin_3/btn2.png",
+   "kind": "skin",
+   "size": [
+    64,
+    47
+   ],
+   "bytes": 6056
+  }
+ ]
+}

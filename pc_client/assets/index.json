@@ -1,0 +1,17 @@
+{
+ "schema": "fzjh-assets-v1",
+ "source": "product_fangzhijianghu_guanfang_2.1.02.apk",
+ "categories": {
+  "icons": "icons/index.json",
+  "avatars": "avatars/index.json",
+  "maps": "maps/index.json",
+  "audio": "audio/index.json"
+ },
+ "summary": {
+  "icons": 160,
+  "avatars": 40,
+  "maps": 11,
+  "audio": 8
+ },
+ "note": "key/path 均为相对 pc_client/assets；无资源时各 index 为空，UI 纯文本降级。"
+}
